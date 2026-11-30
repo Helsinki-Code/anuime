@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "eve"
+    },
+    "ai-director": {
+      "root": "apps/ai-director",
+      "framework": "eve"
+    },
+    "mcp": {
+      "root": "packages/mcp",
+      "runtime": "node"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ]
+}
