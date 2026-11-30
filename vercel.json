@@ -8,10 +8,6 @@
     "ai-director": {
       "root": "apps/ai-director",
       "framework": "eve"
-    },
-    "mcp": {
-      "root": "packages/mcp",
-      "runtime": "node"
     }
   },
   "rewrites": [
