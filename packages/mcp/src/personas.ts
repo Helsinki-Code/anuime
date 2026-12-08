@@ -142,7 +142,7 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
       focusMechanism: characterFocus[character],
     },
     componentCli: {
-      commandTemplate: "npx shadcn@latest add https://anuime.vercel.app/r/{registry-item}.json",
+      commandTemplate: "npx shadcn@latest add https://anuime.com/r/{registry-item}.json",
       themeItem: `anuime-theme-${character}`,
       workhorseItems,
       expressiveItems,

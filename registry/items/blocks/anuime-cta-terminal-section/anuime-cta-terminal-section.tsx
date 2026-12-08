@@ -69,7 +69,7 @@ export function AnuimeCtaTerminalSection({
           <div className="min-w-0" data-composes="anuime-copy-button">
             <AnuimeCopyButton
               character={character}
-              value="npx shadcn@latest add https://anuime.vercel.app/r/anuime-cta-terminal-section.json"
+              value="npx shadcn@latest add https://anuime.com/r/anuime-cta-terminal-section.json"
             />
           </div>
         </div>

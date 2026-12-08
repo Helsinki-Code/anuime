@@ -3,6 +3,6 @@ export const registryConfig = {
   registryName: "anuime",
   namespace: "@anuime",
   description: "Character-driven React components for interfaces with a point of view.",
-  homepage: "https://anuime.vercel.app",
+  homepage: "https://anuime.com",
   repositoryUrl: "https://github.com/Helsinki-Code/anuime",
 } as const;

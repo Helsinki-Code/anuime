@@ -82,7 +82,7 @@ export function AnuimeIncidentDetailSection({
           <div className="min-w-0" data-composes="anuime-copy-button">
             <AnuimeCopyButton
               character={character}
-              value="npx shadcn@latest add https://anuime.vercel.app/r/anuime-incident-detail-section.json"
+              value="npx shadcn@latest add https://anuime.com/r/anuime-incident-detail-section.json"
             />
           </div>
         </div>

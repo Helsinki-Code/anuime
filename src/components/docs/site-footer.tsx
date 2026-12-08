@@ -91,9 +91,7 @@ export function SiteFooter() {
             <p className="border-b px-3 py-2 font-mono text-[9px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
               Streamable HTTP
             </p>
-            <code className="block overflow-x-auto p-3 font-mono text-[10px]">
-              anuime.vercel.app/mcp
-            </code>
+            <code className="block overflow-x-auto p-3 font-mono text-[10px]">anuime.com/mcp</code>
           </div>
           <Link
             to="/docs/$slug"

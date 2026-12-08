@@ -91,7 +91,7 @@ export function getInstallCommand(names: readonly string[]): string {
     throw new Error("At least one registry item is required.");
   }
 
-  const urls = names.map((name) => `https://anuime.vercel.app/r/${name}.json`);
+  const urls = names.map((name) => `https://anuime.com/r/${name}.json`);
   return `npx shadcn@latest add ${urls.join(" ")}`;
 }
 

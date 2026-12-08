@@ -55,7 +55,7 @@ test("examples compose real primitives and the MCP is first-class", async ({ pag
   await expect(
     page.getByRole("heading", { name: "Give your agent the actual system." }),
   ).toBeVisible();
-  await expect(page.getByText("https://anuime.vercel.app/mcp")).toBeVisible();
+  await expect(page.getByText("https://anuime.com/mcp")).toBeVisible();
   await expect(page.getByRole("link", { name: "Explore the MCP tools" })).toBeVisible();
 
   await page.goto("/docs/mcp");

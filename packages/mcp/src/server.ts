@@ -38,7 +38,7 @@ const CharacterSummarySchema = z.object({
   personaTool: CharacterIdSchema,
 });
 
-const ANUIME_WEBSITE_URL = "https://anuime.vercel.app";
+const ANUIME_WEBSITE_URL = "https://anuime.com";
 const ANUIME_MCP_ICONS = [
   {
     src: `${ANUIME_WEBSITE_URL}/logo/app_icon_1024.png`,

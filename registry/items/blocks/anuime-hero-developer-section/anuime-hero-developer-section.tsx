@@ -95,7 +95,7 @@ export function AnuimeHeroDeveloperSection({
           <div className="min-w-0" data-composes="anuime-copy-button">
             <AnuimeCopyButton
               character={character}
-              value="npx shadcn@latest add https://anuime.vercel.app/r/anuime-hero-developer-section.json"
+              value="npx shadcn@latest add https://anuime.com/r/anuime-hero-developer-section.json"
             />
           </div>
         </div>

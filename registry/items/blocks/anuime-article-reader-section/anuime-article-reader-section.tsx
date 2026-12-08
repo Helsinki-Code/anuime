@@ -80,7 +80,7 @@ export function AnuimeArticleReaderSection({
           <div className="min-w-0" data-composes="anuime-copy-button">
             <AnuimeCopyButton
               character={character}
-              value="npx shadcn@latest add https://anuime.vercel.app/r/anuime-article-reader-section.json"
+              value="npx shadcn@latest add https://anuime.com/r/anuime-article-reader-section.json"
             />
           </div>
         </div>

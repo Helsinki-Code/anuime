@@ -19,17 +19,17 @@ describe("AnUIme MCP protocol", () => {
       name: "anuime",
       title: "AnUIme",
       version: "2.0.1",
-      websiteUrl: "https://anuime.vercel.app",
+      websiteUrl: "https://anuime.com",
     });
     expect(serverInfo?.icons).toEqual(
       expect.arrayContaining([
         {
-          src: "https://anuime.vercel.app/logo/app_icon_1024.png",
+          src: "https://anuime.com/logo/app_icon_1024.png",
           mimeType: "image/png",
           sizes: ["1024x1024"],
         },
         {
-          src: "https://anuime.vercel.app/logo/favicon_48.png",
+          src: "https://anuime.com/logo/favicon_48.png",
           mimeType: "image/png",
           sizes: ["48x48"],
         },

@@ -23,7 +23,7 @@ describe("AnUIme MCP registry access", () => {
 
   it("builds one canonical shadcn command for multiple items", () => {
     expect(getInstallCommand(["anuime-theme-kira", "anuime-checkbox"])).toBe(
-      "npx shadcn@latest add https://anuime.vercel.app/r/anuime-theme-kira.json https://anuime.vercel.app/r/anuime-checkbox.json",
+      "npx shadcn@latest add https://anuime.com/r/anuime-theme-kira.json https://anuime.com/r/anuime-checkbox.json",
     );
   });
 });

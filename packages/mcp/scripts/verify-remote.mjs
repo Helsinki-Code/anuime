@@ -1,7 +1,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
-const endpoint = new URL(process.argv[2] ?? "https://anuime.vercel.app/mcp");
+const endpoint = new URL(process.argv[2] ?? "https://anuime.com/mcp");
 const client = new Client({ name: "anuime-remote-verifier", version: "1.0.0" });
 const transport = new StreamableHTTPClientTransport(endpoint);
 const calls = [
@@ -42,13 +42,13 @@ try {
   const serverInfo = client.getServerVersion();
   assert(serverInfo?.title === "AnUIme", "Expected the branded AnUIme server title.");
   assert(
-    serverInfo?.websiteUrl === "https://anuime.vercel.app",
+    serverInfo?.websiteUrl === "https://anuime.com",
     "Expected the canonical AnUIme website URL.",
   );
   assert(
     serverInfo?.icons?.some(
       (icon) =>
-        icon.src === "https://anuime.vercel.app/logo/app_icon_1024.png" &&
+        icon.src === "https://anuime.com/logo/app_icon_1024.png" &&
         icon.mimeType === "image/png" &&
         icon.sizes?.includes("1024x1024"),
     ),
