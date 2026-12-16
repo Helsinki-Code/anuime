@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/components/docs/theme-provider";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ExperienceProvider } from "@/components/worlds/experience-provider";
+import { authEndpoint } from "@/shop/auth-settings";
 
 import type { RegistrySectionId } from "../lib/registry/sections";
 import { getJsonLdScripts, getWebSiteJsonLd } from "../lib/seo";
@@ -17,11 +18,14 @@ import { siteConfig } from "../lib/site-config";
 
 import appCss from "../styles.css?url";
 
+const connectSources = ["'self'", authEndpoint(import.meta.env.VITE_SUPABASE_URL)]
+  .filter(Boolean)
+  .join(" ");
+
 export const Route = createRootRoute({
   headers: () => ({
     Vary: "Accept, User-Agent",
-    "Content-Security-Policy":
-      "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+    "Content-Security-Policy": `default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src ${connectSources}; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`,
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Content-Type-Options": "nosniff",

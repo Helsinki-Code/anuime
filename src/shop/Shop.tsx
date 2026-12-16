@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { useEffect, useState, type FormEvent } from "react";
 
+import { githubEnabled } from "./auth-settings";
 import { annual, collections, products, themes, type SKU } from "./catalog";
 
 import "./shop.css";
@@ -63,7 +64,7 @@ function Action({
               })
             : await auth().auth.signInWithOAuth({ provider: "github", options: { redirectTo } });
         if (error) throw error;
-        set("Check your inbox to finish signing in.");
+        set(action === "email" ? "Check your inbox to finish signing in." : "Opening GitHub…");
       } else if (action === "signout") {
         await auth().auth.signOut();
         location.assign("/");
@@ -76,13 +77,18 @@ function Action({
         }
       }
     } catch (err) {
-      set(err instanceof Error ? err.message : "Please try again.");
+      const message = err instanceof Error ? err.message : "Please try again.";
+      set(
+        message === "Failed to fetch"
+          ? "Could not reach the service. Check your connection and try again."
+          : message,
+      );
     } finally {
       wait(false);
     }
   }
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={(event) => void submit(event)}>
       {fields.map((f) => (
         <label key={f}>
           {f}
@@ -129,16 +135,28 @@ function Card({ id }: { id: SKU }) {
     </article>
   );
 }
-function Gallery({sku}:{sku: SKU}) {
-  const id=sku==="agency"?"pro":sku
-  const [mobile,setMobile]=useState(false)
-  return <section className="demo">
-    <div className="bar"><small>Application preview</small>
-      <button aria-pressed={!mobile} onClick={()=>setMobile(false)}>Desktop</button>
-      <button aria-pressed={mobile} onClick={()=>setMobile(true)}>Phone</button>
-    </div>
-    <img loading="lazy" style={{margin:"auto",maxWidth:"100%",borderRadius:10}} src={"/store/"+id+"-"+(mobile?390:1280)+".png"} alt={products[id].name+" application screen"}/>
-  </section>
+function Gallery({ sku }: { sku: SKU }) {
+  const id = sku === "agency" ? "pro" : sku;
+  const [mobile, setMobile] = useState(false);
+  return (
+    <section className="demo">
+      <div className="bar">
+        <small>Application preview</small>
+        <button aria-pressed={!mobile} onClick={() => setMobile(false)}>
+          Desktop
+        </button>
+        <button aria-pressed={mobile} onClick={() => setMobile(true)}>
+          Phone
+        </button>
+      </div>
+      <img
+        loading="lazy"
+        style={{ margin: "auto", maxWidth: "100%", borderRadius: 10 }}
+        src={"/store/" + id + "-" + (mobile ? 390 : 1280) + ".png"}
+        alt={products[id].name + " application screen"}
+      />
+    </section>
+  );
 }
 function Templates() {
   return (
@@ -227,6 +245,19 @@ export function StoreEnd() {
   );
 }
 function Account({ page }: { page: string }) {
+  const [showGithub, setShowGithub] = useState(false);
+  useEffect(() => {
+    if (page !== "login") return;
+    const controller = new AbortController();
+    void githubEnabled(
+      import.meta.env.VITE_SUPABASE_URL,
+      import.meta.env.VITE_SUPABASE_ANON_KEY,
+      controller.signal,
+    ).then((enabled) => {
+      if (!controller.signal.aborted) setShowGithub(enabled);
+    });
+    return () => controller.abort();
+  }, [page]);
   const [tables, update] = useState<Result["rows"]>(),
     [error, fail] = useState(""),
     [version, refresh] = useState(0);
@@ -255,7 +286,7 @@ function Account({ page }: { page: string }) {
     return (
       <>
         <Action label="Send sign-in link" action="email" fields={["email"]} />
-        <Action label="Continue with GitHub" action="github" />
+        {showGithub && <Action label="Continue with GitHub" action="github" />}
       </>
     );
   return (
@@ -366,7 +397,7 @@ export function Shop({ page, slug }: { page: string; slug?: string }) {
       {p && (
         <>
           <p>{p.summary}</p>
-          <Gallery sku={sku}/>
+          <Gallery sku={sku} />
           <Action
             label={"Get " + p.name + " · $" + p.price + (annual(sku) ? "/year" : " once")}
             action="checkout"
