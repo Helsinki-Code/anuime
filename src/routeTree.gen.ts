@@ -10,33 +10,50 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AgencyRouteImport } from './routes/agency'
 import { Route as BlocksDotmdRouteImport } from './routes/blocks[.]md'
 import { Route as ComponentsDotmdRouteImport } from './routes/components[.]md'
+import { Route as CustomRouteImport } from './routes/custom'
 import { Route as DesignPhilosophyRouteImport } from './routes/design-philosophy'
 import { Route as DocsDotmdRouteImport } from './routes/docs[.]md'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as LicenseRouteImport } from './routes/license'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as RegistryDotjsonRouteImport } from './routes/registry[.]json'
 import { Route as RegistryDotmdRouteImport } from './routes/registry[.]md'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as UtilitiesDotmdRouteImport } from './routes/utilities[.]md'
 import { Route as SectionIndexRouteImport } from './routes/$section.index'
 import { Route as SectionNameRouteImport } from './routes/$section.$name'
 import { Route as SectionChar123nameChar125DotmdRouteImport } from './routes/$section.{$name}[.]md'
+import { Route as AccountIndexRouteImport } from './routes/account.index'
+import { Route as AccountBillingRouteImport } from './routes/account.billing'
+import { Route as AccountLibraryRouteImport } from './routes/account.library'
+import { Route as AccountTeamRouteImport } from './routes/account.team'
 import { Route as ApiAnalyticsRouteImport } from './routes/api.analytics'
+import { Route as ApiShopRouteImport } from './routes/api.shop'
+import { Route as ApiStripeRouteImport } from './routes/api.stripe'
 import { Route as CharactersIndexRouteImport } from './routes/characters.index'
 import { Route as CharactersCharacterRouteImport } from './routes/characters.$character'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
 import { Route as DocsSlugRouteImport } from './routes/docs.$slug'
 import { Route as DocsChar123slugChar125DotmdRouteImport } from './routes/docs.{$slug}[.]md'
+import { Route as ProIndexRouteImport } from './routes/pro.index'
+import { Route as ProCollectionRouteImport } from './routes/pro.$collection'
 import { Route as RRegistryDotjsonRouteImport } from './routes/r/registry[.]json'
 import { Route as RChar123nameChar125DotjsonRouteImport } from './routes/r/{$name}[.]json'
 import { Route as RegistryIndexRouteImport } from './routes/registry.index'
 import { Route as RegistryNameRouteImport } from './routes/registry.$name'
 import { Route as RegistryChar123nameChar125DotmdRouteImport } from './routes/registry.{$name}[.]md'
+import { Route as TemplatesIndexRouteImport } from './routes/templates.index'
+import { Route as TemplatesSlugRouteImport } from './routes/templates.$slug'
 import { Route as ApiDirectorProposeRouteImport } from './routes/api.director.propose'
 import { Route as ApiDirectorSessionRouteImport } from './routes/api.director.session'
 import { Route as ApiGalleryAccountRouteImport } from './routes/api.gallery.account'
@@ -44,10 +61,21 @@ import { Route as ApiGalleryEntriesRouteImport } from './routes/api.gallery.entr
 import { Route as ApiGalleryModerationRouteImport } from './routes/api.gallery.moderation'
 import { Route as ApiGalleryReportsRouteImport } from './routes/api.gallery.reports'
 import { Route as ApiGallerySessionRouteImport } from './routes/api.gallery.session'
+import { Route as ApiPremiumProRouteImport } from './routes/api.premium.pro'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgencyRoute = AgencyRouteImport.update({
+  id: '/agency',
+  path: '/agency',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlocksDotmdRoute = BlocksDotmdRouteImport.update({
@@ -58,6 +86,11 @@ const BlocksDotmdRoute = BlocksDotmdRouteImport.update({
 const ComponentsDotmdRoute = ComponentsDotmdRouteImport.update({
   id: '/components.md',
   path: '/components.md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomRoute = CustomRouteImport.update({
+  id: '/custom',
+  path: '/custom',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignPhilosophyRoute = DesignPhilosophyRouteImport.update({
@@ -75,6 +108,11 @@ const GalleryRoute = GalleryRouteImport.update({
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LicenseRoute = LicenseRouteImport.update({
+  id: '/license',
+  path: '/license',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
   id: '/llms-full.txt',
   path: '/llms-full.txt',
@@ -85,9 +123,19 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegistryDotjsonRoute = RegistryDotjsonRouteImport.update({
@@ -103,6 +151,11 @@ const RegistryDotmdRoute = RegistryDotmdRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShowcaseRoute = ShowcaseRouteImport.update({
+  id: '/showcase',
+  path: '/showcase',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudioRoute = StudioRouteImport.update({
@@ -131,9 +184,39 @@ const SectionChar123nameChar125DotmdRoute =
     path: '/$section/{$name}.md',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AccountIndexRoute = AccountIndexRouteImport.update({
+  id: '/account/',
+  path: '/account/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountBillingRoute = AccountBillingRouteImport.update({
+  id: '/account/billing',
+  path: '/account/billing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountLibraryRoute = AccountLibraryRouteImport.update({
+  id: '/account/library',
+  path: '/account/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountTeamRoute = AccountTeamRouteImport.update({
+  id: '/account/team',
+  path: '/account/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAnalyticsRoute = ApiAnalyticsRouteImport.update({
   id: '/api/analytics',
   path: '/api/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiShopRoute = ApiShopRouteImport.update({
+  id: '/api/shop',
+  path: '/api/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStripeRoute = ApiStripeRouteImport.update({
+  id: '/api/stripe',
+  path: '/api/stripe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CharactersIndexRoute = CharactersIndexRouteImport.update({
@@ -162,6 +245,16 @@ const DocsChar123slugChar125DotmdRoute =
     path: '/docs/{$slug}.md',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProIndexRoute = ProIndexRouteImport.update({
+  id: '/pro/',
+  path: '/pro/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProCollectionRoute = ProCollectionRouteImport.update({
+  id: '/pro/$collection',
+  path: '/pro/$collection',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RRegistryDotjsonRoute = RRegistryDotjsonRouteImport.update({
   id: '/r/registry.json',
   path: '/r/registry.json',
@@ -189,6 +282,16 @@ const RegistryChar123nameChar125DotmdRoute =
     path: '/registry/{$name}.md',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TemplatesIndexRoute = TemplatesIndexRouteImport.update({
+  id: '/templates/',
+  path: '/templates/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemplatesSlugRoute = TemplatesSlugRouteImport.update({
+  id: '/templates/$slug',
+  path: '/templates/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiDirectorProposeRoute = ApiDirectorProposeRouteImport.update({
   id: '/api/director/propose',
   path: '/api/director/propose',
@@ -224,36 +327,58 @@ const ApiGallerySessionRoute = ApiGallerySessionRouteImport.update({
   path: '/api/gallery/session',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPremiumProRoute = ApiPremiumProRouteImport.update({
+  id: '/api/premium/pro',
+  path: '/api/premium/pro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/agency': typeof AgencyRoute
   '/blocks.md': typeof BlocksDotmdRoute
   '/components.md': typeof ComponentsDotmdRoute
+  '/custom': typeof CustomRoute
   '/design-philosophy': typeof DesignPhilosophyRoute
   '/docs.md': typeof DocsDotmdRoute
   '/gallery': typeof GalleryRoute
+  '/license': typeof LicenseRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/pricing': typeof PricingRoute
   '/registry.json': typeof RegistryDotjsonRoute
   '/registry.md': typeof RegistryDotmdRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/showcase': typeof ShowcaseRoute
   '/studio': typeof StudioRoute
   '/utilities.md': typeof UtilitiesDotmdRoute
   '/$section/$name': typeof SectionNameRoute
   '/$section/{$name}.md': typeof SectionChar123nameChar125DotmdRoute
+  '/account/billing': typeof AccountBillingRoute
+  '/account/library': typeof AccountLibraryRoute
+  '/account/team': typeof AccountTeamRoute
   '/api/analytics': typeof ApiAnalyticsRoute
+  '/api/shop': typeof ApiShopRoute
+  '/api/stripe': typeof ApiStripeRoute
   '/characters/$character': typeof CharactersCharacterRoute
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/{$slug}.md': typeof DocsChar123slugChar125DotmdRoute
+  '/pro/$collection': typeof ProCollectionRoute
   '/r/registry.json': typeof RRegistryDotjsonRoute
   '/r/{$name}.json': typeof RChar123nameChar125DotjsonRoute
   '/registry/$name': typeof RegistryNameRoute
   '/registry/{$name}.md': typeof RegistryChar123nameChar125DotmdRoute
+  '/templates/$slug': typeof TemplatesSlugRoute
   '/$section/': typeof SectionIndexRoute
+  '/account/': typeof AccountIndexRoute
   '/characters/': typeof CharactersIndexRoute
   '/docs/': typeof DocsIndexRoute
+  '/pro/': typeof ProIndexRoute
   '/registry/': typeof RegistryIndexRoute
+  '/templates/': typeof TemplatesIndexRoute
   '/api/director/propose': typeof ApiDirectorProposeRoute
   '/api/director/session': typeof ApiDirectorSessionRoute
   '/api/gallery/account': typeof ApiGalleryAccountRoute
@@ -261,36 +386,54 @@ export interface FileRoutesByFullPath {
   '/api/gallery/moderation': typeof ApiGalleryModerationRoute
   '/api/gallery/reports': typeof ApiGalleryReportsRoute
   '/api/gallery/session': typeof ApiGallerySessionRoute
+  '/api/premium/pro': typeof ApiPremiumProRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/agency': typeof AgencyRoute
   '/blocks.md': typeof BlocksDotmdRoute
   '/components.md': typeof ComponentsDotmdRoute
+  '/custom': typeof CustomRoute
   '/design-philosophy': typeof DesignPhilosophyRoute
   '/docs.md': typeof DocsDotmdRoute
   '/gallery': typeof GalleryRoute
+  '/license': typeof LicenseRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/pricing': typeof PricingRoute
   '/registry.json': typeof RegistryDotjsonRoute
   '/registry.md': typeof RegistryDotmdRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/showcase': typeof ShowcaseRoute
   '/studio': typeof StudioRoute
   '/utilities.md': typeof UtilitiesDotmdRoute
   '/$section/$name': typeof SectionNameRoute
   '/$section/{$name}.md': typeof SectionChar123nameChar125DotmdRoute
+  '/account/billing': typeof AccountBillingRoute
+  '/account/library': typeof AccountLibraryRoute
+  '/account/team': typeof AccountTeamRoute
   '/api/analytics': typeof ApiAnalyticsRoute
+  '/api/shop': typeof ApiShopRoute
+  '/api/stripe': typeof ApiStripeRoute
   '/characters/$character': typeof CharactersCharacterRoute
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/{$slug}.md': typeof DocsChar123slugChar125DotmdRoute
+  '/pro/$collection': typeof ProCollectionRoute
   '/r/registry.json': typeof RRegistryDotjsonRoute
   '/r/{$name}.json': typeof RChar123nameChar125DotjsonRoute
   '/registry/$name': typeof RegistryNameRoute
   '/registry/{$name}.md': typeof RegistryChar123nameChar125DotmdRoute
+  '/templates/$slug': typeof TemplatesSlugRoute
   '/$section': typeof SectionIndexRoute
+  '/account': typeof AccountIndexRoute
   '/characters': typeof CharactersIndexRoute
   '/docs': typeof DocsIndexRoute
+  '/pro': typeof ProIndexRoute
   '/registry': typeof RegistryIndexRoute
+  '/templates': typeof TemplatesIndexRoute
   '/api/director/propose': typeof ApiDirectorProposeRoute
   '/api/director/session': typeof ApiDirectorSessionRoute
   '/api/gallery/account': typeof ApiGalleryAccountRoute
@@ -298,37 +441,55 @@ export interface FileRoutesByTo {
   '/api/gallery/moderation': typeof ApiGalleryModerationRoute
   '/api/gallery/reports': typeof ApiGalleryReportsRoute
   '/api/gallery/session': typeof ApiGallerySessionRoute
+  '/api/premium/pro': typeof ApiPremiumProRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/agency': typeof AgencyRoute
   '/blocks.md': typeof BlocksDotmdRoute
   '/components.md': typeof ComponentsDotmdRoute
+  '/custom': typeof CustomRoute
   '/design-philosophy': typeof DesignPhilosophyRoute
   '/docs.md': typeof DocsDotmdRoute
   '/gallery': typeof GalleryRoute
+  '/license': typeof LicenseRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/pricing': typeof PricingRoute
   '/registry.json': typeof RegistryDotjsonRoute
   '/registry.md': typeof RegistryDotmdRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/showcase': typeof ShowcaseRoute
   '/studio': typeof StudioRoute
   '/utilities.md': typeof UtilitiesDotmdRoute
   '/$section/$name': typeof SectionNameRoute
   '/$section/{$name}.md': typeof SectionChar123nameChar125DotmdRoute
+  '/account/billing': typeof AccountBillingRoute
+  '/account/library': typeof AccountLibraryRoute
+  '/account/team': typeof AccountTeamRoute
   '/api/analytics': typeof ApiAnalyticsRoute
+  '/api/shop': typeof ApiShopRoute
+  '/api/stripe': typeof ApiStripeRoute
   '/characters/$character': typeof CharactersCharacterRoute
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/{$slug}.md': typeof DocsChar123slugChar125DotmdRoute
+  '/pro/$collection': typeof ProCollectionRoute
   '/r/registry.json': typeof RRegistryDotjsonRoute
   '/r/{$name}.json': typeof RChar123nameChar125DotjsonRoute
   '/registry/$name': typeof RegistryNameRoute
   '/registry/{$name}.md': typeof RegistryChar123nameChar125DotmdRoute
+  '/templates/$slug': typeof TemplatesSlugRoute
   '/$section/': typeof SectionIndexRoute
+  '/account/': typeof AccountIndexRoute
   '/characters/': typeof CharactersIndexRoute
   '/docs/': typeof DocsIndexRoute
+  '/pro/': typeof ProIndexRoute
   '/registry/': typeof RegistryIndexRoute
+  '/templates/': typeof TemplatesIndexRoute
   '/api/director/propose': typeof ApiDirectorProposeRoute
   '/api/director/session': typeof ApiDirectorSessionRoute
   '/api/gallery/account': typeof ApiGalleryAccountRoute
@@ -336,38 +497,56 @@ export interface FileRoutesById {
   '/api/gallery/moderation': typeof ApiGalleryModerationRoute
   '/api/gallery/reports': typeof ApiGalleryReportsRoute
   '/api/gallery/session': typeof ApiGallerySessionRoute
+  '/api/premium/pro': typeof ApiPremiumProRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
+    | '/agency'
     | '/blocks.md'
     | '/components.md'
+    | '/custom'
     | '/design-philosophy'
     | '/docs.md'
     | '/gallery'
+    | '/license'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/login'
     | '/mcp'
+    | '/pricing'
     | '/registry.json'
     | '/registry.md'
     | '/robots.txt'
+    | '/showcase'
     | '/studio'
     | '/utilities.md'
     | '/$section/$name'
     | '/$section/{$name}.md'
+    | '/account/billing'
+    | '/account/library'
+    | '/account/team'
     | '/api/analytics'
+    | '/api/shop'
+    | '/api/stripe'
     | '/characters/$character'
     | '/docs/$slug'
     | '/docs/{$slug}.md'
+    | '/pro/$collection'
     | '/r/registry.json'
     | '/r/{$name}.json'
     | '/registry/$name'
     | '/registry/{$name}.md'
+    | '/templates/$slug'
     | '/$section/'
+    | '/account/'
     | '/characters/'
     | '/docs/'
+    | '/pro/'
     | '/registry/'
+    | '/templates/'
     | '/api/director/propose'
     | '/api/director/session'
     | '/api/gallery/account'
@@ -375,36 +554,54 @@ export interface FileRouteTypes {
     | '/api/gallery/moderation'
     | '/api/gallery/reports'
     | '/api/gallery/session'
+    | '/api/premium/pro'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
+    | '/agency'
     | '/blocks.md'
     | '/components.md'
+    | '/custom'
     | '/design-philosophy'
     | '/docs.md'
     | '/gallery'
+    | '/license'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/login'
     | '/mcp'
+    | '/pricing'
     | '/registry.json'
     | '/registry.md'
     | '/robots.txt'
+    | '/showcase'
     | '/studio'
     | '/utilities.md'
     | '/$section/$name'
     | '/$section/{$name}.md'
+    | '/account/billing'
+    | '/account/library'
+    | '/account/team'
     | '/api/analytics'
+    | '/api/shop'
+    | '/api/stripe'
     | '/characters/$character'
     | '/docs/$slug'
     | '/docs/{$slug}.md'
+    | '/pro/$collection'
     | '/r/registry.json'
     | '/r/{$name}.json'
     | '/registry/$name'
     | '/registry/{$name}.md'
+    | '/templates/$slug'
     | '/$section'
+    | '/account'
     | '/characters'
     | '/docs'
+    | '/pro'
     | '/registry'
+    | '/templates'
     | '/api/director/propose'
     | '/api/director/session'
     | '/api/gallery/account'
@@ -412,36 +609,54 @@ export interface FileRouteTypes {
     | '/api/gallery/moderation'
     | '/api/gallery/reports'
     | '/api/gallery/session'
+    | '/api/premium/pro'
   id:
     | '__root__'
     | '/'
+    | '/admin'
+    | '/agency'
     | '/blocks.md'
     | '/components.md'
+    | '/custom'
     | '/design-philosophy'
     | '/docs.md'
     | '/gallery'
+    | '/license'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/login'
     | '/mcp'
+    | '/pricing'
     | '/registry.json'
     | '/registry.md'
     | '/robots.txt'
+    | '/showcase'
     | '/studio'
     | '/utilities.md'
     | '/$section/$name'
     | '/$section/{$name}.md'
+    | '/account/billing'
+    | '/account/library'
+    | '/account/team'
     | '/api/analytics'
+    | '/api/shop'
+    | '/api/stripe'
     | '/characters/$character'
     | '/docs/$slug'
     | '/docs/{$slug}.md'
+    | '/pro/$collection'
     | '/r/registry.json'
     | '/r/{$name}.json'
     | '/registry/$name'
     | '/registry/{$name}.md'
+    | '/templates/$slug'
     | '/$section/'
+    | '/account/'
     | '/characters/'
     | '/docs/'
+    | '/pro/'
     | '/registry/'
+    | '/templates/'
     | '/api/director/propose'
     | '/api/director/session'
     | '/api/gallery/account'
@@ -449,37 +664,55 @@ export interface FileRouteTypes {
     | '/api/gallery/moderation'
     | '/api/gallery/reports'
     | '/api/gallery/session'
+    | '/api/premium/pro'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AgencyRoute: typeof AgencyRoute
   BlocksDotmdRoute: typeof BlocksDotmdRoute
   ComponentsDotmdRoute: typeof ComponentsDotmdRoute
+  CustomRoute: typeof CustomRoute
   DesignPhilosophyRoute: typeof DesignPhilosophyRoute
   DocsDotmdRoute: typeof DocsDotmdRoute
   GalleryRoute: typeof GalleryRoute
+  LicenseRoute: typeof LicenseRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
+  PricingRoute: typeof PricingRoute
   RegistryDotjsonRoute: typeof RegistryDotjsonRoute
   RegistryDotmdRoute: typeof RegistryDotmdRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
+  ShowcaseRoute: typeof ShowcaseRoute
   StudioRoute: typeof StudioRoute
   UtilitiesDotmdRoute: typeof UtilitiesDotmdRoute
   SectionNameRoute: typeof SectionNameRoute
   SectionChar123nameChar125DotmdRoute: typeof SectionChar123nameChar125DotmdRoute
+  AccountBillingRoute: typeof AccountBillingRoute
+  AccountLibraryRoute: typeof AccountLibraryRoute
+  AccountTeamRoute: typeof AccountTeamRoute
   ApiAnalyticsRoute: typeof ApiAnalyticsRoute
+  ApiShopRoute: typeof ApiShopRoute
+  ApiStripeRoute: typeof ApiStripeRoute
   CharactersCharacterRoute: typeof CharactersCharacterRoute
   DocsSlugRoute: typeof DocsSlugRoute
   DocsChar123slugChar125DotmdRoute: typeof DocsChar123slugChar125DotmdRoute
+  ProCollectionRoute: typeof ProCollectionRoute
   RRegistryDotjsonRoute: typeof RRegistryDotjsonRoute
   RChar123nameChar125DotjsonRoute: typeof RChar123nameChar125DotjsonRoute
   RegistryNameRoute: typeof RegistryNameRoute
   RegistryChar123nameChar125DotmdRoute: typeof RegistryChar123nameChar125DotmdRoute
+  TemplatesSlugRoute: typeof TemplatesSlugRoute
   SectionIndexRoute: typeof SectionIndexRoute
+  AccountIndexRoute: typeof AccountIndexRoute
   CharactersIndexRoute: typeof CharactersIndexRoute
   DocsIndexRoute: typeof DocsIndexRoute
+  ProIndexRoute: typeof ProIndexRoute
   RegistryIndexRoute: typeof RegistryIndexRoute
+  TemplatesIndexRoute: typeof TemplatesIndexRoute
   ApiDirectorProposeRoute: typeof ApiDirectorProposeRoute
   ApiDirectorSessionRoute: typeof ApiDirectorSessionRoute
   ApiGalleryAccountRoute: typeof ApiGalleryAccountRoute
@@ -487,6 +720,7 @@ export interface RootRouteChildren {
   ApiGalleryModerationRoute: typeof ApiGalleryModerationRoute
   ApiGalleryReportsRoute: typeof ApiGalleryReportsRoute
   ApiGallerySessionRoute: typeof ApiGallerySessionRoute
+  ApiPremiumProRoute: typeof ApiPremiumProRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -496,6 +730,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agency': {
+      id: '/agency'
+      path: '/agency'
+      fullPath: '/agency'
+      preLoaderRoute: typeof AgencyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blocks.md': {
@@ -510,6 +758,13 @@ declare module '@tanstack/react-router' {
       path: '/components.md'
       fullPath: '/components.md'
       preLoaderRoute: typeof ComponentsDotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/custom': {
+      id: '/custom'
+      path: '/custom'
+      fullPath: '/custom'
+      preLoaderRoute: typeof CustomRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/design-philosophy': {
@@ -533,6 +788,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/license': {
+      id: '/license'
+      path: '/license'
+      fullPath: '/license'
+      preLoaderRoute: typeof LicenseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/llms-full.txt': {
       id: '/llms-full.txt'
       path: '/llms-full.txt'
@@ -547,11 +809,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mcp': {
       id: '/mcp'
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/registry.json': {
@@ -573,6 +849,13 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/showcase': {
+      id: '/showcase'
+      path: '/showcase'
+      fullPath: '/showcase'
+      preLoaderRoute: typeof ShowcaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/studio': {
@@ -610,11 +893,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectionChar123nameChar125DotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/': {
+      id: '/account/'
+      path: '/account'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AccountIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/billing': {
+      id: '/account/billing'
+      path: '/account/billing'
+      fullPath: '/account/billing'
+      preLoaderRoute: typeof AccountBillingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/library': {
+      id: '/account/library'
+      path: '/account/library'
+      fullPath: '/account/library'
+      preLoaderRoute: typeof AccountLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/team': {
+      id: '/account/team'
+      path: '/account/team'
+      fullPath: '/account/team'
+      preLoaderRoute: typeof AccountTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/analytics': {
       id: '/api/analytics'
       path: '/api/analytics'
       fullPath: '/api/analytics'
       preLoaderRoute: typeof ApiAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/shop': {
+      id: '/api/shop'
+      path: '/api/shop'
+      fullPath: '/api/shop'
+      preLoaderRoute: typeof ApiShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/stripe': {
+      id: '/api/stripe'
+      path: '/api/stripe'
+      fullPath: '/api/stripe'
+      preLoaderRoute: typeof ApiStripeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/characters/': {
@@ -652,6 +977,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsChar123slugChar125DotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pro/': {
+      id: '/pro/'
+      path: '/pro'
+      fullPath: '/pro/'
+      preLoaderRoute: typeof ProIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pro/$collection': {
+      id: '/pro/$collection'
+      path: '/pro/$collection'
+      fullPath: '/pro/$collection'
+      preLoaderRoute: typeof ProCollectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/r/registry.json': {
       id: '/r/registry.json'
       path: '/r/registry.json'
@@ -685,6 +1024,20 @@ declare module '@tanstack/react-router' {
       path: '/registry/{$name}.md'
       fullPath: '/registry/{$name}.md'
       preLoaderRoute: typeof RegistryChar123nameChar125DotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/templates/': {
+      id: '/templates/'
+      path: '/templates'
+      fullPath: '/templates/'
+      preLoaderRoute: typeof TemplatesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/templates/$slug': {
+      id: '/templates/$slug'
+      path: '/templates/$slug'
+      fullPath: '/templates/$slug'
+      preLoaderRoute: typeof TemplatesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/director/propose': {
@@ -736,38 +1089,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGallerySessionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/premium/pro': {
+      id: '/api/premium/pro'
+      path: '/api/premium/pro'
+      fullPath: '/api/premium/pro'
+      preLoaderRoute: typeof ApiPremiumProRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AgencyRoute: AgencyRoute,
   BlocksDotmdRoute: BlocksDotmdRoute,
   ComponentsDotmdRoute: ComponentsDotmdRoute,
+  CustomRoute: CustomRoute,
   DesignPhilosophyRoute: DesignPhilosophyRoute,
   DocsDotmdRoute: DocsDotmdRoute,
   GalleryRoute: GalleryRoute,
+  LicenseRoute: LicenseRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  LoginRoute: LoginRoute,
   McpRoute: McpRoute,
+  PricingRoute: PricingRoute,
   RegistryDotjsonRoute: RegistryDotjsonRoute,
   RegistryDotmdRoute: RegistryDotmdRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
+  ShowcaseRoute: ShowcaseRoute,
   StudioRoute: StudioRoute,
   UtilitiesDotmdRoute: UtilitiesDotmdRoute,
   SectionNameRoute: SectionNameRoute,
   SectionChar123nameChar125DotmdRoute: SectionChar123nameChar125DotmdRoute,
+  AccountBillingRoute: AccountBillingRoute,
+  AccountLibraryRoute: AccountLibraryRoute,
+  AccountTeamRoute: AccountTeamRoute,
   ApiAnalyticsRoute: ApiAnalyticsRoute,
+  ApiShopRoute: ApiShopRoute,
+  ApiStripeRoute: ApiStripeRoute,
   CharactersCharacterRoute: CharactersCharacterRoute,
   DocsSlugRoute: DocsSlugRoute,
   DocsChar123slugChar125DotmdRoute: DocsChar123slugChar125DotmdRoute,
+  ProCollectionRoute: ProCollectionRoute,
   RRegistryDotjsonRoute: RRegistryDotjsonRoute,
   RChar123nameChar125DotjsonRoute: RChar123nameChar125DotjsonRoute,
   RegistryNameRoute: RegistryNameRoute,
   RegistryChar123nameChar125DotmdRoute: RegistryChar123nameChar125DotmdRoute,
+  TemplatesSlugRoute: TemplatesSlugRoute,
   SectionIndexRoute: SectionIndexRoute,
+  AccountIndexRoute: AccountIndexRoute,
   CharactersIndexRoute: CharactersIndexRoute,
   DocsIndexRoute: DocsIndexRoute,
+  ProIndexRoute: ProIndexRoute,
   RegistryIndexRoute: RegistryIndexRoute,
+  TemplatesIndexRoute: TemplatesIndexRoute,
   ApiDirectorProposeRoute: ApiDirectorProposeRoute,
   ApiDirectorSessionRoute: ApiDirectorSessionRoute,
   ApiGalleryAccountRoute: ApiGalleryAccountRoute,
@@ -775,6 +1152,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiGalleryModerationRoute: ApiGalleryModerationRoute,
   ApiGalleryReportsRoute: ApiGalleryReportsRoute,
   ApiGallerySessionRoute: ApiGallerySessionRoute,
+  ApiPremiumProRoute: ApiPremiumProRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

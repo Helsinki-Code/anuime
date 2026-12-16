@@ -1,0 +1,172 @@
+.shop {
+  max-width: 1220px;
+  margin: auto;
+  padding: clamp(22px, 5vw, 70px);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.shop nav,
+.shop .bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.shop h1,
+.shop h2 {
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  margin: 1rem 0;
+  text-transform: capitalize;
+}
+.shop h1 {
+  font-size: clamp(38px, 6vw, 84px);
+  max-width: 19ch;
+  text-transform: none;
+}
+.shop h2 {
+  font-size: clamp(25px, 3vw, 42px);
+}
+.shop p,
+.shop details,
+.shop footer {
+  margin: 1.4rem 0;
+}
+.shop a,
+.shop summary {
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: currentColor;
+}
+.shop small {
+  font: 600 12px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.shop .shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
+  gap: 18px;
+  margin: 2rem 0;
+}
+.shop article,
+.shop .demo,
+.shop form {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 32px);
+  margin: 12px 0;
+  background: var(--card);
+}
+.shop article img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+.shop label,
+.shop output {
+  display: block;
+  text-transform: capitalize;
+  margin: 0.75rem 0;
+}
+.shop input,
+.shop textarea,
+.shop select {
+  display: block;
+  padding: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 9px;
+  background: transparent;
+  max-width: 100%;
+}
+.shop select option {
+  background: var(--background);
+  color: var(--foreground);
+}
+.shop input,
+.shop textarea {
+  width: 100%;
+  margin: 0.4rem 0;
+}
+.shop button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  background: var(--foreground);
+  color: var(--background);
+  cursor: pointer;
+}
+.shop button:hover,
+.shop a:hover {
+  opacity: 0.75;
+}
+.shop .demo {
+  --tone: #a78bfa;
+}
+.shop .mochi {
+  --tone: #ffb5c9;
+}
+.shop .atlas {
+  --tone: #8abfff;
+}
+.shop .bar button[aria-pressed="true"],
+.shop .scene button {
+  background: var(--tone);
+  color: #101324;
+}
+.shop .scene {
+  position: relative;
+  isolation: isolate;
+  background: #101324;
+  color: #fff;
+  margin: auto auto 1rem;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--tone);
+}
+.shop .scene img {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  width: 53%;
+  object-fit: cover;
+  object-position: center 17%;
+  z-index: -1;
+}
+.shop .scene section {
+  background: linear-gradient(90deg, #101324 46%, transparent);
+  padding: clamp(18px, 5vw, 64px);
+  padding-right: 48%;
+  min-height: 330px;
+}
+.shop .scene progress {
+  display: block;
+  accent-color: var(--tone);
+  max-width: 100%;
+}
+.shop .scene button {
+  margin-top: 16px;
+}
+.shop .mochi .scene button {
+  border-radius: 999px;
+}
+.shop .atlas .scene,
+.shop .atlas .scene button {
+  border-radius: 2px;
+}
+@media (max-width: 540px) {
+  .shop .scene section {
+    padding-right: 25%;
+    background: #101324aa;
+  }
+  .shop .scene img {
+    width: 85%;
+  }
+}

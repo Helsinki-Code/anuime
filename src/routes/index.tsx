@@ -1,3 +1,4 @@
+import { StoreIntro, StoreEnd } from "@/shop/Shop";
 import { IconArrowRight, IconBrandGithub, IconCode, IconSparkles } from "@tabler/icons-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
@@ -33,6 +34,7 @@ function HomePage() {
   return (
     <main className="overflow-hidden">
       <WorldShowcase />
+      <StoreIntro />
 
       <section className="border-b py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -198,6 +200,7 @@ function HomePage() {
           </div>
         </div>
       </section>
+      <StoreEnd />
     </main>
   );
 }

@@ -99,6 +99,7 @@ export function SiteHeader() {
         </Button>
 
         <div className="ml-auto flex items-center gap-1">
+          <a href="/pricing" className="px-2 text-sm font-semibold">Pricing</a>
           <SearchDialog />
           <Button
             variant="ghost"

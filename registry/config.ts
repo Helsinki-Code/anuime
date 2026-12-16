@@ -4,5 +4,5 @@ export const registryConfig = {
   namespace: "@anuime",
   description: "Character-driven React components for interfaces with a point of view.",
   homepage: "https://anuime.com",
-  repositoryUrl: "https://github.com/Helsinki-Code/anuime",
+  repositoryUrl: "https://github.com/rishithay265/anuime",
 } as const;
