@@ -1,4 +1,3 @@
-import { StoreIntro, StoreEnd } from "@/shop/Shop";
 import { IconArrowRight, IconBrandGithub, IconCode, IconSparkles } from "@tabler/icons-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
@@ -12,6 +11,7 @@ import { SiteLogo } from "@/components/docs/site-logo";
 import { Button } from "@/components/ui/button";
 import { WorldShowcase } from "@/components/worlds/world-showcase";
 import { characterIds, characterSystems } from "@/lib/anuime/characters";
+import { StoreIntro, StoreEnd } from "@/shop/Shop";
 
 import { getSeoHead } from "../lib/seo";
 import { getCanonicalRegistryItemUrl, siteConfig } from "../lib/site-config";
@@ -192,10 +192,12 @@ function HomePage() {
               variant="outline"
               className="border-background/25 bg-transparent text-background hover:bg-background/10 hover:text-background"
               nativeButton={false}
-              render={<a href={siteConfig.repositoryUrl} />}
+              render={
+                <a href={siteConfig.repositoryUrl} target="_blank" rel="noopener noreferrer" />
+              }
             >
               <IconBrandGithub data-icon="inline-start" />
-              View source
+              GitHub · {siteConfig.repository}
             </Button>
           </div>
         </div>

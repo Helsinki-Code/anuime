@@ -47,15 +47,21 @@ export function SiteFooter() {
             rel="noopener noreferrer"
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold"
           >
-            <IconBrandGithub className="size-4" /> rishithay265/anuime
+            <IconBrandGithub className="size-4" /> {siteConfig.repository}
             <IconArrowUpRight className="size-3.5" />
           </a>
         </div>
 
         <FooterGroup title="Product">
-          <a className={footerLinkClass} href="/pricing">Plans and pricing</a>
-          <a className={footerLinkClass} href="/templates">Templates</a>
-          <a className={footerLinkClass} href="/account">Account</a>
+          <a className={footerLinkClass} href="/pricing">
+            Plans and pricing
+          </a>
+          <a className={footerLinkClass} href="/templates">
+            Templates
+          </a>
+          <a className={footerLinkClass} href="/account">
+            Account
+          </a>
           <Link to="/studio" className={footerLinkClass}>
             Studio
           </Link>

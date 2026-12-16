@@ -99,16 +99,25 @@ export function SiteHeader() {
         </Button>
 
         <div className="ml-auto flex items-center gap-1">
-          <a href="/pricing" className="px-2 text-sm font-semibold">Pricing</a>
+          <a href="/pricing" className="px-2 text-sm font-semibold">
+            Pricing
+          </a>
           <SearchDialog />
           <Button
             variant="ghost"
             size="icon"
             nativeButton={false}
-            render={<a href={siteConfig.repositoryUrl} target="_blank" rel="noopener noreferrer" />}
+            render={
+              <a
+                href={siteConfig.repositoryUrl}
+                title={`View ${siteConfig.repository} on GitHub`}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
           >
             <IconBrandGithub data-icon />
-            <span className="sr-only">GitHub</span>
+            <span className="sr-only">View {siteConfig.repository} on GitHub</span>
           </Button>
           <ThemeToggle />
         </div>
