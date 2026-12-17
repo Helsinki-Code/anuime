@@ -81,18 +81,20 @@ function useGamepad(onMove: (delta: number) => void, onSelect: () => void, onBac
 }
 
 export function CharacterOpening() {
-  const { returning, character, selectCharacter, say, sfx, request } = useUniverse();
+  const { returning, ready, character, selectCharacter, say, sfx, request } = useUniverse();
   const reduced = usePrefersReducedMotion();
   const [phase, setPhase] = useState<Phase | null>(null);
   const [focused, setFocused] = useState<CharacterId>(character);
   const cards = useRef<Record<string, HTMLButtonElement | null>>({});
 
   // Decide on the client: returning visitors resume their character without the opening.
+  // Wait until the provider has read storage (parent effects run after this component's).
   useEffect(() => {
-    setPhase(returning ? "done" : "emblem");
-    // Only on first mount.
+    if (!ready) return;
+    setPhase((current) => current ?? (returning ? "done" : "emblem"));
+    // Decide once, when storage has been read.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [ready]);
 
   useEffect(() => {
     if (phase !== "emblem") return;

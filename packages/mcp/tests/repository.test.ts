@@ -3,14 +3,19 @@ import { describe, expect, it } from "vitest";
 import { getInstallCommand, getRegistryItem, listComponentItems } from "../src/repository.js";
 
 describe("AnUIme MCP registry access", () => {
-  it("exposes all 51 workhorses and 12 Expressive Moments", () => {
+  it("exposes 51 workhorses, 12 Expressive Moments and 24 character-native components", () => {
     const components = listComponentItems();
     const expressive = components.filter((item) =>
       /^anuime-(?:kira|mochi|atlas)-(?:loader|text-reveal|success|empty-state)$/u.test(item.name),
     );
 
-    expect(components).toHaveLength(63);
+    const native = components.filter(
+      (item) => /^anuime-(?:kira|mochi|atlas)-/u.test(item.name) && !expressive.includes(item),
+    );
+
+    expect(components).toHaveLength(87);
     expect(expressive).toHaveLength(12);
+    expect(native).toHaveLength(24);
   });
 
   it("returns exact authored source for a registry component", () => {

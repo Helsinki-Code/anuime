@@ -58,6 +58,9 @@ async function controlOverlaps(page: Page) {
     const controls = stage?.querySelectorAll("button, select, a, h1, p") ?? [];
     const hits: string[] = [];
     for (const control of controls) {
+      // Closed <details> content keeps a layout box in current Chromium; skip what isn't shown.
+      if (!control.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }))
+        continue;
       const rect = control.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) continue;
       if (

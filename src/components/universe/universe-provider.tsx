@@ -49,6 +49,8 @@ interface UniverseContextValue {
   character: CharacterId;
   /** True once a stored choice exists, so returning visitors can skip the opening. */
   returning: boolean;
+  /** True after stored preferences have been read on the client. */
+  ready: boolean;
   selectCharacter: (character: CharacterId) => void;
   performer: PerformerSnapshot;
   request: (state: PerformerState) => void;
@@ -207,6 +209,7 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
     () => ({
       character,
       returning,
+      ready,
       selectCharacter,
       performer,
       request,
@@ -222,6 +225,7 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
     [
       character,
       returning,
+      ready,
       selectCharacter,
       performer,
       request,

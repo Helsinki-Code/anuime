@@ -78,8 +78,8 @@ describe("AnUIme MCP protocol", () => {
       | undefined;
 
     expect(result.isError).not.toBe(true);
-    expect(structuredContent?.count).toBe(63);
-    expect(structuredContent?.components).toHaveLength(63);
+    expect(structuredContent?.count).toBe(87);
+    expect(structuredContent?.components).toHaveLength(87);
     expect(structuredContent?.components.every(({ title }) => title.startsWith("AnUIme "))).toBe(
       true,
     );

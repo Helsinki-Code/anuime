@@ -101,13 +101,14 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
   const characterLaws = laws.characters[character];
   const workhorseItems = listComponentItems()
     .map((item) => item.name)
-    .filter(
-      (name) =>
-        !/^anuime-(?:kira|mochi|atlas)-(?:loader|text-reveal|success|empty-state)$/u.test(name),
-    );
+    .filter((name) => !/^anuime-(?:kira|mochi|atlas)-/u.test(name));
   const expressiveItems = Object.values(expressiveRegistrySuffix).map(
     (suffix) => `anuime-${character}-${suffix}`,
   );
+  // AnUIme 2.5 character-native set: eight components that exist only for this character.
+  const nativeItems = listComponentItems()
+    .map((item) => item.name)
+    .filter((name) => name.startsWith(`anuime-${character}-`) && !expressiveItems.includes(name));
   const momentEntries = Object.entries(motion.characters[character].expressiveMoments) as [
     keyof typeof expressiveRegistrySuffix,
     { name: string; tier: string; reducedMotionFallback: string },
@@ -146,6 +147,7 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
       themeItem: `anuime-theme-${character}`,
       workhorseItems,
       expressiveItems,
+      nativeItems,
     },
     expressiveMoments: {
       allowedOnlyFor: ["waiting", "transition", "success", "empty/waiting ambient"],

@@ -147,8 +147,9 @@ for (const character of characters) {
 
 const text = JSON.stringify(manifest, null, 2) + "\n";
 if (process.argv.includes("--check")) {
-  const current = readFileSync(output, "utf8");
-  if (current !== text) {
+  // Compare data, not text: the repository formatter may re-wrap the JSON arrays.
+  const current = JSON.parse(readFileSync(output, "utf8"));
+  if (JSON.stringify(current) !== JSON.stringify(manifest)) {
     console.error(
       "character-framing.json is stale. Run: node scripts/measure-character-framing.mjs",
     );

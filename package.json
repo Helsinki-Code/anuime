@@ -38,7 +38,8 @@
     "test:characters": "playwright test tests/browser/character-framing.spec.ts --project chromium --trace off",
     "components:audit": "node scripts/component-audit.mjs",
     "components:audit:check": "node scripts/component-audit.mjs --check",
-    "studio:catalog": "node scripts/studio-catalog.mjs"
+    "studio:catalog": "node scripts/studio-catalog.mjs",
+    "test:opening": "playwright test tests/browser/universe-opening.spec.ts --project chromium --trace off"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
