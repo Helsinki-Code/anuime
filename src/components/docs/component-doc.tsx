@@ -1,7 +1,10 @@
 import { IconAppWindow, IconCode, IconFiles, IconTerminal } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 
+import { accessibilityNotes } from "../../lib/registry/accessibility-notes";
+import { registryNavigationItems } from "../../lib/registry/catalog-navigation";
 import type { RegistryItemDetail } from "../../lib/registry/detail.server";
+import { relatedItems } from "../../lib/registry/related-items";
 import { getRegistryItemRoutePath, getRegistrySectionForType } from "../../lib/registry/sections";
 import {
   Breadcrumb,
@@ -13,6 +16,7 @@ import {
 } from "../ui/breadcrumb";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { CodeBlock } from "./code-block";
+import { ComponentPlayground } from "./component-playground";
 import { ComponentPreview } from "./component-preview";
 import { DocsPageHeader } from "./docs-page-header";
 import { InstallCommand } from "./install-command";
@@ -25,6 +29,10 @@ type RegistryItemDocProps = {
 export function RegistryItemDoc({ item }: RegistryItemDocProps) {
   const section = getRegistrySectionForType(item.type);
   const pagePath = getRegistryItemRoutePath(item);
+  const notes = item.name.startsWith("anuime")
+    ? accessibilityNotes(item.sourceFiles.map((file) => file.source))
+    : [];
+  const related = relatedItems(item, registryNavigationItems);
 
   return (
     <article className="flex min-w-0 flex-col gap-8">
@@ -77,6 +85,8 @@ export function RegistryItemDoc({ item }: RegistryItemDocProps) {
         </Tabs>
       ) : null}
 
+      <ComponentPlayground itemName={item.name} />
+
       <section className="flex flex-col gap-4">
         <h2 className="font-heading text-xl font-semibold tracking-tight">Installation</h2>
         <Tabs key={`${item.name}:installation`} defaultValue="cli" className="gap-4">
@@ -109,6 +119,50 @@ export function RegistryItemDoc({ item }: RegistryItemDocProps) {
         <section className="flex flex-col gap-4">
           <h2 className="font-heading text-xl font-semibold tracking-tight">Usage</h2>
           {item.usage}
+        </section>
+      ) : null}
+
+      {item.sourceFiles.length > 0 ? (
+        <section className="flex flex-col gap-4">
+          <h2 className="font-heading text-xl font-semibold tracking-tight">Source</h2>
+          {item.sourceFiles.map((file) => (
+            <details key={file.path} className="rounded-xl border">
+              <summary className="cursor-pointer px-4 py-3 font-mono text-sm">{file.path}</summary>
+              <CodeBlock code={file.source} highlightedHtml={file.highlightedHtml} />
+            </details>
+          ))}
+        </section>
+      ) : null}
+
+      {notes.length > 0 ? (
+        <section className="flex flex-col gap-4">
+          <h2 className="font-heading text-xl font-semibold tracking-tight">Accessibility</h2>
+          <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground">
+            {notes.map((note) => (
+              <li key={note.id}>{note.text}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {related.length > 0 ? (
+        <section className="flex flex-col gap-4">
+          <h2 className="font-heading text-xl font-semibold tracking-tight">Related components</h2>
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((other) => (
+              <li key={other.name}>
+                <a
+                  href={getRegistryItemRoutePath(other)}
+                  className="block rounded-xl border px-4 py-3 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  <span className="font-medium">{other.title}</span>
+                  <span className="block font-mono text-xs text-muted-foreground">
+                    {other.name}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
     </article>
