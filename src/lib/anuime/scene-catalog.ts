@@ -3,12 +3,13 @@ import type { AnuimeCharacter } from "./recipe";
 import { createScene, createSection } from "./scenes";
 import type { ComponentDefinition, SceneCatalog, SceneComponentNode } from "./scenes";
 import { componentCatalog, registryComponentIds } from "./studio";
+import adapters from "./studio-adapters.json";
 import { worlds } from "./worlds";
 
 const betaComponents = new Set<string>(anuimeExtendedComponentNames);
 
 /** Existing preview adapters retain their state contracts while prop adapters are audited. */
-export const sceneCatalog: SceneCatalog = Object.fromEntries(
+const catalog: Record<string, ComponentDefinition> = Object.fromEntries(
   registryComponentIds.map((id) => {
     const item = componentCatalog[id];
     const definition: ComponentDefinition = {
@@ -87,6 +88,28 @@ export const sceneCatalog: SceneCatalog = Object.fromEntries(
   }),
 );
 
+export function supportsCharacter(id: string, character: AnuimeCharacter) {
+  const fixed = Object.hasOwn(adapters, id) ? adapters[id as keyof typeof adapters].fixed : "";
+  return !fixed || fixed === character;
+}
+for (const [id, adapter] of Object.entries(adapters)) {
+  catalog[id] = {
+    registryName: adapter.name,
+    title: id
+      .split("-")
+      .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+      .join(" "),
+    maturity: "beta",
+    props: {},
+    defaultProps: {},
+    states: ["default"],
+    slots: {},
+    dependencies: ["anuime-recipe"],
+    examples: [],
+  };
+}
+
+export const sceneCatalog: SceneCatalog = catalog;
 export function createSceneComponent(component: string, id: string): SceneComponentNode {
   const definition = sceneCatalog[component];
   if (!definition) throw new Error("Unknown scene component");

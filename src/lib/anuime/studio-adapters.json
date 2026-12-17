@@ -1,0 +1,1986 @@
+{
+  "atlas-empty-state": {
+    "name": "anuime-atlas-empty-state",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return <AnuimeAtlasEmptyState />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-empty-state",
+        "names": ["AnuimeAtlasEmptyState"]
+      }
+    ],
+    "registry": ["anuime-atlas-empty-state"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-loader": {
+    "name": "anuime-atlas-loader",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return <AnuimeAtlasLoader />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-loader",
+        "names": ["AnuimeAtlasLoader"]
+      }
+    ],
+    "registry": ["anuime-atlas-loader"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-success": {
+    "name": "anuime-atlas-success",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return <AnuimeAtlasSuccess />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-success",
+        "names": ["AnuimeAtlasSuccess"]
+      }
+    ],
+    "registry": ["anuime-atlas-success"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-text-reveal": {
+    "name": "anuime-atlas-text-reveal",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return <AnuimeAtlasTextReveal />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-text-reveal",
+        "names": ["AnuimeAtlasTextReveal"]
+      }
+    ],
+    "registry": ["anuime-atlas-text-reveal"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-empty-state": {
+    "name": "anuime-kira-empty-state",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return <AnuimeKiraEmptyState />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-empty-state",
+        "names": ["AnuimeKiraEmptyState"]
+      }
+    ],
+    "registry": ["anuime-kira-empty-state"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-loader": {
+    "name": "anuime-kira-loader",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return <AnuimeKiraLoader />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-loader",
+        "names": ["AnuimeKiraLoader"]
+      }
+    ],
+    "registry": ["anuime-kira-loader"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-success": {
+    "name": "anuime-kira-success",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return <AnuimeKiraSuccess />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-success",
+        "names": ["AnuimeKiraSuccess"]
+      }
+    ],
+    "registry": ["anuime-kira-success"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-text-reveal": {
+    "name": "anuime-kira-text-reveal",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return <AnuimeKiraTextReveal />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-text-reveal",
+        "names": ["AnuimeKiraTextReveal"]
+      }
+    ],
+    "registry": ["anuime-kira-text-reveal"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-empty-state": {
+    "name": "anuime-mochi-empty-state",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return <AnuimeMochiEmptyState />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-empty-state",
+        "names": ["AnuimeMochiEmptyState"]
+      }
+    ],
+    "registry": ["anuime-mochi-empty-state"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-loader": {
+    "name": "anuime-mochi-loader",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return <AnuimeMochiLoader />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-loader",
+        "names": ["AnuimeMochiLoader"]
+      }
+    ],
+    "registry": ["anuime-mochi-loader"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-success": {
+    "name": "anuime-mochi-success",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return <AnuimeMochiSuccess />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-success",
+        "names": ["AnuimeMochiSuccess"]
+      }
+    ],
+    "registry": ["anuime-mochi-success"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-text-reveal": {
+    "name": "anuime-mochi-text-reveal",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return <AnuimeMochiTextReveal />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-text-reveal",
+        "names": ["AnuimeMochiTextReveal"]
+      }
+    ],
+    "registry": ["anuime-mochi-text-reveal"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "beam-background": {
+    "name": "anuime-beam-background",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeBeamBackground character={character} active className=\"min-h-56 p-8\">\n      <p className=\"font-mono text-xs text-muted-foreground uppercase\">Transition field</p>\n      <h3 className=\"mt-3 text-2xl font-bold\">Direction, authored.</h3>\n    </AnuimeBeamBackground>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-beam-background",
+        "names": ["AnuimeBeamBackground"]
+      }
+    ],
+    "registry": ["anuime-beam-background"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "bento-card": {
+    "name": "anuime-bento-card",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <div className=\"grid w-full max-w-2xl grid-cols-2 gap-3\">\n      <AnuimeBentoCard character={character} eyebrow=\"01\" title=\"Compose\" size=\"lg\">\n        Build from real registry primitives.\n      </AnuimeBentoCard>\n      <AnuimeBentoCard character={character} eyebrow=\"02\" title=\"Install\" size=\"sm\">\n        Ship one law-driven unit.\n      </AnuimeBentoCard>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-bento-card",
+        "names": ["AnuimeBentoCard"]
+      }
+    ],
+    "registry": ["anuime-bento-card"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "border-trace-button": {
+    "name": "anuime-border-trace-button",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeBorderTraceButton character={character}>Focus the perimeter</AnuimeBorderTraceButton>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-border-trace-button",
+        "names": ["AnuimeBorderTraceButton"]
+      }
+    ],
+    "registry": ["anuime-border-trace-button"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "chart-callout": {
+    "name": "anuime-chart-callout",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeChartCallout\n      character={character}\n      label=\"Conversion\"\n      value=\"24.8%\"\n      detail=\"Up 4.2 points this period.\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-chart-callout",
+        "names": ["AnuimeChartCallout"]
+      }
+    ],
+    "registry": ["anuime-chart-callout"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "code-diff": {
+    "name": "anuime-code-diff",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeCodeDiff\n      character={character}\n      lines={[\n        { kind: \"context\", content: \"export function App() {\", oldLine: 1, newLine: 1 },\n        { kind: \"removal\", content: \"  return <Button />\", oldLine: 2 },\n        { kind: \"addition\", content: \"  return <AnuimeButton />\", newLine: 2 },\n        { kind: \"context\", content: \"}\", oldLine: 3, newLine: 3 },\n      ]}\n      className=\"w-full max-w-lg\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-code-diff",
+        "names": ["AnuimeCodeDiff"]
+      }
+    ],
+    "registry": ["anuime-code-diff"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "code-window": {
+    "name": "anuime-code-window",
+    "category": "ui",
+    "fixed": "",
+    "body": "const code = `export function Signal() {\n  return <AnuimeButton>Send</AnuimeButton>\n}`;\nconst character=recipe.structureSystem;\n\n  return <AnuimeCodeWindow character={character} code={code} className=\"w-full max-w-lg\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-code-window",
+        "names": ["AnuimeCodeWindow"]
+      }
+    ],
+    "registry": ["anuime-code-window"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "command-dock": {
+    "name": "anuime-command-dock",
+    "category": "ui",
+    "fixed": "",
+    "body": "const commands = [\n  { id: \"search\", label: \"Search registry\", shortcut: \"⌘K\" },\n  { id: \"cast\", label: \"Cast characters\", shortcut: \"⌘⇧C\" },\n  { id: \"review\", label: \"Review source\", shortcut: \"⌘R\" },\n] as const;\nconst character=recipe.structureSystem;\n\n  const [activeId, setActiveId] = useState(\"search\");\n  return (\n    <AnuimeCommandDock\n      character={character}\n      commands={commands}\n      activeId={activeId}\n      onSelect={setActiveId}\n      className=\"w-72\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-command-dock",
+        "names": ["AnuimeCommandDock"]
+      }
+    ],
+    "registry": ["anuime-command-dock"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "comparison-card": {
+    "name": "anuime-comparison-card",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeComparisonCard\n      character={character}\n      eyebrow=\"Recommended\"\n      title=\"Studio\"\n      price=\"$24\"\n      selected\n      features={[\n        { label: \"Three character systems\" },\n        { label: \"Six theme variants\" },\n        { label: \"Private deployment\", included: false },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-comparison-card",
+        "names": ["AnuimeComparisonCard"]
+      }
+    ],
+    "registry": ["anuime-comparison-card"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "confetti-field": {
+    "name": "anuime-confetti-field",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeConfettiField\n      character={character}\n      className=\"grid place-items-center border border-border\"\n    >\n      <strong>Published successfully</strong>\n    </AnuimeConfettiField>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-confetti-field",
+        "names": ["AnuimeConfettiField"]
+      }
+    ],
+    "registry": ["anuime-confetti-field"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "connection-beam": {
+    "name": "anuime-connection-beam",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeConnectionBeam character={character} start=\"API\" end=\"UI\" className=\"w-full max-w-lg\" />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-connection-beam",
+        "names": ["AnuimeConnectionBeam"]
+      }
+    ],
+    "registry": ["anuime-connection-beam"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "copy-button": {
+    "name": "anuime-copy-button",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeCopyButton character={character} value=\"npx shadcn@latest add anuime\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-copy-button",
+        "names": ["AnuimeCopyButton"]
+      }
+    ],
+    "registry": ["anuime-copy-button"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "cursor-highlight": {
+    "name": "anuime-cursor-highlight",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeCursorHighlight\n      character={character}\n      className=\"grid min-h-52 place-items-center border border-border\"\n    >\n      <span className=\"text-sm text-muted-foreground\">Move across the field</span>\n    </AnuimeCursorHighlight>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-cursor-highlight",
+        "names": ["AnuimeCursorHighlight"]
+      }
+    ],
+    "registry": ["anuime-cursor-highlight"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "cursor-trail": {
+    "name": "anuime-cursor-trail",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeCursorTrail\n      character={character}\n      className=\"grid min-h-52 place-items-center border border-border\"\n    >\n      <span className=\"text-sm text-muted-foreground\">Trace the authored axis</span>\n    </AnuimeCursorTrail>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-cursor-trail",
+        "names": ["AnuimeCursorTrail"]
+      }
+    ],
+    "registry": ["anuime-cursor-trail"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "file-tree": {
+    "name": "anuime-file-tree",
+    "category": "ui",
+    "fixed": "",
+    "body": "const nodes = [\n  {\n    id: \"app\",\n    label: \"app\",\n    children: [\n      { id: \"components\", label: \"components\", children: [{ id: \"button\", label: \"button.tsx\" }] },\n      { id: \"page\", label: \"page.tsx\" },\n    ],\n  },\n] as const;\nconst character=recipe.structureSystem;\n\n  return (\n    <AnuimeFileTree\n      character={character}\n      nodes={nodes}\n      defaultExpanded={[\"app\", \"components\"]}\n      className=\"w-72\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-file-tree",
+        "names": ["AnuimeFileTree"]
+      }
+    ],
+    "registry": ["anuime-file-tree"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "floating-dock": {
+    "name": "anuime-floating-dock",
+    "category": "ui",
+    "fixed": "",
+    "body": "const items = [\n  { id: \"home\", label: \"Home\", icon: \"⌂\" },\n  { id: \"search\", label: \"Search\", icon: \"⌕\" },\n  { id: \"studio\", label: \"Studio\", icon: \"◇\" },\n] as const;\nconst character=recipe.structureSystem;\n\n  const [activeId, setActiveId] = useState(\"home\");\n  return (\n    <AnuimeFloatingDock\n      character={character}\n      items={items}\n      activeId={activeId}\n      onSelect={setActiveId}\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-floating-dock",
+        "names": ["AnuimeFloatingDock"]
+      }
+    ],
+    "registry": ["anuime-floating-dock"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "framed-background": {
+    "name": "anuime-framed-background",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeFramedBackground character={character} className=\"min-h-56 p-8\">\n      <p className=\"font-mono text-xs text-muted-foreground uppercase\">Bounded region</p>\n      <h3 className=\"mt-3 text-2xl font-bold\">A frame with a reason.</h3>\n    </AnuimeFramedBackground>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-framed-background",
+        "names": ["AnuimeFramedBackground"]
+      }
+    ],
+    "registry": ["anuime-framed-background"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "line-grid-background": {
+    "name": "anuime-line-grid-background",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeLineGridBackground character={character} className=\"min-h-56 p-8\">\n      <p className=\"font-mono text-xs text-muted-foreground uppercase\">Ambient field</p>\n      <h3 className=\"mt-3 text-2xl font-bold\">Structure without noise.</h3>\n    </AnuimeLineGridBackground>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-line-grid-background",
+        "names": ["AnuimeLineGridBackground"]
+      }
+    ],
+    "registry": ["anuime-line-grid-background"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "line-reveal": {
+    "name": "anuime-line-reveal",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeLineReveal character={character} className=\"text-3xl font-bold\">\n      Character is construction.\n    </AnuimeLineReveal>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-line-reveal",
+        "names": ["AnuimeLineReveal"]
+      }
+    ],
+    "registry": ["anuime-line-reveal"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "loading-button": {
+    "name": "anuime-loading-button",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  const [loading, setLoading] = useState(true);\n  return (\n    <AnuimeLoadingButton character={character} loading={loading} onClick={() => setLoading(true)}>\n      Generate report\n    </AnuimeLoadingButton>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-loading-button",
+        "names": ["AnuimeLoadingButton"]
+      }
+    ],
+    "registry": ["anuime-loading-button"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "metric-card": {
+    "name": "anuime-metric-card",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeMetricCard\n      character={character}\n      label=\"Active recipes\"\n      value=\"2,418\"\n      delta=\"+12.8%\"\n      direction=\"up\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-metric-card",
+        "names": ["AnuimeMetricCard"]
+      }
+    ],
+    "registry": ["anuime-metric-card"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "node-field-background": {
+    "name": "anuime-node-field-background",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeNodeFieldBackground character={character} className=\"min-h-56 p-8\">\n      <p className=\"font-mono text-xs text-muted-foreground uppercase\">Network state</p>\n      <h3 className=\"mt-3 text-2xl font-bold\">Signals stay connected.</h3>\n    </AnuimeNodeFieldBackground>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-node-field-background",
+        "names": ["AnuimeNodeFieldBackground"]
+      }
+    ],
+    "registry": ["anuime-node-field-background"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "node-map": {
+    "name": "anuime-node-map",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeNodeMap\n      character={character}\n      nodes={[\n        { id: \"source\", label: \"Source\", x: 18, y: 52, active: true },\n        { id: \"model\", label: \"Model\", x: 50, y: 26 },\n        { id: \"output\", label: \"Output\", x: 82, y: 64 },\n      ]}\n      links={[\n        [\"source\", \"model\"],\n        [\"model\", \"output\"],\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-node-map",
+        "names": ["AnuimeNodeMap"]
+      }
+    ],
+    "registry": ["anuime-node-map"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "number-ticker": {
+    "name": "anuime-number-ticker",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeNumberTicker character={character} from={0} value={2418} className=\"text-3xl\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-number-ticker",
+        "names": ["AnuimeNumberTicker"]
+      }
+    ],
+    "registry": ["anuime-number-ticker"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "orbit-map": {
+    "name": "anuime-orbit-map",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeOrbitMap character={character} className=\"mx-auto\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-orbit-map",
+        "names": ["AnuimeOrbitMap"]
+      }
+    ],
+    "registry": ["anuime-orbit-map"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "page-loader": {
+    "name": "anuime-page-loader",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimePageLoader character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-page-loader",
+        "names": ["AnuimePageLoader"]
+      }
+    ],
+    "registry": ["anuime-page-loader"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "parallax-layer": {
+    "name": "anuime-parallax-layer",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeParallaxLayer\n      character={character}\n      layers={[\n        { id: \"frame\", content: <div className=\"size-32 border border-border\" /> },\n        {\n          id: \"core\",\n          content: <div className=\"size-16 border border-[var(--anuime-accent,var(--accent))]\" />,\n        },\n        { id: \"label\", content: <strong>Move through depth</strong> },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-parallax-layer",
+        "names": ["AnuimeParallaxLayer"]
+      }
+    ],
+    "registry": ["anuime-parallax-layer"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "particle-field": {
+    "name": "anuime-particle-field",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeParticleField character={character} className=\"grid place-items-center\">\n      <strong>Sparse, deterministic atmosphere</strong>\n    </AnuimeParticleField>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-particle-field",
+        "names": ["AnuimeParticleField"]
+      }
+    ],
+    "registry": ["anuime-particle-field"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "progress-loader": {
+    "name": "anuime-progress-loader",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeProgressLoader character={character} value={68} />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-progress-loader",
+        "names": ["AnuimeProgressLoader"]
+      }
+    ],
+    "registry": ["anuime-progress-loader"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "radial-field-background": {
+    "name": "anuime-radial-field-background",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeRadialFieldBackground character={character} className=\"min-h-56 p-8\">\n      <p className=\"font-mono text-xs text-muted-foreground uppercase\">Localized signal</p>\n      <h3 className=\"mt-3 text-2xl font-bold\">Focus gathers here.</h3>\n    </AnuimeRadialFieldBackground>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-radial-field-background",
+        "names": ["AnuimeRadialFieldBackground"]
+      }
+    ],
+    "registry": ["anuime-radial-field-background"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "scramble-text": {
+    "name": "anuime-scramble-text",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeScrambleText\n      character={character}\n      text=\"SYSTEM RESOLVED\"\n      className=\"text-xl font-bold\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-scramble-text",
+        "names": ["AnuimeScrambleText"]
+      }
+    ],
+    "registry": ["anuime-scramble-text"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "scroll-progress": {
+    "name": "anuime-scroll-progress",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeScrollProgress character={character} value={64} className=\"w-72\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-scroll-progress",
+        "names": ["AnuimeScrollProgress"]
+      }
+    ],
+    "registry": ["anuime-scroll-progress"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "scroll-stack": {
+    "name": "anuime-scroll-stack",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeScrollStack\n      character={character}\n      style={{ minHeight: \"32rem\" }}\n      items={[\n        {\n          id: \"one\",\n          content: (\n            <div>\n              <strong>Discover</strong>\n              <p className=\"text-sm text-muted-foreground\">Find the structure.</p>\n            </div>\n          ),\n        },\n        {\n          id: \"two\",\n          content: (\n            <div>\n              <strong>Compose</strong>\n              <p className=\"text-sm text-muted-foreground\">Assign the character.</p>\n            </div>\n          ),\n        },\n        {\n          id: \"three\",\n          content: (\n            <div>\n              <strong>Review</strong>\n              <p className=\"text-sm text-muted-foreground\">Protect the laws.</p>\n            </div>\n          ),\n        },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-scroll-stack",
+        "names": ["AnuimeScrollStack"]
+      }
+    ],
+    "registry": ["anuime-scroll-stack"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "signal-card": {
+    "name": "anuime-signal-card",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeSignalCard\n      character={character}\n      label=\"Deploy signal\"\n      title=\"All systems nominal\"\n      description=\"Seven services are reporting healthy state.\"\n      status=\"healthy\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-signal-card",
+        "names": ["AnuimeSignalCard"]
+      }
+    ],
+    "registry": ["anuime-signal-card"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "split-button": {
+    "name": "anuime-split-button",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeSplitButton\n      character={character}\n      label=\"Deploy\"\n      options={[\n        { id: \"preview\", label: \"Deploy preview\" },\n        { id: \"production\", label: \"Deploy production\" },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-split-button",
+        "names": ["AnuimeSplitButton"]
+      }
+    ],
+    "registry": ["anuime-split-button"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "sticky-rail": {
+    "name": "anuime-sticky-rail",
+    "category": "ui",
+    "fixed": "",
+    "body": "const sections = [\n  { id: \"overview\", label: \"Overview\" },\n  { id: \"construction\", label: \"Construction\" },\n  { id: \"usage\", label: \"Usage\" },\n] as const;\nconst character=recipe.structureSystem;\n\n  const [activeId, setActiveId] = useState(\"overview\");\n  return (\n    <AnuimeStickyRail\n      character={character}\n      items={sections}\n      activeId={activeId}\n      onSelect={setActiveId}\n      className=\"w-52\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-sticky-rail",
+        "names": ["AnuimeStickyRail"]
+      }
+    ],
+    "registry": ["anuime-sticky-rail"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "sticky-reveal": {
+    "name": "anuime-sticky-reveal",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeStickyReveal\n      character={character}\n      eyebrow=\"Character system\"\n      title=\"A reveal with provenance.\"\n      body=\"One controlled entrance, then a stable reading surface.\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-sticky-reveal",
+        "names": ["AnuimeStickyReveal"]
+      }
+    ],
+    "registry": ["anuime-sticky-reveal"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "success-burst": {
+    "name": "anuime-success-burst",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeSuccessBurst character={character} className=\"mx-auto\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-success-burst",
+        "names": ["AnuimeSuccessBurst"]
+      }
+    ],
+    "registry": ["anuime-success-burst"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "terminal-window": {
+    "name": "anuime-terminal-window",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeTerminalWindow\n      character={character}\n      entries={[\n        {\n          command: \"npx shadcn@latest add anuime-button\",\n          output: \"Created components/ui/anuime-button.tsx\",\n        },\n        { command: \"vp test run\", output: \"Tests 305 passed\" },\n      ]}\n      className=\"w-full max-w-lg\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-terminal-window",
+        "names": ["AnuimeTerminalWindow"]
+      }
+    ],
+    "registry": ["anuime-terminal-window"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "timeline-flow": {
+    "name": "anuime-timeline-flow",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeTimelineFlow\n      character={character}\n      currentId=\"build\"\n      items={[\n        { id: \"map\", title: \"Map\", detail: \"Character laws resolved\" },\n        { id: \"build\", title: \"Build\", detail: \"Atomic construction active\" },\n        { id: \"ship\", title: \"Ship\", detail: \"Awaiting approval\" },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-timeline-flow",
+        "names": ["AnuimeTimelineFlow"]
+      }
+    ],
+    "registry": ["anuime-timeline-flow"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "trace-card": {
+    "name": "anuime-trace-card",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeTraceCard\n      character={character}\n      title=\"Focus the boundary\"\n      description=\"Tab to this card to see its authored focus construction.\"\n      footer={<span className=\"text-sm font-semibold\">Keyboard ready</span>}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-trace-card",
+        "names": ["AnuimeTraceCard"]
+      }
+    ],
+    "registry": ["anuime-trace-card"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "typewriter": {
+    "name": "anuime-typewriter",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeTypewriter character={character} text=\"Resolving component graph…\" className=\"text-lg\" />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-typewriter",
+        "names": ["AnuimeTypewriter"]
+      }
+    ],
+    "registry": ["anuime-typewriter"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "word-cycle": {
+    "name": "anuime-word-cycle",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeWordCycle\n      character={character}\n      words={[\"precise\", \"gracious\", \"structural\"]}\n      className=\"text-2xl\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-word-cycle",
+        "names": ["AnuimeWordCycle"]
+      }
+    ],
+    "registry": ["anuime-word-cycle"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "api-reference-section": {
+    "name": "anuime-api-reference-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeApiReferenceSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-api-reference-section",
+        "names": ["AnuimeApiReferenceSection"]
+      }
+    ],
+    "registry": ["anuime-api-reference-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "article-reader-section": {
+    "name": "anuime-article-reader-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeArticleReaderSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-article-reader-section",
+        "names": ["AnuimeArticleReaderSection"]
+      }
+    ],
+    "registry": ["anuime-article-reader-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "auth-split-section": {
+    "name": "anuime-auth-split-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeAuthSplitSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-auth-split-section",
+        "names": ["AnuimeAuthSplitSection"]
+      }
+    ],
+    "registry": ["anuime-auth-split-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "blog-featured-section": {
+    "name": "anuime-blog-featured-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeBlogFeaturedSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-blog-featured-section",
+        "names": ["AnuimeBlogFeaturedSection"]
+      }
+    ],
+    "registry": ["anuime-blog-featured-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "blog-grid-section": {
+    "name": "anuime-blog-grid-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeBlogGridSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-blog-grid-section",
+        "names": ["AnuimeBlogGridSection"]
+      }
+    ],
+    "registry": ["anuime-blog-grid-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "career-detail-section": {
+    "name": "anuime-career-detail-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeCareerDetailSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-career-detail-section",
+        "names": ["AnuimeCareerDetailSection"]
+      }
+    ],
+    "registry": ["anuime-career-detail-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "careers-list-section": {
+    "name": "anuime-careers-list-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeCareersListSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-careers-list-section",
+        "names": ["AnuimeCareersListSection"]
+      }
+    ],
+    "registry": ["anuime-careers-list-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "cart-section": {
+    "name": "anuime-cart-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeCartSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-cart-section",
+        "names": ["AnuimeCartSection"]
+      }
+    ],
+    "registry": ["anuime-cart-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "changelog-feed-section": {
+    "name": "anuime-changelog-feed-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeChangelogFeedSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-changelog-feed-section",
+        "names": ["AnuimeChangelogFeedSection"]
+      }
+    ],
+    "registry": ["anuime-changelog-feed-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "checkout-section": {
+    "name": "anuime-checkout-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeCheckoutSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-checkout-section",
+        "names": ["AnuimeCheckoutSection"]
+      }
+    ],
+    "registry": ["anuime-checkout-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "contact-directory-section": {
+    "name": "anuime-contact-directory-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeContactDirectorySection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-contact-directory-section",
+        "names": ["AnuimeContactDirectorySection"]
+      }
+    ],
+    "registry": ["anuime-contact-directory-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "contact-form-section": {
+    "name": "anuime-contact-form-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeContactFormSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-contact-form-section",
+        "names": ["AnuimeContactFormSection"]
+      }
+    ],
+    "registry": ["anuime-contact-form-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "contact-support-section": {
+    "name": "anuime-contact-support-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeContactSupportSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-contact-support-section",
+        "names": ["AnuimeContactSupportSection"]
+      }
+    ],
+    "registry": ["anuime-contact-support-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "cta-banner-section": {
+    "name": "anuime-cta-banner-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeCtaBannerSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-cta-banner-section",
+        "names": ["AnuimeCtaBannerSection"]
+      }
+    ],
+    "registry": ["anuime-cta-banner-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "cta-success-section": {
+    "name": "anuime-cta-success-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeCtaSuccessSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-cta-success-section",
+        "names": ["AnuimeCtaSuccessSection"]
+      }
+    ],
+    "registry": ["anuime-cta-success-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "cta-terminal-section": {
+    "name": "anuime-cta-terminal-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeCtaTerminalSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-cta-terminal-section",
+        "names": ["AnuimeCtaTerminalSection"]
+      }
+    ],
+    "registry": ["anuime-cta-terminal-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "customer-metrics-section": {
+    "name": "anuime-customer-metrics-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeCustomerMetricsSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-customer-metrics-section",
+        "names": ["AnuimeCustomerMetricsSection"]
+      }
+    ],
+    "registry": ["anuime-customer-metrics-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "dashboard-developer-section": {
+    "name": "anuime-dashboard-developer-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeDashboardDeveloperSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-dashboard-developer-section",
+        "names": ["AnuimeDashboardDeveloperSection"]
+      }
+    ],
+    "registry": ["anuime-dashboard-developer-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "dashboard-network-section": {
+    "name": "anuime-dashboard-network-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeDashboardNetworkSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-dashboard-network-section",
+        "names": ["AnuimeDashboardNetworkSection"]
+      }
+    ],
+    "registry": ["anuime-dashboard-network-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "dashboard-operations-section": {
+    "name": "anuime-dashboard-operations-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeDashboardOperationsSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-dashboard-operations-section",
+        "names": ["AnuimeDashboardOperationsSection"]
+      }
+    ],
+    "registry": ["anuime-dashboard-operations-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "dashboard-overview-section": {
+    "name": "anuime-dashboard-overview-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeDashboardOverviewSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-dashboard-overview-section",
+        "names": ["AnuimeDashboardOverviewSection"]
+      }
+    ],
+    "registry": ["anuime-dashboard-overview-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "docs-example-section": {
+    "name": "anuime-docs-example-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeDocsExampleSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-docs-example-section",
+        "names": ["AnuimeDocsExampleSection"]
+      }
+    ],
+    "registry": ["anuime-docs-example-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "docs-nav-section": {
+    "name": "anuime-docs-nav-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeDocsNavSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-docs-nav-section",
+        "names": ["AnuimeDocsNavSection"]
+      }
+    ],
+    "registry": ["anuime-docs-nav-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "docs-shell-section": {
+    "name": "anuime-docs-shell-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeDocsShellSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-docs-shell-section",
+        "names": ["AnuimeDocsShellSection"]
+      }
+    ],
+    "registry": ["anuime-docs-shell-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "faq-accordion-section": {
+    "name": "anuime-faq-accordion-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeFaqAccordionSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-faq-accordion-section",
+        "names": ["AnuimeFaqAccordionSection"]
+      }
+    ],
+    "registry": ["anuime-faq-accordion-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "faq-categories-section": {
+    "name": "anuime-faq-categories-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeFaqCategoriesSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-faq-categories-section",
+        "names": ["AnuimeFaqCategoriesSection"]
+      }
+    ],
+    "registry": ["anuime-faq-categories-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "faq-search-section": {
+    "name": "anuime-faq-search-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeFaqSearchSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-faq-search-section",
+        "names": ["AnuimeFaqSearchSection"]
+      }
+    ],
+    "registry": ["anuime-faq-search-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "feature-bento-section": {
+    "name": "anuime-feature-bento-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeFeatureBentoSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-feature-bento-section",
+        "names": ["AnuimeFeatureBentoSection"]
+      }
+    ],
+    "registry": ["anuime-feature-bento-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "feature-comparison-section": {
+    "name": "anuime-feature-comparison-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeFeatureComparisonSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-feature-comparison-section",
+        "names": ["AnuimeFeatureComparisonSection"]
+      }
+    ],
+    "registry": ["anuime-feature-comparison-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "feature-timeline-section": {
+    "name": "anuime-feature-timeline-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeFeatureTimelineSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-feature-timeline-section",
+        "names": ["AnuimeFeatureTimelineSection"]
+      }
+    ],
+    "registry": ["anuime-feature-timeline-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "floating-nav-section": {
+    "name": "anuime-floating-nav-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeFloatingNavSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-floating-nav-section",
+        "names": ["AnuimeFloatingNavSection"]
+      }
+    ],
+    "registry": ["anuime-floating-nav-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "hero-bento-section": {
+    "name": "anuime-hero-bento-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeHeroBentoSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-hero-bento-section",
+        "names": ["AnuimeHeroBentoSection"]
+      }
+    ],
+    "registry": ["anuime-hero-bento-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "hero-developer-section": {
+    "name": "anuime-hero-developer-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeHeroDeveloperSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-hero-developer-section",
+        "names": ["AnuimeHeroDeveloperSection"]
+      }
+    ],
+    "registry": ["anuime-hero-developer-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "hero-orbit-section": {
+    "name": "anuime-hero-orbit-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeHeroOrbitSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-hero-orbit-section",
+        "names": ["AnuimeHeroOrbitSection"]
+      }
+    ],
+    "registry": ["anuime-hero-orbit-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "hero-signal-section": {
+    "name": "anuime-hero-signal-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeHeroSignalSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-hero-signal-section",
+        "names": ["AnuimeHeroSignalSection"]
+      }
+    ],
+    "registry": ["anuime-hero-signal-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "hero-terminal-section": {
+    "name": "anuime-hero-terminal-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeHeroTerminalSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-hero-terminal-section",
+        "names": ["AnuimeHeroTerminalSection"]
+      }
+    ],
+    "registry": ["anuime-hero-terminal-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "incident-detail-section": {
+    "name": "anuime-incident-detail-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeIncidentDetailSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-incident-detail-section",
+        "names": ["AnuimeIncidentDetailSection"]
+      }
+    ],
+    "registry": ["anuime-incident-detail-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "leadership-section": {
+    "name": "anuime-leadership-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeLeadershipSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-leadership-section",
+        "names": ["AnuimeLeadershipSection"]
+      }
+    ],
+    "registry": ["anuime-leadership-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "live-stats-section": {
+    "name": "anuime-live-stats-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeLiveStatsSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-live-stats-section",
+        "names": ["AnuimeLiveStatsSection"]
+      }
+    ],
+    "registry": ["anuime-live-stats-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "logo-cloud-section": {
+    "name": "anuime-logo-cloud-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeLogoCloudSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-logo-cloud-section",
+        "names": ["AnuimeLogoCloudSection"]
+      }
+    ],
+    "registry": ["anuime-logo-cloud-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "navbar-section": {
+    "name": "anuime-navbar-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeNavbarSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-navbar-section",
+        "names": ["AnuimeNavbarSection"]
+      }
+    ],
+    "registry": ["anuime-navbar-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "onboarding-complete-section": {
+    "name": "anuime-onboarding-complete-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeOnboardingCompleteSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-onboarding-complete-section",
+        "names": ["AnuimeOnboardingCompleteSection"]
+      }
+    ],
+    "registry": ["anuime-onboarding-complete-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "onboarding-steps-section": {
+    "name": "anuime-onboarding-steps-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeOnboardingStepsSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-onboarding-steps-section",
+        "names": ["AnuimeOnboardingStepsSection"]
+      }
+    ],
+    "registry": ["anuime-onboarding-steps-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "onboarding-workspace-section": {
+    "name": "anuime-onboarding-workspace-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeOnboardingWorkspaceSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-onboarding-workspace-section",
+        "names": ["AnuimeOnboardingWorkspaceSection"]
+      }
+    ],
+    "registry": ["anuime-onboarding-workspace-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "pricing-calculator-section": {
+    "name": "anuime-pricing-calculator-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimePricingCalculatorSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-pricing-calculator-section",
+        "names": ["AnuimePricingCalculatorSection"]
+      }
+    ],
+    "registry": ["anuime-pricing-calculator-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "pricing-cards-section": {
+    "name": "anuime-pricing-cards-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimePricingCardsSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-pricing-cards-section",
+        "names": ["AnuimePricingCardsSection"]
+      }
+    ],
+    "registry": ["anuime-pricing-cards-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "pricing-comparison-section": {
+    "name": "anuime-pricing-comparison-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimePricingComparisonSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-pricing-comparison-section",
+        "names": ["AnuimePricingComparisonSection"]
+      }
+    ],
+    "registry": ["anuime-pricing-comparison-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "product-detail-section": {
+    "name": "anuime-product-detail-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeProductDetailSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-product-detail-section",
+        "names": ["AnuimeProductDetailSection"]
+      }
+    ],
+    "registry": ["anuime-product-detail-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "product-grid-section": {
+    "name": "anuime-product-grid-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeProductGridSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-product-grid-section",
+        "names": ["AnuimeProductGridSection"]
+      }
+    ],
+    "registry": ["anuime-product-grid-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "release-detail-section": {
+    "name": "anuime-release-detail-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeReleaseDetailSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-release-detail-section",
+        "names": ["AnuimeReleaseDetailSection"]
+      }
+    ],
+    "registry": ["anuime-release-detail-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "sign-in-section": {
+    "name": "anuime-sign-in-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeSignInSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-sign-in-section",
+        "names": ["AnuimeSignInSection"]
+      }
+    ],
+    "registry": ["anuime-sign-in-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "sign-up-section": {
+    "name": "anuime-sign-up-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeSignUpSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-sign-up-section",
+        "names": ["AnuimeSignUpSection"]
+      }
+    ],
+    "registry": ["anuime-sign-up-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "stats-grid-section": {
+    "name": "anuime-stats-grid-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeStatsGridSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-stats-grid-section",
+        "names": ["AnuimeStatsGridSection"]
+      }
+    ],
+    "registry": ["anuime-stats-grid-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "stats-timeline-section": {
+    "name": "anuime-stats-timeline-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeStatsTimelineSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-stats-timeline-section",
+        "names": ["AnuimeStatsTimelineSection"]
+      }
+    ],
+    "registry": ["anuime-stats-timeline-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "status-overview-section": {
+    "name": "anuime-status-overview-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeStatusOverviewSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-status-overview-section",
+        "names": ["AnuimeStatusOverviewSection"]
+      }
+    ],
+    "registry": ["anuime-status-overview-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "team-grid-section": {
+    "name": "anuime-team-grid-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeTeamGridSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-team-grid-section",
+        "names": ["AnuimeTeamGridSection"]
+      }
+    ],
+    "registry": ["anuime-team-grid-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "team-orbit-section": {
+    "name": "anuime-team-orbit-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeTeamOrbitSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-team-orbit-section",
+        "names": ["AnuimeTeamOrbitSection"]
+      }
+    ],
+    "registry": ["anuime-team-orbit-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "testimonial-grid-section": {
+    "name": "anuime-testimonial-grid-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeTestimonialGridSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-testimonial-grid-section",
+        "names": ["AnuimeTestimonialGridSection"]
+      }
+    ],
+    "registry": ["anuime-testimonial-grid-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "waitlist-form-section": {
+    "name": "anuime-waitlist-form-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeWaitlistFormSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-waitlist-form-section",
+        "names": ["AnuimeWaitlistFormSection"]
+      }
+    ],
+    "registry": ["anuime-waitlist-form-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "waitlist-success-section": {
+    "name": "anuime-waitlist-success-section",
+    "category": "blocks",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeWaitlistSuccessSection character={character} />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/anuime-waitlist-success-section",
+        "names": ["AnuimeWaitlistSuccessSection"]
+      }
+    ],
+    "registry": ["anuime-waitlist-success-section"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "atlas-analytics-workspace": {
+    "name": "atlas-analytics-workspace",
+    "category": "blocks",
+    "fixed": "atlas",
+    "body": "return <AtlasAnalyticsWorkspace />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/atlas-analytics-workspace",
+        "names": ["AtlasAnalyticsWorkspace"]
+      }
+    ],
+    "registry": ["atlas-analytics-workspace"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-gridforge": {
+    "name": "atlas-gridforge",
+    "category": "blocks",
+    "fixed": "atlas",
+    "body": "return <AtlasGridforge />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/atlas-gridforge",
+        "names": ["AtlasGridforge"]
+      }
+    ],
+    "registry": ["atlas-gridforge"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-operations-center": {
+    "name": "atlas-operations-center",
+    "category": "blocks",
+    "fixed": "atlas",
+    "body": "return <AtlasOperationsCenter />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/atlas-operations-center",
+        "names": ["AtlasOperationsCenter"]
+      }
+    ],
+    "registry": ["atlas-operations-center"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-command-center": {
+    "name": "kira-command-center",
+    "category": "blocks",
+    "fixed": "kira",
+    "body": "return <KiraCommandCenter />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/kira-command-center",
+        "names": ["KiraCommandCenter"]
+      }
+    ],
+    "registry": ["kira-command-center"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-developer-console": {
+    "name": "kira-developer-console",
+    "category": "blocks",
+    "fixed": "kira",
+    "body": "return <KiraDeveloperConsole />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/kira-developer-console",
+        "names": ["KiraDeveloperConsole"]
+      }
+    ],
+    "registry": ["kira-developer-console"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-signal-deck": {
+    "name": "kira-signal-deck",
+    "category": "blocks",
+    "fixed": "kira",
+    "body": "return <KiraSignalDeck />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/kira-signal-deck",
+        "names": ["KiraSignalDeck"]
+      }
+    ],
+    "registry": ["kira-signal-deck"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-community-hub": {
+    "name": "mochi-community-hub",
+    "category": "blocks",
+    "fixed": "mochi",
+    "body": "return <MochiCommunityHub />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/mochi-community-hub",
+        "names": ["MochiCommunityHub"]
+      }
+    ],
+    "registry": ["mochi-community-hub"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-creator-companion": {
+    "name": "mochi-creator-companion",
+    "category": "blocks",
+    "fixed": "mochi",
+    "body": "return <MochiCreatorCompanion />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/mochi-creator-companion",
+        "names": ["MochiCreatorCompanion"]
+      }
+    ],
+    "registry": ["mochi-creator-companion"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-dream-cache": {
+    "name": "mochi-dream-cache",
+    "category": "blocks",
+    "fixed": "mochi",
+    "body": "return <MochiDreamCache />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/mochi-dream-cache",
+        "names": ["MochiDreamCache"]
+      }
+    ],
+    "registry": ["mochi-dream-cache"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  }
+}

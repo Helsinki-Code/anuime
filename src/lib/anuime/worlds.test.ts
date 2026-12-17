@@ -1,9 +1,10 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
 import {
   defaultExperiencePreferences,
+  characterCues,
   getCharacterAsset,
   parseExperiencePreferences,
   resolveExperience,
@@ -15,7 +16,7 @@ import {
 const capable = { reducedMotion: false, graphics: true, visible: true, lowPerformance: false };
 
 describe("world contracts", () => {
-  it("references existing source assets for all three identities without claiming rigging", () => {
+  it("ships original assets and two lightweight skinned models per character with every cue", () => {
     for (const id of worldIds) {
       const world = worlds[id];
       for (const path of [
@@ -25,9 +26,23 @@ describe("world contracts", () => {
       ]) {
         expect(existsSync(`public${path}`)).toBe(true);
       }
-      expect(world.assets.character.clips).toEqual({});
-      expect(getCharacterAsset(world, "low")).toBeNull();
-      expect(getCharacterAsset(world, "high")).toBeNull();
+      for (const quality of ["low", "high"] as const) {
+        const asset = getCharacterAsset(world, quality);
+        if (!asset) throw Error("Missing runtime model");
+        const bytes = readFileSync("public" + asset.src);
+        expect(bytes.byteLength).toBeLessThan(quality === "low" ? 1500000 : 4000000);
+        expect(bytes.readUInt32LE(8)).toBe(bytes.byteLength);
+        const glb = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString()) as {
+          skins: { joints: number[] }[];
+          animations: { name: string; channels: unknown[] }[];
+        };
+        expect(glb.skins[0].joints.length).toBeGreaterThanOrEqual(3);
+        for (const cue of characterCues)
+          expect(
+            glb.animations.find((a) => a.name === world.assets.character.clips[cue])?.channels
+              .length,
+          ).toBeGreaterThan(0);
+      }
     }
   });
 
@@ -43,6 +58,7 @@ describe("world contracts", () => {
 
   it("does not silently load a large desktop model on mobile", () => {
     const world = structuredClone(worlds.kira);
+    world.assets.character.mobile = null;
     world.assets.character.desktop = { src: "/desktop.glb", version: "1", status: "approved" };
     expect(getCharacterAsset(world, "high")?.src).toBe("/desktop.glb");
     expect(getCharacterAsset(world, "low")).toBeNull();

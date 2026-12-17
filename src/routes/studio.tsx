@@ -61,7 +61,7 @@ export const Route = createFileRoute("/studio")({
   validateSearch: parseStudioSearch,
   head: () =>
     getSeoHead({
-      title: "Component Lab — AnUIme",
+      title: "Studio — AnUIme",
       description:
         "Direct every AnUIme component across character, state, viewport, density, and motion.",
       path: "/studio",
@@ -81,7 +81,9 @@ const directorApiResponseSchema = z.object({ proposal: directorProposalSchema })
 
 function StudioPage() {
   const search = Route.useSearch();
-  const [lab, setLab] = React.useState(false);
+  const [lab, setLab] = React.useState(
+    Boolean(search.recipe || search.component) && !search.example,
+  );
   if (lab)
     return (
       <>
@@ -98,6 +100,7 @@ function StudioPage() {
       initialScene={search.example ? (createGalleryScene(search.example) ?? undefined) : undefined}
       legacyLink={Boolean(search.recipe || search.component)}
       onOpenLab={() => setLab(true)}
+      director={featureFlags.aiDirector ? DirectorPanel : undefined}
     />
   );
 }

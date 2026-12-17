@@ -26,7 +26,7 @@ export function AnuimeHeroTerminalSection({
     >
       <AnuimeBeamBackground character={character} className="w-full">
         <div className="mx-auto grid min-h-[38rem] max-w-7xl content-center gap-8 p-6 md:p-10">
-          <header id="overview" className="grid max-w-4xl gap-4">
+          <header className="grid max-w-4xl gap-4">
             <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
               hero
             </p>
@@ -40,7 +40,7 @@ export function AnuimeHeroTerminalSection({
             </p>
           </header>
           <div
-            id="details"
+            data-section-content=""
             className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] items-start gap-5"
           >
             <div className="min-w-0" data-composes="anuime-badge">

@@ -1,116 +1,147 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { worldIds, worlds } from "@/lib/anuime/worlds";
+import { AnuimeButton as Button } from "@/components/ui/anuime-button";
+import { characterCues, type CharacterCue, worldIds, worlds } from "@/lib/anuime/worlds";
 import type { WorldId, WorldTheme } from "@/lib/anuime/worlds";
 
-import { ExperienceControls } from "./experience-provider";
+import { ExperienceControls, useExperience } from "./experience-provider";
 import { WorldStage } from "./world-stage";
 
-export function WorldShowcase() {
-  const [worldId, setWorldId] = useState<WorldId>("kira");
+export function WorldShowcase({
+  worldId,
+  setWorldId,
+}: {
+  worldId: WorldId;
+  setWorldId: (id: WorldId) => void;
+}) {
   const [theme, setTheme] = useState<WorldTheme>("dark");
-  const [complete, setComplete] = useState<Record<WorldId, boolean>>({
-    kira: false,
-    mochi: false,
-    atlas: false,
-  });
+  const [model, setModel] = useState(false);
+  const [cue, chooseCue] = useState<CharacterCue>("greeting");
+  const [pulse, trigger] = useState(0);
+  const { resolved } = useExperience();
   const world = worlds[worldId];
+  const showModel = model && resolved.render3d && resolved.characterVisible;
+
   return (
-    <WorldStage worldId={worldId} theme={theme}>
+    <WorldStage
+      cue={cue}
+      pulse={pulse}
+      className={"home-stage anuime-system-" + worldId + (theme === "dark" ? " dark" : "")}
+      model={showModel}
+      worldId={worldId}
+      theme={theme}
+    >
+      <div key={worldId + String(pulse)} aria-hidden="true" className="world-signature">
+        {Array.from({ length: 8 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              animationDelay: i * 64 + "ms",
+              left: 52 + i * 6 + "%",
+              top: 10 + ((i * 37) % 74) + "%",
+            }}
+          />
+        ))}
+      </div>
       <div className="world-showcase-top">
         <div className="world-selector" role="group" aria-label="Choose a character world">
           {worldIds.map((id) => (
-            <button
+            <Button
+              character={worldId}
+              variant="secondary"
               key={id}
               type="button"
               aria-pressed={worldId === id}
-              onClick={() => setWorldId(id)}
+              onClick={() => {
+                setWorldId(id);
+                setModel(false);
+                trigger((v) => v + 1);
+              }}
             >
               <span>{worlds[id].character}</span>
               <small>{worlds[id].name}</small>
-            </button>
+            </Button>
           ))}
         </div>
-        <button
+        <Button
+          character={worldId}
+          variant="secondary"
           className="world-theme-button"
           type="button"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
         >
           {theme === "dark" ? "Day lighting" : "Night lighting"}
-        </button>
+        </Button>
       </div>
       <div className="world-showcase-body">
         <div className="world-showcase-copy">
-          <p className="world-eyebrow">React components. Three character worlds.</p>
+          <p className="world-eyebrow">Open-source React components</p>
           <h1>
-            Build something
+            Give your interface
             <br />
-            <em>with character.</em>
+            <em>a personality.</em>
           </h1>
           <p className="world-showcase-description">
-            {world.description} Explore expressive interfaces, shape your own scene, and take the
-            source with you.
+            Choose a character. Try the controls, build a screen in Studio and take the React source
+            with you.
           </p>
           <div className="world-showcase-actions">
-            <Link to="/studio" className="world-primary-action">
+            <Link to="/studio" className="world-secondary-action">
               Open Studio <span aria-hidden="true">↗</span>
             </Link>
             <Link
               to="/$section"
               params={{ section: "components" }}
-              className="world-secondary-action"
+              className="world-primary-action"
             >
               Browse components
             </Link>
           </div>
-          <div className="world-task-panel">
-            <div className="world-task-heading">
-              <span className="world-eyebrow">{world.flagship.name}</span>
-              <span>Live sample</span>
-            </div>
-            <h2>
-              {worldId === "kira"
-                ? "A new signal is ready."
-                : worldId === "mochi"
-                  ? "Your next idea starts here."
-                  : "Keep the system moving."}
-            </h2>
-            <p>{world.flagship.task}</p>
-            <div className="world-task-status">
-              <span>
-                {worldId === "kira"
-                  ? "Release 02.4"
-                  : worldId === "mochi"
-                    ? "Moonlight collection"
-                    : "Task AT-104"}
-              </span>
-              <span>{complete[worldId] ? "Complete" : "Ready for review"}</span>
-            </div>
-            <button
-              type="button"
-              disabled={complete[worldId]}
-              onClick={() => setComplete((previous) => ({ ...previous, [worldId]: true }))}
-            >
-              {complete[worldId] ? "Completed" : world.flagship.action}
-            </button>
-            <p className="world-task-result" role="status">
-              {complete[worldId]
-                ? world.flagship.confirmation
-                : "Try the interaction. This sample stays on your device."}
-            </p>
-            {complete[worldId] && (
-              <button
-                type="button"
-                className="world-task-reset"
-                onClick={() => setComplete((previous) => ({ ...previous, [worldId]: false }))}
-              >
-                Reset sample
-              </button>
-            )}
-          </div>
         </div>
-        <div className="world-location" aria-hidden="true">
+        <div className="world-location">
+          {showModel && (
+            <label className="cue-picker">
+              Motion{" "}
+              <select
+                value={cue}
+                onChange={(event) => {
+                  const next = characterCues.find((item) => item === event.target.value);
+                  if (next) chooseCue(next);
+                }}
+              >
+                {characterCues.map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {resolved.characterVisible && (
+            <Button
+              character={worldId}
+              className="signature-trigger"
+              variant="secondary"
+              onClick={() => {
+                chooseCue("action");
+                trigger((v) => v + 1);
+              }}
+            >
+              Play {world.character}’s signature ↗
+            </Button>
+          )}
+          {resolved.render3d && resolved.characterVisible && (
+            <Button
+              character={worldId}
+              variant="secondary"
+              aria-pressed={showModel}
+              onClick={() => {
+                chooseCue("greeting");
+                setModel(!model);
+              }}
+            >
+              {showModel ? "Show illustration" : "View in 3D"}
+            </Button>
+          )}
           <span>0{worldIds.indexOf(worldId) + 1} / WORLD</span>
           <strong>{world.name}</strong>
           <span>{world.location}</span>

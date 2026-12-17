@@ -27,7 +27,7 @@ export function AnuimeWaitlistFormSection({
     >
       <AnuimeRadialFieldBackground character={character} className="w-full">
         <div className="mx-auto grid max-w-5xl gap-8 p-6 md:p-10">
-          <header id="overview" className="mx-auto grid max-w-3xl gap-4 text-center">
+          <header className="mx-auto grid max-w-3xl gap-4 text-center">
             <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
               waitlist
             </p>
@@ -39,7 +39,7 @@ export function AnuimeWaitlistFormSection({
             </p>
           </header>
           <div
-            id="details"
+            data-section-content=""
             className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] items-start gap-5"
           >
             <div className="min-w-0" data-composes="anuime-card">

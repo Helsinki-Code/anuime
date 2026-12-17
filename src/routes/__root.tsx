@@ -1,6 +1,13 @@
 import { IconArrowRight, IconHome } from "@tabler/icons-react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
+import {
+  HeadContent,
+  Link,
+  Outlet,
+  Scripts,
+  useRouterState,
+  createRootRoute,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { NavigationProgress } from "@/components/docs/navigation-progress";
@@ -100,17 +107,21 @@ export const Route = createRootRoute({
 });
 
 function RootRoute() {
+  const studio = useRouterState({ select: (s) => s.location.pathname === "/studio" });
   return (
     <ThemeProvider>
       <ExperienceProvider>
         <TooltipProvider>
           <NavigationProgress />
-          <div data-theme-canvas className="flex min-h-svh flex-col">
-            <SiteHeader />
+          <div
+            data-theme-canvas
+            className="anuime-system anuime-system-kira flex min-h-svh flex-col"
+          >
+            {!studio && <SiteHeader />}
             <div className="flex-1">
               <Outlet />
             </div>
-            <SiteFooter />
+            {!studio && <SiteFooter />}
           </div>
         </TooltipProvider>
       </ExperienceProvider>

@@ -155,7 +155,7 @@ function readSource(id: string) {
 }
 
 function readRegistry(id: string) {
-  return readFileSync(join(blocksRoot, id, "_registry.mdx"), "utf8");
+  return readFileSync(join(blocksRoot, id, "_registry.mdx"), "utf8").replaceAll("\r\n", "\n");
 }
 
 function readLocalRegistryDependencies(registry: string) {

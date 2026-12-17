@@ -3,6 +3,7 @@ import previews from "./generated-preview-sources.json";
 import { sceneCatalog } from "./scene-catalog";
 import { validateScene } from "./scenes";
 import type { SceneDocumentV1, SceneNode } from "./scenes";
+import adapters from "./studio-adapters.json";
 import { worlds } from "./worlds";
 
 export interface SceneSourceExport {
@@ -14,7 +15,10 @@ export interface SceneSourceExport {
   scene: SceneDocumentV1;
   instructions: string;
 }
-const previewMap: Record<string, (typeof previews)[keyof typeof previews]> = previews;
+const previewMap: Record<string, (typeof previews)[keyof typeof previews]> = {
+  ...previews,
+  ...adapters,
+};
 const expression = (value: unknown) => `{${JSON.stringify(value ?? "")}}`;
 
 /** Emits trusted component templates; imported scene values only become JSON literals. */

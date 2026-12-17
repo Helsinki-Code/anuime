@@ -25,7 +25,7 @@ export function AnuimeFaqCategoriesSection({
       className={`w-full bg-background text-foreground ${className}`}
     >
       <div className="mx-auto grid max-w-5xl gap-8 p-6 md:p-10">
-        <header id="overview" className="grid max-w-3xl gap-4">
+        <header className="grid max-w-3xl gap-4">
           <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">faq</p>
           <h2 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
             Start with the kind of help you need.
@@ -35,7 +35,7 @@ export function AnuimeFaqCategoriesSection({
           </p>
         </header>
         <div
-          id="details"
+          data-section-content=""
           className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] items-start gap-5"
         >
           <div className="min-w-0" data-composes="anuime-tabs">

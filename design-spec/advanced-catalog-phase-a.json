@@ -1318,16 +1318,8 @@
     {
       "id": "anuime-sign-in-section",
       "category": "auth",
-      "existing": [
-        "anuime-card",
-        "anuime-field",
-        "anuime-input",
-        "anuime-checkbox",
-        "anuime-button",
-        "anuime-separator",
-        "anuime-alert"
-      ],
-      "new": ["anuime-framed-background", "anuime-border-trace-button"]
+      "existing": ["anuime-input", "anuime-button", "anuime-checkbox"],
+      "new": []
     },
     {
       "id": "anuime-sign-up-section",
@@ -1359,14 +1351,8 @@
     {
       "id": "anuime-pricing-cards-section",
       "category": "pricing",
-      "existing": [
-        "anuime-card",
-        "anuime-badge",
-        "anuime-button",
-        "anuime-separator",
-        "anuime-tooltip"
-      ],
-      "new": ["anuime-comparison-card", "anuime-border-trace-button"]
+      "existing": ["anuime-card", "anuime-button"],
+      "new": []
     },
     {
       "id": "anuime-pricing-comparison-section",
@@ -1709,16 +1695,8 @@
     {
       "id": "anuime-checkout-section",
       "category": "ecommerce",
-      "existing": [
-        "anuime-card",
-        "anuime-field",
-        "anuime-input",
-        "anuime-radio-group",
-        "anuime-checkbox",
-        "anuime-button",
-        "anuime-progress"
-      ],
-      "new": ["anuime-progress-loader", "anuime-success-burst"]
+      "existing": ["anuime-input", "anuime-button", "anuime-card"],
+      "new": []
     },
 
     {

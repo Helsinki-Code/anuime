@@ -26,7 +26,7 @@ describe("AnUIme registry v2 themes and signatures", () => {
   it.each(Object.entries(themeFiles))(
     "%s installs one canonical light/dark theme item",
     (name, path) => {
-      const source = readFileSync(resolve(workspace, path), "utf8");
+      const source = readFileSync(resolve(workspace, path), "utf8").replaceAll("\r\n", "\n");
       expect(source).toContain(`name: anuime-theme-${name}`);
       expect(source).toContain("registryDependencies:\n  - button");
       expect(source).toContain("  light:");

@@ -1,13 +1,18 @@
 import { useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
-import { Box3, Vector3 } from "three";
+import { useEffect, useRef, useMemo, Suspense } from "react";
+import { AnimationMixer, LoopOnce, Box3, Vector3 } from "three";
 import type { Group } from "three";
+import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 
-import { worlds } from "@/lib/anuime/worlds";
+import { worlds, getCharacterAsset, type CharacterCue } from "@/lib/anuime/worlds";
 import type { WorldId, WorldTheme } from "@/lib/anuime/worlds";
 
 interface CanvasProps {
+  model: boolean;
+  cue: CharacterCue;
+  pulse: number;
+  onReady: () => void;
   worldId: WorldId;
   theme: WorldTheme;
   animate: boolean;
@@ -62,13 +67,66 @@ function Block({
   );
 }
 
-function CharacterModel({ worldId }: { worldId: WorldId }) {
-  const { scene } = useGLTF(worlds[worldId].assets.character.source.src);
-  const bounds = new Box3().setFromObject(scene);
-  const size = bounds.getSize(new Vector3());
-  const largestDimension = Math.max(size.x, size.y, size.z, 0.01);
-  const scale = 3.6 / largestDimension;
-  return <primitive object={scene} position={[0, -2.35, 0.6]} scale={scale} />;
+function CharacterModel({ worldId, animate, onReady, quality, cue, pulse }: CanvasProps) {
+  const width = useThree((state) => state.viewport.width);
+  const compact = useThree((state) => state.size.width < 760);
+  const asset = getCharacterAsset(worlds[worldId], compact ? "low" : quality);
+  if (!asset) throw Error("Missing optimized model");
+  const { scene, animations } = useGLTF(asset.src);
+  const model = useMemo(() => {
+    const cloneRig = clone(scene);
+    const bounds = new Box3().setFromObject(cloneRig);
+    const pivot = bounds.getCenter(new Vector3()).multiplyScalar(-1);
+    return {
+      cloneRig,
+      pivot,
+      height: bounds.getSize(new Vector3()).y,
+      mixer: new AnimationMixer(cloneRig),
+    };
+  }, [scene]);
+  const actor = useRef<Group>(null);
+  const pointer = useRef(0);
+  useEffect(() => {
+    if (!animate) return;
+    const track = (event: PointerEvent) => {
+      pointer.current = (event.clientX / window.innerWidth - 0.5) * 0.52;
+    };
+    window.addEventListener("pointermove", track);
+    return () => window.removeEventListener("pointermove", track);
+  }, [animate]);
+  useEffect(() => {
+    const { mixer } = model;
+    const current = animations.find((clip) => clip.name === cue);
+    const idle = animations.find((clip) => clip.name === "idle");
+    if (!idle || !current) return;
+    const beat = mixer.clipAction(current);
+    if (!["idle", "loading"].includes(cue)) beat.setLoop(LoopOnce, 1);
+    beat.reset().play();
+    const rest = () => {
+      mixer.clipAction(idle).reset().play();
+    };
+    mixer.addEventListener("finished", rest);
+    return () => {
+      mixer.removeEventListener("finished", rest);
+      mixer.stopAllAction();
+    };
+  }, [animations, model, cue, pulse]);
+  useEffect(onReady, [onReady, model]);
+  useFrame((_, delta) => {
+    if (!animate || !actor.current) return;
+    model.mixer.update(Math.min(delta, 0.065));
+    actor.current.rotation.y +=
+      (pointer.current - actor.current.rotation.y) * Math.min(1, delta * 5);
+  });
+  return (
+    <group
+      ref={actor}
+      scale={(compact ? 3.35 : 6.95) / model.height}
+      position={compact ? [0, 3.25, 0] : [width * 0.21, 1.35, 0]}
+    >
+      <primitive object={model.cloneRig} position={model.pivot} />
+    </group>
+  );
 }
 
 /** Modular environment blocking. Detailed art assets are a separate production gate. */
@@ -198,7 +256,11 @@ export default function WorldCanvas(props: CanvasProps) {
         animate={props.animate}
       />
       <Environment worldId={props.worldId} theme={props.theme} animate={props.animate} />
-      {props.quality === "high" ? <CharacterModel worldId={props.worldId} /> : null}
+      {props.model ? (
+        <Suspense fallback={null}>
+          <CharacterModel {...props} />
+        </Suspense>
+      ) : null}
     </Canvas>
   );
 }

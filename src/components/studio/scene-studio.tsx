@@ -1,11 +1,21 @@
 import { toPng } from "html-to-image";
+import type { ComponentType } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 
+import { CharacterThemeSurface, ExpressiveMomentRow } from "@/components/anuime-v2/system-preview";
+import { AnuimeButton as Button } from "@/components/ui/anuime-button";
+import { AnuimeInput as Input } from "@/components/ui/anuime-input";
+import { AnuimeSelect as Select } from "@/components/ui/anuime-select";
 import { ExperienceControls } from "@/components/worlds/experience-provider";
 import { WorldStage } from "@/components/worlds/world-stage";
 import { createAnuimeRecipe } from "@/lib/anuime/recipe";
-import { sceneCatalog, createSceneComponent, createStarterScene } from "@/lib/anuime/scene-catalog";
+import {
+  sceneCatalog,
+  createSceneComponent,
+  createStarterScene,
+  supportsCharacter,
+} from "@/lib/anuime/scene-catalog";
 import {
   editScene,
   recordScene,
@@ -104,11 +114,16 @@ export function SceneStudio({
   initialScene,
   legacyLink,
   onOpenLab,
+  director: Director,
 }: {
   initial: StudioDocument;
   initialScene?: SceneDocumentV1;
   legacyLink: boolean;
   onOpenLab: () => void;
+  director?: ComponentType<{
+    document: StudioDocument;
+    apply: (recipe: StudioDocument["recipe"]) => void;
+  }>;
 }) {
   const [history, setHistory] = useState<SceneHistory>(() => {
     if (initialScene) return { past: [], present: initialScene, future: [] };
@@ -126,9 +141,47 @@ export function SceneStudio({
       future: [],
     };
   });
+
+  const [welcome, start] = useState(!legacyLink && !initialScene);
+  const [mode, changeMode] = useState("Design");
+  const [viewport, setViewport] = useState(initial.viewport);
+  const [zoom, magnify] = useState(1);
+  const [replay, play] = useState(0);
+  const [available, measure] = useState(0);
+  const center = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const box = center.current;
+    if (!box) return;
+    const observer = new ResizeObserver(([entry]) =>
+      measure(Math.max(160, entry.contentRect.width - 36)),
+    );
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [welcome]);
+  const deviceWidth = { mobile: 390, tablet: 768, desktop: 1100 }[viewport];
+  const fit = available ? Math.min(1, available / deviceWidth) : 1;
+  const [filter, search] = useState("");
+  const [ai, setAi] = useState(false);
+  const [starter, chooseStarter] = useState(false);
+  useEffect(() => {
+    if (location.hash.startsWith("#scene=")) {
+      try {
+        const value = location.hash.slice(7);
+        if (value.length > 24000) throw Error();
+        const result = importScene(decodeURIComponent(value), sceneCatalog);
+        if (!result.document) throw Error();
+        const copy = { ...result.document, id: newId() };
+        setHistory({ past: [], present: copy, future: [] });
+        setSelected(copy.sections[0]?.id ?? null);
+        start(false);
+        setNotice("Opened a shared copy. Edit to save locally.");
+      } catch {
+        setNotice("The shared link is invalid. Your projects are safe.");
+      }
+    }
+  }, []);
   const scene = history.present;
   const [selected, setSelected] = useState<string | null>(scene.sections[0]?.id ?? null);
-  const [viewport, setViewport] = useState(initial.viewport);
   const [panel, setPanel] = useState("build");
   const [component, setComponent] = useState("button");
   const [notice, setNotice] = useState(
@@ -241,6 +294,9 @@ export function SceneStudio({
   }, [scene, dirty, refreshProjects]);
 
   const openScene = (next: SceneDocumentV1, saved = false) => {
+    start(false);
+    changeMode("Design");
+    setPanel("build");
     setHistory({ past: [], present: next, future: [] });
     setSelected(next.sections[0]?.id ?? null);
     setDirty(!saved);
@@ -297,428 +353,740 @@ export function SceneStudio({
   };
   const target = node && node.kind !== "component" ? node : scene.sections[0];
   return (
-    <main className="scene-studio">
-      <header className="scene-studio-bar">
-        <div>
-          <p className="text-xs tracking-widest uppercase">AnUIme Studio</p>
-          <label className="sr-only" htmlFor="scene-name">
-            Project name
-          </label>
-          <input
-            id="scene-name"
-            value={scene.name}
-            maxLength={120}
-            onChange={(event) => commit({ ...scene, name: event.target.value })}
-          />
-        </div>
-        <span role="status">{saveState}</span>
-        <button onClick={undo} disabled={!history.past.length}>
-          Undo
-        </button>
-        <button onClick={redo} disabled={!history.future.length}>
-          Redo
-        </button>
-        <button
-          onClick={() => {
-            openScene({
-              ...structuredClone(scene),
-              id: newId(),
-              name: `${scene.name.slice(0, 110)} copy`,
-            });
-            setNotice("Created a separate project copy.");
-          }}
-        >
-          Save a copy
-        </button>
-        <button onClick={onOpenLab}>Component lab</button>
-      </header>
-      <div className="scene-mobile-tabs" role="group" aria-label="Editor panels">
-        {["build", "inspect", "export"].map((name) => (
-          <button key={name} aria-pressed={panel === name} onClick={() => setPanel(name)}>
-            {name}
-          </button>
-        ))}
-      </div>
-      <div className="scene-studio-grid" data-panel={panel}>
-        <aside className="scene-build-panel">
-          <h2>Build</h2>
-          <label>
-            Component
-            <select value={component} onChange={(event) => setComponent(event.target.value)}>
-              {Object.entries(sceneCatalog).map(([id, definition]) => (
-                <option key={id} value={id}>
-                  {definition.title}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            disabled={!target}
-            onClick={() => {
-              if (target)
-                apply({
-                  type: "insert",
-                  target: { parentId: target.id },
-                  index: target.children.length,
-                  node: createSceneComponent(component, newId()),
-                });
-            }}
-          >
-            Add to {target?.label || "section"}
-          </button>
-          <button
-            onClick={() => {
-              const section = createSection(newId());
-              apply({
-                type: "insert",
-                target: { parentId: null },
-                index: scene.sections.length,
-                node: section,
-              });
-              setSelected(section.id);
-            }}
-          >
-            Add section
-          </button>
-          <h3>Outline</h3>
-          <ol className="scene-outline">
-            {rows.map((row) => (
-              <li
-                key={row.node.id}
-                style={{ paddingLeft: row.depth * 10 }}
-                draggable
-                onDragStart={() => setDragged(row.node.id)}
-                onDragEnd={() => setDragged(null)}
-                onDragOver={(event) => event.preventDefault()}
-                onDrop={(event) => {
-                  event.preventDefault();
-                  if (dragged && dragged !== row.node.id)
-                    apply({
-                      type: "move",
-                      id: dragged,
-                      target: row.parentId
-                        ? { parentId: row.parentId, slot: row.slot }
-                        : { parentId: null },
-                      index: row.index,
-                    });
-                  setDragged(null);
+    <main className="scene-studio anuime-system anuime-system-kira" data-view={mode}>
+      {welcome ? (
+        <div className="studio-start">
+          <header>
+            <a href="/">{"// AnUIme"}</a>
+            <span>Studio</span>
+            <Button variant="secondary" onClick={onOpenLab}>
+              Component lab
+            </Button>
+          </header>
+          <section>
+            <small>THE WORKSPACE / 01</small>
+            <h1>What will you build?</h1>
+            <div className="start-actions">
+              <Button
+                onClick={() => {
+                  const blank = createStarterScene("kira", newId());
+                  openScene({ ...blank, name: "Untitled", sections: [createSection(newId())] });
                 }}
               >
-                <button
-                  aria-pressed={selected === row.node.id}
+                Start from scratch
+              </Button>
+              <Button variant="secondary" onClick={onOpenLab}>
+                Explore components
+              </Button>
+              <Button
+                variant="secondary"
+                aria-pressed={starter}
+                onClick={() => chooseStarter(!starter)}
+              >
+                Customize a template
+              </Button>
+              {Director && (
+                <Button
+                  variant="secondary"
                   onClick={() => {
-                    setSelected(row.node.id);
+                    setAi(true);
+                    start(false);
                     setPanel("inspect");
                   }}
                 >
-                  {row.node.kind === "component"
-                    ? sceneCatalog[row.node.component].title
-                    : row.node.label || row.node.kind}
-                </button>
-              </li>
-            ))}
-          </ol>
-          {Object.values(recoveryDrafts).length > 0 && (
-            <div role="status">
-              <h3>Unsaved recovery drafts</h3>
-              <p className="text-xs">
-                These edits could not be saved. Download them or reopen a copy before leaving.
-              </p>
-              {Object.values(recoveryDrafts).map((draft) => (
-                <div key={draft.id} className="scene-node-actions">
-                  <button onClick={() => downloadJson(draft)}>Download {draft.name}</button>
-                  <button onClick={() => openScene({ ...draft, id: newId() })}>
-                    Open recovery copy
-                  </button>
-                </div>
+                  Generate with AI
+                </Button>
+              )}
+            </div>
+            <h2>{starter ? "Choose a starting layout" : "Character starters"}</h2>
+            <div className="starter-grid">
+              {worldIds.map((id) => (
+                <Button
+                  key={id}
+                  character={id}
+                  className="starter-art"
+                  onClick={() => openScene(createStarterScene(id, newId()))}
+                >
+                  <img alt="" src={"/characters/" + id + "-key-art.webp"} />
+                  <span>
+                    {worlds[id].character}
+                    <small>{worlds[id].flagship.name} ↗</small>
+                  </span>
+                </Button>
               ))}
             </div>
-          )}
-          <h3>Local projects</h3>
-          <ul className="scene-project-list">
-            {projects.map((project) => (
-              <li key={project.id}>
-                <button onClick={() => void loadProject(project.id)}>{project.name}</button>
-                <button
-                  aria-label={`Delete ${project.name}`}
-                  onClick={() => void removeProject(project)}
-                >
-                  Delete
-                </button>
-              </li>
+            {starter && <a href="/gallery">View all example layouts →</a>}
+            <h2>Recent projects</h2>
+            {!projects.length && <p>Projects you save on this device appear here.</p>}
+            {projects.map((p) => (
+              <Button key={p.id} variant="secondary" onClick={() => void loadProject(p.id)}>
+                {p.name}
+              </Button>
             ))}
-          </ul>
-        </aside>
-        <section className="scene-center" aria-label="Scene preview">
-          <div className="scene-preview-toolbar">
-            <span>Interactive preview</span>
-            <label>
-              Device
-              <select
-                value={viewport}
-                onChange={(event) => {
-                  const value = event.target.value;
-                  if (value === "mobile" || value === "tablet" || value === "desktop")
-                    setViewport(value);
+            <p role="status">{notice}</p>
+          </section>
+        </div>
+      ) : (
+        <>
+          <header className="scene-studio-bar">
+            <div>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  start(true);
+                  setAi(false);
                 }}
               >
-                <option value="mobile">Mobile</option>
-                <option value="tablet">Tablet</option>
-                <option value="desktop">Desktop</option>
-              </select>
-            </label>
-          </div>
-          <div className="scene-preview-scroll">
-            <div
-              className="scene-preview-device"
-              style={{ width: { mobile: 390, tablet: 768, desktop: 1100 }[viewport] }}
-            >
-              <div ref={previewRef}>
-                <WorldStage
-                  worldId={scene.world}
-                  theme={scene.lighting}
-                  className="scene-editor-world"
-                >
-                  <ScenePreview scene={scene} />
-                </WorldStage>
-              </div>
+                ← Projects
+              </Button>
+              <label className="sr-only" htmlFor="scene-name">
+                Project name
+              </label>
+              <input
+                id="scene-name"
+                value={scene.name}
+                maxLength={120}
+                onChange={(event) => commit({ ...scene, name: event.target.value })}
+              />
             </div>
+            <span role="status">{saveState}</span>
+            {["Design", "Preview", "Code", "Motion", "Assets"].map((view) => (
+              <Button
+                key={view}
+                aria-pressed={mode === view}
+                variant="secondary"
+                onClick={() => changeMode(view)}
+              >
+                {view}
+              </Button>
+            ))}
+            <Button
+              variant="secondary"
+              onClick={() =>
+                void (async () => {
+                  try {
+                    const link =
+                      location.origin +
+                      "/studio#scene=" +
+                      encodeURIComponent(JSON.stringify(scene));
+                    if (link.length > 24000) {
+                      setNotice("Use JSON export for projects this large.");
+                      return;
+                    }
+                    await navigator.clipboard.writeText(link);
+                    setNotice("Link copied. Anyone with it can read a copy of your scene.");
+                  } catch {
+                    setNotice("Copy failed. Use the JSON export.");
+                  }
+                })()
+              }
+            >
+              Share
+            </Button>
+            <Button
+              onClick={() => {
+                setPanel("export");
+                changeMode("Export");
+              }}
+            >
+              Export
+            </Button>
+            <Button variant="secondary" onClick={undo} disabled={!history.past.length}>
+              Undo
+            </Button>
+            <Button variant="secondary" onClick={redo} disabled={!history.future.length}>
+              Redo
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                openScene({
+                  ...structuredClone(scene),
+                  id: newId(),
+                  name: `${scene.name.slice(0, 110)} copy`,
+                });
+                setNotice("Created a separate project copy.");
+              }}
+            >
+              Save a copy
+            </Button>
+            <Button variant="secondary" onClick={onOpenLab}>
+              Component lab
+            </Button>
+          </header>
+          <div className="scene-mobile-tabs" role="group" aria-label="Editor panels">
+            {["build", "inspect", "export"].map((name) => (
+              <Button
+                variant="secondary"
+                key={name}
+                aria-pressed={panel === name}
+                onClick={() => setPanel(name)}
+              >
+                {name}
+              </Button>
+            ))}
           </div>
-          <p className="scene-editor-notice" role="status">
-            {notice}
-          </p>
-        </section>
-        <aside className="scene-inspect-panel">
-          <h2>World</h2>
-          <label>
-            Character
-            <select
-              value={scene.world}
-              onChange={(event) => {
-                if (isWorldId(event.target.value))
-                  commit({
-                    ...scene,
-                    world: event.target.value,
-                    recipe: { ...createAnuimeRecipe(event.target.value), mode: scene.lighting },
+          <div className="scene-studio-grid" data-panel={panel}>
+            <aside className="scene-build-panel">
+              <h2>Insert</h2>
+              <Input
+                label="Find a component"
+                type="search"
+                value={filter}
+                onChange={(e) => {
+                  const q = e.target.value;
+                  search(q);
+                  setComponent(
+                    Object.keys(sceneCatalog).find(
+                      (k) =>
+                        supportsCharacter(k, scene.world) &&
+                        sceneCatalog[k].title.toLowerCase().includes(q.toLowerCase()),
+                    ) ?? "",
+                  );
+                }}
+              />
+              <Select
+                label="Component"
+                options={Object.entries(sceneCatalog)
+                  .filter(
+                    ([id, d]) =>
+                      supportsCharacter(id, scene.world) &&
+                      d.title.toLowerCase().includes(filter.toLowerCase()),
+                  )
+                  .map(([value, d]) => ({ value, label: d.title }))}
+                value={component}
+                onChange={(e) => setComponent(e.target.value)}
+              />
+              {!component && <p>No components found.</p>}
+              <Button
+                variant="secondary"
+                disabled={!target || !component || !supportsCharacter(component, scene.world)}
+                onClick={() => {
+                  if (target)
+                    apply({
+                      type: "insert",
+                      target: { parentId: target.id },
+                      index: target.children.length,
+                      node: createSceneComponent(component, newId()),
+                    });
+                }}
+              >
+                Add to {target?.label || "section"}
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  const section = createSection(newId());
+                  apply({
+                    type: "insert",
+                    target: { parentId: null },
+                    index: scene.sections.length,
+                    node: section,
                   });
-              }}
-            >
-              {worldIds.map((id) => (
-                <option key={id} value={id}>
-                  {worlds[id].character} · {worlds[id].name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Lighting
-            <select
-              value={scene.lighting}
-              onChange={(event) => {
-                const lighting = event.target.value;
-                if (lighting === "light" || lighting === "dark")
-                  commit({ ...scene, lighting, recipe: { ...scene.recipe, mode: lighting } });
-              }}
-            >
-              <option value="dark">Night</option>
-              <option value="light">Day</option>
-            </select>
-          </label>
-          <button onClick={() => openScene(createStarterScene(scene.world, newId()))}>
-            New {worlds[scene.world].flagship.name} starter
-          </button>
-          <h2>Inspect</h2>
-          {node ? (
-            <>
-              <p>{node.kind === "component" ? sceneCatalog[node.component].title : node.label}</p>
-              {node.kind === "component" ? (
-                <>
-                  <label>
-                    State
-                    <select
-                      value={node.state}
-                      onChange={(event) =>
-                        apply({ type: "state", id: node.id, state: event.target.value })
-                      }
-                    >
-                      {sceneCatalog[node.component].states.map((state) => (
-                        <option key={state}>{state}</option>
-                      ))}
-                    </select>
-                  </label>
-                  {Object.entries(sceneCatalog[node.component].props).map(([key, definition]) => (
-                    <label key={key}>
-                      {definition.label}
-                      <input
-                        value={typeof node.props[key] === "string" ? node.props[key] : ""}
-                        onChange={(event) =>
-                          apply({
-                            type: "props",
-                            id: node.id,
-                            props: { ...node.props, [key]: event.target.value },
-                          })
-                        }
-                      />
-                    </label>
-                  ))}
-                  {!Object.keys(sceneCatalog[node.component].props).length && (
-                    <p className="text-xs">
-                      This component currently uses its sample-data preview. Editable data adapters
-                      are still being added.
-                    </p>
-                  )}
-                </>
-              ) : (
-                <>
-                  <label>
-                    Layout
-                    <select
-                      value={node.layout.kind}
-                      onChange={(event) => {
-                        const kind = event.target.value;
-                        if (kind !== "grid" && kind !== "stack") return;
-                        const next = structuredClone(scene);
-                        const match = flatten(next.sections).find(
-                          (row) => row.node.id === node.id,
-                        )?.node;
-                        if (match && match.kind !== "component") {
-                          match.layout.kind = kind;
-                          match.layout.columns = {
-                            mobile: 1,
-                            tablet: kind === "grid" ? 2 : 1,
-                            desktop: kind === "grid" ? 3 : 1,
-                          };
-                          if (match.kind !== "section") match.kind = kind;
-                          commit(next);
-                        }
+                  setSelected(section.id);
+                }}
+              >
+                Add section
+              </Button>
+              <h3>Layers</h3>
+              <ol className="scene-outline">
+                {rows.map((row) => (
+                  <li
+                    key={row.node.id}
+                    style={{ paddingLeft: row.depth * 10 }}
+                    draggable
+                    onDragStart={() => setDragged(row.node.id)}
+                    onDragEnd={() => setDragged(null)}
+                    onDragOver={(event) => event.preventDefault()}
+                    onDrop={(event) => {
+                      event.preventDefault();
+                      if (dragged && dragged !== row.node.id)
+                        apply({
+                          type: "move",
+                          id: dragged,
+                          target: row.parentId
+                            ? { parentId: row.parentId, slot: row.slot }
+                            : { parentId: null },
+                          index: row.index,
+                        });
+                      setDragged(null);
+                    }}
+                  >
+                    <Button
+                      variant="secondary"
+                      aria-pressed={selected === row.node.id}
+                      onClick={() => {
+                        setSelected(row.node.id);
+                        setPanel("inspect");
                       }}
                     >
-                      <option value="stack">Stack</option>
-                      <option value="grid">Responsive grid</option>
-                    </select>
-                  </label>
-                </>
+                      {row.node.kind === "component"
+                        ? sceneCatalog[row.node.component].title
+                        : row.node.label || row.node.kind}
+                    </Button>
+                  </li>
+                ))}
+              </ol>
+              {Object.values(recoveryDrafts).length > 0 && (
+                <div role="status">
+                  <h3>Unsaved recovery drafts</h3>
+                  <p className="text-xs">
+                    These edits could not be saved. Download them or reopen a copy before leaving.
+                  </p>
+                  {Object.values(recoveryDrafts).map((draft) => (
+                    <div key={draft.id} className="scene-node-actions">
+                      <Button variant="secondary" onClick={() => downloadJson(draft)}>
+                        Download {draft.name}
+                      </Button>
+                      <Button
+                        variant="secondary"
+                        onClick={() => openScene({ ...draft, id: newId() })}
+                      >
+                        Open recovery copy
+                      </Button>
+                    </div>
+                  ))}
+                </div>
               )}
-              <div className="scene-node-actions">
-                <button onClick={() => apply({ type: "duplicate", id: node.id, nextId: newId })}>
-                  Duplicate
-                </button>
-                <button
-                  onClick={() => {
-                    apply({ type: "remove", id: node.id });
-                    setSelected(selectedRow?.parentId ?? null);
+              <h3>Local projects</h3>
+              <ul className="scene-project-list">
+                {projects.map((project) => (
+                  <li key={project.id}>
+                    <Button variant="secondary" onClick={() => void loadProject(project.id)}>
+                      {project.name}
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      aria-label={`Delete ${project.name}`}
+                      onClick={() => void removeProject(project)}
+                    >
+                      Delete
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+            <section ref={center} className="scene-center" aria-label="Scene preview">
+              <div className="scene-preview-toolbar">
+                <div>
+                  <Button
+                    variant="secondary"
+                    aria-label="Zoom out"
+                    disabled={zoom <= 0.4}
+                    onClick={() => magnify(Math.round((zoom - 0.1) * 10) / 10)}
+                  >
+                    −
+                  </Button>
+                  <Button variant="secondary" aria-label="Reset zoom" onClick={() => magnify(1)}>
+                    Fit · {Math.round(zoom * fit * 100)}%
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    aria-label="Zoom in"
+                    disabled={zoom >= 1.5}
+                    onClick={() => magnify(Math.round((zoom + 0.1) * 10) / 10)}
+                  >
+                    +
+                  </Button>
+                </div>
+                <label>
+                  Device
+                  <select
+                    value={viewport}
+                    onChange={(event) => {
+                      const value = event.target.value;
+                      if (value === "mobile" || value === "tablet" || value === "desktop")
+                        setViewport(value);
+                    }}
+                  >
+                    <option value="mobile">Mobile</option>
+                    <option value="tablet">Tablet</option>
+                    <option value="desktop">Desktop</option>
+                  </select>
+                </label>
+              </div>
+              {mode === "Motion" ? (
+                <CharacterThemeSurface
+                  character={scene.world}
+                  mode={scene.lighting}
+                  className="p-5"
+                >
+                  <Button character={scene.world} onClick={() => play((v) => v + 1)}>
+                    Replay moments
+                  </Button>
+                  <div
+                    key={replay}
+                    className="studio-moments"
+                    data-motion={scene.recipe.motionLevel}
+                  >
+                    <ExpressiveMomentRow character={scene.world} />
+                  </div>
+                </CharacterThemeSurface>
+              ) : mode === "Code" ? (
+                <CodeView scene={scene} />
+              ) : mode === "Assets" ? (
+                <div className="studio-assets">
+                  {worldIds.map((id) => (
+                    <article key={id}>
+                      <img alt={worlds[id].character} src={worlds[id].assets.fallback.src} />
+                      <a download href={worlds[id].assets.fallback.src}>
+                        Artwork ↓
+                      </a>{" "}
+                      <a download href={worlds[id].assets.character.source.src}>
+                        3D model ↓
+                      </a>
+                    </article>
+                  ))}
+                </div>
+              ) : null}
+              <div
+                className="scene-preview-scroll"
+                hidden={mode === "Code" || mode === "Assets" || mode === "Motion"}
+              >
+                <div
+                  className="scene-preview-device"
+                  style={{ zoom: zoom * fit, width: deviceWidth }}
+                >
+                  <div ref={previewRef}>
+                    <WorldStage
+                      worldId={scene.world}
+                      theme={scene.lighting}
+                      className="scene-editor-world"
+                    >
+                      <ScenePreview
+                        scene={scene}
+                        selected={mode === "Design" ? selected : null}
+                        onSelect={
+                          mode === "Design"
+                            ? (id) => {
+                                setSelected(id);
+                                setPanel("inspect");
+                              }
+                            : undefined
+                        }
+                      />
+                    </WorldStage>
+                  </div>
+                </div>
+              </div>
+              <p className="scene-editor-notice" role="status">
+                {notice}
+              </p>
+            </section>
+            <aside className="scene-inspect-panel">
+              {ai && Director && (
+                <Director
+                  document={{ ...initial, recipe: scene.recipe }}
+                  apply={(recipe) => commit({ ...scene, world: recipe.colorSystem, recipe })}
+                />
+              )}
+              <h2>Character system</h2>
+              <Select
+                label="Motion"
+                value={scene.recipe.motionLevel}
+                options={["still", "calm", "expressive"].map((value) => ({ label: value, value }))}
+                onChange={(e) => {
+                  const level = e.target.value;
+                  if (level === "still" || level === "calm" || level === "expressive")
+                    commit({ ...scene, recipe: { ...scene.recipe, motionLevel: level } });
+                }}
+              />
+              <label>
+                Character
+                <select
+                  value={scene.world}
+                  onChange={(event) => {
+                    if (isWorldId(event.target.value))
+                      commit({
+                        ...scene,
+                        world: event.target.value,
+                        recipe: { ...createAnuimeRecipe(event.target.value), mode: scene.lighting },
+                      });
                   }}
                 >
-                  Remove
-                </button>
-                {selectedRow && (
-                  <>
-                    <button
-                      disabled={selectedRow.index === 0}
-                      onClick={() =>
-                        apply({
-                          type: "move",
-                          id: node.id,
-                          target: selectedRow.parentId
-                            ? { parentId: selectedRow.parentId, slot: selectedRow.slot }
-                            : { parentId: null },
-                          index: selectedRow.index - 1,
-                        })
-                      }
-                    >
-                      Move earlier
-                    </button>
-                    <button
-                      disabled={selectedRow.index === selectedRow.count - 1}
-                      onClick={() =>
-                        apply({
-                          type: "move",
-                          id: node.id,
-                          target: selectedRow.parentId
-                            ? { parentId: selectedRow.parentId, slot: selectedRow.slot }
-                            : { parentId: null },
-                          index: selectedRow.index + 1,
-                        })
-                      }
-                    >
-                      Move later
-                    </button>
-                  </>
-                )}
-              </div>
-            </>
-          ) : (
-            <p>Select a node in the outline.</p>
-          )}
-          <ExperienceControls />
-        </aside>
-        <section className="scene-export-panel">
-          <h2>Export and validation</h2>
-          <div className="scene-node-actions">
-            {(["source", "css", "instructions"] as const).map((kind) => (
-              <button
-                key={kind}
-                disabled={!validation.valid}
-                onClick={() => {
-                  try {
-                    downloadSourceFile(scene, kind);
-                  } catch (error) {
-                    setNotice(error instanceof Error ? error.message : "Source export failed.");
-                  }
-                }}
+                  {worldIds.map((id) => (
+                    <option key={id} value={id}>
+                      {worlds[id].character} · {worlds[id].name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Lighting
+                <select
+                  value={scene.lighting}
+                  onChange={(event) => {
+                    const lighting = event.target.value;
+                    if (lighting === "light" || lighting === "dark")
+                      commit({ ...scene, lighting, recipe: { ...scene.recipe, mode: lighting } });
+                  }}
+                >
+                  <option value="dark">Night</option>
+                  <option value="light">Day</option>
+                </select>
+              </label>
+              <Button
+                variant="secondary"
+                onClick={() => openScene(createStarterScene(scene.world, newId()))}
               >
-                Download{" "}
-                {kind === "source"
-                  ? "React source"
-                  : kind === "css"
-                    ? "CSS"
-                    : "install instructions"}
-              </button>
-            ))}
+                New {worlds[scene.world].flagship.name} starter
+              </Button>
+              <h2>Inspector</h2>
+              {node ? (
+                <>
+                  <p>
+                    {node.kind === "component" ? sceneCatalog[node.component].title : node.label}
+                  </p>
+                  {node.kind === "component" ? (
+                    <>
+                      <label>
+                        State
+                        <select
+                          value={node.state}
+                          onChange={(event) =>
+                            apply({ type: "state", id: node.id, state: event.target.value })
+                          }
+                        >
+                          {sceneCatalog[node.component].states.map((state) => (
+                            <option key={state}>{state}</option>
+                          ))}
+                        </select>
+                      </label>
+                      {Object.entries(sceneCatalog[node.component].props).map(
+                        ([key, definition]) => {
+                          const current = node.props[key];
+                          const setProp = (value: string | number) =>
+                            apply({
+                              type: "props",
+                              id: node.id,
+                              props: { ...node.props, [key]: value },
+                            });
+                          if (definition.type === "enum")
+                            return (
+                              <Select
+                                key={key}
+                                label={definition.label}
+                                options={definition.values.map((value) => ({
+                                  value,
+                                  label: value,
+                                }))}
+                                value={typeof current === "string" ? current : ""}
+                                onChange={(event) => setProp(event.target.value)}
+                              />
+                            );
+                          if (definition.type === "number")
+                            return (
+                              <Input
+                                key={key}
+                                type="number"
+                                min={definition.min}
+                                max={definition.max}
+                                label={definition.label}
+                                value={typeof current === "number" ? current : ""}
+                                onChange={(event) => {
+                                  if (
+                                    event.target.validity.valid &&
+                                    Number.isFinite(event.target.valueAsNumber)
+                                  )
+                                    setProp(event.target.valueAsNumber);
+                                }}
+                              />
+                            );
+                          return (
+                            <Input
+                              key={key}
+                              label={definition.label}
+                              value={typeof current === "string" ? current : ""}
+                              maxLength={
+                                definition.type === "string" ? definition.maxLength : undefined
+                              }
+                              onChange={(event) => setProp(event.target.value)}
+                            />
+                          );
+                        },
+                      )}
+                      {!Object.keys(sceneCatalog[node.component].props).length && (
+                        <p className="text-xs">
+                          This component currently uses its sample-data preview. Editable data
+                          adapters are still being added.
+                        </p>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <label>
+                        Layout
+                        <select
+                          value={node.layout.kind}
+                          onChange={(event) => {
+                            const kind = event.target.value;
+                            if (kind !== "grid" && kind !== "stack") return;
+                            const next = structuredClone(scene);
+                            const match = flatten(next.sections).find(
+                              (row) => row.node.id === node.id,
+                            )?.node;
+                            if (match && match.kind !== "component") {
+                              match.layout.kind = kind;
+                              match.layout.columns = {
+                                mobile: 1,
+                                tablet: kind === "grid" ? 2 : 1,
+                                desktop: kind === "grid" ? 3 : 1,
+                              };
+                              if (match.kind !== "section") match.kind = kind;
+                              commit(next);
+                            }
+                          }}
+                        >
+                          <option value="stack">Stack</option>
+                          <option value="grid">Responsive grid</option>
+                        </select>
+                      </label>
+                    </>
+                  )}
+                  <div className="scene-node-actions">
+                    <Button
+                      variant="secondary"
+                      onClick={() => apply({ type: "duplicate", id: node.id, nextId: newId })}
+                    >
+                      Duplicate
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        apply({ type: "remove", id: node.id });
+                        setSelected(selectedRow?.parentId ?? null);
+                      }}
+                    >
+                      Remove
+                    </Button>
+                    {selectedRow && (
+                      <>
+                        <Button
+                          variant="secondary"
+                          disabled={selectedRow.index === 0}
+                          onClick={() =>
+                            apply({
+                              type: "move",
+                              id: node.id,
+                              target: selectedRow.parentId
+                                ? { parentId: selectedRow.parentId, slot: selectedRow.slot }
+                                : { parentId: null },
+                              index: selectedRow.index - 1,
+                            })
+                          }
+                        >
+                          Move earlier
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          disabled={selectedRow.index === selectedRow.count - 1}
+                          onClick={() =>
+                            apply({
+                              type: "move",
+                              id: node.id,
+                              target: selectedRow.parentId
+                                ? { parentId: selectedRow.parentId, slot: selectedRow.slot }
+                                : { parentId: null },
+                              index: selectedRow.index + 1,
+                            })
+                          }
+                        >
+                          Move later
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <p>Select a node in the outline.</p>
+              )}
+              <ExperienceControls />
+            </aside>
+            <section className="scene-export-panel">
+              <h2>Export and validation</h2>
+              <div className="scene-node-actions">
+                {(["source", "css", "instructions"] as const).map((kind) => (
+                  <Button
+                    variant="secondary"
+                    key={kind}
+                    disabled={!validation.valid}
+                    onClick={() => {
+                      try {
+                        downloadSourceFile(scene, kind);
+                      } catch (error) {
+                        setNotice(error instanceof Error ? error.message : "Source export failed.");
+                      }
+                    }}
+                  >
+                    Download{" "}
+                    {kind === "source"
+                      ? "React source"
+                      : kind === "css"
+                        ? "CSS"
+                        : "install instructions"}
+                  </Button>
+                ))}
+              </div>
+              <p>
+                {validation.valid
+                  ? "Scene structure is valid."
+                  : validation.errors.map((error) => error.message).join(" ")}
+              </p>
+              <div className="scene-node-actions">
+                <Button
+                  variant="secondary"
+                  disabled={!validation.valid}
+                  onClick={() => downloadJson(scene)}
+                >
+                  Download scene JSON
+                </Button>
+                <label className="scene-file-button">
+                  Import scene JSON
+                  <input
+                    type="file"
+                    accept="application/json,.json"
+                    onChange={(event) => void importFile(event)}
+                  />
+                </label>
+                <Button
+                  variant="secondary"
+                  disabled={!validation.valid || !previewRef.current}
+                  onClick={() => {
+                    if (!previewRef.current) return;
+                    void downloadSceneImage(previewRef.current, scene).catch((error) => {
+                      setNotice(
+                        error instanceof Error
+                          ? `Image export failed: ${error.message}`
+                          : "Image export failed. Download the illustrated scene instead.",
+                      );
+                    });
+                  }}
+                >
+                  Export image
+                </Button>
+              </div>
+              <p className="text-xs">
+                JSON preserves the complete composition. React export includes component usage,
+                fonts, and styles. The optional 3D world runtime and assets are not included yet.
+              </p>
+              <details>
+                <summary>Scene JSON</summary>
+                <pre>{JSON.stringify(scene, null, 2)}</pre>
+              </details>
+            </section>
           </div>
-          <p>
-            {validation.valid
-              ? "Scene structure is valid."
-              : validation.errors.map((error) => error.message).join(" ")}
-          </p>
-          <div className="scene-node-actions">
-            <button disabled={!validation.valid} onClick={() => downloadJson(scene)}>
-              Download scene JSON
-            </button>
-            <label className="scene-file-button">
-              Import scene JSON
-              <input
-                type="file"
-                accept="application/json,.json"
-                onChange={(event) => void importFile(event)}
-              />
-            </label>
-            <button
-              disabled={!validation.valid || !previewRef.current}
-              onClick={() => {
-                if (!previewRef.current) return;
-                void downloadSceneImage(previewRef.current, scene).catch((error) => {
-                  setNotice(
-                    error instanceof Error
-                      ? `Image export failed: ${error.message}`
-                      : "Image export failed. Download the illustrated scene instead.",
-                  );
-                });
-              }}
-            >
-              Export image
-            </button>
-          </div>
-          <p className="text-xs">
-            JSON preserves the complete composition. React export includes component usage, fonts,
-            and styles. The optional 3D world runtime and assets are not included yet.
-          </p>
-          <details>
-            <summary>Scene JSON</summary>
-            <pre>{JSON.stringify(scene, null, 2)}</pre>
-          </details>
-        </section>
-      </div>
+        </>
+      )}{" "}
     </main>
   );
+}
+
+function CodeView({ scene }: { scene: SceneDocumentV1 }) {
+  let source: string;
+  try {
+    source = exportSceneSource(scene).source;
+  } catch (e) {
+    return <p role="alert">{e instanceof Error ? e.message : "Could not generate code."}</p>;
+  }
+  return <pre className="scene-code">{source}</pre>;
 }

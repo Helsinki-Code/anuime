@@ -10,6 +10,10 @@ import { directorRecipeSchema } from "./director";
 import { registryComponentIds, type RegistryComponentId } from "./studio";
 
 let galleryDatabase: DatabaseSync | undefined;
+export function closeGalleryDatabase() {
+  galleryDatabase?.close();
+  galleryDatabase = undefined;
+}
 const galleryEntryInputSchema = z.object({
   title: z.string(),
   description: z.string(),

@@ -27,7 +27,7 @@ export function AnuimeStatusOverviewSection({
       className={`w-full bg-background text-foreground ${className}`}
     >
       <div className="mx-auto grid max-w-6xl gap-8 p-6 md:p-10">
-        <header id="overview" className="grid max-w-3xl gap-4">
+        <header className="grid max-w-3xl gap-4">
           <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
             status
           </p>
@@ -39,7 +39,7 @@ export function AnuimeStatusOverviewSection({
           </p>
         </header>
         <div
-          id="details"
+          data-section-content=""
           className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] items-start gap-5"
         >
           <div className="min-w-0" data-composes="anuime-card">

@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import type { CSSProperties } from "react";
+import { lazy, Suspense, type ComponentType } from "react";
 
 import { CharacterThemeSurface } from "@/components/anuime-v2/system-preview";
+import type { CharacterId } from "@/lib/anuime/characters";
+import { supportsCharacter } from "@/lib/anuime/scene-catalog";
 import type { SceneDocumentV1, SceneNode } from "@/lib/anuime/scenes";
 import { isRegistryComponentId } from "@/lib/anuime/studio";
 
@@ -16,10 +19,52 @@ import {
 } from "../../../registry/items/components/anuime-typography/anuime-typography";
 import { ComponentPreview } from "./component-preview";
 
+const previews = import.meta.glob<{ Preview: ComponentType<{ character: CharacterId }> }>([
+  "../../../registry/items/components/anuime-{kira,mochi,atlas}-*/_preview.tsx",
+  "../../../registry/items/lib/advanced/*/_preview.tsx",
+  "../../../registry/items/blocks/*/_preview.tsx",
+]);
+const library = Object.fromEntries(
+  Object.entries(previews).map(([path, load]) => {
+    const key = path
+      .split("/")
+      .at(-2)
+      ?.replace(/^anuime-/, "");
+    return [key, lazy(async () => ({ default: (await load()).Preview }))];
+  }),
+);
+
 function text(value: unknown) {
   return typeof value === "string" ? value : "";
 }
-function SceneNodeView({
+type Editing = { selected?: string | null; onSelect?: (id: string) => void };
+const Editor = createContext<Editing>({});
+function SceneNodeView(props: {
+  node: SceneNode;
+  scene: SceneDocumentV1;
+  onAction: (label: string) => void;
+}) {
+  const { selected, onSelect } = useContext(Editor);
+  const { node } = props;
+  if (node.kind !== "component" || !onSelect) return <SceneNodeContent {...props} />;
+  return (
+    <div
+      className="canvas-node"
+      data-selected={selected === node.id}
+      onPointerDown={(e) => {
+        e.stopPropagation();
+        onSelect(node.id);
+      }}
+      onFocus={(e) => {
+        e.stopPropagation();
+        onSelect(node.id);
+      }}
+    >
+      <SceneNodeContent {...props} />
+    </div>
+  );
+}
+function SceneNodeContent({
   node,
   scene,
   onAction,
@@ -112,6 +157,9 @@ function SceneNodeView({
         />
       );
     default:
+      const Sample = library[node.component];
+      if (!supportsCharacter(node.component, scene.world))
+        return <p>Switch back to {node.component.split("-")[0]} to view this item.</p>;
       return isRegistryComponentId(node.component) ? (
         <ComponentPreview
           document={{
@@ -122,31 +170,37 @@ function SceneNodeView({
             zoom: 1,
           }}
         />
+      ) : Sample ? (
+        <Suspense fallback={<p>Loading component…</p>}>
+          <Sample character={scene.world} />
+        </Suspense>
       ) : (
         <p>Unsupported component</p>
       );
   }
 }
-export function ScenePreview({ scene }: { scene: SceneDocumentV1 }) {
+export function ScenePreview({ scene, selected, onSelect }: { scene: SceneDocumentV1 } & Editing) {
   const [message, setMessage] = useState("");
   return (
-    <CharacterThemeSurface
-      character={scene.recipe.colorSystem}
-      mode={scene.lighting}
-      className="scene-preview-surface"
-    >
-      {scene.sections.map((section) => (
-        <SceneNodeView
-          key={section.id}
-          node={section}
-          scene={scene}
-          onAction={(label) => setMessage(`${label} completed in the preview.`)}
-        />
-      ))}
-      {scene.sections.length === 0 && <p>Add a section to start building.</p>}
-      <p role="status" className="mt-4 text-sm">
-        {message}
-      </p>
-    </CharacterThemeSurface>
+    <Editor.Provider value={{ selected, onSelect }}>
+      <CharacterThemeSurface
+        character={scene.recipe.colorSystem}
+        mode={scene.lighting}
+        className="scene-preview-surface"
+      >
+        {scene.sections.map((section) => (
+          <SceneNodeView
+            key={section.id}
+            node={section}
+            scene={scene}
+            onAction={(label) => setMessage(`${label} completed in the preview.`)}
+          />
+        ))}
+        {scene.sections.length === 0 && <p>Add a section to start building.</p>}
+        <p role="status" className="mt-4 text-sm">
+          {message}
+        </p>
+      </CharacterThemeSurface>
+    </Editor.Provider>
   );
 }

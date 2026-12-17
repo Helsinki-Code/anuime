@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 import { AnuimeAvatar } from "@/components/ui/anuime-avatar";
 import { AnuimeBorderTraceButton } from "@/components/ui/anuime-border-trace-button";
 import { AnuimeButton } from "@/components/ui/anuime-button";
@@ -16,6 +18,8 @@ export function AnuimeNavbarSection({
   character = "kira",
   className = "",
 }: AnuimeNavbarSectionProps) {
+  const overview = useId(),
+    details = useId();
   return (
     <section
       data-anuime-section="anuime-navbar-section"
@@ -27,12 +31,11 @@ export function AnuimeNavbarSection({
         <AnuimeNavigationMenu
           character={character}
           items={[
-            { label: "Overview", href: "#overview" },
-            { label: "Details", href: "#details" },
-            { label: "Support", href: "#support" },
+            { label: "Overview", href: "#" + overview },
+            { label: "Details", href: "#" + details },
           ]}
         />
-        <header id="overview" className="grid max-w-2xl gap-4">
+        <header id={overview} className="grid max-w-2xl gap-4">
           <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">nav</p>
           <h2 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
             Primary navigation with a clear center.
@@ -42,7 +45,7 @@ export function AnuimeNavbarSection({
           </p>
         </header>
         <div
-          id="details"
+          id={details}
           className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] items-start gap-5"
         >
           <div className="min-w-0" data-composes="anuime-button">

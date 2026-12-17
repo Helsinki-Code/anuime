@@ -30,6 +30,13 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="left" className="w-66! bg-background/96 p-0 backdrop-blur-lg">
             <SheetTitle className="sr-only">Navigation</SheetTitle>
+            <div className="flex flex-wrap gap-3 px-4 pt-10 text-sm">
+              <a href="/studio">Studio</a>
+              <a href="/templates">Templates</a>
+              <a href="/pricing">Pricing</a>
+              <a href="/pro">Get Pro</a>
+              <a href="/account">Account</a>
+            </div>
             <DocsSidebar
               sections={visibleSections}
               pathname={pathname}
@@ -45,46 +52,31 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
-          {visibleSections.map((section) => (
-            <HeaderSectionLink key={section.id} section={section} pathname={pathname} />
-          ))}
-          <Link
-            to="/characters"
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm transition-colors hover:text-foreground",
-              pathname.startsWith("/characters") ? "text-foreground" : "text-muted-foreground",
-            )}
-          >
-            Characters
-          </Link>
-          <Link
-            to="/design-philosophy"
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm transition-colors hover:text-foreground",
-              pathname === "/design-philosophy" ? "text-foreground" : "text-muted-foreground",
-            )}
-          >
-            Philosophy
-          </Link>
-          <Link
-            to="/gallery"
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm transition-colors hover:text-foreground",
-              pathname.startsWith("/gallery") ? "text-foreground" : "text-muted-foreground",
-            )}
-          >
-            Examples
-          </Link>
-          <Link
-            to="/docs/$slug"
-            params={{ slug: "mcp" }}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm transition-colors hover:text-foreground",
-              pathname === "/docs/mcp" ? "text-foreground" : "text-muted-foreground",
-            )}
-          >
-            MCP
-          </Link>
+          <details className="site-flyout">
+            <summary>Components</summary>
+            <div>
+              <a href="/components">All components</a>
+              <a href="/blocks">Application blocks</a>
+              <a href="/characters">Characters</a>
+              <a href="/utilities">Utilities</a>
+              <a href="/gallery">Examples</a>
+            </div>
+          </details>
+          <details className="site-flyout">
+            <summary>Templates</summary>
+            <div>
+              <a href="/templates">All templates</a>
+              <a href="/templates/kira">Kira · Portfolio</a>
+              <a href="/templates/mochi">Mochi · Community</a>
+              <a href="/templates/atlas">Atlas · SaaS</a>
+              <a href="/pro">Pro flows</a>
+            </div>
+          </details>
+          {visibleSections
+            .filter((section) => section.id === "docs")
+            .map((section) => (
+              <HeaderSectionLink key={section.id} section={section} pathname={pathname} />
+            ))}
         </nav>
 
         <Button
@@ -99,7 +91,7 @@ export function SiteHeader() {
         </Button>
 
         <div className="ml-auto flex items-center gap-1">
-          <a href="/pricing" className="px-2 text-sm font-semibold">
+          <a href="/pricing" className="hidden px-2 text-sm font-semibold md:inline-flex">
             Pricing
           </a>
           <SearchDialog />
@@ -120,6 +112,12 @@ export function SiteHeader() {
             <span className="sr-only">View {siteConfig.repository} on GitHub</span>
           </Button>
           <ThemeToggle />
+          <a
+            href="/pro"
+            className="hidden rounded bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground sm:block"
+          >
+            Get Pro ↗
+          </a>
         </div>
       </div>
     </header>

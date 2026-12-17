@@ -1,23 +1,33 @@
 "use client";
+import { useState } from "react";
 
-import { AnuimeBadge } from "@/components/ui/anuime-badge";
-import { AnuimeBorderTraceButton } from "@/components/ui/anuime-border-trace-button";
 import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCard } from "@/components/ui/anuime-card";
-import { AnuimeComparisonCard } from "@/components/ui/anuime-comparison-card";
-import { AnuimeSeparator } from "@/components/ui/anuime-separator";
-import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
 import type { AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimePricingCardsSectionProps = {
   character?: AnuimeCharacter;
   className?: string;
+  plans?: readonly { id: string; name: string; price: string; description: string }[];
+  onChoose?: (id: string) => void;
 };
 
 export function AnuimePricingCardsSection({
   character = "kira",
   className = "",
+  onChoose,
+  plans = [
+    { id: "free", name: "Free", price: "$0", description: "Open-source components and Studio." },
+    { id: "pro", name: "Pro", price: "$49/year", description: "40 screens for one developer." },
+    {
+      id: "agency",
+      name: "Agency",
+      price: "$299/year",
+      description: "Ten seats and client rights. Templates sold separately.",
+    },
+  ],
 }: AnuimePricingCardsSectionProps) {
+  const [selected, choose] = useState("");
   return (
     <section
       data-anuime-section="anuime-pricing-cards-section"
@@ -25,66 +35,33 @@ export function AnuimePricingCardsSection({
       data-anuime-laws="global.two-tier global.theme-geometry-parity global.token-only-color global.reduced-motion"
       className={`w-full bg-background text-foreground ${className}`}
     >
-      <div className="mx-auto grid max-w-7xl gap-8 p-6 md:p-10">
-        <header id="overview" className="grid max-w-3xl gap-4">
-          <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
-            pricing
-          </p>
-          <h2 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
-            Three plans. No interpretive dance.
-          </h2>
-          <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-            Put price, fit, and meaningful limits in the same scan path.
-          </p>
-        </header>
-        <div
-          id="details"
-          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] items-start gap-5"
-        >
-          <div className="min-w-0" data-composes="anuime-card">
-            <AnuimeCard
-              character={character}
-              eyebrow="Pricing Cards"
-              title="Three plans. No interpretive dance."
-              description="Put price, fit, and meaningful limits in the same scan path."
-            />
-          </div>
-          <div className="min-w-0" data-composes="anuime-badge">
-            <AnuimeBadge character={character}>Pricing Cards</AnuimeBadge>
-          </div>
-          <div className="min-w-0" data-composes="anuime-button">
-            <AnuimeButton character={character}>Choose this plan</AnuimeButton>
-          </div>
-          <div className="min-w-0" data-composes="anuime-separator">
-            <AnuimeSeparator character={character} />
-          </div>
-          <div className="min-w-0" data-composes="anuime-tooltip">
-            <AnuimeTooltip character={character} label="More context is available">
-              <span className="inline-flex min-h-10 items-center border border-border px-3 text-sm">
-                Inspect detail
-              </span>
-            </AnuimeTooltip>
-          </div>
-          <div className="min-w-0" data-composes="anuime-comparison-card">
-            <AnuimeComparisonCard
-              character={character}
-              eyebrow="Recommended"
-              title="Pricing Cards"
-              price="Built in"
-              selected
-              features={[
-                { label: "Character-aware construction" },
-                { label: "Accessible defaults" },
-                { label: "Opaque hand-rolled styling", included: false },
-              ]}
-            />
-          </div>
-          <div className="min-w-0" data-composes="anuime-border-trace-button">
-            <AnuimeBorderTraceButton character={character}>
-              Choose this plan
-            </AnuimeBorderTraceButton>
-          </div>
-        </div>
+      <p className="px-6 pt-6 text-sm text-muted-foreground" role="status">
+        {selected
+          ? "Selected plan · " + plans.find((p) => p.id === selected)?.name
+          : "Choose a plan to continue."}
+      </p>
+      <div className="grid gap-4 p-6 md:grid-cols-3">
+        {plans.map((plan) => (
+          <AnuimeCard
+            key={plan.id}
+            character={character}
+            title={plan.name}
+            eyebrow={plan.price}
+            description={plan.description}
+            action={
+              <AnuimeButton
+                character={character}
+                aria-pressed={selected === plan.id}
+                onClick={() => {
+                  choose(plan.id);
+                  onChoose?.(plan.id);
+                }}
+              >
+                {selected === plan.id ? "Selected" : "Choose"} {plan.name}
+              </AnuimeButton>
+            }
+          />
+        ))}
       </div>
     </section>
   );

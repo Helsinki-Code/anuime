@@ -70,103 +70,146 @@
   border-radius: 12px;
   margin-bottom: 22px;
 }
+
 .shop label,
 .shop output {
-  display: block;
-  text-transform: capitalize;
-  margin: 0.75rem 0;
-}
-.shop input,
-.shop textarea,
-.shop select {
-  display: block;
-  padding: 0.75rem;
-  border: 1px solid currentColor;
-  border-radius: 9px;
-  background: transparent;
+  margin-block: 1rem;
   max-width: 100%;
 }
-.shop select option {
-  background: var(--background);
-  color: var(--foreground);
-}
-.shop input,
-.shop textarea {
-  width: 100%;
-  margin: 0.4rem 0;
+.shop output {
+  display: block;
+  white-space: pre-wrap;
 }
 .shop button {
-  padding: 10px 18px;
-  border-radius: 10px;
-  font-weight: 600;
-  background: var(--foreground);
-  color: var(--background);
   cursor: pointer;
+  min-height: 44px;
 }
-.shop button:hover,
-.shop a:hover {
-  opacity: 0.75;
+.shop button:disabled {
+  cursor: wait;
 }
-.shop .demo {
-  --tone: #a78bfa;
+.shop input,
+.shop select {
+  min-height: 44px;
+  font-size: 16px;
 }
-.shop .mochi {
-  --tone: #ffb5c9;
+.shop :focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
 }
-.shop .atlas {
-  --tone: #8abfff;
+.shop .bar label {
+  width: min(100%, 200px);
+  margin: 0 0 0 auto;
 }
 .shop .bar button[aria-pressed="true"],
-.shop .scene button {
-  background: var(--tone);
-  color: #101324;
+.shop .kit-layout button[aria-pressed="true"] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+.shop .scene,
+.kit-frame {
+  margin: 0 auto 20px;
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: var(--anuime-surface-radius);
+  overflow: hidden;
 }
 .shop .scene {
-  position: relative;
-  isolation: isolate;
-  background: #101324;
-  color: #fff;
-  margin: auto auto 1rem;
-  overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid var(--tone);
+  display: grid;
+  grid-template-columns: 1fr 44%;
+  align-items: center;
+  background: var(--background);
 }
 .shop .scene img {
-  position: absolute;
-  right: 0;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
   height: 100%;
-  width: 53%;
+  max-height: 480px;
   object-fit: cover;
-  object-position: center 17%;
-  z-index: -1;
+  object-position: center 5%;
 }
 .shop .scene section {
-  background: linear-gradient(90deg, #101324 46%, transparent);
-  padding: clamp(18px, 5vw, 64px);
-  padding-right: 48%;
-  min-height: 330px;
+  grid-area: 1/1;
+  padding: clamp(18px, 4vw, 54px);
+  min-width: 0;
 }
 .shop .scene progress {
   display: block;
-  accent-color: var(--tone);
+  accent-color: var(--primary);
   max-width: 100%;
+  margin: 24px 0;
 }
-.shop .scene button {
-  margin-top: 16px;
+.shop .demo button {
+  margin: 4px 6px 4px 0;
 }
-.shop .mochi .scene button {
-  border-radius: 999px;
+.kit-layout {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  background: var(--background);
 }
-.shop .atlas .scene,
-.shop .atlas .scene button {
-  border-radius: 2px;
+.kit-layout > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
 }
-@media (max-width: 540px) {
-  .shop .scene section {
-    padding-right: 25%;
-    background: #101324aa;
+.kit-layout > section {
+  padding: clamp(12px, 4cqw, 40px);
+  min-width: 0;
+}
+.kit-layout h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.shop .kit-layout article,
+.shop .kit-layout form {
+  padding: 18px;
+}
+.shop[data-store="atlas"] .kit-layout {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.shop[data-store="kira"] .kit-layout > img {
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+}
+.shop[data-store="mochi"] .kit-layout > img {
+  border-radius: 0 45% 45% 0;
+}
+.shop article,
+.shop form,
+.shop .demo {
+  border-radius: var(--anuime-surface-radius, 8px);
+}
+.shop[data-store="mochi"] article {
+  border-radius: 26px;
+}
+@container (max-width:580px) {
+  .kit-layout {
+    display: block;
+  }
+  .kit-layout > img {
+    height: 210px;
+  }
+}
+@media (max-width: 640px) {
+  .shop .bar {
+    gap: 4px;
+  }
+  .shop .bar label {
+    width: 100%;
+  }
+  .shop .scene {
+    display: block;
   }
   .shop .scene img {
-    width: 85%;
+    height: 210px;
   }
+}
+.shop .scene[style*="340px"] {
+  display: block;
+}
+.shop .scene[style*="340px"] img {
+  height: 190px;
 }

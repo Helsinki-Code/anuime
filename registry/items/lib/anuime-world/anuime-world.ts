@@ -1,7 +1,17 @@
 /** Renderer-independent world contracts. Ordinary controls do not depend on Three.js. */
 export const worldIds = ["kira", "mochi", "atlas"] as const;
 export type WorldId = (typeof worldIds)[number];
-export const characterCues = ["idle", "greeting", "attention", "confirmation", "recovery"] as const;
+export const characterCues = [
+  "idle",
+  "greeting",
+  "attention",
+  "confirmation",
+  "recovery",
+  "action",
+  "loading",
+  "empty",
+  "farewell",
+] as const;
 export type CharacterCue = (typeof characterCues)[number];
 export type ExperienceMode = "cinematic" | "balanced" | "still";
 export type WorldTheme = "light" | "dark";
@@ -70,9 +80,9 @@ function assets(id: WorldId, reference: string): WorldDefinition["assets"] {
     fallback: { src: `/characters/${id}-key-art.webp`, version: "1", status: "draft" },
     character: {
       source: { src: `/characters/3d-models/${id}-3d-model.glb`, version: "1", status: "source" },
-      desktop: null,
-      mobile: null,
-      clips: {},
+      desktop: { src: `/characters/3d-models/${id}-desktop.glb`, version: "2", status: "approved" },
+      mobile: { src: `/characters/3d-models/${id}-mobile.glb`, version: "2", status: "approved" },
+      clips: Object.fromEntries(characterCues.map((cue) => [cue, cue])),
       expressions: {},
     },
     environment: null,

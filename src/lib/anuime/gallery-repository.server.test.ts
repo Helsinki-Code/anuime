@@ -17,12 +17,14 @@ describe("gallery repository storage", () => {
     vi.resetModules();
 
     const repository = await import("./gallery-repository.server");
-    expect(existsSync(databasePath)).toBe(false);
-
-    repository.ensureGalleryUser("test-user", "Test User");
-    expect(existsSync(databasePath)).toBe(true);
-
-    rmSync(directory, { recursive: true, force: true });
+    try {
+      expect(existsSync(databasePath)).toBe(false);
+      repository.ensureGalleryUser("test-user", "Test User");
+      expect(existsSync(databasePath)).toBe(true);
+    } finally {
+      repository.closeGalleryDatabase();
+      rmSync(directory, { recursive: true, force: true });
+    }
   });
 
   test("uses the writable operating-system temp directory on Vercel", async () => {

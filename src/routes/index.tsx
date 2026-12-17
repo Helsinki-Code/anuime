@@ -1,5 +1,6 @@
 import { IconArrowRight, IconBrandGithub, IconCode, IconSparkles } from "@tabler/icons-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex -- Scrollable install commands must be keyboard reachable. */
 import {
@@ -10,6 +11,7 @@ import {
 import { SiteLogo } from "@/components/docs/site-logo";
 import { Button } from "@/components/ui/button";
 import { WorldShowcase } from "@/components/worlds/world-showcase";
+import type { CharacterId } from "@/lib/anuime/characters";
 import { characterIds, characterSystems } from "@/lib/anuime/characters";
 import { StoreIntro, StoreEnd } from "@/shop/Shop";
 
@@ -26,24 +28,26 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const installThemeCommand = `npx shadcn@latest add ${getCanonicalRegistryItemUrl("anuime-theme-kira")}`;
+const installThemeCommand = (character: CharacterId) =>
+  `npx shadcn@latest add ${getCanonicalRegistryItemUrl("anuime-theme-" + character)}`;
 const installComponentCommand = `npx shadcn@latest add ${getCanonicalRegistryItemUrl("anuime-checkbox")}`;
 const mcpEndpoint = `${siteConfig.homepage}/mcp`;
 
 function HomePage() {
+  const [character, choose] = useState<CharacterId>("kira");
   return (
     <main className="overflow-hidden">
-      <WorldShowcase />
-      <StoreIntro />
+      <WorldShowcase worldId={character} setWorldId={choose} />
+      <StoreIntro character={character} choose={choose} />
 
       <section className="border-b py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-              Artifact → geometry → carrier
+              Meet the cast
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
-              Character survives without color.
+              Three ways to design the same interaction.
             </h2>
             <p className="mt-5 text-lg leading-8 text-muted-foreground">
               Kira’s blade-trace focus, Mochi’s strung pearl, and Atlas’s docking brackets are
@@ -66,7 +70,7 @@ function HomePage() {
                 Expressive moments
               </p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-                Power appears only when time changes.
+                See how each character handles a wait.
               </h2>
               <p className="mt-4 leading-7 text-muted-foreground">
                 Waiting, transition, success, and empty states may assemble the full power motif.
@@ -111,7 +115,7 @@ function HomePage() {
           </p>
         </div>
         <div className="grid gap-3">
-          <InstallLine label="1 · Theme" command={installThemeCommand} />
+          <InstallLine label="1 · Theme" command={installThemeCommand(character)} />
           <InstallLine label="2 · Component" command={installComponentCommand} />
         </div>
       </section>
@@ -124,7 +128,7 @@ function HomePage() {
               MCP for coding agents
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-              Give your agent the actual system.
+              Use AnUIme in your coding agent.
             </h2>
             <p className="mt-5 max-w-xl leading-7 text-muted-foreground">
               Discover components, load schema-validated character personas, compose casts, and
@@ -180,7 +184,7 @@ function HomePage() {
         <div className="mx-auto flex max-w-5xl flex-col items-center border bg-foreground px-6 py-16 text-center text-background sm:px-12">
           <IconSparkles className="size-7" />
           <h2 className="mt-5 max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-            Pick a construction system. Keep every line accountable.
+            Build your first scene.
           </h2>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg" nativeButton={false} render={<Link to="/studio" />}>

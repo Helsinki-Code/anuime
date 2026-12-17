@@ -1,3 +1,13 @@
+import { AnuimeButton as Button } from "@/components/ui/anuime-button";
+import { AnuimeInput as Input } from "@/components/ui/anuime-input";
+import { AnuimeSelect as Select } from "@/components/ui/anuime-select";
+import { AnuimeTextarea as Textarea } from "@/components/ui/anuime-textarea";
+import type { CharacterId } from "@/lib/anuime/characters";
+
+import { TemplatePreview } from "./TemplatePreview";
+function characterFor(id: string | undefined): CharacterId {
+  return id === "mochi" || id === "atlas" ? id : "kira";
+}
 import { createClient } from "@supabase/supabase-js";
 import { useEffect, useState, type FormEvent } from "react";
 
@@ -43,6 +53,7 @@ function Action({
   fields?: string[];
   done?: () => void;
 }) {
+  const character = characterFor(data.sku);
   const [msg, set] = useState(""),
     [busy, wait] = useState(false);
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -89,22 +100,24 @@ function Action({
   }
   return (
     <form onSubmit={(event) => void submit(event)}>
-      {fields.map((f) => (
-        <label key={f}>
-          {f}
-          {f === "description" ? (
-            <textarea name={f} required maxLength={4000} />
-          ) : (
-            <input
-              type={f === "email" ? "email" : "text"}
-              name={f}
-              required={!["website", "references"].includes(f)}
-              maxLength={300}
-            />
-          )}
-        </label>
-      ))}
-      <button disabled={busy}>{busy ? "Working…" : label}</button>
+      {fields.map((f) =>
+        f === "description" ? (
+          <Textarea key={f} label={f} character={character} name={f} required maxLength={4000} />
+        ) : (
+          <Input
+            key={f}
+            label={f}
+            character={character}
+            type={f === "email" ? "email" : "text"}
+            name={f}
+            required={!["website", "references"].includes(f)}
+            maxLength={300}
+          />
+        ),
+      )}
+      <Button character={character} type="submit" disabled={busy}>
+        {busy ? "Working…" : label}
+      </Button>
       <output>{msg}</output>
     </form>
   );
@@ -123,7 +136,7 @@ function Nav() {
 function Card({ id }: { id: SKU }) {
   const p = products[id];
   return (
-    <article>
+    <article className={"anuime-system anuime-system-" + characterFor(id)}>
       {!annual(id) && <img loading="lazy" src={"/characters/" + id + "-key-art.webp"} alt="" />}
       <small>{annual(id) ? "Annual membership" : id + " / Template"}</small>
       <h2>{p.name}</h2>
@@ -142,12 +155,12 @@ function Gallery({ sku }: { sku: SKU }) {
     <section className="demo">
       <div className="bar">
         <small>Application preview</small>
-        <button aria-pressed={!mobile} onClick={() => setMobile(false)}>
+        <Button variant="secondary" aria-pressed={!mobile} onClick={() => setMobile(false)}>
           Desktop
-        </button>
-        <button aria-pressed={mobile} onClick={() => setMobile(true)}>
+        </Button>
+        <Button variant="secondary" aria-pressed={mobile} onClick={() => setMobile(true)}>
           Phone
-        </button>
+        </Button>
       </div>
       <img
         loading="lazy"
@@ -169,28 +182,46 @@ function Templates() {
 }
 function Demo({
   initial = "kira",
+  character,
+  choose,
   screens = ["New project", "Invite team", "Ready"],
 }: {
-  initial?: string;
+  initial?: CharacterId;
+  character?: CharacterId;
+  choose?: (value: CharacterId) => void;
   screens?: string[];
 }) {
-  const [theme, pick] = useState(initial),
+  const [local, setLocal] = useState(initial),
+    theme = character ?? local,
+    pick = choose ?? setLocal,
     [step, go] = useState(0),
     [width, size] = useState("100%"),
     [title, name] = useState("Orbit Studio");
   return (
-    <section className={"demo " + theme}>
+    <section className={"demo anuime-system anuime-system-" + theme + " " + theme}>
       <div className="bar">
         {themes.map((t) => (
-          <button key={t} aria-pressed={theme === t} onClick={() => pick(t)}>
+          <Button
+            character={theme}
+            variant="secondary"
+            key={t}
+            aria-pressed={theme === t}
+            onClick={() => pick(t)}
+          >
             {t}
-          </button>
+          </Button>
         ))}
-        <select aria-label="Viewport" onChange={(e) => size(e.target.value)}>
-          <option value="100%">Desktop</option>
-          <option value="680px">Tablet</option>
-          <option value="340px">Mobile</option>
-        </select>
+        <Select
+          character={theme}
+          label="Viewport"
+          options={[
+            { value: "100%", label: "Desktop" },
+            { value: "680px", label: "Tablet" },
+            { value: "340px", label: "Mobile" },
+          ]}
+          value={width}
+          onChange={(e) => size(e.target.value)}
+        />
       </div>
       <div className="scene" style={{ maxWidth: width }}>
         <img src={"/characters/" + theme + "-key-art.webp"} alt="" />
@@ -201,26 +232,36 @@ function Demo({
           <h2>{screens[step]}</h2>
           <p>{title}</p>
           {!step ? (
-            <input aria-label="Demo project" value={title} onChange={(e) => name(e.target.value)} />
+            <Input
+              character={theme}
+              label="Demo project"
+              value={title}
+              onChange={(e) => name(e.target.value)}
+            />
           ) : (
             <progress max={screens.length} value={step + 1} />
           )}
-          <button onClick={() => go((step + 1) % screens.length)}>
+          <Button character={theme} onClick={() => go((step + 1) % screens.length)}>
             {step === screens.length - 1 ? "Replay" : "Next state →"}
-          </button>
+          </Button>
         </section>
       </div>
       <small>Interactive concept preview · Sample data stays on this page</small>
     </section>
   );
 }
-export function StoreIntro() {
+export function StoreIntro({
+  character,
+  choose,
+}: {
+  character: CharacterId;
+  choose: (value: CharacterId) => void;
+}) {
   return (
     <div className="shop">
-      <Nav />
       <small>Product flows / 01</small>
       <h2>One workflow, three characters.</h2>
-      <Demo />
+      <Demo character={character} choose={choose} />
       <a href="/pro">Explore all 40 screens →</a>
     </div>
   );
@@ -346,7 +387,7 @@ function Account({ page }: { page: string }) {
           ))}
         </section>
       ))}
-      <button onClick={done}>Refresh</button>
+      <Button onClick={done}>Refresh</Button>
       <Action action="signout" label="Sign out" />
     </>
   );
@@ -367,7 +408,10 @@ export function Shop({ page, slug }: { page: string; slug?: string }) {
     showcase: "Explore the collection.",
   };
   return (
-    <main className="shop">
+    <main
+      className={"shop anuime-system anuime-system-" + characterFor(sku)}
+      data-store={characterFor(sku)}
+    >
       <Nav />
       <small>AnUIme / {page}</small>
       <h1>{slug ? (screens ? slug : p?.name || "Page unavailable") : titles[page] || page}</h1>
@@ -397,7 +441,7 @@ export function Shop({ page, slug }: { page: string; slug?: string }) {
       {p && (
         <>
           <p>{p.summary}</p>
-          <Gallery sku={sku} />
+          {annual(sku) ? <Gallery sku={sku} /> : <TemplatePreview character={characterFor(sku)} />}
           <Action
             label={"Get " + p.name + " · $" + p.price + (annual(sku) ? "/year" : " once")}
             action="checkout"
@@ -410,16 +454,7 @@ export function Shop({ page, slug }: { page: string; slug?: string }) {
           </p>
           {!annual(sku) && (
             <>
-              <Demo
-                initial={sku}
-                screens={
-                  sku === "atlas"
-                    ? ["Sign in", "Workspace", "Billing"]
-                    : sku === "mochi"
-                      ? ["Member feed", "Events", "Rankings"]
-                      : ["Projects", "Case study", "Contact"]
-                }
-              />
+              <Gallery sku={sku} />
               <h2>Inside the package</h2>
               <p>
                 React, TypeScript, source, setup guide and tests.{" "}

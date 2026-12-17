@@ -28,7 +28,7 @@ export function AnuimeDashboardOverviewSection({
     >
       <div className="mx-auto grid max-w-[90rem] gap-8 p-6 md:p-10">
         <AnuimeToolbar character={character} />
-        <header id="overview" className="grid max-w-3xl gap-4">
+        <header className="grid max-w-3xl gap-4">
           <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
             dashboard
           </p>
@@ -40,7 +40,7 @@ export function AnuimeDashboardOverviewSection({
           </p>
         </header>
         <div
-          id="details"
+          data-section-content=""
           className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] items-start gap-5"
         >
           <div className="min-w-0 lg:col-span-2" data-composes="anuime-sidebar">

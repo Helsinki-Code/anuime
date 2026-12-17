@@ -4,7 +4,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import ts from "typescript";
 
 const path = new URL("../src/components/studio/component-preview.tsx", import.meta.url);
-const text = await readFile(path, "utf8");
+const text = (await readFile(path, "utf8")).replaceAll("\r\n", "\n");
 const source = ts.createSourceFile(
   path.pathname,
   text,
