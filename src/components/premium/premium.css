@@ -772,3 +772,183 @@
   text-transform: none;
   letter-spacing: 0;
 }
+
+/* Pro collection: 40 screens × 3 character systems. */
+.pro-collection {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0;
+}
+.pro-variants {
+  display: grid;
+  gap: 16px;
+}
+.pro-variants[data-compare] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.pro-variants figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.pro-variants figcaption {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pro-screen {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-height: 420px;
+  padding: 22px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+  border-radius: var(--radius, 12px);
+  background: var(--background);
+  color: var(--foreground);
+  container-type: inline-size;
+}
+.pro-eyebrow {
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.shop .pro-screen :is(h3, p) {
+  margin: 0;
+}
+.pro-heading h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.pro-heading p {
+  color: var(--muted-foreground);
+}
+.shop .pro-screen form,
+.pro-form {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.pro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.pro-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.pro-stats div {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  border-radius: calc(var(--radius, 12px) * 0.6);
+}
+.pro-stats dt {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.pro-stats dd {
+  margin: 2px 0 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.pro-stats small,
+.shop .pro-stats small {
+  margin-left: 6px;
+  font: inherit;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--anuime-accent-foreground, var(--primary));
+}
+.pro-list {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pro-list li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+.pro-list li > span,
+.pro-person > span {
+  display: grid;
+}
+.pro-list small,
+.shop .pro-list small {
+  font: inherit;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+.pro-person {
+  display: flex !important;
+  gap: 10px;
+  align-items: center;
+}
+.pro-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+}
+.shop .pro-screen article {
+  margin: 0;
+}
+.pro-stack {
+  display: grid;
+  gap: 10px;
+}
+.pro-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.pro-choices legend {
+  width: 100%;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.pro-chat ol {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+}
+.pro-chat li {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: calc(var(--radius, 12px) * 0.8);
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+.pro-chat li[data-from="you"] {
+  justify-self: end;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.pro-chat form > :first-child {
+  flex: 1;
+  min-width: 0;
+}
