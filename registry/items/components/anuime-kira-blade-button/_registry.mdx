@@ -1,0 +1,23 @@
+---
+name: anuime-kira-blade-button
+type: registry:ui
+title: "AnUIme Kira Blade Button"
+description: "Kira's angled blade-edge button with a precision slash on press."
+localRegistryDependencies:
+  - anuime-theme-kira
+---
+
+Kira's angled blade-edge button with a precision slash on press. Part of the AnUIme 2.5 Kira character-native set. Works in light and dark, honours reduced motion and ships its own keyframes, so the installed source has no extra dependencies.
+
+```tsx
+import { AnuimeKiraBladeButton } from "@/components/ui/anuime-kira-blade-button";
+```
+
+## Properties
+
+| Prop | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `variant` | `"solid" \| "outline"` | No | Solid blade or outlined edge. |
+| `loading` | `boolean` | No | Shows the energy charge and blocks repeat presses. |
+
+Native element attributes are forwarded where the props type extends them.

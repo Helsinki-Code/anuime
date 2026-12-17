@@ -112,12 +112,15 @@ function flatten(
 export function SceneStudio({
   initial,
   initialScene,
+  initialProjectId,
   legacyLink,
   onOpenLab,
   director: Director,
 }: {
   initial: StudioDocument;
   initialScene?: SceneDocumentV1;
+  /** Open this saved project once storage is ready (from /studio/projects). */
+  initialProjectId?: string;
   legacyLink: boolean;
   onOpenLab: () => void;
   director?: ComponentType<{
@@ -313,6 +316,14 @@ export function SceneStudio({
       setNotice(error instanceof Error ? error.message : "Could not open project.");
     }
   };
+  const openedInitial = useRef(false);
+  useEffect(() => {
+    if (!initialProjectId || openedInitial.current) return;
+    openedInitial.current = true;
+    void loadProject(initialProjectId);
+    // loadProject is stable for this purpose; run once per requested project.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialProjectId]);
   const importFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";

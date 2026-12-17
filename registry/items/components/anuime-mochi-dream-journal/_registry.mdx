@@ -1,0 +1,26 @@
+---
+name: anuime-mochi-dream-journal
+type: registry:ui
+title: "AnUIme Mochi Dream Journal"
+description: "Mochi's dream journal for capturing and listing short entries."
+localRegistryDependencies:
+  - anuime-theme-mochi
+---
+
+Mochi's dream journal for capturing and listing short entries. Part of the AnUIme 2.5 Mochi character-native set. Works in light and dark, honours reduced motion and ships its own keyframes, so the installed source has no extra dependencies.
+
+```tsx
+import { AnuimeMochiDreamJournal } from "@/components/ui/anuime-mochi-dream-journal";
+```
+
+## Properties
+
+| Prop | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `title` | `string` | No |  |
+| `entries` | `AnuimeMochiDreamJournalEntry[]` | No |  |
+| `defaultEntries` | `AnuimeMochiDreamJournalEntry[]` | No |  |
+| `onAdd` | `(entry: AnuimeMochiDreamJournalEntry) => void` | No |  |
+| `className` | `string` | No |  |
+
+Native element attributes are forwarded where the props type extends them.

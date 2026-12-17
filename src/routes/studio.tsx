@@ -98,6 +98,7 @@ function StudioPage() {
       key={JSON.stringify(search)}
       initial={studioDocumentFromSearch(search)}
       initialScene={search.example ? (createGalleryScene(search.example) ?? undefined) : undefined}
+      initialProjectId={search.project}
       legacyLink={Boolean(search.recipe || search.component)}
       onOpenLab={() => setLab(true)}
       director={featureFlags.aiDirector ? DirectorPanel : undefined}

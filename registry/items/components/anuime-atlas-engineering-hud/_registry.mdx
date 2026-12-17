@@ -1,0 +1,27 @@
+---
+name: anuime-atlas-engineering-hud
+type: registry:ui
+title: "AnUIme Atlas Engineering Hud"
+description: "Atlas's engineering HUD with subsystem status and readouts."
+localRegistryDependencies:
+  - anuime-theme-atlas
+---
+
+Atlas's engineering HUD with subsystem status and readouts. Part of the AnUIme 2.5 Atlas character-native set. Works in light and dark, honours reduced motion and ships its own keyframes, so the installed source has no extra dependencies.
+
+```tsx
+import { AnuimeAtlasEngineeringHud } from "@/components/ui/anuime-atlas-engineering-hud";
+```
+
+## Properties
+
+| Prop | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `label` | `string` | Yes |  |
+| `status` | `"nominal" \| "degraded" \| "offline"` | Yes |  |
+| `reading` | `string` | No |  |
+| `title` | `string` | No |  |
+| `systems` | `AnuimeAtlasEngineeringHudSystem[]` | No |  |
+| `load` | `number` | No |  |
+
+Native element attributes are forwarded where the props type extends them.

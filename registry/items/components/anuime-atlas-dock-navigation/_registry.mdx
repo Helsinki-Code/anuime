@@ -1,0 +1,27 @@
+---
+name: anuime-atlas-dock-navigation
+type: registry:ui
+title: "AnUIme Atlas Dock Navigation"
+description: "Atlas's navigation with docking brackets around the active item."
+localRegistryDependencies:
+  - anuime-theme-atlas
+---
+
+Atlas's navigation with docking brackets around the active item. Part of the AnUIme 2.5 Atlas character-native set. Works in light and dark, honours reduced motion and ships its own keyframes, so the installed source has no extra dependencies.
+
+```tsx
+import { AnuimeAtlasDockNavigation } from "@/components/ui/anuime-atlas-dock-navigation";
+```
+
+## Properties
+
+| Prop | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `items` | `AnuimeAtlasDockNavigationItem[]` | Yes |  |
+| `value` | `string` | No |  |
+| `defaultValue` | `string` | No |  |
+| `onValueChange` | `(value: string) => void` | No |  |
+| `aria-label` | `string` | No |  |
+| `className` | `string` | No |  |
+
+Native element attributes are forwarded where the props type extends them.

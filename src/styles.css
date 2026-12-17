@@ -1804,3 +1804,111 @@ html.theme-switching [data-theme-control] {
   color: var(--world-sky);
   font-weight: 600;
 }
+
+/* Motion library (/motion) */
+.motion-layout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  min-height: clamp(520px, calc(100svh - 200px), 760px);
+}
+.motion-slot {
+  min-height: 420px;
+}
+@media (max-width: 759px) {
+  .motion-layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .motion-slot {
+    order: -1;
+    min-height: 0;
+    height: clamp(260px, 50svh, 440px);
+  }
+}
+.motion-chip {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.75rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  min-height: 36px;
+}
+.motion-chip[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+}
+.motion-chip:focus-visible,
+.motion-clip:focus-visible {
+  outline: 2px solid var(--ring, currentColor);
+  outline-offset: 2px;
+}
+.motion-clip {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  text-align: left;
+}
+.motion-clip[aria-pressed="true"] {
+  box-shadow: inset 3px 0 0 var(--primary);
+  background: color-mix(in oklab, var(--primary) 8%, var(--background));
+}
+.motion-phases {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-top: 0.6rem;
+}
+.motion-phases > span {
+  background: color-mix(in oklab, var(--primary) 70%, transparent);
+}
+.motion-phases > span:nth-child(3) {
+  background: var(--primary);
+}
+.motion-phases > span:nth-child(5) {
+  background: color-mix(in oklab, var(--foreground) 25%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-clip,
+  .motion-chip {
+    transition: none;
+  }
+}
+
+/* Themes comparison (/themes) */
+.themes-motion-dot {
+  animation: themes-motion 1.2s 1 both;
+}
+@keyframes themes-motion {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .themes-motion-dot {
+    animation: none;
+  }
+}
+
+/* Component quality dashboard (/quality) */
+.quality-status {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.5rem;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.quality-status[data-status="Ready"] {
+  border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+}
+.quality-status[data-status="Rebuild"] {
+  border-color: var(--destructive);
+  color: var(--destructive);
+}
+.quality-status[data-status="Experimental"] {
+  border-style: dashed;
+}

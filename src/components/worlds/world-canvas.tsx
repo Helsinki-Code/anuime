@@ -137,7 +137,7 @@ function CharacterModel({
   cue: CharacterCue;
   pulse: number;
 }) {
-  const { scene, animations } = useGLTF(src);
+  const { scene, animations } = useGLTF(src, false, false);
   const invalidate = useThree((state) => state.invalidate);
   const model = useMemo(() => {
     const rig = clone(scene) as Group;

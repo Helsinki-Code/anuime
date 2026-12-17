@@ -35,7 +35,10 @@
     "scene:generate": "node scripts/generate-scene-previews.mjs",
     "characters:framing": "node scripts/measure-character-framing.mjs",
     "characters:framing:check": "node scripts/measure-character-framing.mjs --check",
-    "test:characters": "playwright test tests/browser/character-framing.spec.ts --project chromium --trace off"
+    "test:characters": "playwright test tests/browser/character-framing.spec.ts --project chromium --trace off",
+    "components:audit": "node scripts/component-audit.mjs",
+    "components:audit:check": "node scripts/component-audit.mjs --check",
+    "studio:catalog": "node scripts/studio-catalog.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",

@@ -75,6 +75,8 @@ export type StudioDocument = {
 
 export type StudioSearch = {
   example?: string;
+  /** Saved project to open on load (IndexedDB id). */
+  project?: string;
   recipe?: string;
   component?: RegistryComponentId;
   state?: string;
@@ -419,6 +421,10 @@ export function parseStudioSearch(input: Record<string, unknown>): StudioSearch 
     example:
       typeof input.example === "string" && /^[a-z0-9-]{1,80}$/.test(input.example)
         ? input.example
+        : undefined,
+    project:
+      typeof input.project === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(input.project)
+        ? input.project
         : undefined,
     recipe: recipe ? encodeAnuimeRecipe(recipe) : undefined,
     component,

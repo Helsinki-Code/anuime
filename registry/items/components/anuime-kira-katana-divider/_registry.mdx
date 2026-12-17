@@ -1,0 +1,22 @@
+---
+name: anuime-kira-katana-divider
+type: registry:ui
+title: "AnUIme Kira Katana Divider"
+description: "Kira's katana divider with a tsuba notch and optional label."
+localRegistryDependencies:
+  - anuime-theme-kira
+---
+
+Kira's katana divider with a tsuba notch and optional label. Part of the AnUIme 2.5 Kira character-native set. Works in light and dark, honours reduced motion and ships its own keyframes, so the installed source has no extra dependencies.
+
+```tsx
+import { AnuimeKiraKatanaDivider } from "@/components/ui/anuime-kira-katana-divider";
+```
+
+## Properties
+
+| Prop | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `label` | `string` | No | Optional caption set into the guard. |
+
+Native element attributes are forwarded where the props type extends them.
