@@ -71,6 +71,68 @@ export interface SceneDocumentV1 {
   lighting: "light" | "dark";
   sections: SceneLayoutNode[];
   attribution: { name: string; url?: string; license?: string }[];
+  /** Character Director settings, rules and timeline (AnUIme 2.5). Optional, so v1 files stay valid. */
+  direction?: CharacterDirectionV1;
+}
+
+export const directorTriggers = [
+  "scene-load",
+  "component-click",
+  "success",
+  "error",
+  "idle-timeout",
+] as const;
+export const directorCameras = ["wide", "medium", "close", "low-angle"] as const;
+export const directorEasings = ["linear", "decisive", "elastic", "weighted"] as const;
+export const directorEffects = ["sparks", "pearls", "grid"] as const;
+export const timelineTrackKinds = [
+  "components",
+  "character",
+  "dialogue",
+  "camera",
+  "effects",
+] as const;
+export type DirectorTrigger = (typeof directorTriggers)[number];
+export type DirectorAction =
+  | { type: "play-clip"; clip: string }
+  | { type: "particles"; effect: (typeof directorEffects)[number] }
+  | { type: "toast"; tone: "info" | "success" | "error"; title: string }
+  | { type: "voice"; line: string }
+  | { type: "return-idle" };
+export interface DirectorRule {
+  id: string;
+  when: { trigger: DirectorTrigger; target?: string };
+  actions: DirectorAction[];
+}
+export interface TimelineKeyframe {
+  id: string;
+  /** Milliseconds from the start of the timeline. */
+  at: number;
+  duration: number;
+  /** Clip id, line id, camera preset, effect or component node id, depending on the track. */
+  value: string;
+}
+export interface TimelineTrack {
+  id: string;
+  kind: (typeof timelineTrackKinds)[number];
+  keyframes: TimelineKeyframe[];
+}
+export interface CharacterDirectionV1 {
+  version: 1;
+  character: AnuimeCharacter;
+  clip: string;
+  voiceLine: string | null;
+  subtitles: boolean;
+  weaponVisible: boolean;
+  /** Offset within the stage, -1 to 1 on each axis. */
+  position: { x: number; y: number };
+  scale: number;
+  camera: (typeof directorCameras)[number];
+  speed: number;
+  loop: boolean;
+  easing: (typeof directorEasings)[number];
+  rules: DirectorRule[];
+  timeline: { duration: number; tracks: TimelineTrack[] };
 }
 export interface SceneValidationIssue {
   code: string;
@@ -155,6 +217,77 @@ const nodeSchema: z.ZodType<SceneNode> = z.lazy(() =>
       .strict(),
   ]),
 );
+const shortText = z.string().trim().min(1).max(160);
+const directorActionSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("play-clip"), clip: shortText }).strict(),
+  z.object({ type: z.literal("particles"), effect: z.enum(directorEffects) }).strict(),
+  z
+    .object({
+      type: z.literal("toast"),
+      tone: z.enum(["info", "success", "error"]),
+      title: shortText,
+    })
+    .strict(),
+  z.object({ type: z.literal("voice"), line: shortText }).strict(),
+  z.object({ type: z.literal("return-idle") }).strict(),
+]);
+export const timelineLimits = { duration: 60_000, tracks: 12, keyframes: 120 } as const;
+const directionSchema = z
+  .object({
+    version: z.literal(1),
+    character: z.enum(anuimeCharacters),
+    clip: shortText,
+    voiceLine: shortText.nullable(),
+    subtitles: z.boolean(),
+    weaponVisible: z.boolean(),
+    position: z.object({ x: z.number().min(-1).max(1), y: z.number().min(-1).max(1) }).strict(),
+    scale: z.number().min(0.5).max(1.5),
+    camera: z.enum(directorCameras),
+    speed: z.number().min(0.25).max(2),
+    loop: z.boolean(),
+    easing: z.enum(directorEasings),
+    rules: z
+      .array(
+        z
+          .object({
+            id: idSchema,
+            when: z
+              .object({ trigger: z.enum(directorTriggers), target: idSchema.optional() })
+              .strict(),
+            actions: z.array(directorActionSchema).min(1).max(8),
+          })
+          .strict(),
+      )
+      .max(20),
+    timeline: z
+      .object({
+        duration: z.number().int().min(1000).max(timelineLimits.duration),
+        tracks: z
+          .array(
+            z
+              .object({
+                id: idSchema,
+                kind: z.enum(timelineTrackKinds),
+                keyframes: z
+                  .array(
+                    z
+                      .object({
+                        id: idSchema,
+                        at: z.number().int().min(0).max(timelineLimits.duration),
+                        duration: z.number().int().min(50).max(timelineLimits.duration),
+                        value: shortText,
+                      })
+                      .strict(),
+                  )
+                  .max(timelineLimits.keyframes),
+              })
+              .strict(),
+          )
+          .max(timelineLimits.tracks),
+      })
+      .strict(),
+  })
+  .strict();
 const documentSchema = z
   .object({
     version: z.literal(1),
@@ -175,6 +308,7 @@ const documentSchema = z
           .strict(),
       )
       .max(50),
+    direction: directionSchema.optional(),
   })
   .strict();
 

@@ -43,6 +43,7 @@ import type { SceneDocumentV1, SceneNode } from "@/lib/anuime/scenes";
 import type { StudioDocument } from "@/lib/anuime/studio";
 import { worldIds, worlds, isWorldId } from "@/lib/anuime/worlds";
 
+import { CharacterDirector } from "./character-director";
 import { ScenePreview } from "./scene-preview";
 
 const newId = () => crypto.randomUUID();
@@ -461,7 +462,7 @@ export function SceneStudio({
               />
             </div>
             <span role="status">{saveState}</span>
-            {["Design", "Preview", "Code", "Motion", "Assets"].map((view) => (
+            {["Design", "Preview", "Code", "Motion", "Character", "Assets"].map((view) => (
               <Button
                 key={view}
                 aria-pressed={mode === view}
@@ -733,6 +734,14 @@ export function SceneStudio({
                     <ExpressiveMomentRow character={scene.world} />
                   </div>
                 </CharacterThemeSurface>
+              ) : mode === "Character" ? (
+                <CharacterDirector
+                  scene={scene}
+                  onChange={(direction) => {
+                    const { direction: _previous, ...rest } = scene;
+                    commit(direction ? { ...rest, direction } : rest);
+                  }}
+                />
               ) : mode === "Code" ? (
                 <CodeView scene={scene} />
               ) : mode === "Assets" ? (
@@ -752,7 +761,9 @@ export function SceneStudio({
               ) : null}
               <div
                 className="scene-preview-scroll"
-                hidden={mode === "Code" || mode === "Assets" || mode === "Motion"}
+                hidden={
+                  mode === "Code" || mode === "Assets" || mode === "Motion" || mode === "Character"
+                }
               >
                 <div
                   className="scene-preview-device"

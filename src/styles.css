@@ -1912,3 +1912,8 @@ html.theme-switching [data-theme-control] {
 .quality-status[data-status="Experimental"] {
   border-style: dashed;
 }
+
+/* A slotted character has space reserved for it, so nothing reads over it: show it fully. */
+.world-stage-character[data-slotted] {
+  opacity: 1;
+}

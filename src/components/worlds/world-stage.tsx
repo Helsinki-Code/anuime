@@ -46,7 +46,7 @@ function sameLayout(a: StageLayout | null, b: StageLayout) {
  * Measure the stage and its `[data-character-slot]` element. The slot is the space the page
  * leaves for the character once navigation, controls, subtitles and safe areas are placed.
  */
-function useStageLayout(stage: React.RefObject<HTMLElement | null>) {
+function useStageLayout(stage: React.RefObject<HTMLElement | null>, layoutKey?: string) {
   const [layout, setLayout] = useState<StageLayout | null>(null);
   useEffect(() => {
     const element = stage.current;
@@ -80,7 +80,7 @@ function useStageLayout(stage: React.RefObject<HTMLElement | null>) {
     const slotElement = element.querySelector<HTMLElement>("[data-character-slot]");
     if (slotElement) observer.observe(slotElement);
     return () => observer.disconnect();
-  }, [stage]);
+  }, [stage, layoutKey]);
   return layout;
 }
 
@@ -93,6 +93,7 @@ export function WorldStage({
   model = false,
   cue = "greeting",
   pulse = 0,
+  layoutKey,
 }: {
   worldId: WorldId;
   theme?: WorldTheme;
@@ -101,12 +102,14 @@ export function WorldStage({
   model?: boolean;
   cue?: CharacterCue;
   pulse?: number;
+  /** Change this when the page moves its character slot without resizing it (Studio Director). */
+  layoutKey?: string;
 }) {
   const world = worlds[worldId];
   const stage = useRef<HTMLElement>(null);
   const [visible, show] = useState(false);
   const [loaded, ready] = useState("");
-  const layout = useStageLayout(stage);
+  const layout = useStageLayout(stage, layoutKey);
   useEffect(() => {
     const element = stage.current;
     if (!element || typeof IntersectionObserver === "undefined") return;

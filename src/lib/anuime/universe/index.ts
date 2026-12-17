@@ -7,3 +7,4 @@ export * from "./sfx";
 export * from "./audio-ledger";
 export * from "./cinematics";
 export * from "./audio-preferences";
+export * from "./director";

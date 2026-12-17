@@ -257,3 +257,332 @@
 .studio-moments > div {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 }
+
+/* Character Director (Studio 3.0) */
+.director {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+  grid-template-areas: "stage settings" "rules settings" "timeline timeline";
+  padding: 1rem;
+}
+.director-stage-wrap {
+  grid-area: stage;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.director > fieldset {
+  grid-area: settings;
+}
+.director > section:nth-of-type(1) {
+  grid-area: rules;
+}
+.director-timeline {
+  grid-area: timeline;
+}
+@media (max-width: 899px) {
+  .director {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "settings" "rules" "timeline";
+  }
+}
+.director-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.director-frame {
+  position: absolute;
+  inset: 0;
+}
+.director-slot {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.director-subtitle {
+  position: absolute;
+  left: 50%;
+  bottom: 3.25rem;
+  transform: translateX(-50%);
+  max-width: min(90%, 36rem);
+  padding: 0.4rem 0.8rem;
+  text-align: center;
+  background: color-mix(in oklab, black 72%, transparent);
+  color: white;
+  font-size: 0.95rem;
+}
+.director-readout {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.director-toast {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: min(22rem, 70%);
+}
+.director-stage-actions,
+.director-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.director-warnings {
+  font-size: 0.85rem;
+  color: var(--destructive);
+}
+.director-panel {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  border: 1px solid var(--border);
+  padding: 1rem;
+  min-width: 0;
+}
+.director-panel legend,
+.director-panel h3 {
+  font-weight: 600;
+}
+.director-panel label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+.director-panel label output {
+  float: right;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+.director-panel select,
+.director-panel input:not([type="checkbox"]):not([type="range"]) {
+  min-height: 2.25rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0 0.5rem;
+  max-width: 100%;
+}
+.director-panel .director-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.director-inline {
+  display: inline-grid !important;
+}
+.director-rule {
+  display: grid;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+.director-actions {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 0.5rem;
+}
+.director-actions button {
+  min-width: 2rem;
+  min-height: 2rem;
+}
+.director-scrub {
+  display: flex !important;
+  align-items: center;
+  gap: 0.75rem;
+  grid-template-columns: none;
+}
+.director-scrub input {
+  flex: 1;
+}
+.director-tracks {
+  display: grid;
+  gap: 4px;
+}
+.director-track {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: stretch;
+  gap: 4px;
+}
+.director-track-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  background: var(--muted);
+}
+.director-track-head button {
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  font-weight: 700;
+}
+.director-lane {
+  position: relative;
+  min-height: 2.25rem;
+  background: color-mix(in oklab, var(--muted) 55%, transparent);
+}
+.director-key {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  min-width: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 0.35rem;
+  font-size: 11px;
+  text-align: left;
+  border: 1px solid var(--anuime-accent, var(--primary));
+  background: color-mix(in oklab, var(--anuime-accent, var(--primary)) 22%, var(--background));
+}
+.director-key[aria-pressed="true"] {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+  z-index: 1;
+}
+.director-key:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.director-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--destructive);
+  z-index: 2;
+  pointer-events: none;
+}
+.director-hint {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+.director-empty {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 2rem;
+  max-width: 36rem;
+}
+
+/* Director particle effects: one per character. */
+.director-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.director-fx span {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+}
+.director-fx-sparks span {
+  width: 18px;
+  height: 2px;
+  background: var(--anuime-accent, #4fd8f0);
+  animation: director-spark 520ms cubic-bezier(0.2, 0.9, 0.1, 1) forwards;
+  rotate: calc(var(--i) * 30deg);
+}
+.director-fx-pearls span {
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, white, var(--anuime-accent, #e0899f));
+  animation: director-pearl 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  rotate: calc(var(--i) * 30deg);
+}
+.director-fx-grid span {
+  border: 2px solid var(--anuime-accent, #5b8cff);
+  animation: director-grid 900ms cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  translate: calc((var(--i) - 6) * 14px) 0;
+  animation-delay: calc(var(--i) * 40ms);
+}
+@keyframes director-spark {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(140px);
+  }
+}
+@keyframes director-pearl {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(110px) scale(1);
+  }
+}
+@keyframes director-grid {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  40% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .director-fx span {
+    animation: none;
+    opacity: 0;
+  }
+  .director-slot {
+    transition: none !important;
+  }
+}
+.director-panel > *,
+.director-row > *,
+.director-actions select,
+.director-actions input {
+  min-width: 0;
+  max-width: 100%;
+}
+.director-actions li > select:last-of-type {
+  flex: 1 1 12rem;
+}
+@media (max-width: 599px) {
+  .director {
+    padding: 0.5rem;
+  }
+  .director-stage {
+    aspect-ratio: 4 / 5;
+  }
+  .director-readout {
+    right: 0.75rem;
+  }
+  .director-track {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+}
+.director-panel,
+.director-rule,
+.director-actions,
+.director-stage-wrap {
+  grid-template-columns: minmax(0, 1fr);
+}

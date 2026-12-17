@@ -12,7 +12,7 @@ import {
   performerStates,
 } from "@/lib/anuime/universe";
 import type { AnimationClipSpec, ClipCategory } from "@/lib/anuime/universe";
-import { characterCues, worldIds, worlds } from "@/lib/anuime/worlds";
+import { characterCues, worldIds } from "@/lib/anuime/worlds";
 import type { CharacterCue } from "@/lib/anuime/worlds";
 
 import { getSeoHead } from "../lib/seo";
@@ -85,7 +85,7 @@ function MotionPage() {
                     setSelected(null);
                   }}
                 >
-                  {worlds[id].name}
+                  {characterCanon[id].name}
                 </button>
               ))}
             </div>
@@ -174,17 +174,18 @@ function MotionPage() {
 }
 
 function PhaseBar({ clip }: { clip: AnimationClipSpec }) {
+  // Phases are cumulative fractions of the clip (end of anticipation, movement, impact, ...).
   const { anticipation, movement, impact, followThrough } = clip.phases;
-  const recovery = Math.max(0, 1 - anticipation - movement - impact - followThrough);
   const parts = [
     ["Anticipation", anticipation],
-    ["Movement", movement],
-    ["Impact", impact],
-    ["Follow-through", followThrough],
-    ["Recovery", recovery],
+    ["Movement", movement - anticipation],
+    ["Impact", impact - movement],
+    ["Follow-through", followThrough - impact],
+    ["Recovery", 1 - followThrough],
   ] as const;
   return (
     <span
+      role="img"
       className="motion-phases"
       aria-label={parts.map(([n, v]) => `${n} ${Math.round(v * 100)}%`).join(", ")}
     >

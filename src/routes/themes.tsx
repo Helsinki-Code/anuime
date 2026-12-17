@@ -12,7 +12,8 @@ import {
 import type { DesignSystemElement } from "@/components/universe/design-system-kits";
 import { useUniverse } from "@/components/universe/universe-provider";
 import type { CharacterId } from "@/lib/anuime/universe";
-import { worldIds as characterIds, worlds } from "@/lib/anuime/worlds";
+import { characterCanon } from "@/lib/anuime/universe";
+import { worldIds as characterIds } from "@/lib/anuime/worlds";
 
 import { getSeoHead } from "../lib/seo";
 
@@ -175,7 +176,7 @@ function ThemesPage() {
               aria-pressed={focus === id}
               onClick={() => setFocus(id)}
             >
-              {worlds[id].name}
+              {characterCanon[id].name}
             </button>
           ))}
         </div>
@@ -203,7 +204,7 @@ function ThemesPage() {
               </th>
               {shown.map((id) => (
                 <th key={id} scope="col" className="p-3 text-left">
-                  <span className="text-lg font-semibold">{worlds[id].name}</span>
+                  <span className="text-lg font-semibold">{characterCanon[id].name}</span>
                   {selected === id ? (
                     <span className="ml-2 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
                       Site theme
@@ -260,7 +261,7 @@ function ThemesPage() {
               className="grid gap-4 border bg-background p-5 text-foreground"
             >
               <p className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
-                {worlds[id].name} signature component
+                {characterCanon[id].name} signature component
               </p>
               <Signature />
               <Link
@@ -268,7 +269,7 @@ function ThemesPage() {
                 params={{ character: id }}
                 className="text-sm font-semibold underline underline-offset-4"
               >
-                Explore the {worlds[id].name} system
+                Explore the {characterCanon[id].name} system
               </Link>
             </CharacterThemeSurface>
           );
