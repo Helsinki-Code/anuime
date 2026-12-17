@@ -92,6 +92,9 @@ function StudioProjectsPage() {
                     <p className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
                       {project.scene.world} · {project.scene.lighting} ·{" "}
                       {project.scene.sections.length} sections
+                      {project.scene.pages?.length
+                        ? ` · ${project.scene.pages.length + 1} pages`
+                        : ""}
                     </p>
                     <h2 className="mt-2 text-xl font-semibold">{project.name}</h2>
                     <p className="mt-1 text-sm text-muted-foreground">

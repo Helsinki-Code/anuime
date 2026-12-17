@@ -1,6 +1,7 @@
 import { validateScene } from "./scenes";
 import type {
   JsonValue,
+  SceneBreakpoint,
   SceneCatalog,
   SceneDocumentV1,
   SceneNode,
@@ -14,7 +15,8 @@ export type SceneEdit =
   | { type: "move"; id: string; target: SceneContainer; index: number }
   | { type: "duplicate"; id: string; nextId: () => string }
   | { type: "props"; id: string; props: Record<string, JsonValue> }
-  | { type: "state"; id: string; state: string };
+  | { type: "state"; id: string; state: string }
+  | { type: "span"; id: string; breakpoint: SceneBreakpoint; span: number | null };
 
 function locate(
   nodes: SceneNode[],
@@ -86,6 +88,24 @@ export function editScene(
           return failure("Choose a component to edit its state.");
         found.node.state = edit.state;
         break;
+      case "span": {
+        if (edit.span === null) {
+          if (found.node.span) {
+            const { span: _removed, ...rest } = found.node;
+            void _removed;
+            found.siblings[found.index] = rest as SceneNode;
+          }
+          break;
+        }
+        const limit = { mobile: 4, tablet: 8, desktop: 12 }[edit.breakpoint];
+        if (!Number.isInteger(edit.span) || edit.span < 1 || edit.span > limit)
+          return failure(`Choose between 1 and ${limit} columns.`);
+        found.node.span = {
+          ...(found.node.span ?? { mobile: 1, tablet: 1, desktop: 1 }),
+          [edit.breakpoint]: edit.span,
+        };
+        break;
+      }
       case "move": {
         // Remove first: moving into oneself or a descendant cannot locate a destination.
         found.siblings.splice(found.index, 1);

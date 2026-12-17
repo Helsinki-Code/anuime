@@ -17,6 +17,46 @@ import { createScene, createSection } from "./scenes";
 
 const root = process.cwd();
 
+/** A two-page project with a spanned grid child, as Studio produces with pages and resize handles. */
+function multiPageScene() {
+  const scene = createStarterScene("kira", "pages");
+  const wide = createSceneComponent("button", "wide");
+  wide.span = { mobile: 1, tablet: 2, desktop: 3 };
+  scene.sections.push({
+    id: "grid",
+    kind: "section",
+    label: "Grid",
+    layout: { kind: "grid", gap: "small", columns: { mobile: 1, tablet: 2, desktop: 4 } },
+    children: [wide, createSceneComponent("button", "narrow")],
+  });
+  scene.pages = [
+    {
+      id: "about",
+      name: "About us",
+      slug: "about-us",
+      sections: [createSection("about-main", [createSceneComponent("typography", "about-copy")])],
+    },
+  ];
+  return scene;
+}
+
+describe("multi-page and spanned export", () => {
+  it("renders a page switcher, every page, and clamped spans", () => {
+    const result = exportSceneSource(multiPageScene());
+    expect(result.source).toContain("const [page, setPage] = useState(initialPage);");
+    expect(result.source).toContain('{page === "about-us" && (');
+    expect(result.source).toContain('"About us"');
+    expect(result.source).toContain('"--scene-desktop-span":3');
+    expect(result.source).toContain('"--scene-tablet-span":2');
+    expect(result.css).toContain("--scene-desktop-span");
+  });
+  it("keeps single-page exports free of page state", () => {
+    const result = exportSceneSource(createStarterScene("mochi", "one"));
+    expect(result.source).not.toContain("setPage");
+    expect(result.source).not.toContain("data-span-item");
+  });
+});
+
 describe("scene React source export", () => {
   it("keeps export templates synchronized with the actual preview source", () => {
     const source = readFileSync("src/components/studio/component-preview.tsx", "utf8");
@@ -67,6 +107,10 @@ describe("scene React source export", () => {
         resolve(root, `.scene-export-verification/starter-${world}.tsx`),
         exportSceneSource(createStarterScene(world, "test")).source,
       );
+    sources.set(
+      resolve(root, ".scene-export-verification/multi-page.tsx"),
+      exportSceneSource(multiPageScene()).source,
+    );
     const cssDeclaration = resolve(root, ".scene-export-verification/styles.d.ts");
     sources.set(cssDeclaration, 'declare module "*.css" {}');
     const config = ts.parseConfigFileTextToJson(

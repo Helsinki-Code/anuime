@@ -1917,3 +1917,18 @@ html.theme-switching [data-theme-control] {
 .world-stage-character[data-slotted] {
   opacity: 1;
 }
+
+/* AnUIme 2.5: responsive spans inside scene grids. Values are clamped to the parent's columns. */
+.scene-layout > [data-span-item] {
+  grid-column: span var(--scene-mobile-span, 1);
+}
+@container (min-width: 600px) {
+  .scene-layout > [data-span-item] {
+    grid-column: span var(--scene-tablet-span, 1);
+  }
+}
+@container (min-width: 1000px) {
+  .scene-layout > [data-span-item] {
+    grid-column: span var(--scene-desktop-span, 1);
+  }
+}

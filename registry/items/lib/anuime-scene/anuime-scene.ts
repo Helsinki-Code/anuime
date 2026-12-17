@@ -46,6 +46,14 @@ export interface ResponsiveLayout {
   gap: "none" | "small" | "medium" | "large";
   columns: { mobile: number; tablet: number; desktop: number };
 }
+/** Columns a node spans inside a grid parent, per breakpoint. Clamped to the parent's columns. */
+export interface ResponsiveSpan {
+  mobile: number;
+  tablet: number;
+  desktop: number;
+}
+export const sceneBreakpoints = ["mobile", "tablet", "desktop"] as const;
+export type SceneBreakpoint = (typeof sceneBreakpoints)[number];
 export interface SceneComponentNode {
   id: string;
   kind: "component";
@@ -53,6 +61,7 @@ export interface SceneComponentNode {
   props: Record<string, JsonValue>;
   state: string;
   slots: Record<string, SceneNode[]>;
+  span?: ResponsiveSpan;
 }
 export interface SceneLayoutNode {
   id: string;
@@ -60,6 +69,15 @@ export interface SceneLayoutNode {
   label: string;
   layout: ResponsiveLayout;
   children: SceneNode[];
+  span?: ResponsiveSpan;
+}
+/** An additional page. The document's own `sections` remain the home page. */
+export interface ScenePage {
+  id: string;
+  name: string;
+  /** Lowercase path segment, unique within the project. */
+  slug: string;
+  sections: SceneLayoutNode[];
 }
 export type SceneNode = SceneComponentNode | SceneLayoutNode;
 export interface SceneDocumentV1 {
@@ -73,6 +91,8 @@ export interface SceneDocumentV1 {
   attribution: { name: string; url?: string; license?: string }[];
   /** Character Director settings, rules and timeline (AnUIme 2.5). Optional, so v1 files stay valid. */
   direction?: CharacterDirectionV1;
+  /** Additional pages (AnUIme 2.5). Optional, so single-page v1 files stay valid. */
+  pages?: ScenePage[];
 }
 
 export const directorTriggers = [
@@ -151,6 +171,7 @@ export const sceneLimits = {
   nodes: 200,
   depth: 8,
   stringLength: 20_000,
+  pages: 11,
 } as const;
 const idSchema = z.string().regex(/^[a-zA-Z0-9_-]{1,80}$/);
 const safeUrl = (value: string) =>
@@ -184,6 +205,13 @@ const layoutSchema = z
       .strict(),
   })
   .strict();
+const spanSchema = z
+  .object({
+    mobile: z.number().int().min(1).max(4),
+    tablet: z.number().int().min(1).max(8),
+    desktop: z.number().int().min(1).max(12),
+  })
+  .strict();
 const jsonSchema: z.ZodType<JsonValue> = z.lazy(() =>
   z.union([
     z.string().max(sceneLimits.stringLength),
@@ -204,6 +232,7 @@ const nodeSchema: z.ZodType<SceneNode> = z.lazy(() =>
         props: z.record(z.string(), jsonSchema),
         state: z.string().max(60),
         slots: z.record(z.string(), z.array(nodeSchema).max(sceneLimits.nodes)),
+        span: spanSchema.optional(),
       })
       .strict(),
     z
@@ -213,6 +242,7 @@ const nodeSchema: z.ZodType<SceneNode> = z.lazy(() =>
         label: z.string().max(200),
         layout: layoutSchema,
         children: z.array(nodeSchema).max(sceneLimits.nodes),
+        span: spanSchema.optional(),
       })
       .strict(),
   ]),
@@ -309,6 +339,19 @@ const documentSchema = z
       )
       .max(50),
     direction: directionSchema.optional(),
+    pages: z
+      .array(
+        z
+          .object({
+            id: idSchema,
+            name: z.string().trim().min(1).max(60),
+            slug: z.string().regex(/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/),
+            sections: z.array(nodeSchema).max(50),
+          })
+          .strict(),
+      )
+      .max(sceneLimits.pages)
+      .optional(),
   })
   .strict();
 
@@ -487,8 +530,24 @@ export function validateScene(value: unknown, catalog: SceneCatalog): SceneValid
       fail("section-required", `sections.${index}`, "Top-level nodes must be sections.");
     walk(section, `sections.${index}`, 1);
   });
+  const pageIds = new Set(["home"]);
+  const slugs = new Set<string>();
+  (document.pages ?? []).forEach((page, pageIndex) => {
+    const path = `pages.${pageIndex}`;
+    if (pageIds.has(page.id))
+      fail("duplicate-page", `${path}.id`, `Give ${page.name} a unique page ID.`);
+    pageIds.add(page.id);
+    if (slugs.has(page.slug))
+      fail("duplicate-slug", `${path}.slug`, `Use a different path for ${page.name}.`);
+    slugs.add(page.slug);
+    page.sections.forEach((section, index) => {
+      if (section.kind !== "section")
+        fail("section-required", `${path}.sections.${index}`, "Top-level nodes must be sections.");
+      walk(section, `${path}.sections.${index}`, 1);
+    });
+  });
   if (count > sceneLimits.nodes)
-    fail("node-limit", "sections", "A scene can contain at most 200 nodes.");
+    fail("node-limit", "sections", "A project can contain at most 200 nodes across its pages.");
   if (document.sections.length === 0)
     warnings.push({
       code: "empty-scene",
@@ -496,14 +555,18 @@ export function validateScene(value: unknown, catalog: SceneCatalog): SceneValid
       message: "Add a section before exporting an interface.",
     });
   // The top-level kind is checked above before the type-safe narrowing below.
-  const sections = document.sections.filter(
-    (section): section is SceneLayoutNode => section.kind === "section",
-  );
+  const isSection = (section: SceneNode): section is SceneLayoutNode => section.kind === "section";
+  const sections = document.sections.filter(isSection);
+  const { pages: parsedPages, ...rest } = document;
+  const pages = parsedPages?.map((page) => ({
+    ...page,
+    sections: page.sections.filter(isSection),
+  }));
   return {
     valid: errors.length === 0,
     errors,
     warnings,
-    document: errors.length ? null : { ...document, sections },
+    document: errors.length ? null : { ...rest, sections, ...(pages ? { pages } : {}) },
   };
 }
 
