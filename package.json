@@ -32,7 +32,10 @@
     "fixtures:build": "node scripts/sync-consumer-fixtures.mjs && node scripts/check-consumer-fixtures.mjs && node scripts/build-consumer-fixtures.mjs",
     "prepare": "vp config",
     "knip": "vp exec knip",
-    "scene:generate": "node scripts/generate-scene-previews.mjs"
+    "scene:generate": "node scripts/generate-scene-previews.mjs",
+    "characters:framing": "node scripts/measure-character-framing.mjs",
+    "characters:framing:check": "node scripts/measure-character-framing.mjs --check",
+    "test:characters": "playwright test tests/browser/character-framing.spec.ts --project chromium --trace off"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",

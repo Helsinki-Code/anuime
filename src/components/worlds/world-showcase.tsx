@@ -44,37 +44,28 @@ export function WorldShowcase({
           />
         ))}
       </div>
-      <div className="world-showcase-top">
-        <div className="world-selector" role="group" aria-label="Choose a character world">
-          {worldIds.map((id) => (
-            <Button
-              character={worldId}
-              variant="secondary"
-              key={id}
-              type="button"
-              aria-pressed={worldId === id}
-              onClick={() => {
-                setWorldId(id);
-                setModel(false);
-                trigger((v) => v + 1);
-              }}
-            >
-              <span>{worlds[id].character}</span>
-              <small>{worlds[id].name}</small>
-            </Button>
-          ))}
+      <div className="world-showcase-layout">
+        <div className="world-showcase-top">
+          <div className="world-selector" role="group" aria-label="Choose a character world">
+            {worldIds.map((id) => (
+              <Button
+                character={worldId}
+                variant="secondary"
+                key={id}
+                type="button"
+                aria-pressed={worldId === id}
+                onClick={() => {
+                  setWorldId(id);
+                  setModel(false);
+                  trigger((v) => v + 1);
+                }}
+              >
+                <span>{worlds[id].character}</span>
+                <small>{worlds[id].name}</small>
+              </Button>
+            ))}
+          </div>
         </div>
-        <Button
-          character={worldId}
-          variant="secondary"
-          className="world-theme-button"
-          type="button"
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        >
-          {theme === "dark" ? "Day lighting" : "Night lighting"}
-        </Button>
-      </div>
-      <div className="world-showcase-body">
         <div className="world-showcase-copy">
           <p className="world-eyebrow">Open-source React components</p>
           <h1>
@@ -99,52 +90,68 @@ export function WorldShowcase({
             </Link>
           </div>
         </div>
-        <div className="world-location">
-          {showModel && (
-            <label className="cue-picker">
-              Motion{" "}
-              <select
-                value={cue}
-                onChange={(event) => {
-                  const next = characterCues.find((item) => item === event.target.value);
-                  if (next) chooseCue(next);
-                }}
+        <div className="world-showcase-cast">
+          <div className="world-character-slot" data-character-slot aria-hidden="true" />
+          <div className="world-location">
+            <div className="world-location-actions">
+              {showModel && (
+                <label className="cue-picker">
+                  Motion{" "}
+                  <select
+                    value={cue}
+                    onChange={(event) => {
+                      const next = characterCues.find((item) => item === event.target.value);
+                      if (next) chooseCue(next);
+                    }}
+                  >
+                    {characterCues.map((item) => (
+                      <option key={item}>{item}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {resolved.characterVisible && (
+                <Button
+                  character={worldId}
+                  className="signature-trigger"
+                  variant="secondary"
+                  onClick={() => {
+                    chooseCue("action");
+                    trigger((v) => v + 1);
+                  }}
+                >
+                  Play {world.character}’s signature ↗
+                </Button>
+              )}
+              {resolved.render3d && resolved.characterVisible && (
+                <Button
+                  character={worldId}
+                  variant="secondary"
+                  aria-pressed={showModel}
+                  onClick={() => {
+                    chooseCue("greeting");
+                    setModel(!model);
+                  }}
+                >
+                  {showModel ? "Show illustration" : "View in 3D"}
+                </Button>
+              )}
+              <Button
+                character={worldId}
+                variant="secondary"
+                className="world-theme-button"
+                type="button"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               >
-                {characterCues.map((item) => (
-                  <option key={item}>{item}</option>
-                ))}
-              </select>
-            </label>
-          )}
-          {resolved.characterVisible && (
-            <Button
-              character={worldId}
-              className="signature-trigger"
-              variant="secondary"
-              onClick={() => {
-                chooseCue("action");
-                trigger((v) => v + 1);
-              }}
-            >
-              Play {world.character}’s signature ↗
-            </Button>
-          )}
-          {resolved.render3d && resolved.characterVisible && (
-            <Button
-              character={worldId}
-              variant="secondary"
-              aria-pressed={showModel}
-              onClick={() => {
-                chooseCue("greeting");
-                setModel(!model);
-              }}
-            >
-              {showModel ? "Show illustration" : "View in 3D"}
-            </Button>
-          )}
-          <span>0{worldIds.indexOf(worldId) + 1} / WORLD</span>
-          <strong>{world.name}</strong>
-          <span>{world.location}</span>
+                {theme === "dark" ? "Day lighting" : "Night lighting"}
+              </Button>
+            </div>
+            <div className="world-location-caption">
+              <span>0{worldIds.indexOf(worldId) + 1} / WORLD</span>
+              <strong>{world.name}</strong>
+              <span>{world.location}</span>
+            </div>
+          </div>
         </div>
       </div>
       <ExperienceControls />

@@ -25,14 +25,16 @@ import { siteConfig } from "../lib/site-config";
 
 import appCss from "../styles.css?url";
 
-const connectSources = ["'self'", authEndpoint(import.meta.env.VITE_SUPABASE_URL)]
+// `blob:` lets GLTFLoader decode textures embedded in runtime character models; without it
+// every character renders untextured.
+const connectSources = ["'self'", "blob:", authEndpoint(import.meta.env.VITE_SUPABASE_URL)]
   .filter(Boolean)
   .join(" ");
 
 export const Route = createRootRoute({
   headers: () => ({
     Vary: "Accept, User-Agent",
-    "Content-Security-Policy": `default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src ${connectSources}; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`,
+    "Content-Security-Policy": `default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src ${connectSources}; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`,
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Content-Type-Options": "nosniff",
@@ -44,7 +46,7 @@ export const Route = createRootRoute({
       },
       {
         name: "viewport",
-        content: "width=device-width, initial-scale=1",
+        content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
       {
         title: siteConfig.name,
