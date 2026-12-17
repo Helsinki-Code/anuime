@@ -1,0 +1,625 @@
+/* AnUIme 2.5 — opening, character selection and introductions. */
+.universe-overlay {
+  --u-accent: #b99af7;
+  --u-sky: #0d0b1d;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(120% 90% at 50% 10%, #241a45 0%, var(--u-sky) 60%);
+  color: #f5f1ff;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.universe-overlay-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.universe-emblem-mini {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-right: auto;
+}
+.universe-overlay-links {
+  display: flex;
+  gap: 4px;
+}
+.universe-overlay-links a,
+.universe-skip {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  color: inherit;
+}
+.universe-skip {
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+}
+.universe-overlay :is(a, button):focus-visible {
+  outline: 2px solid var(--u-accent);
+  outline-offset: 3px;
+}
+.universe-emblem {
+  place-self: center;
+  display: flex;
+  gap: 0.2em;
+  font-size: clamp(48px, 12vw, 140px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+.universe-emblem-slash {
+  color: var(--u-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .universe-emblem-slash {
+    animation: universe-slash 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .universe-emblem-word {
+    animation: universe-rise 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .universe-card {
+    animation: universe-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .universe-card:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .universe-card:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .universe-card[data-focused="true"] .universe-card-ability {
+    animation: universe-ability 1.6s ease-in-out infinite;
+  }
+  .universe-cinematic-art {
+    animation: universe-push 16s linear both;
+  }
+  .universe-cinematic-shot {
+    animation: universe-rise 0.5s both;
+  }
+}
+@keyframes universe-slash {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-0.4em) skewX(-18deg);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes universe-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes universe-push {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+@keyframes universe-ability {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.universe-select {
+  display: grid;
+  gap: 18px;
+  align-content: center;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+.universe-select header {
+  text-align: center;
+}
+.universe-select h2 {
+  font-size: clamp(30px, 5vw, 64px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.universe-select header p {
+  margin-top: 8px;
+  color: rgb(245 241 255 / 0.75);
+  font-style: italic;
+}
+.universe-roster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 24px);
+}
+.universe-card {
+  --card-accent: #b99af7;
+  --card-sky: #100e24;
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card-accent) 14%, transparent),
+    var(--card-sky)
+  );
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+  overflow: hidden;
+}
+.universe-card[data-character="kira"] {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+.universe-card[data-character="mochi"] {
+  --card-accent: #f2afc5;
+  --card-sky: #231a30;
+  border-radius: 22px;
+}
+.universe-card[data-character="atlas"] {
+  --card-accent: #83b5ff;
+  --card-sky: #0c1929;
+  border-radius: 3px;
+  outline: 1px dashed rgb(131 181 255 / 0.35);
+  outline-offset: -6px;
+}
+.universe-card[data-focused="true"] {
+  border-color: var(--card-accent);
+  transform: translateY(-4px);
+}
+.universe-card-select {
+  display: grid;
+  text-align: left;
+  gap: 2px;
+  color: inherit;
+}
+.universe-card-select img {
+  width: 100%;
+  max-height: min(46svh, 520px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 8%;
+  filter: saturate(0.85) brightness(0.8);
+  transition: filter 0.25s;
+}
+.universe-card[data-focused="true"] img {
+  filter: none;
+}
+.universe-card-name {
+  margin-top: 8px;
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--card-accent);
+}
+.universe-card-title {
+  font-size: 13px;
+  font-style: italic;
+}
+.universe-card-world {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.universe-card-facts {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.universe-card-facts div {
+  display: flex;
+  gap: 6px;
+}
+.universe-card-facts dt {
+  opacity: 0.6;
+  min-width: 52px;
+}
+.universe-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.universe-card-actions button {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 12px;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 55%, transparent);
+  border-radius: 6px;
+}
+.universe-card-ability {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(114deg, transparent 45%, var(--card-accent) 50%, transparent 55%);
+}
+.universe-card[data-character="mochi"] .universe-card-ability {
+  background: radial-gradient(circle at 70% 30%, var(--card-accent), transparent 35%);
+}
+.universe-card[data-character="atlas"] .universe-card-ability {
+  background:
+    linear-gradient(var(--card-accent) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--card-accent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+.universe-select-hint {
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+}
+.universe-subtitles {
+  min-height: 3.2em;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.universe-subtitles p {
+  display: inline-grid;
+  gap: 2px;
+  padding: 6px 14px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  border-radius: 6px;
+}
+.universe-subtitles-speaker {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.universe-subtitles-caption {
+  margin-top: 4px;
+  font-style: italic;
+  font-size: 13px;
+}
+.universe-cinematic {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.universe-cinematic-art {
+  width: 100%;
+  max-height: calc(100svh - 120px);
+  object-fit: contain;
+  mask-image: linear-gradient(transparent, black 8%, black 88%, transparent);
+}
+.universe-cinematic-copy {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+}
+.universe-cinematic-setting {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.universe-cinematic h2 {
+  display: grid;
+  font-size: clamp(44px, 7vw, 96px);
+  font-weight: 750;
+  line-height: 0.95;
+}
+.universe-cinematic h2 small {
+  font-size: 0.24em;
+  font-weight: 500;
+  font-style: italic;
+  margin-top: 8px;
+}
+.universe-cinematic-shot {
+  font-size: 18px;
+  min-height: 3em;
+}
+.universe-storyboard {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.2em;
+  list-style: decimal;
+}
+.universe-cinematic blockquote {
+  border-left: 2px solid var(--u-accent);
+  padding-left: 12px;
+  font-style: italic;
+}
+.universe-enter {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--u-accent);
+  color: #111;
+  font-weight: 650;
+  border-radius: 8px;
+}
+.universe-cinematic-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgb(255 255 255 / 0.15);
+}
+.universe-cinematic-progress span {
+  display: block;
+  height: 100%;
+  background: var(--u-accent);
+}
+.universe-cinematic-subtitles {
+  grid-column: 1 / -1;
+}
+.universe-cinematic-video {
+  place-self: center;
+  max-width: 100%;
+  max-height: calc(100svh - 80px);
+}
+.universe-cinematic[data-character="mochi"],
+.universe-overlay:has([data-character="mochi"][data-focused="true"]) {
+  --u-accent: #f2afc5;
+}
+.universe-cinematic[data-character="atlas"],
+.universe-overlay:has([data-character="atlas"][data-focused="true"]) {
+  --u-accent: #83b5ff;
+}
+@media (max-width: 760px) {
+  .universe-roster {
+    grid-template-columns: 1fr;
+  }
+  .universe-card {
+    grid-template-columns: 96px 1fr;
+    align-items: start;
+  }
+  .universe-card-select {
+    grid-column: 1 / -1;
+    grid-template-columns: 96px 1fr;
+    column-gap: 12px;
+  }
+  .universe-card-select img {
+    grid-row: span 4;
+    aspect-ratio: 3 / 4;
+  }
+  .universe-card-name {
+    margin-top: 0;
+  }
+  .universe-card-facts,
+  .universe-card-actions {
+    grid-column: 1 / -1;
+  }
+  .universe-cinematic {
+    grid-template-columns: 1fr;
+  }
+  .universe-cinematic-art {
+    max-height: 42svh;
+  }
+  .universe-overlay-links {
+    display: none;
+  }
+}
+/* World actions (scene 04) and audio panel. */
+.universe-audio {
+  position: relative;
+  font-size: 12px;
+}
+.universe-audio summary {
+  cursor: pointer;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px;
+  border: 1px solid var(--world-structure, currentColor);
+  border-radius: var(--world-radius, 6px);
+  background: var(--world-surface, transparent);
+  list-style: none;
+}
+.universe-audio-panel {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  gap: 10px;
+  width: min(300px, 86vw);
+  padding: 14px;
+  background: var(--world-surface, #fff);
+  color: var(--world-text, #111);
+  border: 1px solid var(--world-structure, #ccc);
+  border-radius: var(--world-radius, 6px);
+  box-shadow: 0 12px 40px #0004;
+}
+.universe-audio-panel > button {
+  min-height: 40px;
+  border-radius: var(--world-radius, 6px);
+  background: var(--world-accent, #111);
+  color: var(--world-sky, #fff);
+  font-weight: 600;
+}
+.universe-audio-panel label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.universe-audio-panel label > span {
+  min-width: 64px;
+}
+.universe-audio-panel fieldset {
+  display: grid;
+  gap: 6px;
+}
+.universe-audio-panel legend {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.universe-audio-note {
+  opacity: 0.7;
+  line-height: 1.5;
+}
+/* Scene 05 — live build. */
+.live-build {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 48px);
+}
+.live-build-copy h2 {
+  margin-top: 12px;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.live-build-copy > p:not(.world-eyebrow) {
+  margin-top: 16px;
+  max-width: 46ch;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.live-build-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 13px;
+}
+.live-build-buttons > :is(a, button) {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.live-build-stage {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--border);
+  background: var(--card, var(--background));
+  overflow: hidden;
+}
+.live-build[data-character="kira"] .live-build-stage {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 22px) 0,
+    100% 22px,
+    100% 100%,
+    22px 100%,
+    0 calc(100% - 22px)
+  );
+}
+.live-build[data-character="mochi"] .live-build-stage {
+  border-radius: 24px;
+}
+.live-build[data-character="atlas"] .live-build-stage {
+  border-radius: 4px;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+}
+.live-build-stage h3 {
+  font-size: 20px;
+  font-weight: 650;
+}
+.live-build-result {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+.live-build-stage[data-assembling="false"] .live-build-piece {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-build-stage[data-assembling="true"] .live-build-piece {
+    animation: build-kira 0.5s calc(var(--i) * 140ms) cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  }
+  .live-build[data-character="mochi"] .live-build-stage[data-assembling="true"] .live-build-piece {
+    animation-name: build-mochi;
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .live-build[data-character="atlas"] .live-build-stage[data-assembling="true"] .live-build-piece {
+    animation-name: build-atlas;
+    animation-duration: 0.6s;
+    animation-timing-function: steps(6, end);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-build-stage[data-assembling="false"] .live-build-piece {
+    opacity: 1;
+  }
+}
+@keyframes build-kira {
+  from {
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    transform: translateX(-12px) skewX(-8deg);
+  }
+  to {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes build-mochi {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+    border-radius: 999px;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes build-atlas {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 860px) {
+  .live-build {
+    grid-template-columns: 1fr;
+  }
+}

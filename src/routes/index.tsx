@@ -1,6 +1,5 @@
 import { IconArrowRight, IconBrandGithub, IconCode, IconSparkles } from "@tabler/icons-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex -- Scrollable install commands must be keyboard reachable. */
 import {
@@ -10,6 +9,9 @@ import {
 } from "@/components/anuime-v2/system-preview";
 import { SiteLogo } from "@/components/docs/site-logo";
 import { Button } from "@/components/ui/button";
+import { CharacterOpening } from "@/components/universe/character-select";
+import { LiveBuild } from "@/components/universe/live-build";
+import { useUniverse } from "@/components/universe/universe-provider";
 import { WorldShowcase } from "@/components/worlds/world-showcase";
 import type { CharacterId } from "@/lib/anuime/characters";
 import { characterIds, characterSystems } from "@/lib/anuime/characters";
@@ -34,11 +36,13 @@ const installComponentCommand = `npx shadcn@latest add ${getCanonicalRegistryIte
 const mcpEndpoint = `${siteConfig.homepage}/mcp`;
 
 function HomePage() {
-  const [character, choose] = useState<CharacterId>("kira");
+  const { character, selectCharacter } = useUniverse();
   return (
     <main className="overflow-hidden">
-      <WorldShowcase worldId={character} setWorldId={choose} />
-      <StoreIntro character={character} choose={choose} />
+      <CharacterOpening />
+      <WorldShowcase />
+      <LiveBuild />
+      <StoreIntro character={character} choose={selectCharacter} />
 
       <section className="border-b py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">

@@ -16,6 +16,7 @@ import { SiteHeader } from "@/components/docs/site-header";
 import { ThemeProvider } from "@/components/docs/theme-provider";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { UniverseProvider, useUniverse } from "@/components/universe/universe-provider";
 import { ExperienceProvider } from "@/components/worlds/experience-provider";
 import { authEndpoint } from "@/shop/auth-settings";
 
@@ -109,25 +110,36 @@ export const Route = createRootRoute({
 });
 
 function RootRoute() {
-  const studio = useRouterState({ select: (s) => s.location.pathname === "/studio" });
   return (
     <ThemeProvider>
       <ExperienceProvider>
-        <TooltipProvider>
-          <NavigationProgress />
-          <div
-            data-theme-canvas
-            className="anuime-system anuime-system-kira flex min-h-svh flex-col"
-          >
-            {!studio && <SiteHeader />}
-            <div className="flex-1">
-              <Outlet />
-            </div>
-            {!studio && <SiteFooter />}
-          </div>
-        </TooltipProvider>
+        <UniverseProvider>
+          <TooltipProvider>
+            <NavigationProgress />
+            <ThemedCanvas />
+          </TooltipProvider>
+        </UniverseProvider>
       </ExperienceProvider>
     </ThemeProvider>
+  );
+}
+
+/** The selected character's design system themes every page; Kira is the default identity. */
+function ThemedCanvas() {
+  const studio = useRouterState({ select: (s) => s.location.pathname.startsWith("/studio") });
+  const { character } = useUniverse();
+  return (
+    <div
+      data-theme-canvas
+      data-character={character}
+      className={`anuime-system anuime-system-${character} flex min-h-svh flex-col`}
+    >
+      {!studio && <SiteHeader />}
+      <div className="flex-1">
+        <Outlet />
+      </div>
+      {!studio && <SiteFooter />}
+    </div>
   );
 }
 

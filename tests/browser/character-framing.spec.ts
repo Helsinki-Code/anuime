@@ -87,6 +87,8 @@ for (const width of widths) {
         if (/texture|Content Security Policy|3D stage fallback/i.test(text))
           textureErrors.push(text);
       });
+      // Returning visitor: resume Kira without replaying the opening.
+      await page.addInitScript(() => localStorage.setItem("anuime.character.v1", "kira"));
       await page.goto("/");
       const stage = page.locator(".home-stage");
 
@@ -128,6 +130,7 @@ test("illustrated fallback stays inside the slot when the model is unavailable",
 }) => {
   await page.route("**/*.glb", (route) => route.abort());
   await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => localStorage.setItem("anuime.character.v1", "kira"));
   await page.goto("/");
   await page.getByRole("button", { name: "View in 3D" }).click();
   const stage = page.locator(".home-stage");
