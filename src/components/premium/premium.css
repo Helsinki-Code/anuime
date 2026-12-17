@@ -1,0 +1,774 @@
+/* AnUIme 2.5 premium product experiences: Kira portfolio, Mochi community, Atlas SaaS. */
+.premium-shell {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+.premium-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  justify-content: space-between;
+}
+.premium-toolbar small {
+  opacity: 0.75;
+}
+.premium-toolbar [role="group"] {
+  display: inline-flex;
+  border: 1px solid color-mix(in oklab, currentColor 20%, transparent);
+  border-radius: 999px;
+  padding: 2px;
+}
+.premium-toolbar button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.premium-toolbar button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.premium-device {
+  width: 100%;
+  margin: 0 auto;
+  transition: max-width 240ms ease;
+  container-type: inline-size;
+}
+.premium-app {
+  position: relative;
+  min-height: 560px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+  border-radius: var(--radius, 12px);
+  background: var(--background);
+  color: var(--foreground);
+  overflow: hidden;
+  padding: clamp(16px, 4cqi, 36px);
+}
+.premium-app h2 {
+  font-size: clamp(1.4rem, 3.4cqi, 2.2rem);
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.premium-app h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.premium-app button:focus-visible,
+.premium-app a:focus-visible,
+.premium-app [tabindex="-1"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.premium-toast {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  max-width: 380px;
+  margin-left: auto;
+  z-index: 5;
+}
+
+/* Kira portfolio */
+.kp {
+  display: grid;
+  gap: 20px;
+}
+.kp-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.kp-logo {
+  font-family: var(--font-display, inherit);
+  letter-spacing: 0.24em;
+  font-weight: 700;
+}
+.kp-eyebrow,
+.mc-eyebrow,
+.as-eyebrow {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  margin: 0 0 6px;
+}
+.kp-display {
+  font-size: clamp(1.8rem, 6cqi, 3.6rem) !important;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.kp-display:focus {
+  outline: none;
+}
+.kp-lead {
+  font-size: 1.1rem;
+  max-width: 60ch;
+  color: var(--muted-foreground);
+}
+.kp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 16px;
+}
+.kp-filters button {
+  padding: 6px 14px;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.kp-filters button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.kp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.kp-card {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  padding: 0 0 12px;
+  transition: translate 160ms ease;
+}
+.kp-card:hover {
+  translate: 0 -3px;
+}
+.kp-card strong {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+.kp-card > span:last-child {
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+}
+.kp-card-meta {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--anuime-accent-foreground, var(--primary));
+}
+.kp-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background:
+    linear-gradient(115deg, transparent 46%, hsl(var(--kp-hue) 90% 60% / 0.9) 47%, transparent 52%),
+    radial-gradient(circle at 70% 30%, hsl(var(--kp-hue) 80% 55% / 0.55), transparent 60%),
+    linear-gradient(160deg, hsl(var(--kp-hue) 40% 14%), hsl(calc(var(--kp-hue) + 40) 40% 6%));
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%);
+  color: white;
+}
+.kp-art span {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  opacity: 0.9;
+}
+.kp-art[data-large] {
+  aspect-ratio: 21 / 9;
+  margin-bottom: 16px;
+}
+.kp-steps {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+}
+.kp-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.kp-stats div {
+  border-left: 2px solid var(--primary);
+  padding-left: 10px;
+}
+.kp-stats dt {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.kp-stats dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.kp-actions,
+.mc-row,
+.as-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+.kp-articles {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+.kp-articles button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+.kp-articles span,
+.kp-articles small {
+  color: var(--muted-foreground);
+}
+.kp-article p {
+  max-width: 65ch;
+  line-height: 1.7;
+  margin: 0 0 14px;
+}
+.kp-form {
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
+}
+.kp-cut {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    var(--primary) 49%,
+    var(--primary) 51%,
+    transparent 60%
+  );
+  translate: -120% 0;
+  opacity: 0;
+}
+.kp[data-cutting] .kp-cut {
+  animation: kp-signal-cut 420ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.kp[data-cutting] .kp-page {
+  animation: kp-page-in 420ms cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+@keyframes kp-signal-cut {
+  0% {
+    translate: -120% 0;
+    opacity: 1;
+  }
+  100% {
+    translate: 120% 0;
+    opacity: 1;
+  }
+}
+@keyframes kp-page-in {
+  0%,
+  35% {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Mochi community */
+.mc,
+.mc-onboarding {
+  display: grid;
+  gap: 18px;
+}
+.mc-onboarding {
+  max-width: 520px;
+  margin: 24px auto;
+}
+.mc-steps {
+  display: flex;
+  gap: 6px;
+}
+.mc-steps span {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 18%, transparent);
+}
+.mc-steps span[data-done] {
+  background: var(--primary);
+}
+.mc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+}
+.mc-chips legend {
+  margin-bottom: 8px;
+}
+.mc-chips label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  cursor: pointer;
+}
+.mc-chips label:has(input:checked) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.mc-chips label:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+}
+.mc-chips input {
+  position: absolute;
+  opacity: 0;
+}
+.mc-aura {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.mc-aura label {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+}
+.mc-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 700;
+  color: white;
+  background: radial-gradient(
+    circle at 30% 30%,
+    hsl(var(--mc-hue) 90% 80%),
+    hsl(var(--mc-hue) 70% 55%)
+  );
+  box-shadow: 0 0 0 3px color-mix(in oklab, hsl(var(--mc-hue) 80% 70%) 40%, transparent);
+  animation: mc-float 4s ease-in-out infinite;
+}
+@keyframes mc-float {
+  50% {
+    translate: 0 -2px;
+  }
+}
+.mc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mc-logo {
+  font-size: 1.2rem;
+}
+.mc-me {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.mc-compose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+.mc-posts,
+.mc-events,
+.mc-board,
+.mc-achievements {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+.mc-post {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  background: color-mix(in oklab, var(--primary) 7%, var(--background));
+}
+.mc-post p {
+  margin: 0 0 8px;
+}
+.mc-post-meta {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.mc-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mc-reactions button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+  font-size: 13px;
+  transition: scale 120ms ease;
+}
+.mc-reactions button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  scale: 1.06;
+}
+.mc-events {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+.mc-events li,
+.mc-achievements li {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 16px;
+  border-radius: 22px;
+  background: color-mix(in oklab, var(--primary) 7%, var(--background));
+}
+.mc-board li {
+  display: grid;
+  grid-template-columns: 2ch auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 18px;
+}
+.mc-board li[data-me] {
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+}
+.mc-board button {
+  display: grid;
+  text-align: left;
+}
+.mc-board small {
+  color: var(--muted-foreground);
+}
+.mc-rank {
+  font-weight: 700;
+  color: var(--anuime-accent-foreground, var(--primary));
+}
+.mc-profile {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 24px;
+}
+.mc-achievements {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+.mc-achievements li[data-unlocked] {
+  outline: 2px solid var(--primary);
+}
+.mc-achievements progress {
+  width: 100%;
+  accent-color: var(--primary);
+}
+.mc-celebrate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 4;
+}
+.mc-celebrate span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, white, var(--primary));
+  animation: mc-pearl 1.6s ease-out forwards;
+  rotate: calc(var(--i) * 25.7deg);
+}
+@keyframes mc-pearl {
+  from {
+    transform: translateY(0) scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-180px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Atlas SaaS */
+.as {
+  display: grid;
+  gap: 16px;
+}
+.as-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  justify-content: space-between;
+}
+.as-select {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.as-select select,
+.as-table select {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--foreground);
+}
+.as-main {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.as-signin {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  margin: 24px auto;
+}
+.as-note {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.as-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+  justify-self: start;
+}
+.as-seg {
+  display: inline-flex;
+  border: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent);
+}
+.as-seg button {
+  padding: 6px 12px;
+  font-family: ui-monospace, monospace;
+}
+.as-seg button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.as-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.as-kpis div,
+.as-plans > li,
+.as-dialog {
+  padding: 14px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  background: color-mix(in oklab, var(--foreground) 3%, var(--background));
+}
+.as-kpis dt {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.as-kpis dd {
+  margin: 4px 0 0;
+  font-size: 1.6rem;
+  font-family: ui-monospace, monospace;
+}
+.as-chart {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.as-chart figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.as-chart svg {
+  width: 100%;
+  height: 160px;
+  fill: var(--primary);
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--foreground) 8%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 100% 25%;
+}
+.as-chart table,
+.as-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.as-chart th,
+.as-chart td,
+.as-table th,
+.as-table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+.as-table td small {
+  display: block;
+  color: var(--muted-foreground);
+}
+.as-matrix td {
+  text-align: center;
+}
+.as-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.as-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+.as-badge {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--anuime-accent-foreground, var(--primary));
+}
+.as-inline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: end;
+}
+.as-stack,
+.as-state {
+  display: grid;
+  gap: 12px;
+  max-width: 480px;
+}
+.as-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+.as-plans > li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.as-plans > li[data-current] {
+  border-color: var(--primary);
+}
+.as-plans ul {
+  padding-left: 1.1em;
+  margin: 0;
+  font-size: 13px;
+}
+.as-price {
+  font-size: 1.8rem;
+  font-family: ui-monospace, monospace;
+  margin: 0;
+}
+.as-price small {
+  font-size: 0.8rem;
+}
+@container (max-width: 560px) {
+  .as-inline,
+  .mc-compose {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .as-matrix {
+    font-size: 12px;
+  }
+  .as-matrix th,
+  .as-matrix td {
+    padding: 6px 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kp[data-cutting] .kp-cut,
+  .kp[data-cutting] .kp-page,
+  .mc-avatar,
+  .mc-celebrate span,
+  .kp-card {
+    animation: none !important;
+    transition: none !important;
+  }
+  .kp-cut,
+  .mc-celebrate span {
+    display: none;
+  }
+}
+
+/* The store pages style bare article, form, nav, headings and paragraphs; reset them inside apps. */
+.shop .premium-app :is(article, form) {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+}
+.shop .premium-app nav {
+  margin: 0;
+}
+.shop .premium-app :is(h2, h3) {
+  text-transform: none;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+.shop .premium-app p {
+  margin: 0 0 10px;
+}
+.shop .premium-app label {
+  margin-block: 0;
+}
+.shop .premium-app .mc-onboarding,
+.shop .premium-app .as-signin {
+  margin: 24px auto;
+  padding: clamp(18px, 4cqi, 32px);
+  border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+  border-radius: var(--anuime-surface-radius, 16px);
+  background: var(--card);
+}
+.shop .premium-app .mc-onboarding {
+  border-radius: 28px;
+}
+.shop .premium-toolbar small {
+  font: inherit;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.shop .premium-app small {
+  font: inherit;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
