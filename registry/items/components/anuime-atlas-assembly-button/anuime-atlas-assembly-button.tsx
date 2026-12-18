@@ -44,13 +44,13 @@ export function AnuimeAtlasAssemblyButton({
             <span
               key={i}
               className="aab-cell size-1 bg-current"
-              style={{ animationDelay: `${i * 140}ms` }}
+              style={{ opacity: i === 0 || i === 3 ? 1 : 0.35 }}
             />
           ))}
         </span>
       ) : null}
       <span>{children}</span>
-      <style>{`.aab{transition:transform 260ms cubic-bezier(.6,0,.2,1),box-shadow 260ms}.aab-bracket{opacity:0;transition:transform 320ms cubic-bezier(.6,0,.2,1),opacity 200ms}.aab-l{transform:translateX(-6px)}.aab-r{transform:translateX(6px)}.aab:hover:not(:disabled) .aab-bracket,.aab:focus-visible .aab-bracket{opacity:1;transform:none}.aab:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 -1px 0 color-mix(in oklab,black 25%,transparent)}.aab-cell{animation:aab-step 560ms steps(1) infinite}@keyframes aab-step{50%{opacity:.2}}@media (prefers-reduced-motion:reduce){.aab,.aab *{animation:none!important;transition:none!important}}`}</style>
+      <style>{`.aab{transition:transform 180ms linear,box-shadow 180ms linear}.aab-bracket{opacity:0;transition:transform 180ms linear,opacity 180ms linear}.aab-l{transform:translateX(-6px)}.aab-r{transform:translateX(6px)}.aab:hover:not(:disabled) .aab-bracket,.aab:focus-visible .aab-bracket{opacity:1;transform:none}.aab:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 -1px 0 color-mix(in oklab,var(--foreground) 25%,transparent)}@media (prefers-reduced-motion:reduce){.aab,.aab *{transition:none!important}}`}</style>
     </button>
   );
 }

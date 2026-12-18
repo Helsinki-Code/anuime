@@ -18,7 +18,7 @@ export function AnuimeMochiPetalDivider({
     >
       <span
         aria-hidden="true"
-        className="h-px flex-1 rounded-full bg-[linear-gradient(90deg,transparent,var(--anuime-border-strong,var(--border)))]"
+        className="h-px flex-1 bg-[linear-gradient(90deg,transparent,var(--anuime-border-strong,var(--border)))]"
       />
       <span aria-hidden="true" className="flex items-center gap-0.5">
         {[-20, 0, 20].map((deg) => (
@@ -32,7 +32,7 @@ export function AnuimeMochiPetalDivider({
       {label ? <span className="text-xs font-medium text-muted-foreground">{label}</span> : null}
       <span
         aria-hidden="true"
-        className="h-px flex-1 rounded-full bg-[linear-gradient(90deg,var(--anuime-border-strong,var(--border)),transparent)]"
+        className="h-px flex-1 bg-[linear-gradient(90deg,var(--anuime-border-strong,var(--border)),transparent)]"
       />
     </div>
   );

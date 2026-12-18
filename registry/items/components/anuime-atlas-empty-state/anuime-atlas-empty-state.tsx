@@ -21,7 +21,7 @@ export function AnuimeAtlasEmptyState({
     >
       <div
         aria-hidden="true"
-        className="relative h-[78px] w-[130px] bg-[repeating-linear-gradient(0deg,transparent_0_15px,color-mix(in_oklab,var(--anuime-accent,var(--accent))_8%,transparent)_15px_16px),repeating-linear-gradient(90deg,transparent_0_15px,color-mix(in_oklab,var(--anuime-accent,var(--accent))_8%,transparent)_15px_16px)]"
+        className="relative h-[78px] w-[130px] bg-[repeating-linear-gradient(to_bottom,transparent_0_15px,color-mix(in_oklab,var(--anuime-accent,var(--accent))_8%,transparent)_15px_16px),repeating-linear-gradient(to_right,transparent_0_15px,color-mix(in_oklab,var(--anuime-accent,var(--accent))_8%,transparent)_15px_16px)]"
       >
         <span className="absolute top-[34px] left-[60px] size-[9px] rotate-45 bg-[var(--anuime-accent,var(--accent))] motion-safe:animate-[apulse_2.4s_ease-in-out_infinite]" />
       </div>

@@ -13,7 +13,7 @@ export type AnuimeAtlasSystemToastProps = Omit<HTMLAttributes<HTMLDivElement>, "
 
 const status = { info: "NOTICE", success: "LOCKED", error: "WARNING" } as const;
 
-/** Success engages a system lock; errors raise a diagnostic warning. */
+/** Docks into place; success seats the system lock, errors raise a diagnostic warning. */
 export function AnuimeAtlasSystemToast({
   title,
   description,
@@ -55,7 +55,7 @@ export function AnuimeAtlasSystemToast({
           <span aria-hidden="true">×</span>
         </button>
       ) : null}
-      <style>{`.ast{animation:ast-in 360ms cubic-bezier(.6,0,.2,1)}.ast[data-tone=success] .ast-lock{animation:ast-lock 420ms cubic-bezier(.6,0,.2,1)}.ast[data-tone=error]{border-color:var(--destructive);background-image:repeating-linear-gradient(135deg,color-mix(in oklab,var(--destructive) 7%,transparent) 0 8px,transparent 8px 16px)}.ast[data-tone=error] .ast-lock{border-color:var(--destructive)}.ast[data-tone=error] .ast-lock>span{background:var(--destructive)}@keyframes ast-in{from{transform:translateY(-8px);opacity:0}}@keyframes ast-lock{0%{transform:rotate(-90deg) scale(.6)}70%{transform:rotate(0) scale(1.1)}100%{transform:none}}@media (prefers-reduced-motion:reduce){.ast,.ast *{animation:none!important}}`}</style>
+      <style>{`.ast{transition:transform 180ms linear,opacity 180ms linear}.ast-lock{transition:transform 180ms linear}@starting-style{.ast{transform:translateY(-8px);opacity:0}.ast[data-tone=success] .ast-lock{transform:rotate(-90deg) scale(.6)}}.ast[data-tone=error]{border-color:var(--destructive);background-image:repeating-linear-gradient(76deg,color-mix(in oklab,var(--destructive) 7%,transparent) 0 8px,transparent 8px 16px)}.ast[data-tone=error] .ast-lock{border-color:var(--destructive)}.ast[data-tone=error] .ast-lock>span{background:var(--destructive)}@media (prefers-reduced-motion:reduce){.ast,.ast *{transition:none!important}}`}</style>
     </div>
   );
 }

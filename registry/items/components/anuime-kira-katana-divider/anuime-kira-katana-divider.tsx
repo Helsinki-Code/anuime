@@ -21,7 +21,7 @@ export function AnuimeKiraKatanaDivider({
     >
       <span
         aria-hidden="true"
-        className="h-px flex-1 bg-[linear-gradient(90deg,transparent,var(--anuime-border-strong,var(--border)))]"
+        className="h-px flex-1 bg-[linear-gradient(114deg,transparent,var(--anuime-border-strong,var(--border)))]"
       />
       <span
         aria-hidden="true"
@@ -34,7 +34,7 @@ export function AnuimeKiraKatanaDivider({
       ) : null}
       <span
         aria-hidden="true"
-        className="h-0.5 flex-[2] -skew-x-[40deg] bg-[linear-gradient(90deg,var(--anuime-accent,var(--primary)),transparent)]"
+        className="h-0.5 flex-[2] skew-x-[-24deg] bg-[linear-gradient(114deg,var(--anuime-accent,var(--primary)),transparent)]"
       />
     </div>
   );

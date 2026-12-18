@@ -9,7 +9,7 @@ export type AnuimeKiraSignalToastProps = Omit<HTMLAttributes<HTMLDivElement>, "t
   onDismiss?: () => void;
 };
 
-/** Success lands as a precision slash; errors read as an interrupted signal. */
+/** Cuts in from the side; success holds a clean accent edge, errors break it into an interrupted signal. */
 export function AnuimeKiraSignalToast({
   title,
   description,
@@ -44,7 +44,7 @@ export function AnuimeKiraSignalToast({
           <span aria-hidden="true">×</span>
         </button>
       ) : null}
-      <style>{`.kst{animation:kst-in 160ms cubic-bezier(.2,.9,.1,1)}.kst[data-tone=error] .kst-edge{background:repeating-linear-gradient(180deg,var(--destructive) 0 8px,transparent 8px 12px);animation:kst-signal 480ms steps(3) 1}.kst[data-tone=success]::after{content:"";position:absolute;inset:auto -10% 50% -10%;height:2px;background:var(--anuime-accent,var(--primary));transform:skewY(-8deg);animation:kst-slash 260ms cubic-bezier(.2,.9,.1,1) forwards}@keyframes kst-in{from{transform:translateX(16px);opacity:0}}@keyframes kst-slash{from{clip-path:inset(0 100% 0 0);opacity:1}60%{clip-path:inset(0);opacity:1}to{opacity:0}}@keyframes kst-signal{0%,66%{opacity:.25}33%,100%{opacity:1}}@media (prefers-reduced-motion:reduce){.kst,.kst *,.kst::after{animation:none!important}.kst::after{display:none}}`}</style>
+      <style>{`.kst{transition:transform 120ms cubic-bezier(.2,.9,.1,1),opacity 120ms ease-out}@starting-style{.kst{transform:translateX(16px);opacity:0}}.kst[data-tone=error] .kst-edge{background:repeating-linear-gradient(114deg,var(--destructive) 0 3px,transparent 3px 5px)}@media (prefers-reduced-motion:reduce){.kst{transition:none!important}}`}</style>
     </div>
   );
 }

@@ -74,7 +74,7 @@ export function AnuimeAtlasDockNavigation({
           );
         })}
       </ul>
-      <style>{`.adn-bl{animation:adn-dock-a 320ms cubic-bezier(.6,0,.2,1)}.adn-br{animation:adn-dock-b 320ms cubic-bezier(.6,0,.2,1)}@keyframes adn-dock-a{from{transform:translate(-6px,-6px);opacity:0}}@keyframes adn-dock-b{from{transform:translate(6px,6px);opacity:0}}@media (prefers-reduced-motion:reduce){.adn *{animation:none!important}}`}</style>
+      <style>{`.adn-b{transition:transform 180ms linear,opacity 180ms linear}@starting-style{.adn-bl{transform:translate(-6px,-6px);opacity:0}.adn-br{transform:translate(6px,6px);opacity:0}}@media (prefers-reduced-motion:reduce){.adn *{transition:none!important}}`}</style>
     </nav>
   );
 }

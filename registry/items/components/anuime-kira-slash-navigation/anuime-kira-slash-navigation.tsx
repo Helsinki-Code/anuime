@@ -47,7 +47,7 @@ export function AnuimeKiraSlashNavigation({
           const line = (
             <span
               aria-hidden="true"
-              className="ksn-line absolute right-2 bottom-1 left-2 h-0.5 -skew-x-[30deg] bg-[var(--anuime-accent,var(--primary))]"
+              className="ksn-line absolute right-2 bottom-1 left-2 h-0.5 skew-x-[-24deg] bg-[var(--anuime-accent,var(--primary))]"
             />
           );
           return (
@@ -67,7 +67,7 @@ export function AnuimeKiraSlashNavigation({
           );
         })}
       </ul>
-      <style>{`.ksn-item[data-direction=right] .ksn-line{animation:ksn-cut-r 160ms cubic-bezier(.2,.9,.1,1)}.ksn-item[data-direction=left] .ksn-line{animation:ksn-cut-l 160ms cubic-bezier(.2,.9,.1,1)}@keyframes ksn-cut-r{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes ksn-cut-l{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}@media (prefers-reduced-motion:reduce){.ksn *{animation:none!important}}`}</style>
+      <style>{`.ksn-line{clip-path:inset(0);transition:clip-path 160ms cubic-bezier(.2,.9,.1,1)}@starting-style{.ksn-item[data-direction=right] .ksn-line{clip-path:inset(0 100% 0 0)}.ksn-item[data-direction=left] .ksn-line{clip-path:inset(0 0 0 100%)}}@media (prefers-reduced-motion:reduce){.ksn *{transition:none!important}}`}</style>
     </nav>
   );
 }
