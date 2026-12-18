@@ -7,6 +7,7 @@ import { AnuimeOrbitMap } from "@/components/ui/anuime-orbit-map";
 import { AnuimeRadialFieldBackground } from "@/components/ui/anuime-radial-field-background";
 import { AnuimeWordCycle } from "@/components/ui/anuime-word-cycle";
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -159,7 +160,7 @@ function OrbitStage({
 }
 
 export function AnuimeHeroOrbitSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   className = "",
 }: AnuimeHeroOrbitSectionProps) {

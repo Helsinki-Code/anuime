@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { useId, useState, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -21,7 +22,7 @@ export type AnuimeTooltipProps = AnuimeTooltipOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeTooltipOwnProps>;
 
 export function AnuimeTooltip({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label,
   children,

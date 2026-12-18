@@ -7,7 +7,7 @@ import { AnuimeChartCallout } from "@/components/ui/anuime-chart-callout";
 import { AnuimeMetricCard } from "@/components/ui/anuime-metric-card";
 import { AnuimeNumberTicker } from "@/components/ui/anuime-number-ticker";
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeCustomerMetricsSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeCustomerMetricsSectionProps = {
 };
 
 export function AnuimeCustomerMetricsSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeCustomerMetricsSectionProps) {
   return (

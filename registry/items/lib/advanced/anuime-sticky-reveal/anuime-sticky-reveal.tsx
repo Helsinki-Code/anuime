@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -17,7 +18,7 @@ export type AnuimeStickyRevealProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeStickyReveal({
-  character = "mochi",
+  character = anuimeCharacter("mochi"),
   recipe,
   eyebrow,
   title,

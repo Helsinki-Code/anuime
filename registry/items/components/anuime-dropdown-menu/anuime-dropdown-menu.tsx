@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import type { ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -28,7 +29,7 @@ export type AnuimeDropdownMenuProps = AnuimeDropdownMenuOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeDropdownMenuOwnProps>;
 
 export function AnuimeDropdownMenu({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   trigger = "Open actions",
   label = "Actions",

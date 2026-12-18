@@ -1,6 +1,7 @@
 import type { HTMLAttributes, TableHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -8,7 +9,7 @@ import {
 
 type RecipeProps = { character?: AnuimeCharacter; recipe?: AnuimeRecipeV2 };
 export function AnuimeTable({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   className = "",
   ...props

@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { useRef, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -26,7 +27,7 @@ export type AnuimeAlertDialogProps = AnuimeAlertDialogOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeAlertDialogOwnProps>;
 
 export function AnuimeAlertDialog({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   triggerLabel = "Open confirmation",
   title = "Confirm this action?",
@@ -44,6 +45,8 @@ export function AnuimeAlertDialog({
   return (
     <>
       <button
+        // The trigger sits outside the dialog, so it carries the character scope itself.
+        data-character={styles.recipe.structureSystem}
         className={`${styles.primary} ${styles.control}`}
         onClick={() => dialogRef.current?.showModal()}
       >

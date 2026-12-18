@@ -1,6 +1,6 @@
 import type { AnuimeButtonProps } from "@/components/ui/anuime-button";
 import { AnuimeButton } from "@/components/ui/anuime-button";
-import { resolveAnuimeRecipe } from "@/lib/anuime-recipe";
+import { anuimeCharacter, resolveAnuimeRecipe } from "@/lib/anuime-recipe";
 
 export type AnuimeBorderTraceButtonProps = AnuimeButtonProps;
 
@@ -11,7 +11,7 @@ const duration = {
 } as const;
 
 export function AnuimeBorderTraceButton({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   className = "",
   children,

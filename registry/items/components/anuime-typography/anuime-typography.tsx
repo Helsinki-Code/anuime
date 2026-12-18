@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -13,7 +14,7 @@ type TypographyProps = HTMLAttributes<HTMLElement> & {
 };
 
 export function AnuimeTypography({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   children,
   className = "",
@@ -35,7 +36,7 @@ export function AnuimeTypography({
   );
 }
 export function AnuimeHeading({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   children = "Heading",
   className = "",
@@ -54,7 +55,7 @@ export function AnuimeHeading({
   );
 }
 export function AnuimeText({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   children = "Body text",
   className = "",
@@ -71,7 +72,7 @@ export function AnuimeText({
   );
 }
 export function AnuimeLead({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   children = "Lead text",
   className = "",
@@ -88,7 +89,7 @@ export function AnuimeLead({
   );
 }
 export function AnuimeCode({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   children = "code",
   className = "",

@@ -7,7 +7,7 @@ import { AnuimeNumberTicker } from "@/components/ui/anuime-number-ticker";
 import { AnuimeProgress } from "@/components/ui/anuime-progress";
 import { AnuimeSignalCard } from "@/components/ui/anuime-signal-card";
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeLiveStatsSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeLiveStatsSectionProps = {
 };
 
 export function AnuimeLiveStatsSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeLiveStatsSectionProps) {
   return (

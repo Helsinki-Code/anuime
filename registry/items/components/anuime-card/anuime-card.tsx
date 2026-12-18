@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -16,7 +17,7 @@ export type AnuimeCardProps = HTMLAttributes<HTMLElement> & {
 };
 
 export function AnuimeCard({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   eyebrow,
   title,

@@ -6,7 +6,7 @@ import { AnuimePagination } from "@/components/ui/anuime-pagination";
 import { AnuimeSeparator } from "@/components/ui/anuime-separator";
 import { AnuimeStickyRail } from "@/components/ui/anuime-sticky-rail";
 import { AnuimeTimelineFlow } from "@/components/ui/anuime-timeline-flow";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeChangelogFeedSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeChangelogFeedSectionProps = {
 };
 
 export function AnuimeChangelogFeedSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeChangelogFeedSectionProps) {
   return (

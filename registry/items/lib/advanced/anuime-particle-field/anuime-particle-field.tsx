@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -26,7 +27,7 @@ const positions = [
 ] as const;
 
 export function AnuimeParticleField({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   density = "standard",
   className = "",

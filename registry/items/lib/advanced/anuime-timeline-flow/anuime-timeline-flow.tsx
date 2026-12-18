@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -17,7 +18,7 @@ export type AnuimeTimelineFlowProps = HTMLAttributes<HTMLOListElement> & {
 };
 
 export function AnuimeTimelineFlow({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   items,
   currentId,

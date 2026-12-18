@@ -7,7 +7,7 @@ import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimePagination } from "@/components/ui/anuime-pagination";
 import { AnuimeSelect } from "@/components/ui/anuime-select";
 import { AnuimeTraceCard } from "@/components/ui/anuime-trace-card";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeCareersListSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeCareersListSectionProps = {
 };
 
 export function AnuimeCareersListSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeCareersListSectionProps) {
   return (

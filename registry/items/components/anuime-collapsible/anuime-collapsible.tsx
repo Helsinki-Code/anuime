@@ -1,6 +1,7 @@
 import type { DetailsHTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -14,7 +15,7 @@ export type AnuimeCollapsibleProps = Omit<DetailsHTMLAttributes<HTMLDetailsEleme
 };
 
 export function AnuimeCollapsible({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   title = "Details",
   children = "Content",

@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -18,7 +19,7 @@ export type AnuimeSkeletonProps = AnuimeSkeletonOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeSkeletonOwnProps>;
 
 export function AnuimeSkeleton({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label = "Loading content",
   lines = 3,

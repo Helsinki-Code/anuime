@@ -1,6 +1,7 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -13,7 +14,7 @@ export type AnuimeAspectRatioProps = HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode;
 };
 export function AnuimeAspectRatio({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   ratio = 16 / 9,
   children = <span className="m-auto text-sm text-muted-foreground">16:9 media</span>,

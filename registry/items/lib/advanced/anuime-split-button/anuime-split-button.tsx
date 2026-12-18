@@ -4,6 +4,7 @@ import { useState, type HTMLAttributes } from "react";
 
 import { AnuimeButton } from "@/components/ui/anuime-button";
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -24,7 +25,7 @@ export type AnuimeSplitButtonProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeSplitButton({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label,
   options,

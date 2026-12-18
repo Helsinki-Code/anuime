@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -29,7 +30,7 @@ const frames = {
 } as const;
 
 export function AnuimeFramedBackground({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   children,
   className = "",

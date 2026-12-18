@@ -3,6 +3,7 @@
 import type { CSSProperties, HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -18,7 +19,7 @@ const offsets = [-42, -28, -14, 0, 14, 28, 42] as const;
 const mochiOffsets = [-28, -14, 0, 14, 28] as const;
 
 export function AnuimeConfettiField({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   active = true,
   className = "",

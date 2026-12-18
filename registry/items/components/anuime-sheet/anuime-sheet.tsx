@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { useRef, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -24,7 +25,7 @@ export type AnuimeSheetProps = AnuimeSheetOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeSheetOwnProps>;
 
 export function AnuimeSheet({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   side = "right",
   triggerLabel = "Open sheet",
@@ -39,6 +40,8 @@ export function AnuimeSheet({
   return (
     <>
       <button
+        // The trigger sits outside the dialog, so it carries the character scope itself.
+        data-character={styles.recipe.structureSystem}
         className={`${styles.primary} ${styles.control}`}
         onClick={() => ref.current?.showModal()}
       >

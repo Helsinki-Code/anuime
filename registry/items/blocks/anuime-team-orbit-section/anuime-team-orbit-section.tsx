@@ -5,7 +5,7 @@ import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeNodeMap } from "@/components/ui/anuime-node-map";
 import { AnuimeOrbitMap } from "@/components/ui/anuime-orbit-map";
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeTeamOrbitSectionProps = {
   character?: AnuimeCharacter;
@@ -13,7 +13,7 @@ export type AnuimeTeamOrbitSectionProps = {
 };
 
 export function AnuimeTeamOrbitSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeTeamOrbitSectionProps) {
   return (

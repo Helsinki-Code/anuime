@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { useMemo, useRef, useState } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -28,7 +29,7 @@ export type AnuimeCommandPaletteProps = AnuimeCommandPaletteOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeCommandPaletteOwnProps>;
 
 export function AnuimeCommandPalette({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   commands,
   triggerLabel = "Open command palette",
@@ -49,6 +50,8 @@ export function AnuimeCommandPalette({
   return (
     <>
       <button
+        // The trigger sits outside the dialog, so it carries the character scope itself.
+        data-character={styles.recipe.structureSystem}
         type="button"
         className={`px-4 py-2 text-sm font-bold ${styles.secondary}`}
         onClick={() => ref.current?.showModal()}

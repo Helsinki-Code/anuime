@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -18,7 +19,7 @@ export type AnuimeAccordionProps = AnuimeAccordionOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeAccordionOwnProps>;
 
 export function AnuimeAccordion({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   items,
   className = "",

@@ -6,7 +6,7 @@ import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeMetricCard } from "@/components/ui/anuime-metric-card";
 import { AnuimeNumberTicker } from "@/components/ui/anuime-number-ticker";
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeStatsGridSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeStatsGridSectionProps = {
 };
 
 export function AnuimeStatsGridSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeStatsGridSectionProps) {
   return (

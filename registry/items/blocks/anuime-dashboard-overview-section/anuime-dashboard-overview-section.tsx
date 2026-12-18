@@ -8,7 +8,7 @@ import { AnuimeMetricCard } from "@/components/ui/anuime-metric-card";
 import { AnuimeSidebar } from "@/components/ui/anuime-sidebar";
 import { AnuimeStickyRail } from "@/components/ui/anuime-sticky-rail";
 import { AnuimeToolbar } from "@/components/ui/anuime-toolbar";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeDashboardOverviewSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimeDashboardOverviewSectionProps = {
 };
 
 export function AnuimeDashboardOverviewSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeDashboardOverviewSectionProps) {
   return (

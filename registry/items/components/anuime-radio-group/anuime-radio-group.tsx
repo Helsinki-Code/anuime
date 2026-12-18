@@ -2,6 +2,7 @@ import type { HTMLAttributes } from "react";
 import { useId } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -28,7 +29,7 @@ export type AnuimeRadioGroupProps = AnuimeRadioGroupOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeRadioGroupOwnProps>;
 
 export function AnuimeRadioGroup({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   legend,
   name,

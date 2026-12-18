@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { useId, useState, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -22,7 +23,7 @@ export type AnuimePopoverProps = AnuimePopoverOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimePopoverOwnProps>;
 
 export function AnuimePopover({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   trigger,
   title,

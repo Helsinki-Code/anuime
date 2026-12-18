@@ -4,6 +4,26 @@ export const anuimeMotionLevels = ["still", "calm", "expressive"] as const;
 export const anuimeModes = ["light", "dark", "system"] as const;
 
 export type AnuimeCharacter = (typeof anuimeCharacters)[number];
+
+/**
+ * The one place to choose a project's character. Set it here (this file is
+ * yours once installed) or call setAnuimeDefaultCharacter() before rendering.
+ * While it is undefined each component keeps its own built-in default, and a
+ * `character` prop always wins.
+ */
+const ANUIME_DEFAULT_CHARACTER: AnuimeCharacter | undefined = undefined;
+
+let configuredCharacter: AnuimeCharacter | undefined = ANUIME_DEFAULT_CHARACTER;
+
+/** Give every AnUIme component the same default character. Pass undefined to clear it. */
+export function setAnuimeDefaultCharacter(character: AnuimeCharacter | undefined): void {
+  configuredCharacter = character;
+}
+
+/** The project-wide default if one is set, otherwise the component's own. */
+export function anuimeCharacter(componentDefault: AnuimeCharacter): AnuimeCharacter {
+  return configuredCharacter ?? componentDefault;
+}
 export type AnuimeDensity = (typeof anuimeDensities)[number];
 export type AnuimeMotionLevel = (typeof anuimeMotionLevels)[number];
 export type AnuimeMode = (typeof anuimeModes)[number];
@@ -566,7 +586,7 @@ export function isAnuimeExtendedComponent(
 
 export function resolveAnuimeRecipe(
   recipe?: AnuimeRecipeV2,
-  character: AnuimeCharacter = "kira",
+  character: AnuimeCharacter = anuimeCharacter("kira"),
   component?: AnuimeComponentName,
 ) {
   const resolved = recipe ?? createAnuimeRecipe(character);

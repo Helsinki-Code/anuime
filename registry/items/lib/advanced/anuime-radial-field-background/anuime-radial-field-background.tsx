@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -35,7 +36,7 @@ const fields = {
 } as const;
 
 export function AnuimeRadialFieldBackground({
-  character = "mochi",
+  character = anuimeCharacter("mochi"),
   recipe,
   children,
   origin = "center",

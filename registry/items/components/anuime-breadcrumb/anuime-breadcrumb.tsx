@@ -1,6 +1,7 @@
 import type { AnchorHTMLAttributes, HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -19,7 +20,7 @@ export type AnuimeBreadcrumbProps = AnuimeBreadcrumbOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeBreadcrumbOwnProps>;
 
 export function AnuimeBreadcrumb({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   items = [
     { label: "Registry", href: "#" },

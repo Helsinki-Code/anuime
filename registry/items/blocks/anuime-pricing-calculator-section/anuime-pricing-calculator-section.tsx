@@ -8,7 +8,7 @@ import { AnuimeMetricCard } from "@/components/ui/anuime-metric-card";
 import { AnuimeNumberTicker } from "@/components/ui/anuime-number-ticker";
 import { AnuimeSlider } from "@/components/ui/anuime-slider";
 import { AnuimeToggle } from "@/components/ui/anuime-toggle";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimePricingCalculatorSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimePricingCalculatorSectionProps = {
 };
 
 export function AnuimePricingCalculatorSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimePricingCalculatorSectionProps) {
   return (

@@ -5,7 +5,7 @@ import { AnuimeBadge } from "@/components/ui/anuime-badge";
 import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeFramedBackground } from "@/components/ui/anuime-framed-background";
 import { AnuimeStickyRail } from "@/components/ui/anuime-sticky-rail";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeFaqAccordionSectionProps = {
   character?: AnuimeCharacter;
@@ -13,7 +13,7 @@ export type AnuimeFaqAccordionSectionProps = {
 };
 
 export function AnuimeFaqAccordionSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeFaqAccordionSectionProps) {
   return (

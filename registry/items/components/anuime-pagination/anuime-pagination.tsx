@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -21,7 +22,7 @@ export type AnuimePaginationProps = AnuimePaginationOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimePaginationOwnProps>;
 
 export function AnuimePagination({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   page,
   pageCount,

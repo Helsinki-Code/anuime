@@ -3,6 +3,7 @@
 import { useEffect, useState, type HTMLAttributes, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -18,7 +19,7 @@ export type AnuimeParallaxLayerProps = Omit<
 };
 
 export function AnuimeParallaxLayer({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   layers,
   className = "",

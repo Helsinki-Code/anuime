@@ -9,7 +9,7 @@ import { AnuimeInputGroup } from "@/components/ui/anuime-input-group";
 import { AnuimeLineGridBackground } from "@/components/ui/anuime-line-grid-background";
 import { AnuimeLoadingButton } from "@/components/ui/anuime-loading-button";
 import { AnuimeProgress } from "@/components/ui/anuime-progress";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeSignUpSectionProps = {
   character?: AnuimeCharacter;
@@ -17,7 +17,7 @@ export type AnuimeSignUpSectionProps = {
 };
 
 export function AnuimeSignUpSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeSignUpSectionProps) {
   return (

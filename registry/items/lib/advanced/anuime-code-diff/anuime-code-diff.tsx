@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -21,7 +22,7 @@ export type AnuimeCodeDiffProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeCodeDiff({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   lines,
   label = "Code changes",

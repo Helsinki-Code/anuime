@@ -1,6 +1,7 @@
 import { useId, type InputHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -35,7 +36,7 @@ const checkboxConstruction = {
 } as const;
 
 export function AnuimeCheckbox({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label,
   description,

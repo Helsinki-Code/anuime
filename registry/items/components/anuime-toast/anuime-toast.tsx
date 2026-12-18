@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -22,7 +23,7 @@ export type AnuimeToastProps = AnuimeToastOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeToastOwnProps>;
 
 export function AnuimeToast({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   title,
   description,

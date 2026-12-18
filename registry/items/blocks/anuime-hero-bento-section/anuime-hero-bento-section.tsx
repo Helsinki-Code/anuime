@@ -6,7 +6,7 @@ import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeMetricCard } from "@/components/ui/anuime-metric-card";
 import { AnuimeNodeFieldBackground } from "@/components/ui/anuime-node-field-background";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeHeroBentoSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeHeroBentoSectionProps = {
 };
 
 export function AnuimeHeroBentoSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeHeroBentoSectionProps) {
   return (

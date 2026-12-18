@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -15,7 +16,7 @@ export type AnuimeConnectionBeamProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeConnectionBeam({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   active = true,
   start = "A",

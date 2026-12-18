@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -22,7 +23,7 @@ export type AnuimeStickyRailProps = Omit<HTMLAttributes<HTMLElement>, "onSelect"
 };
 
 export function AnuimeStickyRail({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   items,
   activeId,

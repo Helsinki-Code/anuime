@@ -7,14 +7,17 @@ import { AnuimeNumberTicker } from "@/components/ui/anuime-number-ticker";
 import { AnuimeSeparator } from "@/components/ui/anuime-separator";
 import { AnuimeSheet } from "@/components/ui/anuime-sheet";
 import { AnuimeTable } from "@/components/ui/anuime-table";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeCartSectionProps = {
   character?: AnuimeCharacter;
   className?: string;
 };
 
-export function AnuimeCartSection({ character = "kira", className = "" }: AnuimeCartSectionProps) {
+export function AnuimeCartSection({
+  character = anuimeCharacter("kira"),
+  className = "",
+}: AnuimeCartSectionProps) {
   return (
     <section
       data-anuime-section="anuime-cart-section"

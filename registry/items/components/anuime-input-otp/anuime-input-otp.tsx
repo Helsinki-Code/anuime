@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -12,7 +13,7 @@ export type AnuimeInputOtpProps = Omit<
 > & { character?: AnuimeCharacter; recipe?: AnuimeRecipeV2; label?: string; length?: number };
 
 export function AnuimeInputOtp({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label = "Verification code",
   length = 6,

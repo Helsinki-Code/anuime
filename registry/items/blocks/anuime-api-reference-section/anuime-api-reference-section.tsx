@@ -8,7 +8,7 @@ import { AnuimeFileTree } from "@/components/ui/anuime-file-tree";
 import { AnuimeKbd } from "@/components/ui/anuime-kbd";
 import { AnuimeTable } from "@/components/ui/anuime-table";
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeApiReferenceSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimeApiReferenceSectionProps = {
 };
 
 export function AnuimeApiReferenceSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeApiReferenceSectionProps) {
   return (

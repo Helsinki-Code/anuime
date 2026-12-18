@@ -8,7 +8,7 @@ import { AnuimeScrollProgress } from "@/components/ui/anuime-scroll-progress";
 import { AnuimeSeparator } from "@/components/ui/anuime-separator";
 import { AnuimeStickyRail } from "@/components/ui/anuime-sticky-rail";
 import { AnuimeTypography } from "@/components/ui/anuime-typography";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeArticleReaderSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimeArticleReaderSectionProps = {
 };
 
 export function AnuimeArticleReaderSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeArticleReaderSectionProps) {
   return (

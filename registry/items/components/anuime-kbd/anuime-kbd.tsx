@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -13,7 +14,7 @@ export type AnuimeKbdProps = HTMLAttributes<HTMLElement> & {
 };
 
 export function AnuimeKbd({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   children = "⌘ K",
   className = "",

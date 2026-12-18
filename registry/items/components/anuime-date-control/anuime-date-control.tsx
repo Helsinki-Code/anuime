@@ -1,6 +1,7 @@
 import { useId, type InputHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -14,7 +15,7 @@ export type AnuimeDateControlProps = Omit<InputHTMLAttributes<HTMLInputElement>,
 };
 
 export function AnuimeDateControl({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label,
   hint,

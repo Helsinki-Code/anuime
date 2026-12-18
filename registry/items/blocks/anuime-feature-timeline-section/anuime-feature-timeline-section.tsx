@@ -6,7 +6,7 @@ import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeStickyReveal } from "@/components/ui/anuime-sticky-reveal";
 import { AnuimeTimelineFlow } from "@/components/ui/anuime-timeline-flow";
 import { AnuimeTraceCard } from "@/components/ui/anuime-trace-card";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeFeatureTimelineSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeFeatureTimelineSectionProps = {
 };
 
 export function AnuimeFeatureTimelineSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeFeatureTimelineSectionProps) {
   return (

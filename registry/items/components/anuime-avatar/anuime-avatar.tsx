@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ImgHTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -24,7 +25,7 @@ const statuses = {
 } as const;
 
 export function AnuimeAvatar({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   src,
   alt = "",

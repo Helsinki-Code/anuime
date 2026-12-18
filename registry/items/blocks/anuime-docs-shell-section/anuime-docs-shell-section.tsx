@@ -8,7 +8,7 @@ import { AnuimeScrollProgress } from "@/components/ui/anuime-scroll-progress";
 import { AnuimeSidebar } from "@/components/ui/anuime-sidebar";
 import { AnuimeStickyRail } from "@/components/ui/anuime-sticky-rail";
 import { AnuimeTypography } from "@/components/ui/anuime-typography";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeDocsShellSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimeDocsShellSectionProps = {
 };
 
 export function AnuimeDocsShellSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeDocsShellSectionProps) {
   return (

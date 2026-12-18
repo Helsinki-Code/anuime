@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -24,7 +25,7 @@ export type AnuimeNodeMapProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeNodeMap({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   nodes,
   links = [],

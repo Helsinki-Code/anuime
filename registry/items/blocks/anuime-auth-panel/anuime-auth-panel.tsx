@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -17,7 +18,7 @@ export type AnuimeAuthPanelProps = {
 };
 
 export function AnuimeAuthPanel({
-  character = "mochi",
+  character = anuimeCharacter("mochi"),
   recipe,
   title = "Welcome back, senpai.",
   description = "Continue your character-driven build.",

@@ -3,6 +3,7 @@
 import { useEffect, useState, type HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -14,7 +15,7 @@ export type AnuimeCursorTrailProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeCursorTrail({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   className = "",
   children,

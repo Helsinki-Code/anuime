@@ -7,7 +7,7 @@ import { AnuimeConnectionBeam } from "@/components/ui/anuime-connection-beam";
 import { AnuimeNodeMap } from "@/components/ui/anuime-node-map";
 import { AnuimeSidebar } from "@/components/ui/anuime-sidebar";
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeDashboardNetworkSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeDashboardNetworkSectionProps = {
 };
 
 export function AnuimeDashboardNetworkSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeDashboardNetworkSectionProps) {
   return (

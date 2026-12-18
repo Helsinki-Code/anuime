@@ -3,6 +3,7 @@
 import { useState, type ButtonHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -18,7 +19,7 @@ export type AnuimeChartCalloutProps = Omit<ButtonHTMLAttributes<HTMLButtonElemen
 };
 
 export function AnuimeChartCallout({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label,
   value,

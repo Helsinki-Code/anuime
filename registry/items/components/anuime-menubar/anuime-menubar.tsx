@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import type { ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -27,7 +28,7 @@ export type AnuimeMenubarProps = AnuimeMenubarOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeMenubarOwnProps>;
 
 export function AnuimeMenubar({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   label = "Application menu",
   items = [

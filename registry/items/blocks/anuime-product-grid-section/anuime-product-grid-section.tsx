@@ -8,7 +8,7 @@ import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeLoadingButton } from "@/components/ui/anuime-loading-button";
 import { AnuimePagination } from "@/components/ui/anuime-pagination";
 import { AnuimeSelect } from "@/components/ui/anuime-select";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeProductGridSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimeProductGridSectionProps = {
 };
 
 export function AnuimeProductGridSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeProductGridSectionProps) {
   return (

@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -16,7 +17,7 @@ export type AnuimeEmptyStateProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeEmptyState({
-  character = "mochi",
+  character = anuimeCharacter("mochi"),
   recipe,
   icon = "✦",
   title = "Nothing here yet",

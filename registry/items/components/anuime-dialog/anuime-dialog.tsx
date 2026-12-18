@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { useRef, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -23,7 +24,7 @@ export type AnuimeDialogProps = AnuimeDialogOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeDialogOwnProps>;
 
 export function AnuimeDialog({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   triggerLabel = "Open dialog",
   title,
@@ -43,6 +44,8 @@ export function AnuimeDialog({
   return (
     <>
       <button
+        // The trigger sits outside the dialog, so it carries the character scope itself.
+        data-character={styles.recipe.structureSystem}
         type="button"
         className={`px-4 py-2 text-sm font-bold ${styles.primary}`}
         onClick={() => ref.current?.showModal()}

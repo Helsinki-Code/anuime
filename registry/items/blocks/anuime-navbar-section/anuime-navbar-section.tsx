@@ -7,7 +7,7 @@ import { AnuimeBorderTraceButton } from "@/components/ui/anuime-border-trace-but
 import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeDropdownMenu } from "@/components/ui/anuime-dropdown-menu";
 import { AnuimeNavigationMenu } from "@/components/ui/anuime-navigation-menu";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeNavbarSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeNavbarSectionProps = {
 };
 
 export function AnuimeNavbarSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeNavbarSectionProps) {
   const overview = useId(),

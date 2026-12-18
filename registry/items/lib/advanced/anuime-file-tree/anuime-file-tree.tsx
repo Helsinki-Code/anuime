@@ -3,6 +3,7 @@
 import { useState, type HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -23,7 +24,7 @@ export type AnuimeFileTreeProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeFileTree({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   nodes,
   defaultExpanded = [],

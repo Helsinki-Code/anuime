@@ -2,6 +2,7 @@ import type { HTMLAttributes } from "react";
 import type { ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -19,7 +20,7 @@ export type AnuimeHoverCardProps = AnuimeHoverCardOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeHoverCardOwnProps>;
 
 export function AnuimeHoverCard({
-  character = "mochi",
+  character = anuimeCharacter("mochi"),
   recipe,
   trigger = "Focus or hover for details",
   children = "More information",

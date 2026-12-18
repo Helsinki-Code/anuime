@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -32,7 +33,7 @@ const metricStyles = {
 } as const;
 
 export function AnuimeMetricCard({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   label,
   value,

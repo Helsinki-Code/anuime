@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -29,7 +30,7 @@ export type AnuimeContextMenuProps = AnuimeContextMenuOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeContextMenuOwnProps>;
 
 export function AnuimeContextMenu({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   children = "Right-click or press Shift+F10",
   label = "Context actions",

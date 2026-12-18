@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { useId, useState, type KeyboardEvent } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -22,7 +23,7 @@ export type AnuimeTabsProps = AnuimeTabsOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeTabsOwnProps>;
 
 export function AnuimeTabs({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   tabs,
   defaultTab,

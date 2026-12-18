@@ -6,7 +6,7 @@ import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeTerminalWindow } from "@/components/ui/anuime-terminal-window";
 import { AnuimeTypewriter } from "@/components/ui/anuime-typewriter";
 import { AnuimeTypography } from "@/components/ui/anuime-typography";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeHeroTerminalSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeHeroTerminalSectionProps = {
 };
 
 export function AnuimeHeroTerminalSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeHeroTerminalSectionProps) {
   return (

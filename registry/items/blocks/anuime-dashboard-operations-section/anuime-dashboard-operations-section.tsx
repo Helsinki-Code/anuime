@@ -8,7 +8,7 @@ import { AnuimeSignalCard } from "@/components/ui/anuime-signal-card";
 import { AnuimeTable } from "@/components/ui/anuime-table";
 import { AnuimeTimelineFlow } from "@/components/ui/anuime-timeline-flow";
 import { AnuimeToolbar } from "@/components/ui/anuime-toolbar";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeDashboardOperationsSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimeDashboardOperationsSectionProps = {
 };
 
 export function AnuimeDashboardOperationsSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeDashboardOperationsSectionProps) {
   return (

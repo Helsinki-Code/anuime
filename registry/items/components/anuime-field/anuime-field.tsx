@@ -1,6 +1,7 @@
 import type { FieldsetHTMLAttributes, HTMLAttributes, LabelHTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -17,7 +18,7 @@ export type AnuimeFieldProps = HTMLAttributes<HTMLDivElement> &
   };
 
 export function AnuimeField({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label = "Label",
   htmlFor,
@@ -70,7 +71,7 @@ export function AnuimeLabel({
 }
 
 export function AnuimeFieldset({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   legend = "Field group",
   className = "",

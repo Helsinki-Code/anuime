@@ -7,7 +7,7 @@ import { AnuimeBorderTraceButton } from "@/components/ui/anuime-border-trace-but
 import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeRadioGroup } from "@/components/ui/anuime-radio-group";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeOnboardingWorkspaceSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeOnboardingWorkspaceSectionProps = {
 };
 
 export function AnuimeOnboardingWorkspaceSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeOnboardingWorkspaceSectionProps) {
   return (

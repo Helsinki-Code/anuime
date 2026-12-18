@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -22,7 +23,7 @@ const fragments = {
 } as const;
 
 export function AnuimeScrambleText({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   text,
   active = true,

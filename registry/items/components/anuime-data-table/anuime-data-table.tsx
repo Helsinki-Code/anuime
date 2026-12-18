@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -25,7 +26,7 @@ export type AnuimeDataTableProps<Row extends { id: string }> = AnuimeDataTableOw
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeDataTableOwnProps<Row>>;
 
 export function AnuimeDataTable<Row extends { id: string }>({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   caption,
   columns,

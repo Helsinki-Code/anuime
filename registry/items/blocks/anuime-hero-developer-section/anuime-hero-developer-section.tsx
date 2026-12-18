@@ -7,7 +7,7 @@ import { AnuimeCodeWindow } from "@/components/ui/anuime-code-window";
 import { AnuimeCopyButton } from "@/components/ui/anuime-copy-button";
 import { AnuimeKbd } from "@/components/ui/anuime-kbd";
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeHeroDeveloperSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeHeroDeveloperSectionProps = {
 };
 
 export function AnuimeHeroDeveloperSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeHeroDeveloperSectionProps) {
   return (

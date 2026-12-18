@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { useState } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -24,7 +25,7 @@ export type AnuimeNavigationMenuProps = AnuimeNavigationMenuOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeNavigationMenuOwnProps>;
 
 export function AnuimeNavigationMenu({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   brand = "AnUIme",
   brandHref = "/",

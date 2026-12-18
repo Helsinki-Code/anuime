@@ -2,6 +2,7 @@ import type { HTMLAttributes } from "react";
 import type { ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -28,7 +29,7 @@ export type AnuimeSidebarProps = AnuimeSidebarOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeSidebarOwnProps>;
 
 export function AnuimeSidebar({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   title = "Menu",
   items = [

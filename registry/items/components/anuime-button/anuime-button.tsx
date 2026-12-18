@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -31,7 +32,7 @@ const buttonDensity = {
 } as const;
 
 export function AnuimeButton({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   variant = "primary",
   className = "",

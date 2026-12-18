@@ -7,7 +7,7 @@ import { AnuimeBentoCard } from "@/components/ui/anuime-bento-card";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimePagination } from "@/components/ui/anuime-pagination";
 import { AnuimeStickyReveal } from "@/components/ui/anuime-sticky-reveal";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeBlogGridSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeBlogGridSectionProps = {
 };
 
 export function AnuimeBlogGridSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeBlogGridSectionProps) {
   return (

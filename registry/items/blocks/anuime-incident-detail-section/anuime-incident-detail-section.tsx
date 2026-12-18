@@ -7,7 +7,7 @@ import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeChartCallout } from "@/components/ui/anuime-chart-callout";
 import { AnuimeCopyButton } from "@/components/ui/anuime-copy-button";
 import { AnuimeTimelineFlow } from "@/components/ui/anuime-timeline-flow";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeIncidentDetailSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeIncidentDetailSectionProps = {
 };
 
 export function AnuimeIncidentDetailSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeIncidentDetailSectionProps) {
   return (

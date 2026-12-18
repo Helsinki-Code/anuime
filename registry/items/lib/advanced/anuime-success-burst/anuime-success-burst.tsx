@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -16,7 +17,7 @@ export type AnuimeSuccessBurstProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeSuccessBurst({
-  character = "mochi",
+  character = anuimeCharacter("mochi"),
   recipe,
   active = true,
   label = "Success",

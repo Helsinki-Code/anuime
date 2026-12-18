@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -17,7 +18,7 @@ export type AnuimeCodeWindowProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeCodeWindow({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   title = "component.tsx",
   language = "tsx",

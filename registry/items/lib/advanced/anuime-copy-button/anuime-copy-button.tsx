@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import type { AnuimeButtonProps } from "@/components/ui/anuime-button";
 import { AnuimeButton } from "@/components/ui/anuime-button";
-import { resolveAnuimeRecipe } from "@/lib/anuime-recipe";
+import { anuimeCharacter, resolveAnuimeRecipe } from "@/lib/anuime-recipe";
 
 export type AnuimeCopyButtonProps = Omit<AnuimeButtonProps, "onClick"> & {
   value: string;
@@ -14,7 +14,7 @@ export type AnuimeCopyButtonProps = Omit<AnuimeButtonProps, "onClick"> & {
 };
 
 export function AnuimeCopyButton({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   value,
   label = "Copy",

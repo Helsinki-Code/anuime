@@ -5,7 +5,7 @@ import { AnuimeBadge } from "@/components/ui/anuime-badge";
 import { AnuimeBentoCard } from "@/components/ui/anuime-bento-card";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeTraceCard } from "@/components/ui/anuime-trace-card";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeTestimonialGridSectionProps = {
   character?: AnuimeCharacter;
@@ -13,7 +13,7 @@ export type AnuimeTestimonialGridSectionProps = {
 };
 
 export function AnuimeTestimonialGridSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeTestimonialGridSectionProps) {
   return (

@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { useId, useState } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -40,7 +41,7 @@ const switchConstruction = {
 } as const;
 
 export function AnuimeSwitch({
-  character = "mochi",
+  character = anuimeCharacter("mochi"),
   recipe,
   label,
   description,

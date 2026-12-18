@@ -9,7 +9,7 @@ import { AnuimeInput } from "@/components/ui/anuime-input";
 import { AnuimeLoadingButton } from "@/components/ui/anuime-loading-button";
 import { AnuimeSelect } from "@/components/ui/anuime-select";
 import { AnuimeTextarea } from "@/components/ui/anuime-textarea";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeContactFormSectionProps = {
   character?: AnuimeCharacter;
@@ -17,7 +17,7 @@ export type AnuimeContactFormSectionProps = {
 };
 
 export function AnuimeContactFormSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeContactFormSectionProps) {
   return (

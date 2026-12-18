@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -34,7 +35,7 @@ const beams = {
 } as const;
 
 export function AnuimeBeamBackground({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   children,
   active = false,

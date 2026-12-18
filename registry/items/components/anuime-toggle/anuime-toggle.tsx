@@ -3,6 +3,7 @@
 import { useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -23,7 +24,7 @@ export type AnuimeToggleProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "o
   };
 
 export function AnuimeToggle({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   pressed,
   defaultPressed = false,
@@ -58,7 +59,7 @@ export function AnuimeToggle({
 }
 
 export function AnuimeToggleGroup({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label = "View",
   options = [

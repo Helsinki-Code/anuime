@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -36,7 +37,7 @@ const traces = {
 } as const;
 
 export function AnuimeTraceCard({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   title,
   description,

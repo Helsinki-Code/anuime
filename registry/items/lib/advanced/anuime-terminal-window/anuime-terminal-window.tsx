@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -20,7 +21,7 @@ export type AnuimeTerminalWindowProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeTerminalWindow({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   title = "Terminal",
   entries,
