@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 
 import { CharacterThemeSurface, ExpressiveMomentRow } from "@/components/anuime-v2/system-preview";
+import { SiteLogo } from "@/components/docs/site-logo";
 import { AnuimeButton as Button } from "@/components/ui/anuime-button";
 import { AnuimeInput as Input } from "@/components/ui/anuime-input";
 import { AnuimeSelect as Select } from "@/components/ui/anuime-select";
@@ -401,7 +402,9 @@ export function SceneStudio({
       {welcome ? (
         <div className="studio-start">
           <header>
-            <a href="/">{"// AnUIme"}</a>
+            <a href="/" aria-label="AnUIme home">
+              <SiteLogo className="h-8 w-32" />
+            </a>
             <span>Studio</span>
             <Button variant="secondary" onClick={onOpenLab}>
               Component lab
