@@ -269,7 +269,14 @@ function isTrailingSlashDuplicate(pathname: string): boolean {
   return pathname !== "/" && pathname.endsWith("/");
 }
 
-export const privateRobotsPaths = ["/account", "/admin", "/login", "/api/"] as const;
+export const privateRobotsPaths = [
+  "/account",
+  "/admin",
+  "/login",
+  "/auth/",
+  "/oauth/",
+  "/api/",
+] as const;
 
 export function getRobotsText(): string {
   return [

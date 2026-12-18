@@ -1,0 +1,45 @@
+---
+title: MCP sign-in
+description: Connect Claude, Cursor or VS Code to your AnUIme account with browser sign-in, or use an API key.
+order: 6
+group: Agents
+---
+
+The AnUIme MCP server has two addresses. They run the same tools.
+
+| Address                          | Sign-in         | Use it for                                                                             |
+| -------------------------------- | --------------- | -------------------------------------------------------------------------------------- |
+| `https://anuime.com/mcp`         | None            | Components, themes, characters and `anuime_review`. Mascot tools here need an API key. |
+| `https://anuime.com/mcp/account` | Browser sign-in | Everything, including Make Mascot on your account.                                     |
+
+## Browser sign-in
+
+Add `https://anuime.com/mcp/account` to your tool. The first request answers `401` with a link to AnUIme's sign-in metadata, so the tool opens anuime.com in your browser. Sign in with Google, GitHub or an email link, then choose **Allow**. The tool keeps a token and refreshes it; you never copy a key.
+
+- **Claude:** Settings → Connectors → Add custom connector, paste the address, choose Connect.
+- **Claude Code:** `claude mcp add --transport http anuime https://anuime.com/mcp/account`, then `/mcp` to sign in.
+- **Cursor:** `{ "mcpServers": { "anuime": { "url": "https://anuime.com/mcp/account" } } }` in `.cursor/mcp.json`.
+- **VS Code:** `{ "servers": { "anuime": { "type": "http", "url": "https://anuime.com/mcp/account" } } }` in `.vscode/mcp.json`.
+
+Every connected app is listed under [Account → API keys](/account/keys), where you can disconnect it.
+
+## API key
+
+For CI, scripts or a client without browser sign-in, create a key under [Account → API keys](/account/keys). It is shown once. Send it on either address:
+
+```http
+Authorization: Bearer anu_sk_…
+```
+
+Keys can spend mascot credits and download your Pro releases. Revoke a key from the same page and it stops working at once.
+
+## For client developers
+
+AnUIme is an OAuth 2.1 authorization server for its own MCP resource:
+
+- Protected resource metadata: `/.well-known/oauth-protected-resource/mcp/account`
+- Authorization server metadata: `/.well-known/oauth-authorization-server`
+- Dynamic client registration (RFC 7591, public clients): `POST /oauth/register`
+- Authorization code with PKCE S256: `/oauth/authorize`, `POST /oauth/token`
+- Refresh tokens rotate on use. Revocation: `POST /oauth/revoke`
+- One scope: `mcp`. Access tokens last one hour.

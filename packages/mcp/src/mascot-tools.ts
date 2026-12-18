@@ -27,7 +27,7 @@ const ApiKey = z
   .max(200)
   .optional()
   .describe(
-    "AnUIme account API key from https://anuime.com/account/library. May be left out when the key is sent as an Authorization: Bearer header.",
+    "AnUIme API key from https://anuime.com/account/keys. Leave it out when you are signed in through https://anuime.com/mcp/account or send the key as an Authorization: Bearer header.",
   );
 
 const SectionSchema = z.object({

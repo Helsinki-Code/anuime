@@ -9,27 +9,19 @@ import { TemplatePreview } from "./TemplatePreview";
 function characterFor(id: string | undefined): CharacterId {
   return id === "mochi" || id === "atlas" ? id : "kira";
 }
-import { createClient } from "@supabase/supabase-js";
 import { useEffect, useState, type FormEvent } from "react";
 
-import { githubEnabled } from "./auth-settings";
+import { auth, loginUrl } from "../account/client";
 import { annual, collections, products, themes, type SKU } from "./catalog";
 
 import "./shop.css";
 
-let client: ReturnType<typeof createClient> | undefined;
-function auth() {
-  const url = import.meta.env.VITE_SUPABASE_URL,
-    key = import.meta.env.VITE_SUPABASE_ANON_KEY;
-  if (!url || !key) throw Error("Account setup is pending. You can still explore all previews.");
-  return (client ??= createClient(url, key));
-}
 type Row = Record<string, string>;
 type Result = { url?: string; message?: string; token?: string; rows?: Record<string, Row[]> };
 async function call(action: string, data: Row = {}): Promise<Result> {
   const token = (await auth().auth.getSession()).data.session?.access_token;
   if (!token) {
-    location.assign("/login?next=" + encodeURIComponent(location.pathname));
+    location.assign(loginUrl());
     return {};
   }
   const r = await fetch("/api/shop", {
@@ -63,21 +55,7 @@ function Action({
     wait(true);
     set("");
     try {
-      if (action === "email" || action === "github") {
-        const redirectTo =
-          location.origin +
-          "/login?next=" +
-          encodeURIComponent(new URLSearchParams(location.search).get("next") || "/account");
-        const { error } =
-          action === "email"
-            ? await auth().auth.signInWithOtp({
-                email: values.email,
-                options: { emailRedirectTo: redirectTo },
-              })
-            : await auth().auth.signInWithOAuth({ provider: "github", options: { redirectTo } });
-        if (error) throw error;
-        set(action === "email" ? "Check your inbox to finish signing in." : "Opening GitHub…");
-      } else if (action === "signout") {
+      if (action === "signout") {
         await auth().auth.signOut();
         location.assign("/");
       } else {
@@ -286,110 +264,23 @@ export function StoreEnd() {
     </div>
   );
 }
-function Account({ page }: { page: string }) {
-  const [showGithub, setShowGithub] = useState(false);
-  useEffect(() => {
-    if (page !== "login") return;
-    const controller = new AbortController();
-    void githubEnabled(
-      import.meta.env.VITE_SUPABASE_URL,
-      import.meta.env.VITE_SUPABASE_ANON_KEY,
-      controller.signal,
-    ).then((enabled) => {
-      if (!controller.signal.aborted) setShowGithub(enabled);
-    });
-    return () => controller.abort();
-  }, [page]);
+/** The admin console. Customer account pages live in src/components/account. */
+function Admin() {
   const [tables, update] = useState<Result["rows"]>(),
     [error, fail] = useState(""),
     [version, refresh] = useState(0);
   const done = () => refresh((v) => v + 1);
   useEffect(() => {
-    if (page === "login") {
-      try {
-        const { data } = auth().auth.onAuthStateChange((_e, s) => {
-          if (s) {
-            const next = new URLSearchParams(location.search).get("next") || "";
-            location.replace(
-              /^\/[a-z0-9/-]+$/.test(next) && !next.startsWith("//") ? next : "/account",
-            );
-          }
-        });
-        return () => data.subscription.unsubscribe();
-      } catch {
-        return;
-      }
-    }
-    call(page === "admin" ? "admin" : "account")
+    call("admin")
       .then((r) => update(r.rows))
-      .catch((e) => fail(e.message));
-  }, [version, page]);
-  if (page === "login")
-    return (
-      <>
-        <Action label="Send sign-in link" action="email" fields={["email"]} />
-        {showGithub && <Action label="Continue with GitHub" action="github" />}
-      </>
-    );
+      .catch((e: Error) => fail(e.message));
+  }, [version]);
   return (
     <>
-      <nav>
-        {["library", "team", "billing"].map((x) => (
-          <a key={x} href={"/account/" + x}>
-            {x}
-          </a>
-        ))}
-      </nav>
-      {page === "billing" && (
-        <>
-          <Action label="Manage billing" action="portal" />
-          <Action
-            label="Buy 20 Make Mascot credits · $9"
-            action="checkout"
-            data={{ sku: "credits20" }}
-          />
-          <Action
-            label="Buy 60 Make Mascot credits · $24"
-            action="checkout"
-            data={{ sku: "credits60" }}
-          />
-          <Action
-            label="Buy 150 Make Mascot credits · $54"
-            action="checkout"
-            data={{ sku: "credits150" }}
-          />
-          <p>One credit is one delivered mascot image. Off-model retries are free.</p>
-        </>
-      )}
-      {page === "team" && (
-        <>
-          <Action label="Invite member" action="invite" fields={["email"]} done={done} />
-          <Action
-            label="Accept email invitation"
-            action="accept"
-            fields={["invitation"]}
-            done={done}
-          />
-        </>
-      )}
-      {page === "library" && (
-        <>
-          <Action label="Generate or replace registry token" action="token" />
-          <Action label="Revoke registry token" action="revoke" />
-          <p>
-            Use a bearer token with /api/premium/pro. The same token is your API key for the Make
-            Mascot MCP tools. Keep it outside source control.
-          </p>
-        </>
-      )}
-      {page === "admin" && (
-        <>
-          <Action label="Block access" action="block" fields={["owner", "sku"]} done={done} />
-          <Action label="Restore access" action="restore" fields={["owner", "sku"]} done={done} />
-          <Action label="Update brief" action="status" fields={["id", "status"]} done={done} />
-        </>
-      )}
-      <p role="status">{error || (!tables ? "Loading your account…" : "")}</p>
+      <Action label="Block access" action="block" fields={["owner", "sku"]} done={done} />
+      <Action label="Restore access" action="restore" fields={["owner", "sku"]} done={done} />
+      <Action label="Update brief" action="status" fields={["id", "status"]} done={done} />
+      <p role="status">{error || (!tables ? "Loading…" : "")}</p>
       {Object.entries(tables || {}).map(([key, rows]) => (
         <section key={key}>
           <h2>{key}</h2>
@@ -401,18 +292,11 @@ function Account({ page }: { page: string }) {
                   <b>{k}</b> · {typeof v === "object" ? JSON.stringify(v) : String(v)}
                 </div>
               ))}
-              {key === "Downloads" && (
-                <Action action="download" label="Download ZIP" data={{ id: row.id }} />
-              )}
-              {key === "Team" && (
-                <Action action="remove" label="Remove" data={{ email: row.email }} done={done} />
-              )}
             </article>
           ))}
         </section>
       ))}
       <Button onClick={done}>Refresh</Button>
-      <Action action="signout" label="Sign out" />
     </>
   );
 }
@@ -579,11 +463,9 @@ export function Shop({ page, slug }: { page: string; slug?: string }) {
           </p>
         </>
       )}
-      {["login", "library", "billing", "team", "account", "admin"].includes(page) && (
-        <Account page={page} />
-      )}
+      {page === "admin" && <Admin />}
       <footer>
-        <a href="/license">Licensing and billing</a> · <a href="/account/library">Your library</a>
+        <a href="/license">Licensing and billing</a> · <a href="/account">Your account</a>
       </footer>
     </main>
   );
