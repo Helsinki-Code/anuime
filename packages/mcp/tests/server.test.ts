@@ -18,7 +18,7 @@ describe("AnUIme MCP protocol", () => {
     expect(serverInfo).toMatchObject({
       name: "anuime",
       title: "AnUIme",
-      version: "2.0.1",
+      version: "2.1.0",
       websiteUrl: "https://anuime.com",
     });
     expect(serverInfo?.icons).toEqual(

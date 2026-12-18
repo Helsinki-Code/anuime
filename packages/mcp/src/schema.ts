@@ -72,6 +72,16 @@ export const CastResultSchema = z.object({
   assignments: CastAssignmentsSchema,
   characters: z.array(CharacterIdSchema).min(2).max(3),
   intent: z.string().optional(),
+  scopes: z.array(
+    z.object({
+      path: z.string(),
+      character: CharacterIdSchema,
+      themeItem: z.string(),
+      scopeAttribute: z.string(),
+      guidance: z.string(),
+    }),
+  ),
+  warnings: z.array(z.string()),
   compositionRules: z.array(z.string()).length(5),
   personaPacks: z.array(PersonaPackSchema).min(2).max(3),
 });
@@ -90,7 +100,7 @@ export const ReviewResultSchema = z.object({
   schemaVersion: z.literal("anuime.review.v1"),
   character: CharacterIdSchema,
   scopeCharacter: CharacterIdSchema.optional(),
-  context: z.enum(["workhorse", "expressive"]),
+  context: z.enum(["workhorse", "expressive", "waiting"]),
   compliant: z.boolean(),
   violationCount: z.number().int().nonnegative(),
   violations: z.array(ReviewViolationSchema),

@@ -1,4 +1,4 @@
-import { listComponentItems, readDesignSpec } from "./repository.js";
+import { getRegistryItem, listComponentItems, readDesignSpec } from "./repository.js";
 import {
   type CastAssignments,
   type CastResult,
@@ -120,14 +120,7 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
     adjective: characterThemes.characterAdjective,
     goldenDirective:
       "Install what exists in the registry; hand-write only what doesn't, under these laws." as const,
-    tokenLadders: {
-      light: Object.fromEntries(
-        characterThemes.themes.light.declaredTokens.map(({ name, value }) => [name, value]),
-      ),
-      dark: Object.fromEntries(
-        characterThemes.themes.dark.declaredTokens.map(({ name, value }) => [name, value]),
-      ),
-    },
+    tokenLadders: getTokenLadders(character, characterThemes.themes),
     motifLaws: characterLaws.motifLaws.map((law) => ({
       id: law.id,
       artifact: law.artifact,
@@ -165,17 +158,114 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
   return PersonaPackSchema.parse({ ...preliminary, estimatedTokens });
 }
 
+// The roles a hand-written component needs. The full set is one call away:
+// get_component("anuime-theme-<character>") returns every token.
+const ladderKeys = [
+  "background",
+  "foreground",
+  "anuime-surface",
+  "anuime-subtle",
+  "border",
+  "anuime-border-strong",
+  "muted-foreground",
+  "primary",
+  "anuime-accent",
+  "anuime-accent-foreground",
+  "anuime-secondary-accent",
+  "destructive",
+] as const;
+
+/**
+ * Token ladders under the names the theme really installs (`--anuime-accent`,
+ * `--muted-foreground`, ...), with the same keys in light and dark. The design
+ * boards use their own shorthand (`--rose`, `--muted-fg`), which is not valid
+ * in a project, so it is only a fallback when the theme item is unavailable.
+ */
+function getTokenLadders(
+  character: CharacterId,
+  boards: Record<"light" | "dark", { declaredTokens: { name: string; value: string }[] }>,
+): Record<"light" | "dark", Record<string, string>> {
+  const cssVars = getRegistryItem(`anuime-theme-${character}`)?.cssVars;
+  if (cssVars?.light && cssVars.dark) {
+    const light = cssVars.light;
+    // A dark theme only lists what changes; carry the light value for the rest.
+    const dark = { ...light, ...cssVars.dark };
+    const toLadder = (vars: Record<string, string>) =>
+      Object.fromEntries(
+        ladderKeys
+          .filter((key) => vars[key] !== undefined)
+          .map((key) => [`--${key}`, vars[key] as string]),
+      );
+    return { light: toLadder(light), dark: toLadder(dark) };
+  }
+
+  const fromBoard = (mode: "light" | "dark") =>
+    Object.fromEntries(boards[mode].declaredTokens.map(({ name, value }) => [name, value]));
+  return { light: fromBoard("light"), dark: fromBoard("dark") };
+}
+
+/** `/app/`, `/app` and ` /app ` are the same owner scope. */
+export function normalizeCastPath(path: string): string {
+  const trimmed = path.trim().replace(/\/+/gu, "/");
+  return trimmed.length > 1 ? trimmed.replace(/\/$/u, "") : trimmed;
+}
+
 export function castCharacters(assignments: CastAssignments, intent?: string): CastResult {
-  const uniqueCharacters = [...new Set(Object.values(assignments))];
+  const normalized = new Map<string, { character: CharacterId; sources: string[] }>();
+  const warnings: string[] = [];
+
+  for (const [path, character] of Object.entries(assignments)) {
+    const key = normalizeCastPath(path);
+    const existing = normalized.get(key);
+    if (!existing) {
+      normalized.set(key, { character, sources: [path] });
+    } else if (existing.character === character) {
+      existing.sources.push(path);
+      warnings.push(
+        `"${path}" and "${existing.sources[0]}" are the same scope; merged into "${key}".`,
+      );
+    } else {
+      throw new Error(
+        `"${path}" and "${existing.sources[0]}" are the same scope ("${key}") but are assigned to ${character} and ${existing.character}. Give each scope one owner.`,
+      );
+    }
+  }
+
+  const scopes = [...normalized.entries()].map(([path, { character }]) => ({ path, character }));
+  for (const child of scopes) {
+    const parent = scopes
+      .filter(
+        (candidate) =>
+          candidate.path !== child.path &&
+          candidate.path.startsWith("/") &&
+          child.path.startsWith(candidate.path === "/" ? "/" : `${candidate.path}/`),
+      )
+      .toSorted((left, right) => right.path.length - left.path.length)[0];
+    if (parent && parent.character !== child.character) {
+      warnings.push(
+        `"${child.path}" (${child.character}) sits inside "${parent.path}" (${parent.character}). The nested scope wins: wrap it in data-character="${child.character}".`,
+      );
+    }
+  }
+
+  const uniqueCharacters = [...new Set(scopes.map((scope) => scope.character))];
   if (uniqueCharacters.length < 2) {
     throw new Error("cast requires at least two distinct characters.");
   }
 
   return CastResultSchema.parse({
     schemaVersion: "anuime.cast.v2",
-    assignments,
+    assignments: Object.fromEntries(scopes.map((scope) => [scope.path, scope.character])),
     characters: uniqueCharacters,
     ...(intent ? { intent } : {}),
+    scopes: scopes.map(({ path, character }) => ({
+      path,
+      character,
+      themeItem: `anuime-theme-${character}`,
+      scopeAttribute: `data-character="${character}"`,
+      guidance: `Install anuime-theme-${character}, wrap ${path} in an element with data-character="${character}", and review its code with anuime_review character "${character}".`,
+    })),
+    warnings,
     compositionRules: [
       "Assign one character as the structural owner of each component; do not average geometries.",
       "A secondary character may contribute tokenized state or accent roles only where both persona laws permit it.",

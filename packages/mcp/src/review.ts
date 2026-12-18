@@ -1,7 +1,12 @@
+import { getRegistryItem } from "./repository.js";
 import type { CharacterId, ReviewResult, ReviewViolation } from "./schema.js";
 import { ReviewResultSchema } from "./schema.js";
 
-type ReviewContext = "workhorse" | "expressive";
+// workhorse: everyday components. expressive: loaders, reveals, success and empty
+// states, where a character's power may animate. waiting: generic waiting
+// indicators (spinner, skeleton, loading button) that must animate to do their
+// job but otherwise follow every workhorse rule.
+type ReviewContext = "workhorse" | "expressive" | "waiting";
 
 // Tailwind's built-in palette (bg-pink-300, text-white, hover:border-sky-500/40, ...).
 // Every character forbids off-token colors, so these are as raw as a hex value.
@@ -122,7 +127,7 @@ const globalRules: Rule[] = [
     pattern: tailwindPaletteColor,
     message:
       "Tailwind palette colors are off-token: they bypass the character's approved color ladder.",
-    fix: "Use a token utility instead, such as bg-[var(--surface)], text-[var(--foreground)], border-[var(--border)], or bg-primary / text-primary-foreground.",
+    fix: "Use a token utility instead, such as bg-[var(--anuime-surface)], text-[var(--foreground)], border-[var(--border)], or bg-primary / text-primary-foreground.",
   },
   {
     ruleId: "global.token-only-color",
@@ -180,7 +185,7 @@ const characterRules: Record<CharacterId, Rule[]> = {
         /\bbg-(?:cyan|sky|accent)(?:-\d+)?\b|background(?:-color)?\s*:\s*var\(--(?:anuime-)?accent\)/giu,
       message: "Kira's cyan/accent light is being used as a broad workhorse fill.",
       fix: "Withdraw cyan to a hairline, focus trace, state edge, or small motif; use foreground/surface mass for the carrier.",
-      when: (_code, _match, context) => context === "workhorse",
+      when: (_code, _match, context) => context !== "expressive",
     },
     {
       ruleId: "kira.decisive-motion",
@@ -188,7 +193,7 @@ const characterRules: Record<CharacterId, Rule[]> = {
       message: `This transition is too slow for Kira: her motion is fast and decisive (120ms, at most ${KIRA_MAX_TRANSITION_MS}ms for the focus trace).`,
       fix: "Use duration-[120ms] (or 240ms only for the focus trace) with ease-out.",
       when: (code, match, context) =>
-        context === "workhorse" &&
+        context !== "expressive" &&
         durationMs(match) > KIRA_MAX_TRANSITION_MS &&
         !scopedToOtherCharacter(code, match.index, "kira"),
     },
@@ -200,7 +205,7 @@ const characterRules: Record<CharacterId, Rule[]> = {
         "Kira's motion eases out: it starts fast and lands decisively. Ease-in, ease-in-out, and linear read as hesitant.",
       fix: "Use ease-out (Tailwind ease-out) with duration-[120ms].",
       when: (code, match, context) =>
-        context === "workhorse" &&
+        context !== "expressive" &&
         !/animation/iu.test(lineBefore(code, match.index)) &&
         !scopedToOtherCharacter(code, match.index, "kira"),
     },
@@ -237,7 +242,7 @@ const characterRules: Record<CharacterId, Rule[]> = {
       message: `This transition is brisk for Mochi: her motion is gentle and settling (${MOCHI_MIN_TRANSITION_MS}ms or slower).`,
       fix: `Use duration-[${MOCHI_MIN_TRANSITION_MS}ms] or longer with ease-in-out.`,
       when: (code, match, context) =>
-        context === "workhorse" &&
+        context !== "expressive" &&
         durationMs(match) < MOCHI_MIN_TRANSITION_MS &&
         !scopedToOtherCharacter(code, match.index, "mochi"),
     },
@@ -247,7 +252,7 @@ const characterRules: Record<CharacterId, Rule[]> = {
         /(?:background|box-shadow)\s*:[^;\n]*(?:radial-gradient|rose|gold)|\bbg-(?:rose|amber|yellow)-\d+\b/giu,
       message: "A full-surface bloom uses warmth as decoration instead of localized feedback.",
       fix: "Localize the rose/gold veil at the interaction point, keep it restrained, and make it settle.",
-      when: (_code, _match, context) => context === "workhorse",
+      when: (_code, _match, context) => context !== "expressive",
     },
     {
       ruleId: "mochi.excess-ornament",
@@ -271,8 +276,20 @@ const characterRules: Record<CharacterId, Rule[]> = {
       message: `This transition drags for Atlas: his motion is deliberate and structural (180ms, at most ${ATLAS_MAX_TRANSITION_MS}ms).`,
       fix: "Use duration-[180ms]; save longer timing for loaders and transition-state Expressive Moments.",
       when: (code, match, context) =>
-        context === "workhorse" &&
+        context !== "expressive" &&
         durationMs(match) > ATLAS_MAX_TRANSITION_MS &&
+        !scopedToOtherCharacter(code, match.index, "atlas"),
+    },
+    {
+      ruleId: "atlas.deliberate-motion",
+      pattern:
+        /(?<![\w-])ease-(?:in-out|in|out)(?![\w-])|transition(?:-timing-function)?\s*:[^;\n}]*?\b(?:ease-in-out|ease-in|ease-out|ease)\b/giu,
+      message:
+        "Atlas's motion is linear and structural. Eased curves read as organic, which belongs to the other characters.",
+      fix: "Use linear (Tailwind ease-linear) with duration-[180ms].",
+      when: (code, match, context) =>
+        context !== "expressive" &&
+        !/animation/iu.test(lineBefore(code, match.index)) &&
         !scopedToOtherCharacter(code, match.index, "atlas"),
     },
     {
@@ -288,7 +305,7 @@ const characterRules: Record<CharacterId, Rule[]> = {
         /\bbg-(?:blue|cobalt|accent)(?:-\d+)?\b|background(?:-color)?\s*:\s*var\(--(?:anuime-)?accent\)/giu,
       message: "Cobalt is being used as a broad decorative surface.",
       fix: "Use cobalt as linework, survey state, a focus bracket, or a small emission from a structural carrier.",
-      when: (_code, _match, context) => context === "workhorse",
+      when: (_code, _match, context) => context !== "expressive",
     },
     {
       ruleId: "atlas.load-bearing",
@@ -302,18 +319,59 @@ const characterRules: Record<CharacterId, Rule[]> = {
       pattern: /(?:hologram|hud-glow|scanline)/giu,
       message: "HUD-power appears outside a waiting or transition-state Expressive Moment.",
       fix: "Remove the HUD-power decoration from the workhorse or move it to an Atlas loader, reveal, success, or empty state.",
-      when: (_code, _match, context) => context === "workhorse",
+      when: (_code, _match, context) => context !== "expressive",
     },
   ],
 };
 
 const positiveMotifPatterns: Record<CharacterId, RegExp> = {
-  kira: /\bkira(?:[.\s_:/-]+)(?:hairpin|earring|circuit|strap|collar|fringe|shard)\b|\b(?:hairpin-chevron|circuit-node|collar-ring|light-shard|fringe-diagonal)\b/giu,
+  kira: /\bkira(?:[.\s_:/-]+)(?:hairpin|earring|circuit|strap|collar|fringe|shard)\b|\b(?:hairpin-chevron|circuit-node|collar-ring|light-shard|fringe-diagonal)\b|(?<![\d.])114deg\b|skew(?:x|-x-\[)?\(?\s*-(?:18|24)deg/giu,
   mochi:
     /\bmochi(?:[.\s_:/-]+)(?:clasp|pearl|crescent|star|ribbon|drape|veil)\b|\b(?:gold-clasp|pearl-(?:thumb|bead|string)|crescent-moon|ribbon-rule|drape-curve|veil-scrim)\b/giu,
   atlas:
-    /\batlas(?:[.\s_:/-]+)(?:buckle|strap|panel|grid|lens|beam|core)\b|\b(?:survey-diamond|panel-bracket|lens-bezel|strap-band|core-ring|light-beam)\b/giu,
+    /\batlas(?:[.\s_:/-]+)(?:buckle|strap|panel|grid|lens|beam|core)\b|\b(?:survey-diamond|panel-bracket|lens-bezel|strap-band|core-ring|light-beam)\b|linear-gradient\(\s*76deg\b/giu,
 };
+
+// Tokens every project has, whatever the character: shadcn's sidebar and chart
+// sets and Tailwind's own theme namespaces.
+const standardVariable =
+  /^--(?:tw-|color-|font-|text-|radius|spacing|shadow-|ease-|default-|container-|breakpoint-|sidebar|chart-|animate-|blur-|leading-|tracking-|inset-shadow-|drop-shadow-|perspective-|aspect-)/u;
+
+const themeTokenCache = new Map<CharacterId, Set<string> | null>();
+
+function themeTokens(character: CharacterId): Set<string> | null {
+  if (!themeTokenCache.has(character)) {
+    let tokens: Set<string> | null = null;
+    try {
+      const cssVars = getRegistryItem(`anuime-theme-${character}`)?.cssVars;
+      const names = [cssVars?.theme, cssVars?.light, cssVars?.dark].flatMap((set) =>
+        Object.keys(set ?? {}),
+      );
+      if (names.length > 0) tokens = new Set(names.map((name) => `--${name}`));
+    } catch {
+      tokens = null;
+    }
+    themeTokenCache.set(character, tokens);
+  }
+  return themeTokenCache.get(character) ?? null;
+}
+
+function unknownTokenRule(character: CharacterId): Rule | undefined {
+  const tokens = themeTokens(character);
+  if (!tokens) return undefined;
+  return {
+    ruleId: "global.unknown-token",
+    pattern: /var\(\s*(--[\w-]+)/gu,
+    message: `This custom property is not a token ${capitalize(character)}'s theme defines, so it resolves to nothing (or only to its fallback).`,
+    fix: `Use a token from anuime-theme-${character} (get_component returns the full list), such as var(--anuime-accent), var(--anuime-surface) or var(--muted-foreground).`,
+    when: (code, match) => {
+      const name = match[1] ?? "";
+      if (tokens.has(name) || standardVariable.test(name)) return false;
+      // Declared in the same code (CSS `--x: 1` or a style object `"--x": 1`).
+      return !new RegExp(`(?:^|[\\s;{"'\`,(])${name}["'\`]?\\s*:`, "u").test(code);
+    },
+  };
+}
 
 export function reviewCode(
   character: CharacterId,
@@ -324,9 +382,12 @@ export function reviewCode(
   const scopedRules = scopeCharacter ? crossContaminationRules(scopeCharacter) : [];
   const reviewable = maskNonCode(code);
   const violations = [
-    ...[...globalRules, ...characterRules[character], radiusLadderRule(character)].flatMap((rule) =>
-      collectRuleViolations(rule, reviewable, context),
-    ),
+    ...[
+      ...globalRules,
+      ...characterRules[character],
+      radiusLadderRule(character),
+      ...[unknownTokenRule(character)].filter((rule) => rule !== undefined),
+    ].flatMap((rule) => collectRuleViolations(rule, reviewable, context)),
     // Cast ownership is often declared in comments, so motif checks read the raw code.
     ...scopedRules.flatMap((rule) => collectRuleViolations(rule, code, context)),
   ]

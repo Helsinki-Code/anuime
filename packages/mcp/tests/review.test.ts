@@ -177,7 +177,7 @@ describe("anuime_review", () => {
 
   it.each([
     ["kira", '<button className="rounded-[5px] border border-[var(--border)]">Run</button>'],
-    ["mochi", '<button className="rounded-[10px] bg-[var(--surface)]">Save</button>'],
+    ["mochi", '<button className="rounded-[10px] bg-[var(--anuime-surface)]">Save</button>'],
     ["atlas", "<button className=\"before:content-[''] after:content-['']\">Dock</button>"],
   ] as const)("accepts a tokenized static %s workhorse", (character, code) => {
     expect(reviewCode(character, code)).toMatchObject({
@@ -238,7 +238,7 @@ describe("anuime_review", () => {
   it.each([
     ["kira", '<button className="transition-colors duration-[120ms] ease-out">Run</button>'],
     ["kira", ".cta { transition: border-color 240ms ease-out; }"],
-    ["kira", '<button className="bg-[var(--surface)] text-primary-foreground">Run</button>'],
+    ["kira", '<button className="bg-[var(--anuime-surface)] text-primary-foreground">Run</button>'],
     ["mochi", '<button className="transition duration-300 ease-in-out">Save</button>'],
     ["atlas", '<button className="transition duration-[180ms] ease-linear">Dock</button>'],
   ] as const)("accepts on-brand %s color and motion", (character, code) => {
@@ -333,5 +333,50 @@ describe("anuime_review", () => {
     expect(
       result.violations.filter((violation) => violation.severity === "cross-contamination"),
     ).toEqual([]);
+  });
+});
+
+describe("review contexts, token names and cast scope", () => {
+  it("lets waiting indicators animate but keeps the other workhorse rules", () => {
+    const spinner = `<span className="animate-spin motion-reduce:animate-none border-[var(--border)]" />`;
+    expect(reviewCode("kira", spinner, "workhorse").violations.map((v) => v.ruleId)).toContain(
+      "global.two-tier",
+    );
+    expect(reviewCode("kira", spinner, "waiting").compliant).toBe(true);
+    expect(
+      reviewCode(
+        "kira",
+        `<i className="animate-spin motion-reduce:animate-none duration-700" />`,
+        "waiting",
+      ).violations.map((v) => v.ruleId),
+    ).toContain("kira.decisive-motion");
+  });
+
+  it("holds Atlas to linear easing", () => {
+    const ids = (code: string) => reviewCode("atlas", code).violations.map((v) => v.ruleId);
+    expect(ids(`<a className="transition ease-in-out duration-[180ms]" />`)).toContain(
+      "atlas.deliberate-motion",
+    );
+    expect(ids(`<a className="transition ease-linear duration-[180ms]" />`)).toEqual([]);
+  });
+
+  it("rejects custom properties the theme does not define", () => {
+    const ids = (code: string) => reviewCode("mochi", code).violations.map((v) => v.ruleId);
+    expect(ids(`<p className="text-[var(--rose)]" />`)).toContain("global.unknown-token");
+    expect(ids(`<p className="border-[var(--totally-made-up)]" />`)).toContain(
+      "global.unknown-token",
+    );
+    expect(ids(`<p className="text-[var(--anuime-accent-foreground)]" />`)).toEqual([]);
+    expect(ids(`<p style={{ "--gap": "4px" }} className="p-[var(--gap)]" />`)).toEqual([]);
+  });
+
+  it("flags another character's geometry inside a cast scope", () => {
+    const result = reviewCode(
+      "mochi",
+      `<i className="skew-x-[-18deg] bg-[linear-gradient(114deg,var(--border),transparent)]" />`,
+      "workhorse",
+      "mochi",
+    );
+    expect(result.violations.map((v) => v.ruleId)).toContain("cross-contamination.kira-in-mochi");
   });
 });

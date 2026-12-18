@@ -27,7 +27,7 @@ export function AnuimeMochiLoader({
       </div>
       <span
         aria-hidden="true"
-        className="absolute top-[29px] left-[29px] size-3 rotate-45 bg-[var(--anuime-accent,var(--accent))] [clip-path:polygon(50%_0,61%_39%,100%_50%,61%_61%,50%_100%,39%_61%,0_50%,39%_39%)] motion-safe:animate-[msparkle_2.6s_ease-in-out_infinite]"
+        className="absolute top-[29px] left-[29px] size-3 rotate-45 bg-[var(--anuime-secondary-accent,var(--accent))] [clip-path:polygon(50%_0,61%_39%,100%_50%,61%_61%,50%_100%,39%_61%,0_50%,39%_39%)] motion-safe:animate-[msparkle_2.6s_ease-in-out_infinite]"
       />
       <span className="sr-only">{label}</span>
       <style>{`@keyframes mspin{to{transform:rotate(360deg)}}@keyframes msparkle{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}@media (prefers-reduced-motion:reduce){.xm *{animation:none!important}}`}</style>
