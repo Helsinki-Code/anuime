@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { DocsLayout } from "@/components/docs/docs-layout";
 import { RegistryItemList } from "@/components/docs/registry-item-list";
+import { ComponentsIndex } from "@/components/pages/components-index";
 
 import { registryNavigationItems } from "../lib/registry/catalog-navigation";
 import { getRegistryItemRoutePath, getRegistrySectionWithItems } from "../lib/registry/sections";
@@ -50,6 +51,10 @@ export const Route = createFileRoute("/$section/")({
 
 function RegistrySectionRoute() {
   const section = Route.useLoaderData();
+
+  if (section.id === "components") {
+    return <ComponentsIndex items={section.items} />;
+  }
 
   return (
     <DocsLayout section={section.id}>

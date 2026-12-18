@@ -7,9 +7,11 @@ import { DocsSidebar } from "./docs-sidebar";
 type DocsLayoutProps = {
   section: SiteNavigationSectionId;
   children: React.ReactNode;
+  /** Widen the content column (component pages show three worlds side by side). */
+  wide?: boolean;
 };
 
-export function DocsLayout({ section, children }: DocsLayoutProps) {
+export function DocsLayout({ section, children, wide = false }: DocsLayoutProps) {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
@@ -25,7 +27,7 @@ export function DocsLayout({ section, children }: DocsLayoutProps) {
         />
       </aside>
       <main className="min-w-0 flex-1 py-8">
-        <div className="mx-auto max-w-3xl">{children}</div>
+        <div className={wide ? "mx-auto max-w-6xl" : "mx-auto max-w-3xl"}>{children}</div>
       </main>
     </div>
   );

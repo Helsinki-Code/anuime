@@ -94,6 +94,7 @@ export function WorldStage({
   cue = "greeting",
   pulse = 0,
   layoutKey,
+  art,
 }: {
   worldId: WorldId;
   theme?: WorldTheme;
@@ -104,6 +105,8 @@ export function WorldStage({
   pulse?: number;
   /** Change this when the page moves its character slot without resizing it (Studio Director). */
   layoutKey?: string;
+  /** Painted scene to show instead of the world's default illustration (home hero). */
+  art?: string;
 }) {
   const world = worlds[worldId];
   const stage = useRef<HTMLElement>(null);
@@ -202,8 +205,9 @@ export function WorldStage({
             key={worldId}
             className="world-stage-character"
             data-slotted={layout ? "true" : undefined}
+            data-art={art ? "scene" : undefined}
             style={fallbackStyle}
-            src={world.assets.fallback.src}
+            src={art ?? world.assets.fallback.src}
             alt=""
             width="1024"
             height="1536"

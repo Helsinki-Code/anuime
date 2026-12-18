@@ -8,6 +8,7 @@ import {
   ExpressiveLoader,
 } from "@/components/anuime-v2/system-preview";
 import { SiteLogo } from "@/components/docs/site-logo";
+import { TeamLoop } from "@/components/pages/team-loop";
 import { Button } from "@/components/ui/button";
 import { CharacterOpening } from "@/components/universe/character-select";
 import { LiveBuild } from "@/components/universe/live-build";
@@ -41,6 +42,7 @@ function HomePage() {
     <main className="overflow-hidden">
       <CharacterOpening />
       <WorldShowcase />
+      <TeamLoop />
       <LiveBuild />
       <StoreIntro character={character} choose={selectCharacter} />
 

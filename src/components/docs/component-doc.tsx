@@ -6,6 +6,7 @@ import { registryNavigationItems } from "../../lib/registry/catalog-navigation";
 import type { RegistryItemDetail } from "../../lib/registry/detail.server";
 import { relatedItems } from "../../lib/registry/related-items";
 import { getRegistryItemRoutePath, getRegistrySectionForType } from "../../lib/registry/sections";
+import { ComponentTriptych } from "../pages/component-triptych";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -56,6 +57,8 @@ export function RegistryItemDoc({ item }: RegistryItemDocProps) {
         pagePath={pagePath}
         registryItemName={item.name}
       />
+
+      <ComponentTriptych itemName={item.name} title={item.title} />
 
       {item.hasPreview ? (
         <Tabs key={`${item.name}:preview`} defaultValue="preview" className="gap-4">

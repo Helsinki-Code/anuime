@@ -1,0 +1,176 @@
+import type { CharacterId } from "./characters";
+
+/**
+ * Approved concept art (2026-12-18 concept sheets and site mockups), cut into the pieces the
+ * Home, Components and Character pages use. Crops live in public/characters/concepts/ and are
+ * made by cutting the sheets, never by redrawing them. The character bibles stay canonical when
+ * a sheet disagrees with them (for example Kira's Signal Stitch sheet draws long hair).
+ */
+export interface ConceptOutfit {
+  id: string;
+  label: string;
+  src: string;
+}
+
+export interface ConceptExpression {
+  id: string;
+  label: string;
+  src: string;
+}
+
+export interface CharacterConceptArt {
+  /** Rooftop, atelier or hangar scene behind the character, used by the home hero. */
+  heroScene: string;
+  /** Short line shown in the subtitle bubble next to the hero character. */
+  bubble: string;
+  /** What the companion says when a component is summoned. */
+  summonLine: string;
+  /** Label for the Ask palette, e.g. "Ask Kira". */
+  ask: string;
+  outfits: readonly ConceptOutfit[];
+  /** Index into `outfits` for the outfit shown first. */
+  defaultOutfit: number;
+  expressions: readonly ConceptExpression[];
+  /** Expression used for the small docked companion bust. */
+  companion: ConceptExpression;
+  weaponSheet: string;
+  /** The weapon sheet's light treatment, used as the card background. */
+  weaponTone: "dark" | "light";
+}
+
+const base = "/characters/concepts/";
+const outfit = (character: CharacterId, id: string, label: string): ConceptOutfit => ({
+  id,
+  label,
+  src: `${base}${character}-outfit-${id}.webp`,
+});
+const face = (character: CharacterId, id: string, label: string): ConceptExpression => ({
+  id,
+  label,
+  src: `${base}${character}-face-${id}.webp`,
+});
+
+const kiraFaces = [
+  face("kira", "calm", "Calm"),
+  face("kira", "focused", "Focused"),
+  face("kira", "soft-smile", "Soft smile"),
+  face("kira", "cold-anger", "Cold anger"),
+  face("kira", "holding-back-tears", "Holding back tears"),
+  face("kira", "determined", "Determined"),
+] as const;
+
+const mochiFaces = [
+  face("mochi", "excited", "Big grin"),
+  face("mochi", "curious", "Curious"),
+  face("mochi", "wink", "Wink"),
+  face("mochi", "relief", "Teary relief"),
+  face("mochi", "pout", "Pout"),
+  face("mochi", "hurt", "Quiet and hurt"),
+] as const;
+
+const atlasFaces = [
+  face("atlas", "reassuring", "Reassuring"),
+  face("atlas", "raised-eyebrow", "Raised eyebrow"),
+  face("atlas", "half-smile", "Dry half-smile"),
+  face("atlas", "controlled-anger", "Controlled anger"),
+  face("atlas", "exhausted", "Exhausted"),
+  face("atlas", "guilty", "Guilty"),
+] as const;
+
+export const conceptArt: Record<CharacterId, CharacterConceptArt> = {
+  kira: {
+    heroScene: `${base}kira-hero-scene.webp`,
+    bubble: "One clean cut.",
+    summonLine: "Clean.",
+    ask: "Ask Kira",
+    outfits: [
+      outfit("kira", "formal", "Formal"),
+      outfit("kira", "signal-guard", "Signal Guard"),
+      outfit("kira", "off-duty", "Off Duty"),
+      outfit("kira", "signal-stitch", "Signal Stitch"),
+    ],
+    defaultOutfit: 1,
+    expressions: kiraFaces,
+    companion: kiraFaces[2],
+    weaponSheet: `${base}kira-weapon-sheet.webp`,
+    weaponTone: "dark",
+  },
+  mochi: {
+    heroScene: `${base}mochi-hero-scene.webp`,
+    bubble: "Make a wish!",
+    summonLine: "It bloomed!",
+    ask: "Ask Mochi",
+    outfits: [
+      outfit("mochi", "weaver", "Weaver"),
+      outfit("mochi", "pyjamas", "Pyjamas"),
+      outfit("mochi", "night-market", "Night Market"),
+      outfit("mochi", "everyones-dream", "Everyone’s Dream"),
+    ],
+    defaultOutfit: 0,
+    expressions: mochiFaces,
+    companion: mochiFaces[2],
+    weaponSheet: `${base}mochi-weapon-sheet.webp`,
+    weaponTone: "light",
+  },
+  atlas: {
+    heroScene: `${base}atlas-hero-scene.webp`,
+    bubble: "Give me the impossible.",
+    summonLine: "Small fix.",
+    ask: "Ask Atlas",
+    outfits: [
+      outfit("atlas", "rig", "Rig"),
+      outfit("atlas", "hangar-shift", "Hangar Shift"),
+      outfit("atlas", "lattice-era", "Lattice Era"),
+      outfit("atlas", "three-keys", "Three Keys"),
+    ],
+    defaultOutfit: 0,
+    expressions: atlasFaces,
+    companion: atlasFaces[0],
+    weaponSheet: `${base}atlas-weapon-sheet.webp`,
+    weaponTone: "dark",
+  },
+};
+
+/** The fixed world colours from the bibles, for surfaces that show all three worlds at once. */
+export const worldInk: Record<
+  CharacterId,
+  {
+    bg: string;
+    surface: string;
+    accent: string;
+    /** Accent that reads as small text on `bg` and `surface` (WCAG AA). */
+    accentText: string;
+    /** Text colour on an `accent` fill (WCAG AA). */
+    onAccent: string;
+    text: string;
+    muted: string;
+  }
+> = {
+  kira: {
+    bg: "#100e24",
+    surface: "#1a1736",
+    accent: "#8b5cf6",
+    accentText: "#b9a2ff",
+    onAccent: "#07060f",
+    text: "#ecebf5",
+    muted: "#c9cbd6",
+  },
+  mochi: {
+    bg: "#fff4e9",
+    surface: "#fffaf4",
+    accent: "#e27fa3",
+    accentText: "#a63d66",
+    onAccent: "#3b2a33",
+    text: "#3b2a33",
+    muted: "#6f5562",
+  },
+  atlas: {
+    bg: "#1f2733",
+    surface: "#273243",
+    accent: "#5ad1e6",
+    accentText: "#5ad1e6",
+    onAccent: "#1f2733",
+    text: "#e6eef5",
+    muted: "#a9c3d4",
+  },
+};

@@ -1,3 +1,4 @@
+@import "./components/pages/pages.css";
 @import "./components/studio/workbench.css";
 @import "./components/premium/premium.css";
 @import "tailwindcss";

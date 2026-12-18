@@ -86,7 +86,7 @@ function RegistrySectionItemRoute() {
   const section = getRegistrySectionForType(item.type);
 
   return (
-    <DocsLayout section={section.id}>
+    <DocsLayout section={section.id} wide={section.id === "components"}>
       <RegistryItemDoc item={item} />
     </DocsLayout>
   );
