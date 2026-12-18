@@ -1,0 +1,705 @@
+import { createHash, randomUUID } from "node:crypto";
+
+import {
+  CREDIT_PACKS,
+  type CreditPackSku,
+  EXCLUSIVE_VARIANT,
+  FULL_MOTION_PLAN_CREDITS,
+  LICENCE_SUMMARY,
+  LIMITS,
+  REGENERATION_CREDITS,
+  type ReferenceSheetId,
+} from "./mascot-catalog.js";
+import {
+  type MotionFormat,
+  type MotionPresets,
+  motionPresets,
+  type SiteMotionPlan,
+  siteMotionPlan,
+} from "./mascot-motion.js";
+import {
+  buildSlots,
+  editSlots,
+  MascotError,
+  type MascotPlan,
+  type MascotSlot,
+  normaliseBrandColours,
+  quoteFor,
+  type ScanPage,
+  type SlotAddition,
+  styleSeedFor,
+} from "./mascot-plan.js";
+import {
+  buildAltText,
+  buildCheckPrompt,
+  buildSlotPrompt,
+  chooseSheets,
+  parseCheckAnswer,
+} from "./mascot-prompt.js";
+import type { CharacterId } from "./schema.js";
+
+export type SlotStatus = "pending" | "working" | "delivered" | "flagged" | "failed";
+
+export type JobSlot = {
+  jobId: string;
+  slotId: string;
+  status: SlotStatus;
+  /** Generation tries so far, including off-model results. */
+  attempts: number;
+  /** How many times the customer asked for this slot again. */
+  regenerations: number;
+  claimedAt?: string;
+  result?: {
+    pngUrl: string;
+    webpUrl?: string;
+    transparentCutout: "requested" | "not-needed";
+    alt: string;
+  };
+  failures?: string[];
+};
+
+export type MascotJob = {
+  id: string;
+  owner: string;
+  planId: string;
+  status: "running" | "done";
+  createdAt: string;
+};
+
+export type ReferenceSheet = { id: ReferenceSheetId; mimeType: string; data: Uint8Array };
+export type ExclusiveVariant = { status: "pending_review" | "approved"; note?: string };
+
+/** Everything Make Mascot needs from the host. The site wires real services in. */
+export type MascotBackend = {
+  /** Account id for an API key, or undefined. Keys are never logged. */
+  ownerForKey(apiKey: string): Promise<string | undefined>;
+  recordEvent(owner: string, action: string, detail: string): Promise<void>;
+  countEvents(owner: string, actions: readonly string[], sinceIso: string): Promise<number>;
+
+  savePlan(plan: MascotPlan): Promise<void>;
+  getPlan(owner: string, planId: string): Promise<MascotPlan | undefined>;
+
+  balance(owner: string): Promise<number>;
+  /** Idempotent on `entryId`. Negative credits spend, positive credits refund. */
+  addLedgerEntry(owner: string, entryId: string, credits: number, reason: string): Promise<void>;
+  checkoutUrl(
+    owner: string,
+    sku: CreditPackSku | typeof EXCLUSIVE_VARIANT.sku,
+    options?: { quantity?: number; character?: CharacterId },
+  ): Promise<string>;
+  exclusiveVariant(owner: string, character: CharacterId): Promise<ExclusiveVariant | undefined>;
+
+  createJob(job: MascotJob, slotIds: readonly string[]): Promise<void>;
+  getJob(owner: string, jobId: string): Promise<MascotJob | undefined>;
+  runningJob(owner: string): Promise<MascotJob | undefined>;
+  setJobStatus(jobId: string, status: MascotJob["status"]): Promise<void>;
+  listSlots(jobId: string): Promise<JobSlot[]>;
+  /** Atomically claim one pending (or stale working) slot. */
+  claimSlot(jobId: string, staleBeforeIso: string, nowIso: string): Promise<JobSlot | undefined>;
+  saveSlot(slot: JobSlot): Promise<void>;
+  /** Slots claimed since `sinceIso`, for one account or for everyone. */
+  slotsClaimedSince(owner: string | undefined, sinceIso: string): Promise<number>;
+
+  /** The approved, locked pack for a character, or undefined when it is not ready. */
+  referencePack(character: CharacterId): Promise<ReferenceSheet[] | undefined>;
+  generateImage(request: {
+    prompt: string;
+    sheets: readonly ReferenceSheet[];
+    aspectRatio: string;
+    seed: number;
+  }): Promise<Uint8Array>;
+  checkImage(request: {
+    prompt: string;
+    image: Uint8Array;
+    sheets: readonly ReferenceSheet[];
+  }): Promise<string>;
+  storeImage(path: string, png: Uint8Array): Promise<{ pngUrl: string; webpUrl?: string }>;
+  /** Fetch a public page the agent listed. Optional: without it, URL scans are refused. */
+  fetchPage?(url: string): Promise<ScanPage>;
+  /** Daily AnUIme-wide cap on images started, with an alert at 80%. */
+  dailyImageCap: number;
+  alert?(message: string): void;
+  /** Run work after the response is sent, when the platform supports it. */
+  background?(work: Promise<unknown>): void;
+  now?(): number;
+};
+
+const HOUR = 3_600_000;
+const now = (backend: MascotBackend) => backend.now?.() ?? Date.now();
+const iso = (ms: number) => new Date(ms).toISOString();
+
+export async function authenticate(
+  backend: MascotBackend | undefined,
+  apiKey: string | undefined,
+): Promise<{ backend: MascotBackend; owner: string }> {
+  if (!backend) {
+    throw new MascotError(
+      "not_configured",
+      "Make Mascot runs on the hosted AnUIme MCP server. Connect to https://anuime.com/mcp.",
+    );
+  }
+  const key = apiKey?.trim();
+  if (!key) {
+    throw new MascotError(
+      "unauthorized",
+      "Make Mascot needs an AnUIme account API key. Create one at https://anuime.com/account/library and pass it as apiKey or as an Authorization: Bearer header.",
+    );
+  }
+  const owner = await backend.ownerForKey(key);
+  if (!owner) throw new MascotError("unauthorized", "This API key is not valid or was revoked.");
+  return { backend, owner };
+}
+
+async function limitScansAndQuotes(backend: MascotBackend, owner: string, action: string) {
+  const used = await backend.countEvents(
+    owner,
+    ["mascot.scan", "mascot.quote"],
+    iso(now(backend) - HOUR),
+  );
+  if (used >= LIMITS.scansAndQuotesPerHour) {
+    throw new MascotError(
+      "rate_limited",
+      `Scans and quotes are limited to ${LIMITS.scansAndQuotesPerHour} an hour per account. Try again later.`,
+    );
+  }
+  await backend.recordEvent(owner, action, "");
+}
+
+function planView(plan: MascotPlan) {
+  return {
+    planId: plan.id,
+    character: plan.character,
+    siteName: plan.siteName,
+    brandColours: plan.brandColours,
+    status: plan.status,
+    slotCount: plan.slots.length,
+    slots: plan.slots,
+  };
+}
+
+async function quoteView(backend: MascotBackend, owner: string, plan: MascotPlan) {
+  const [balance, exclusive] = await Promise.all([
+    backend.balance(owner),
+    plan.exclusiveVariant ? backend.exclusiveVariant(owner, plan.character) : undefined,
+  ]);
+  return {
+    ...quoteFor(plan.slots.length, balance, {
+      exclusiveVariant: plan.exclusiveVariant,
+      exclusivePaid: !!exclusive,
+    }),
+    currency: "usd" as const,
+    pricing: "1 credit = 1 delivered image. Off-model retries are free.",
+    ...(plan.exclusiveVariant
+      ? {
+          exclusiveVariant: exclusive
+            ? exclusive.status === "approved"
+              ? "Approved. Images in this plan use your exclusive variant."
+              : "Paid and waiting for AnUIme's review. Generation starts after approval."
+            : `Not purchased yet (${EXCLUSIVE_VARIANT.price} USD one-off).`,
+        }
+      : {}),
+  };
+}
+
+export async function scanSite(
+  backend: MascotBackend,
+  owner: string,
+  input: {
+    character: CharacterId;
+    siteName?: string;
+    pages?: ScanPage[];
+    urls?: string[];
+    brief?: string;
+    brandColours?: string[];
+  },
+) {
+  await limitScansAndQuotes(backend, owner, "mascot.scan");
+  const pages = [...(input.pages ?? [])];
+  const skippedUrls: { url: string; reason: string }[] = [];
+  const urls = [...new Set(input.urls ?? [])];
+  if (urls.length > LIMITS.maxUrlsPerScan) {
+    throw new MascotError("invalid", `List at most ${LIMITS.maxUrlsPerScan} public URLs.`);
+  }
+  for (const url of urls) {
+    if (!backend.fetchPage) {
+      skippedUrls.push({ url, reason: "Live URL scans are not available on this server." });
+      continue;
+    }
+    try {
+      pages.push(await backend.fetchPage(url));
+    } catch (error) {
+      skippedUrls.push({ url, reason: error instanceof Error ? error.message : "Fetch failed." });
+    }
+  }
+  if (pages.length === 0 && !input.brief?.trim()) {
+    throw new MascotError(
+      "invalid",
+      "Send the site's pages (routes, purposes, sections and copy), public URLs, or a short brief for a new site.",
+    );
+  }
+  const slots = buildSlots({ pages, brief: input.brief?.slice(0, 2000) });
+  if (slots.length === 0) {
+    throw new MascotError(
+      "invalid",
+      "No spot for a mascot was found in what was sent. Add section names or page purposes, or send a brief.",
+    );
+  }
+  const plan: MascotPlan = {
+    id: randomUUID(),
+    owner,
+    character: input.character,
+    brandColours: normaliseBrandColours(input.brandColours),
+    siteName: (input.siteName ?? "").replace(/\s+/gu, " ").trim().slice(0, 80),
+    slots,
+    status: "draft",
+    exclusiveVariant: false,
+    createdAt: iso(now(backend)),
+  };
+  await backend.savePlan(plan);
+  return {
+    ...planView(plan),
+    quote: await quoteView(backend, owner, plan),
+    ...(skippedUrls.length > 0 ? { skippedUrls } : {}),
+    next: "Review the slots with the customer. Call anuime_quote with the planId (and any slots to remove or add) to approve the plan and get the final price.",
+  };
+}
+
+export async function quotePlan(
+  backend: MascotBackend,
+  owner: string,
+  input: {
+    planId: string;
+    removeSlotIds?: string[];
+    addSlots?: SlotAddition[];
+    exclusiveVariant?: boolean;
+  },
+) {
+  await limitScansAndQuotes(backend, owner, "mascot.quote");
+  const plan = await backend.getPlan(owner, input.planId);
+  if (!plan) throw new MascotError("not_found", "No plan with this id belongs to this account.");
+  if (plan.status === "generating" || plan.status === "done") {
+    throw new MascotError(
+      "conflict",
+      "This plan has already been generated. Run a new scan to plan more images.",
+    );
+  }
+  const slots = editSlots(plan.slots, input.removeSlotIds, input.addSlots);
+  if (slots.length === 0) throw new MascotError("invalid", "A plan needs at least one slot.");
+  const next: MascotPlan = {
+    ...plan,
+    slots,
+    status: "quoted",
+    exclusiveVariant: input.exclusiveVariant ?? plan.exclusiveVariant,
+  };
+  await backend.savePlan(next);
+  const quote = await quoteView(backend, owner, next);
+  const checkout: { sku: string; label: string; url: string }[] = [];
+  for (const sku of [...new Set(quote.packsToBuy.map((pack) => pack.sku))]) {
+    const count = quote.packsToBuy.filter((pack) => pack.sku === sku).length;
+    checkout.push({
+      sku,
+      label: `${CREDIT_PACKS[sku].name}${count > 1 ? ` × ${count}` : ""}`,
+      url: await backend.checkoutUrl(owner, sku, { quantity: count }),
+    });
+  }
+  if (quote.exclusiveVariantUsd > 0) {
+    checkout.push({
+      sku: EXCLUSIVE_VARIANT.sku,
+      label: EXCLUSIVE_VARIANT.name,
+      url: await backend.checkoutUrl(owner, EXCLUSIVE_VARIANT.sku, { character: next.character }),
+    });
+  }
+  return {
+    ...planView(next),
+    quote,
+    checkout,
+    readyToGenerate: quote.shortfall === 0 && quote.exclusiveVariantUsd === 0,
+    licence: LICENCE_SUMMARY,
+    next:
+      checkout.length > 0
+        ? "Ask the customer to pay through the checkout link, then call anuime_generate_mascot with the planId."
+        : "The balance covers this plan. Call anuime_generate_mascot with the planId to start.",
+  };
+}
+
+async function jobView(backend: MascotBackend, job: MascotJob, plan: MascotPlan, waiting?: string) {
+  const slots = await backend.listSlots(job.id);
+  const bySlot = new Map(plan.slots.map((slot) => [slot.id, slot]));
+  const count = (status: SlotStatus) => slots.filter((slot) => slot.status === status).length;
+  return {
+    jobId: job.id,
+    planId: plan.id,
+    status: job.status,
+    progress: {
+      total: slots.length,
+      delivered: count("delivered"),
+      flagged: count("flagged"),
+      failed: count("failed"),
+      remaining: count("pending") + count("working"),
+    },
+    ...(waiting ? { waiting } : {}),
+    images: slots
+      .toSorted((left, right) => left.slotId.localeCompare(right.slotId, "en", { numeric: true }))
+      .map((slot) => {
+        const planned = bySlot.get(slot.slotId);
+        return Object.assign({slotId:slot.slotId,status:slot.status,attempts:slot.attempts}, planned?{kind:planned.kind,route:planned.route,section:planned.section,targetComponent:planned.targetComponent,placement:planned.placement,sizePx:planned.sizePx,aspectRatio:planned.aspectRatio}:{}, slot.status===`delivered`&&slot.result?slot.result:{}, slot.status===`flagged`?{review:`Off-model after 2 free retries. Flagged for AnUIme's review; no credit was spent.`}:{}, slot.status===`failed`?{failures:slot.failures??[]}:{});
+      }),
+    creditsSpent: count("delivered"),
+    licence: LICENCE_SUMMARY,
+    next:
+      job.status === "done"
+        ? "Wire the images in with get_component and get_install_command, then call anuime_motion_plan with this planId for the motion code."
+        : "Call anuime_generate_mascot again with this jobId to check progress. Poll about every 20 seconds.",
+  };
+}
+
+/**
+ * Work on one slot: one generation try plus its on-model check. Kept to a
+ * single try per call so no request outlives a function timeout.
+ * Returns why nothing was done, or undefined when a slot was processed.
+ */
+async function advance(
+  backend: MascotBackend,
+  job: MascotJob,
+  plan: MascotPlan,
+): Promise<string | undefined> {
+  const time = now(backend);
+  const [hour, day, global] = await Promise.all([
+    backend.slotsClaimedSince(job.owner, iso(time - HOUR)),
+    backend.slotsClaimedSince(job.owner, iso(time - 24 * HOUR)),
+    backend.slotsClaimedSince(undefined, iso(time - 24 * HOUR)),
+  ]);
+  if (hour >= LIMITS.imagesPerHour) return `Rate limit: ${LIMITS.imagesPerHour} images an hour.`;
+  if (day >= LIMITS.imagesPerDay) return `Rate limit: ${LIMITS.imagesPerDay} images a day.`;
+  if (global >= backend.dailyImageCap) {
+    backend.alert?.("Make Mascot reached its daily image cap; generation is paused.");
+    return "AnUIme's daily generation cap is reached. The job resumes tomorrow.";
+  }
+  if (global + 1 === Math.ceil(backend.dailyImageCap * 0.8)) {
+    backend.alert?.("Make Mascot is at 80% of its daily image cap.");
+  }
+
+  const slot = await backend.claimSlot(job.id, iso(time - LIMITS.staleClaimMs), iso(time));
+  if (!slot) return "Nothing to claim: the remaining images are already being generated.";
+  const planned = plan.slots.find((candidate) => candidate.id === slot.slotId);
+  // A regeneration that does not work out keeps the image the customer already
+  // has and gives the credit back.
+  const giveUp = async (status: "failed" | "flagged", failures: string[], attempts: number) => {
+    if (slot.regenerations > 0 && slot.result) {
+      await backend.addLedgerEntry(
+        job.owner,
+        `refund:job:${job.id}:${slot.slotId}:${slot.regenerations}`,
+        REGENERATION_CREDITS,
+        "Regeneration did not pass",
+      );
+      await backend.saveSlot({ ...slot, attempts, status: "delivered", failures });
+      return;
+    }
+    await backend.saveSlot({ ...slot, attempts, status, failures });
+  };
+  const fail = (failures: string[]) => giveUp("failed", failures, slot.attempts);
+  if (!planned) {
+    await fail(["This slot is no longer in the plan."]);
+    return undefined;
+  }
+
+  try {
+    const pack = await backend.referencePack(plan.character);
+    if (!pack) {
+      await fail([`The ${plan.character} reference pack is not approved yet.`]);
+      return undefined;
+    }
+    const wanted = chooseSheets(planned);
+    const sheets = wanted.flatMap((id) => pack.find((sheet) => sheet.id === id) ?? []);
+    // Text-only prompting is never used: without the face sheet there is no request.
+    if (!sheets.some((sheet) => sheet.id === "face") || sheets.length < 3) {
+      await fail([`The ${plan.character} reference pack is missing sheets: ${wanted.join(", ")}.`]);
+      return undefined;
+    }
+    const variant = plan.exclusiveVariant
+      ? await backend.exclusiveVariant(job.owner, plan.character)
+      : undefined;
+    const styleSeed = styleSeedFor(job.owner);
+    const attempts = slot.attempts + 1;
+    const image = await backend.generateImage({
+      prompt: buildSlotPrompt({
+        character: plan.character,
+        slot: planned,
+        brandColours: plan.brandColours,
+        styleSeed,
+        variantNote: variant?.status === "approved" ? variant.note : undefined,
+      }),
+      sheets,
+      aspectRatio: planned.aspectRatio,
+      seed: styleSeed.seed,
+    });
+    const verdict = parseCheckAnswer(
+      await backend.checkImage({ prompt: buildCheckPrompt(plan.character), image, sheets }),
+    );
+    if (!verdict.pass) {
+      // Retried at AnUIme's cost; after the last try it goes to review, not to the customer.
+      if (attempts >= LIMITS.maxAttemptsPerSlot)
+        await giveUp("flagged", verdict.failures, attempts);
+      else
+        await backend.saveSlot({
+          ...slot,
+          attempts,
+          status: "pending",
+          failures: verdict.failures,
+        });
+      return undefined;
+    }
+    const entryId = `job:${job.id}:${slot.slotId}:${slot.regenerations}`;
+    // Charge only for an image that passed the check, and only once per delivery.
+    if (slot.regenerations === 0) {
+      if ((await backend.balance(job.owner)) < 1) {
+        await fail(["Out of credits. Top up and ask for this slot again."]);
+        return undefined;
+      }
+      await backend.addLedgerEntry(job.owner, entryId, -1, `Mascot image ${slot.slotId}`);
+    }
+    try {
+      const stored = await backend.storeImage(
+        `mascot/${job.owner}/${job.id}/${slot.slotId}-${slot.regenerations}-${attempts}`,
+        image,
+      );
+      await backend.saveSlot({
+        ...slot,
+        attempts,
+        status: "delivered",
+        failures: [],
+        result: {
+          ...stored,
+          transparentCutout: planned.transparent ? "requested" : "not-needed",
+          alt: buildAltText(plan.character, planned),
+        },
+      });
+    } catch (error) {
+      if (slot.regenerations === 0) {
+        await backend.addLedgerEntry(job.owner, `refund:${entryId}`, 1, "Storage failed");
+      }
+      throw error;
+    }
+  } catch (error) {
+    // Infrastructure failures are not the customer's problem: the slot goes back in the queue.
+    const attempts = slot.attempts + 1;
+    const failures = [error instanceof Error ? error.message.slice(0, 200) : "Generation failed."];
+    if (attempts >= LIMITS.maxAttemptsPerSlot) await giveUp("failed", failures, attempts);
+    else await backend.saveSlot({ ...slot, attempts, status: "pending", failures });
+  }
+  return undefined;
+}
+
+async function settle(backend: MascotBackend, job: MascotJob, plan: MascotPlan) {
+  const slots = await backend.listSlots(job.id);
+  if (slots.some((slot) => slot.status === "pending" || slot.status === "working")) return job;
+  await backend.setJobStatus(job.id, "done");
+  await backend.savePlan({ ...plan, status: "done" });
+  return { ...job, status: "done" as const };
+}
+
+/** Keep working after the response is sent, within the platform's time limit. */
+async function drain(backend: MascotBackend, job: MascotJob, plan: MascotPlan, budgetMs: number) {
+  const deadline = Date.now() + budgetMs;
+  while (Date.now() < deadline) {
+    if (await advance(backend, job, plan)) return;
+    if ((await settle(backend, job, plan)).status === "done") return;
+  }
+}
+
+export async function generateMascot(
+  backend: MascotBackend,
+  owner: string,
+  input: { planId?: string; jobId?: string; regenerateSlotId?: string },
+) {
+  if (input.jobId) {
+    const found = await backend.getJob(owner, input.jobId);
+    if (!found) throw new MascotError("not_found", "No job with this id belongs to this account.");
+    const plan = await backend.getPlan(owner, found.planId);
+    if (!plan) throw new MascotError("not_found", "The plan for this job no longer exists.");
+    let job = found;
+
+    if (input.regenerateSlotId) {
+      const slot = (await backend.listSlots(job.id)).find(
+        (candidate) => candidate.slotId === input.regenerateSlotId,
+      );
+      if (!slot || slot.status !== "delivered") {
+        throw new MascotError("invalid", "Only a delivered image can be regenerated.");
+      }
+      const running = await backend.runningJob(owner);
+      if (running && running.id !== job.id) {
+        throw new MascotError("conflict", "Another job is running. Wait for it to finish first.");
+      }
+      if ((await backend.balance(owner)) < REGENERATION_CREDITS) {
+        throw new MascotError("payment_required", "A regeneration costs 1 credit. Top up first.", {
+          checkoutUrl: await backend.checkoutUrl(owner, "credits20"),
+        });
+      }
+      const regenerations = slot.regenerations + 1;
+      await backend.addLedgerEntry(
+        owner,
+        `job:${job.id}:${slot.slotId}:${regenerations}`,
+        -REGENERATION_CREDITS,
+        `Mascot regeneration ${slot.slotId}`,
+      );
+      await backend.saveSlot({ ...slot, status: "pending", attempts: 0, regenerations });
+      await backend.setJobStatus(job.id, "running");
+      job = { ...job, status: "running" };
+    }
+
+    let waiting: string | undefined;
+    if (job.status === "running") {
+      waiting = await advance(backend, job, plan);
+      job = await settle(backend, job, plan);
+    }
+    return jobView(backend, job, plan, job.status === "running" ? waiting : undefined);
+  }
+
+  if (!input.planId)
+    throw new MascotError("invalid", "Send a planId to start, or a jobId to poll.");
+  const plan = await backend.getPlan(owner, input.planId);
+  if (!plan) throw new MascotError("not_found", "No plan with this id belongs to this account.");
+  if (plan.status === "draft") {
+    throw new MascotError(
+      "conflict",
+      "This plan has not been approved. Call anuime_quote with the planId first.",
+    );
+  }
+  if (plan.status !== "quoted") {
+    throw new MascotError("conflict", "This plan was already generated. Poll its job instead.");
+  }
+  if (await backend.runningJob(owner)) {
+    throw new MascotError(
+      "rate_limited",
+      "This account already has a job running. Poll it with its jobId until it is done.",
+    );
+  }
+  if (!(await backend.referencePack(plan.character))) {
+    throw new MascotError(
+      "unavailable",
+      `The ${plan.character} reference pack is not approved yet, so no image can be generated. No credits were spent.`,
+    );
+  }
+  if (plan.exclusiveVariant) {
+    const variant = await backend.exclusiveVariant(owner, plan.character);
+    if (variant?.status !== "approved") {
+      throw new MascotError(
+        variant ? "unavailable" : "payment_required",
+        variant
+          ? "Your exclusive variant is paid and waiting for AnUIme's review. Generation starts after approval."
+          : "This plan uses an exclusive variant that is not purchased yet.",
+        variant
+          ? undefined
+          : {
+              checkoutUrl: await backend.checkoutUrl(owner, "exclusive", {
+                character: plan.character,
+              }),
+            },
+      );
+    }
+  }
+  const balance = await backend.balance(owner);
+  if (balance < plan.slots.length) {
+    const quote = quoteFor(plan.slots.length, balance);
+    throw new MascotError(
+      "payment_required",
+      `This plan needs ${plan.slots.length} credits and the balance is ${balance}. Nothing was generated.`,
+      {
+        shortfall: quote.shortfall,
+        checkoutUrl: await backend.checkoutUrl(owner, quote.packsToBuy[0]?.sku ?? "credits20"),
+      },
+    );
+  }
+
+  const job: MascotJob = {
+    id: randomUUID(),
+    owner,
+    planId: plan.id,
+    status: "running",
+    createdAt: iso(now(backend)),
+  };
+  await backend.createJob(
+    job,
+    plan.slots.map((slot) => slot.id),
+  );
+  const generating: MascotPlan = { ...plan, status: "generating" };
+  await backend.savePlan(generating);
+  await backend.recordEvent(owner, "mascot.generate", job.id);
+  // The job id is returned at once; images are made after the response and on each poll.
+  backend.background?.(drain(backend, job, generating, 240_000).catch(() => undefined));
+  return jobView(backend, job, generating);
+}
+
+export async function motionPlan(
+  backend: MascotBackend | undefined,
+  apiKey: string | undefined,
+  input: {
+    character?: CharacterId;
+    planId?: string;
+    outline?: ScanPage[];
+    format?: MotionFormat;
+    full?: boolean;
+  },
+): Promise<
+  (MotionPresets | SiteMotionPlan) & {
+    tier: "presets" | "full";
+    creditsSpent: number;
+    next: string;
+  }
+> {
+  const format = input.format ?? "css";
+  if (!input.full) {
+    // Presets are the same for every site and cost nothing, but still need an account.
+    const { backend: host, owner } = await authenticate(backend, apiKey);
+    const plan = input.planId ? await host.getPlan(owner, input.planId) : undefined;
+    const character = plan?.character ?? input.character;
+    if (!character) throw new MascotError("invalid", "Send a character or a planId.");
+    return {
+      ...motionPresets(character, format),
+      tier: "presets",
+      creditsSpent: 0,
+      next: `Paste the moves you need. For code scoped to every section of this site, call again with full: true (${FULL_MOTION_PLAN_CREDITS} credits).`,
+    };
+  }
+
+  const { backend: host, owner } = await authenticate(backend, apiKey);
+  const plan = input.planId ? await host.getPlan(owner, input.planId) : undefined;
+  if (input.planId && !plan) {
+    throw new MascotError("not_found", "No plan with this id belongs to this account.");
+  }
+  const character = plan?.character ?? input.character;
+  if (!character) throw new MascotError("invalid", "Send a character or a planId.");
+  const slots: MascotSlot[] = plan?.slots ?? buildSlots({ pages: input.outline ?? [] });
+  if (slots.length === 0) {
+    throw new MascotError("invalid", "Send a planId or a site outline with at least one section.");
+  }
+  // One charge per plan (or per outline shape): asking again in another format is free.
+  const entryId = `motion:${
+    plan?.id ??
+    createHash("sha256")
+      .update(
+        `${owner}:${character}:${slots.map((slot) => `${slot.kind}@${slot.route}`).join("|")}`,
+      )
+      .digest("hex")
+      .slice(0, 32)
+  }`;
+  const firstTime = (await host.countEvents(owner, [entryId], iso(0))) === 0;
+  if (firstTime) {
+    const balance = await host.balance(owner);
+    if (balance < FULL_MOTION_PLAN_CREDITS) {
+      throw new MascotError(
+        "payment_required",
+        `A full site motion plan costs ${FULL_MOTION_PLAN_CREDITS} credits and the balance is ${balance}.`,
+        { checkoutUrl: await host.checkoutUrl(owner, "credits20") },
+      );
+    }
+    await host.addLedgerEntry(owner, entryId, -FULL_MOTION_PLAN_CREDITS, "Full site motion plan");
+    await host.recordEvent(owner, entryId, "");
+  }
+  return {
+    ...siteMotionPlan(character, slots, format),
+    tier: "full",
+    creditsSpent: firstTime ? FULL_MOTION_PLAN_CREDITS : 0,
+    next: "Apply each section's code to its slot. Every move already passed anuime_review and ships with a reduced-motion fallback.",
+  };
+}

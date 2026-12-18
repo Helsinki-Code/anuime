@@ -3,6 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import Stripe from "stripe";
 
+import { CREDIT_PACKS, EXCLUSIVE_VARIANT } from "../../packages/mcp/src/mascot-catalog";
 import { annual, permits, products, type SKU } from "./catalog";
 const env = process.env;
 const origin = env.SHOP_ORIGIN || "https://anuime.com";
@@ -82,6 +83,112 @@ async function library(db: DB, owner: string) {
         )),
   );
 }
+// Make Mascot SKUs: prepaid credit packs and the one-off exclusive variant.
+const mascotPrices: Record<string, number> = {
+  ...Object.fromEntries(Object.entries(CREDIT_PACKS).map(([sku, pack]) => [sku, pack.price])),
+  [EXCLUSIVE_VARIANT.sku]: EXCLUSIVE_VARIANT.price,
+};
+const mascotCharacters = new Set(["kira", "mochi", "atlas"]);
+async function mascotSession(
+  db: DB,
+  profile: { id: string; email: string; customer: string | null },
+  sku: string,
+  quantity = 1,
+  character = "",
+) {
+  if (!Object.hasOwn(mascotPrices, sku)) deny();
+  const exclusive = sku === EXCLUSIVE_VARIANT.sku;
+  if (exclusive && !mascotCharacters.has(character)) deny("Choose a character", 400);
+  const count = exclusive ? 1 : Math.min(Math.max(Math.trunc(quantity) || 1, 1), 20);
+  const api = stripe();
+  const customer =
+    profile.customer ||
+    (
+      await api.customers.create(
+        { email: profile.email, metadata: { owner: profile.id } },
+        { idempotencyKey: "customer-" + profile.id },
+      )
+    ).id;
+  if (!profile.customer)
+    await db.from("shop_profiles").update({ customer }).eq("id", profile.id).throwOnError();
+  const price = await api.prices.retrieve(need("STRIPE_PRICE_" + sku.toUpperCase()));
+  if (price.currency !== "usd" || price.unit_amount !== mascotPrices[sku] * 100 || price.recurring)
+    deny("Price configuration needs review", 409);
+  const session = await api.checkout.sessions.create(
+    {
+      customer,
+      mode: "payment",
+      line_items: [{ price: price.id, quantity: count }],
+      metadata: { owner: profile.id, sku, ...(exclusive ? { character } : {}) },
+      success_url: origin + "/account/billing",
+      cancel_url: origin + "/account/billing",
+    },
+    {
+      idempotencyKey: [profile.id, sku, count, character, Math.floor(Date.now() / 300_000)].join(
+        "-",
+      ),
+    },
+  );
+  return session.url;
+}
+/** Checkout link for the Make Mascot MCP tools, which know the account but hold no session. */
+export async function mascotCheckoutUrl(
+  owner: string,
+  sku: string,
+  options: { quantity?: number; character?: string } = {},
+) {
+  const db = database();
+  const { data: profile } = await db
+    .from("shop_profiles")
+    .select("*")
+    .eq("id", owner)
+    .single()
+    .throwOnError();
+  const url = await mascotSession(db, profile, sku, options.quantity, options.character);
+  if (!url) throw new Error("Checkout unavailable");
+  return url;
+}
+async function mascotPurchase(db: DB, session: Stripe.Checkout.Session, owner: string) {
+  const sku = session.metadata?.sku || "",
+    item = session.line_items?.data[0],
+    pi = session.payment_intent as Stripe.PaymentIntent | null;
+  if (
+    session.metadata?.owner !== owner ||
+    session.mode !== "payment" ||
+    session.payment_status !== "paid" ||
+    !pi ||
+    item?.price?.id !== env["STRIPE_PRICE_" + sku.toUpperCase()]
+  )
+    return false;
+  if (sku === EXCLUSIVE_VARIANT.sku) {
+    const character = session.metadata?.character || "";
+    if (!mascotCharacters.has(character)) return false;
+    await db
+      .from("mascot_exclusives")
+      .upsert(
+        { owner, character, payment: pi.id },
+        { onConflict: "owner,character", ignoreDuplicates: true },
+      )
+      .throwOnError();
+    if (env.SHOP_CONTACT)
+      await mail(env.SHOP_CONTACT, "Exclusive mascot variant to review", origin + "/admin");
+    return true;
+  }
+  const pack = CREDIT_PACKS[sku as keyof typeof CREDIT_PACKS];
+  await db
+    .from("mascot_ledger")
+    .upsert(
+      {
+        id: "stripe:" + pi.id,
+        owner,
+        credits: pack.credits * (item?.quantity || 1),
+        reason: "Purchased " + pack.name,
+      },
+      { onConflict: "id", ignoreDuplicates: true },
+    )
+    .throwOnError();
+  return true;
+}
 async function webhook(request: Request) {
   const api = stripe();
   let event: Stripe.Event;
@@ -129,6 +236,11 @@ async function webhook(request: Request) {
       expand: ["line_items", "payment_intent.latest_charge"],
     });
     const sku = session.metadata?.sku;
+    if (sku && Object.hasOwn(mascotPrices, sku)) {
+      if (!(await mascotPurchase(db, session, owner))) return json({ ignored: true });
+      await db.from("shop_events").upsert({ id: event.id }).throwOnError();
+      return json({ received: true });
+    }
     if (
       !sku ||
       !Object.hasOwn(products, sku) ||
@@ -156,6 +268,32 @@ async function webhook(request: Request) {
   if (event.type === "charge.refunded" && obj.payment_intent) {
     const charge = await api.charges.retrieve(obj.id);
     if (charge.refunded) {
+      // A refunded credit pack takes its credits back; the ledger id keeps it to once.
+      const { data: granted } = await db
+        .from("mascot_ledger")
+        .select("owner,credits")
+        .eq("id", "stripe:" + obj.payment_intent)
+        .maybeSingle()
+        .throwOnError();
+      if (granted)
+        await db
+          .from("mascot_ledger")
+          .upsert(
+            {
+              id: "stripe-refund:" + obj.payment_intent,
+              owner: granted.owner,
+              credits: -granted.credits,
+              reason: "Refunded credit pack",
+            },
+            { onConflict: "id", ignoreDuplicates: true },
+          )
+          .throwOnError();
+      await db
+        .from("mascot_exclusives")
+        .delete()
+        .eq("payment", obj.payment_intent)
+        .eq("status", "pending_review")
+        .throwOnError();
       await db
         .from("shop_orders")
         .update({ refunded: true })
@@ -260,6 +398,8 @@ export async function shop(request: Request, mode = "account") {
     if (!body || Object.values(body).some((v) => typeof v !== "string")) deny("Invalid input", 400);
     const { action, sku } = body;
     const admin = env.SHOP_ADMIN_IDS?.split(",").includes(owner);
+    if (action === "checkout" && Object.hasOwn(mascotPrices, sku))
+      return json({ url: await mascotSession(db, profile, sku, 1, body.character) });
     if (action === "checkout") {
       if (!Object.hasOwn(products, sku)) deny();
       const { data: available } = await db
@@ -459,6 +599,9 @@ export async function shop(request: Request, mode = "account") {
               .select("sku,cents,paid_at,refunded")
               .eq("owner", owner)
               .throwOnError()
+          ).data,
+          "Mascot credits": (
+            await db.from("mascot_balances").select("credits").eq("owner", owner).throwOnError()
           ).data,
           Team: (
             await db.from("shop_members").select("email,member").eq("owner", owner).throwOnError()

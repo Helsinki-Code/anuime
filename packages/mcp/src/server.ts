@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod/v3";
 
+import { registerMascotTools } from "./mascot-tools.js";
 import { castCharacters, getPersonaPack, listCharacters } from "./personas.js";
 import {
   getInstallCommand,
@@ -264,6 +265,8 @@ export function createAnuimeMcpServer(): McpServer {
     async ({ character, scopeCharacter, code, context }) =>
       toolResult(reviewCode(character, code, context, scopeCharacter)),
   );
+
+  registerMascotTools(server);
 
   return server;
 }

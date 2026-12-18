@@ -340,7 +340,27 @@ function Account({ page }: { page: string }) {
           </a>
         ))}
       </nav>
-      {page === "billing" && <Action label="Manage billing" action="portal" />}
+      {page === "billing" && (
+        <>
+          <Action label="Manage billing" action="portal" />
+          <Action
+            label="Buy 20 Make Mascot credits · $9"
+            action="checkout"
+            data={{ sku: "credits20" }}
+          />
+          <Action
+            label="Buy 60 Make Mascot credits · $24"
+            action="checkout"
+            data={{ sku: "credits60" }}
+          />
+          <Action
+            label="Buy 150 Make Mascot credits · $54"
+            action="checkout"
+            data={{ sku: "credits150" }}
+          />
+          <p>One credit is one delivered mascot image. Off-model retries are free.</p>
+        </>
+      )}
       {page === "team" && (
         <>
           <Action label="Invite member" action="invite" fields={["email"]} done={done} />
@@ -356,7 +376,10 @@ function Account({ page }: { page: string }) {
         <>
           <Action label="Generate or replace registry token" action="token" />
           <Action label="Revoke registry token" action="revoke" />
-          <p>Use a bearer token with /api/premium/pro. Keep it outside source control.</p>
+          <p>
+            Use a bearer token with /api/premium/pro. The same token is your API key for the Make
+            Mascot MCP tools. Keep it outside source control.
+          </p>
         </>
       )}
       {page === "admin" && (

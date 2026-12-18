@@ -37,13 +37,17 @@ describe("AnUIme MCP protocol", () => {
     );
   });
 
-  it("advertises the complete ten-tool contract", async () => {
+  it("advertises the complete fourteen-tool contract", async () => {
     const { client } = await connectInMemory();
     const tools = await client.listTools();
 
     expect(tools.tools.map((tool) => tool.name).toSorted()).toEqual(
       [
+        "anuime_generate_mascot",
+        "anuime_motion_plan",
+        "anuime_quote",
         "anuime_review",
+        "anuime_scan_site",
         "atlas",
         "cast",
         "get_character",
@@ -55,7 +59,11 @@ describe("AnUIme MCP protocol", () => {
         "mochi",
       ].toSorted(),
     );
-    expect(tools.tools.every((tool) => tool.outputSchema)).toBe(true);
+    // Make Mascot results vary by step (plan, quote, job, motion), so they return JSON text.
+    const mascotTools = /^anuime_(?:scan_site|quote|generate_mascot|motion_plan)$/u;
+    expect(
+      tools.tools.filter((tool) => !mascotTools.test(tool.name)).every((tool) => tool.outputSchema),
+    ).toBe(true);
   });
 
   it("returns schema-valid structured persona content through MCP", async () => {
