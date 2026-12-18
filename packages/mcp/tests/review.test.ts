@@ -245,6 +245,36 @@ describe("anuime_review", () => {
     expect(reviewCode(character, code).violations).toEqual([]);
   });
 
+  it.each([
+    ["kira", "{/* avoid rounded-full here */}\n<button className=\"rounded-[5px]\">Run</button>"],
+    ["kira", "<p>Use rounded-full corners sparingly.</p>"],
+    ["kira", "// rounded-full is banned\nconst cls = \"rounded-[5px]\";"],
+    ["mochi", "/* sparkles, a star and more sparkle */\n<span className=\"mochi-pearl-bead\" />"],
+    ["mochi", '<ul className="items-start justify-start"><li className="self-start" /></ul>'],
+    ["mochi", '<span className="motion-safe:animate-[bloom_2600ms_ease-in-out_infinite]" />'],
+  ] as const)("ignores comments, visible text and look-alike words for %s", (character, code) => {
+    expect(reviewCode(character, code, "expressive").violations).toEqual([]);
+  });
+
+  it.each([
+    ["kira", "<p style={{ color: 'red' }}>Alert</p>", "global.token-only-color"],
+    ["kira", "<button style={{ borderRadius: 9999, padding: 12 }}>Run</button>", "kira.no-pills"],
+    ["atlas", "<section style={{ borderRadius: 24 }}>Panel</section>", "atlas.radius-ladder"],
+    ["mochi", '<i className="animate-[shimmer_600ms_linear_infinite]" />', "mochi.motion-never-brisk"],
+    ["kira", '<i className="animate-[slash_1s_ease-out_infinite]" />', "global.two-tier"],
+    ["kira", '<i className="animate-[slash_1s_ease-out_infinite]" />', "global.reduced-motion"],
+  ] as const)("catches %s violation in %s", (character, code, ruleId) => {
+    const ruleIds = reviewCode(character, code).violations.map((violation) => violation.ruleId);
+    expect(ruleIds).toContain(ruleId);
+  });
+
+  it("keeps line numbers correct after masking comments", () => {
+    const code = "/* note:\n rounded-full */\n<button className=\"rounded-full px-6\">Run</button>";
+    expect(reviewCode("kira", code).violations).toEqual([
+      expect.objectContaining({ ruleId: "kira.no-pills", line: 3 }),
+    ]);
+  });
+
   it("allows expressive animation when a reduced-motion fallback is present", () => {
     const code = `
       .loader { animation: orbit 1.15s ease-in-out infinite; }

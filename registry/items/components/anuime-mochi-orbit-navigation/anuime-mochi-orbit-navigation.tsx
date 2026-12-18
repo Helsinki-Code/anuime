@@ -31,7 +31,11 @@ export function AnuimeMochiOrbitNavigation({
     const root = list.current;
     if (!root) return undefined;
     const measure = () => {
-      const target = root.querySelector<HTMLElement>("[aria-current=page]");
+      // The link sits inside a relative <li>, so its own offsetLeft is always 0.
+      // Measure the list item, which is positioned against the list.
+      const target = root
+        .querySelector<HTMLElement>("[aria-current=page]")
+        ?.closest<HTMLElement>("li");
       setMarker(target ? { left: target.offsetLeft, width: target.offsetWidth } : null);
     };
     measure();

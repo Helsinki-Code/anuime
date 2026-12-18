@@ -586,13 +586,19 @@ export function resolveAnuimeRecipe(
       : "";
   const indicator = component ? characterIndicatorStyles[resolved.structureSystem] : "";
   const rule = carrier === "rule" ? characterRuleStyles[resolved.structureSystem] : "";
+  // Fields take the character's control radius unless the component sets its own.
+  const extendedField = extendedComponent?.field ?? "";
+  // The 114° slash on textarea is Kira's axis; other characters keep a plain field.
+  const fieldSignature =
+    component === "textarea" && resolved.structureSystem !== "kira" ? "" : extendedField;
+  const fieldShape = /(?:^|\s)rounded-/u.test(fieldSignature) ? "" : shape.control;
   return {
     recipe: resolved,
     component,
     construction: component ? anuimeComponentConstructionMap[component] : undefined,
     primary: `${color.primary} ${motion} ${control}`,
     secondary: `border ${color.secondary} ${motion} ${control}`,
-    field: `border ${color.field} ${control} ${extendedComponent?.field ?? ""}`,
+    field: `border ${fieldShape} ${color.field} ${control} ${fieldSignature}`,
     surface: `${shape.surface} border ${structureStyles[resolved.structureSystem]} ${motion} ${frame} ${extendedComponent?.surface ?? ""}`,
     accent: `${color.accent} ${rule} ${extendedComponent?.accent ?? ""}`,
     checkbox: color.checkbox,

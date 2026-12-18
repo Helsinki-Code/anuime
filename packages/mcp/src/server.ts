@@ -26,6 +26,14 @@ const REGISTRY_TYPE_FILTERS = {
   base: "registry:base",
 } as const;
 
+const KIND_BY_TYPE: Record<string, string> = {
+  "registry:ui": "components",
+  "registry:block": "blocks",
+  "registry:lib": "lib",
+  "registry:theme": "themes",
+  "registry:base": "bases",
+};
+
 const RegistrySummarySchema = z.object({
   name: z.string(),
   type: z.string(),
@@ -147,7 +155,11 @@ export function createAnuimeMcpServer(): McpServer {
       },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
-    async ({ name }) => toolResult(resolveRegistryItem(name)),
+    async ({ name }) => {
+      const item = resolveRegistryItem(name);
+      // kind follows the registry type, not the folder the source lives in.
+      return toolResult({ ...item, kind: KIND_BY_TYPE[item.type] ?? item.kind });
+    },
   );
 
   server.registerTool(
@@ -240,7 +252,10 @@ export function createAnuimeMcpServer(): McpServer {
         scopeCharacter: CharacterIdSchema.optional().describe(
           "Declared cast assignment owner for this code scope. Enables cross-character motif contamination checks.",
         ),
-        code: z.string().min(1).max(200_000),
+        code: z
+          .string()
+          .max(200_000)
+          .refine((value) => value.trim().length > 0, "code must contain JSX or CSS to review"),
         context: z.enum(["workhorse", "expressive"]).default("workhorse"),
       },
       outputSchema: ReviewResultSchema.shape,
