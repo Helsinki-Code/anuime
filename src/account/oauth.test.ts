@@ -190,3 +190,35 @@ describe("authorization code flow", () => {
     ).rejects.toMatchObject({ code: "invalid_grant" });
   });
 });
+
+describe("MCP gate in a browser", () => {
+  it("sends a browser GET to the setup page and keeps 405 for MCP clients", async () => {
+    const { gateMcp } = await import("./oauth.server");
+    const handle = () => Promise.resolve(new Response(null, { status: 405 }));
+    const browser = await gateMcp(
+      new Request("https://anuime.com/mcp/account", { headers: { accept: "text/html,*/*" } }),
+      "/mcp/account",
+      handle,
+    );
+    expect(browser.status).toBe(302);
+    expect(browser.headers.get("location")).toBe("https://anuime.com/account/connect");
+    const client = await gateMcp(
+      new Request("https://anuime.com/mcp/account", { headers: { accept: "text/event-stream" } }),
+      "/mcp/account",
+      handle,
+    );
+    expect(client.status).toBe(405);
+  });
+});
+
+describe("siteOrigin", () => {
+  it("follows the host the client called", async () => {
+    const { siteOrigin } = await import("./store.server");
+    expect(siteOrigin(new Request("https://anuime.com/mcp/account"))).toBe("https://anuime.com");
+    expect(siteOrigin(new Request("https://www.anuime.com/mcp/account"))).toBe(
+      "https://www.anuime.com",
+    );
+    expect(siteOrigin(new Request("http://localhost:5199/x"))).toBe("http://localhost:5199");
+    expect(siteOrigin(new Request("https://evil.example/x"))).not.toBe("https://evil.example");
+  });
+});

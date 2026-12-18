@@ -219,6 +219,15 @@ export async function gateMcp(
   handle: (request: Request) => Promise<Response>,
 ) {
   if (request.method === "OPTIONS") return preflight();
+  // A person who pastes the server address into a browser gets the setup page, not a bare 405.
+  // MCP clients never ask for HTML (they send JSON or text/event-stream), so they still get 405.
+  const accept = request.headers.get("accept") || "";
+  if (
+    request.method === "GET" &&
+    accept.includes("text/html") &&
+    !accept.includes("text/event-stream")
+  )
+    return Response.redirect(new URL("/account/connect", request.url).href, 302);
   const header = request.headers.get("authorization");
   const bearer = header?.match(/^Bearer\s+(.+)$/iu)?.[1];
   if (request.method === "POST") {
