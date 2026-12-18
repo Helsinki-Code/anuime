@@ -52,12 +52,12 @@ export function AnuimeMochiOrbitNavigation({
     <nav aria-label={ariaLabel} data-character="mochi" className={`mon ${className}`}>
       <ul
         ref={list}
-        className="relative inline-flex flex-wrap gap-1 rounded-full bg-[var(--anuime-secondary,var(--muted))] p-1"
+        className="relative inline-flex flex-wrap gap-1 rounded-xl bg-[var(--anuime-secondary,var(--muted))] p-1"
       >
         {marker ? (
           <li
             aria-hidden="true"
-            className="mon-marker pointer-events-none absolute top-1 bottom-1 rounded-full bg-[var(--anuime-surface,var(--background))] shadow-[0_4px_14px_-6px_var(--anuime-accent,var(--primary))]"
+            className="mon-marker pointer-events-none absolute top-1 bottom-1 rounded-lg bg-[var(--anuime-surface,var(--background))] shadow-[0_4px_14px_-6px_var(--anuime-accent,var(--primary))]"
             style={{ left: marker.left, width: marker.width }}
           />
         ) : null}
@@ -66,7 +66,7 @@ export function AnuimeMochiOrbitNavigation({
           const shared = {
             "aria-current": current ? ("page" as const) : undefined,
             className:
-              "relative z-10 inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--anuime-accent,var(--ring))]",
+              "relative z-10 inline-flex min-h-10 items-center rounded-lg px-4 text-sm font-medium text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--anuime-accent,var(--ring))]",
             onClick: () => select(item.value),
           };
           return (

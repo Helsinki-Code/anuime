@@ -50,7 +50,7 @@ export function AnuimeMochiDreamJournal({
     <section
       data-character="mochi"
       aria-labelledby={`${id}-title`}
-      className={`grid w-full max-w-md gap-4 rounded-3xl border border-[var(--anuime-border-strong,var(--border))] bg-[var(--anuime-surface,var(--background))] p-5 ${className}`}
+      className={`grid w-full max-w-md gap-4 rounded-xl border border-[var(--anuime-border-strong,var(--border))] bg-[var(--anuime-surface,var(--background))] p-5 ${className}`}
     >
       <h3 id={`${id}-title`} className="text-lg font-semibold">
         {title}
@@ -66,7 +66,7 @@ export function AnuimeMochiDreamJournal({
           rows={2}
           maxLength={280}
           placeholder="What did you dream of?"
-          className="resize-none rounded-2xl border border-[var(--anuime-border-strong,var(--border))] bg-transparent p-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--anuime-accent,var(--ring))]"
+          className="resize-none rounded-lg border border-[var(--anuime-border-strong,var(--border))] bg-transparent p-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--anuime-accent,var(--ring))]"
         />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <fieldset className="flex gap-1">
@@ -74,7 +74,7 @@ export function AnuimeMochiDreamJournal({
             {moodOptions.map((option) => (
               <label
                 key={option}
-                className="cursor-pointer rounded-full border border-transparent px-3 py-1 text-xs has-checked:border-[var(--anuime-accent,var(--primary))] has-checked:bg-[var(--anuime-secondary,var(--muted))] has-focus-visible:ring-2 has-focus-visible:ring-[var(--anuime-accent,var(--ring))]"
+                className="cursor-pointer rounded-md border border-transparent px-3 py-1 text-xs has-checked:border-[var(--anuime-accent,var(--primary))] has-checked:bg-[var(--anuime-secondary,var(--muted))] has-focus-visible:ring-2 has-focus-visible:ring-[var(--anuime-accent,var(--ring))]"
               >
                 <input
                   type="radio"
@@ -91,7 +91,7 @@ export function AnuimeMochiDreamJournal({
           <button
             type="submit"
             disabled={!text.trim()}
-            className="min-h-9 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--anuime-accent,var(--ring))] disabled:opacity-50"
+            className="min-h-9 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--anuime-accent,var(--ring))] disabled:opacity-50"
           >
             Keep it
           </button>
@@ -104,7 +104,7 @@ export function AnuimeMochiDreamJournal({
           {list.map((entry) => (
             <li
               key={entry.id}
-              className="flex gap-3 rounded-2xl bg-[var(--anuime-secondary,var(--muted))] p-3 text-sm"
+              className="flex gap-3 rounded-lg bg-[var(--anuime-secondary,var(--muted))] p-3 text-sm"
             >
               <span aria-label={entry.mood}>{moods[entry.mood]}</span>
               <span>{entry.text}</span>

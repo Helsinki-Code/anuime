@@ -8,7 +8,7 @@ export type AnuimeMochiBloomInputProps = Omit<InputHTMLAttributes<HTMLInputEleme
   id?: string;
 };
 
-/** A pearl blooms at the start of the field on focus; errors fade out as sparkles. */
+/** A pearl blooms at the start of the field on focus; errors are stated plainly under the field. */
 export function AnuimeMochiBloomInput({
   label,
   hint,
@@ -39,7 +39,7 @@ export function AnuimeMochiBloomInput({
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={[errorId, hintId].filter(Boolean).join(" ") || undefined}
-          className="mbi-input min-h-11 w-full rounded-2xl border border-[var(--anuime-border-strong,var(--border))] bg-[var(--anuime-surface,var(--background))] px-4 text-sm outline-none placeholder:text-muted-foreground disabled:opacity-50"
+          className="mbi-input min-h-11 w-full rounded-xl border border-[var(--anuime-border-strong,var(--border))] bg-[var(--anuime-surface,var(--background))] px-4 text-sm outline-none placeholder:text-muted-foreground disabled:opacity-50"
           {...props}
         />
       </div>
@@ -53,7 +53,7 @@ export function AnuimeMochiBloomInput({
           {hint}
         </p>
       ) : null}
-      <style>{`.mbi-input{transition:padding 360ms cubic-bezier(.34,1.56,.64,1),box-shadow 240ms}.mbi-pearl{transition:transform 420ms cubic-bezier(.34,1.56,.64,1)}.mbi-field:focus-within .mbi-pearl{transform:translateY(-50%) scale(1)}.mbi-field:focus-within .mbi-input{padding-left:1.75rem;box-shadow:0 0 0 3px color-mix(in oklab,var(--anuime-accent,var(--ring)) 30%,transparent)}.mbi[data-invalid] .mbi-input{border-color:var(--destructive)}.mbi[data-invalid] .mbi-error{animation:mbi-sparkle 700ms ease-out 1}@keyframes mbi-sparkle{0%{opacity:0;letter-spacing:.2em;filter:blur(2px)}100%{opacity:1;letter-spacing:normal;filter:none}}@media (prefers-reduced-motion:reduce){.mbi *{animation:none!important;transition:none!important}}`}</style>
+      <style>{`.mbi-input{transition:padding 360ms cubic-bezier(.34,1.56,.64,1),box-shadow 260ms ease-in-out}.mbi-pearl{transition:transform 420ms cubic-bezier(.34,1.56,.64,1)}.mbi-field:focus-within .mbi-pearl{transform:translateY(-50%) scale(1)}.mbi-field:focus-within .mbi-input{padding-left:1.75rem;box-shadow:0 0 0 3px color-mix(in oklab,var(--anuime-accent,var(--ring)) 30%,transparent)}.mbi[data-invalid] .mbi-input{border-color:var(--destructive)}@media (prefers-reduced-motion:reduce){.mbi *{transition:none!important}}`}</style>
     </div>
   );
 }

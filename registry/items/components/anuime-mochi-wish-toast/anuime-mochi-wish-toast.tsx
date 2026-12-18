@@ -9,7 +9,7 @@ export type AnuimeMochiWishToastProps = Omit<HTMLAttributes<HTMLDivElement>, "ti
   onDismiss?: () => void;
 };
 
-/** Success blooms open; errors settle with fading sparkles. */
+/** Settles into place; the pearl opens on success and turns to the error colour on failure. */
 export function AnuimeMochiWishToast({
   title,
   description,
@@ -23,7 +23,7 @@ export function AnuimeMochiWishToast({
       data-character="mochi"
       data-tone={tone}
       role={tone === "error" ? "alert" : "status"}
-      className={`mwt relative flex w-full max-w-sm items-start gap-3 rounded-3xl border border-[var(--anuime-border-strong,var(--border))] bg-[var(--anuime-surface,var(--background))] p-4 shadow-[0_12px_30px_-18px_var(--anuime-accent,var(--primary))] ${className}`}
+      className={`mwt relative flex w-full max-w-sm items-start gap-3 rounded-xl border border-[var(--anuime-border-strong,var(--border))] bg-[var(--anuime-surface,var(--background))] p-4 shadow-[0_12px_30px_-18px_var(--anuime-accent,var(--primary))] ${className}`}
       {...props}
     >
       <span
@@ -44,7 +44,7 @@ export function AnuimeMochiWishToast({
           <span aria-hidden="true">×</span>
         </button>
       ) : null}
-      <style>{`.mwt{animation:mwt-in 480ms cubic-bezier(.34,1.56,.64,1)}.mwt[data-tone=success] .mwt-bloom{animation:mwt-bloom 700ms cubic-bezier(.34,1.56,.64,1)}.mwt[data-tone=error] .mwt-bloom{background:var(--destructive);animation:mwt-fade 900ms ease-out}@keyframes mwt-in{from{transform:translateY(10px) scale(.96);opacity:0}}@keyframes mwt-bloom{0%{transform:scale(0)}60%{transform:scale(1.4);box-shadow:0 0 0 10px color-mix(in oklab,var(--anuime-accent,var(--primary)) 20%,transparent)}100%{transform:scale(1)}}@keyframes mwt-fade{0%{opacity:0;filter:blur(3px)}50%{opacity:1}70%{opacity:.5}100%{opacity:1;filter:none}}@media (prefers-reduced-motion:reduce){.mwt,.mwt *{animation:none!important}}`}</style>
+      <style>{`.mwt{transition:transform 480ms cubic-bezier(.34,1.56,.64,1),opacity 320ms ease-in-out}.mwt-bloom{transition:transform 600ms cubic-bezier(.34,1.56,.64,1)}@starting-style{.mwt{transform:translateY(10px) scale(.96);opacity:0}.mwt[data-tone=success] .mwt-bloom{transform:scale(0)}}.mwt[data-tone=error] .mwt-bloom{background:var(--destructive)}@media (prefers-reduced-motion:reduce){.mwt,.mwt *{transition:none!important}}`}</style>
     </div>
   );
 }

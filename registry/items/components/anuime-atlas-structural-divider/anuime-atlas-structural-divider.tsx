@@ -22,7 +22,7 @@ export function AnuimeAtlasStructuralDivider({
       />
       <span
         aria-hidden="true"
-        className="h-2 flex-1 border-b border-[var(--anuime-border-strong,var(--border))] bg-[repeating-linear-gradient(90deg,var(--anuime-border-strong,var(--border))_0_1px,transparent_1px_12px)] [mask:linear-gradient(to_top,black_50%,transparent_50%)]"
+        className="h-2 flex-1 border-b border-[var(--anuime-border-strong,var(--border))] bg-[repeating-linear-gradient(to_right,var(--anuime-border-strong,var(--border))_0_1px,transparent_1px_12px)] [mask:linear-gradient(to_top,black_50%,transparent_50%)]"
       />
       {label ? (
         <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
@@ -31,7 +31,7 @@ export function AnuimeAtlasStructuralDivider({
       ) : null}
       <span
         aria-hidden="true"
-        className="h-2 flex-1 border-b border-[var(--anuime-border-strong,var(--border))] bg-[repeating-linear-gradient(90deg,var(--anuime-border-strong,var(--border))_0_1px,transparent_1px_12px)] [mask:linear-gradient(to_top,black_50%,transparent_50%)]"
+        className="h-2 flex-1 border-b border-[var(--anuime-border-strong,var(--border))] bg-[repeating-linear-gradient(to_right,var(--anuime-border-strong,var(--border))_0_1px,transparent_1px_12px)] [mask:linear-gradient(to_top,black_50%,transparent_50%)]"
       />
       <span
         aria-hidden="true"

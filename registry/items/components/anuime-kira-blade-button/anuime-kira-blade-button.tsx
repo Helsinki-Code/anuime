@@ -3,11 +3,11 @@ import type { ButtonHTMLAttributes } from "react";
 export type AnuimeKiraBladeButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   /** Solid blade or outlined edge. */
   variant?: "solid" | "outline";
-  /** Shows the energy charge and blocks repeat presses. */
+  /** Shows the charge mark and blocks repeat presses. */
   loading?: boolean;
 };
 
-/** Angled blade edges, a fast precision slash on press. Rapid and decisive. */
+/** Angled blade edges and a fast slash that crosses the face while pressed. Rapid and decisive. */
 export function AnuimeKiraBladeButton({
   variant = "solid",
   loading = false,
@@ -34,16 +34,13 @@ export function AnuimeKiraBladeButton({
     >
       <span
         aria-hidden="true"
-        className="kbb-slash pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-[28deg] bg-[linear-gradient(90deg,transparent,color-mix(in_oklab,white_70%,transparent),transparent)] opacity-0"
+        className="kbb-slash pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-24deg] bg-[linear-gradient(114deg,transparent,color-mix(in_oklab,currentColor_55%,transparent),transparent)] opacity-0"
       />
       {loading ? (
-        <span
-          aria-hidden="true"
-          className="kbb-charge h-0.5 w-6 bg-current motion-safe:animate-[kbb-charge_0.6s_ease-in-out_infinite]"
-        />
+        <span aria-hidden="true" className="kbb-charge h-0.5 w-6 bg-current opacity-70" />
       ) : null}
       <span className="relative">{children}</span>
-      <style>{`.kbb{transition:transform 140ms cubic-bezier(.2,.9,.1,1),filter 140ms}.kbb:hover:not(:disabled){filter:brightness(1.08)}.kbb:active:not(:disabled){transform:translateX(2px)}.kbb:active:not(:disabled) .kbb-slash{animation:kbb-slash 180ms cubic-bezier(.2,.9,.1,1)}@keyframes kbb-slash{0%{opacity:1;transform:translateX(0) skewX(-28deg)}100%{opacity:0;transform:translateX(420%) skewX(-28deg)}}@keyframes kbb-charge{0%{transform:scaleX(.2);transform-origin:left}50%{transform:scaleX(1)}100%{transform:scaleX(.2);transform-origin:right}}@media (prefers-reduced-motion:reduce){.kbb,.kbb *{animation:none!important;transition:none!important}}`}</style>
+      <style>{`.kbb{transition:transform 120ms cubic-bezier(.2,.9,.1,1),filter 120ms ease-out}.kbb:hover:not(:disabled){filter:brightness(1.08)}.kbb:active:not(:disabled){transform:translateX(2px)}.kbb:active:not(:disabled) .kbb-slash{opacity:1;transform:translateX(420%) skewX(-24deg);transition:transform 180ms cubic-bezier(.2,.9,.1,1)}@media (prefers-reduced-motion:reduce){.kbb,.kbb *{transition:none!important}.kbb:active .kbb-slash{opacity:0}}`}</style>
     </button>
   );
 }

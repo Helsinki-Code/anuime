@@ -9,7 +9,7 @@ export type AnuimeKiraSignalInputProps = Omit<InputHTMLAttributes<HTMLInputEleme
   id?: string;
 };
 
-/** A luminous focus trace runs along the edge; errors flicker like an interrupted signal. */
+/** A luminous focus trace runs along the edge; errors break the trace into an interrupted signal. */
 export function AnuimeKiraSignalInput({
   label,
   hint,
@@ -54,7 +54,7 @@ export function AnuimeKiraSignalInput({
           {hint}
         </p>
       ) : null}
-      <style>{`.ksi-trace{transition:transform 160ms cubic-bezier(.2,.9,.1,1)}.ksi-field:focus-within .ksi-trace{transform:scaleX(1)}.ksi[data-invalid] .ksi-trace{transform:scaleX(1);background:var(--destructive);box-shadow:none;background-image:repeating-linear-gradient(90deg,var(--destructive) 0 14px,transparent 14px 20px)}.ksi[data-invalid] .ksi-error{animation:ksi-flicker 420ms steps(2) 1}@keyframes ksi-flicker{0%,40%{opacity:.2}20%,60%,100%{opacity:1}}@media (prefers-reduced-motion:reduce){.ksi *{animation:none!important;transition:none!important}}`}</style>
+      <style>{`.ksi-trace{transition:transform 160ms cubic-bezier(.2,.9,.1,1)}.ksi-field:focus-within .ksi-trace{transform:scaleX(1)}.ksi[data-invalid] .ksi-trace{transform:scaleX(1);background:var(--destructive);box-shadow:none;background-image:repeating-linear-gradient(114deg,var(--destructive) 0 14px,transparent 14px 20px)}@media (prefers-reduced-motion:reduce){.ksi *{transition:none!important}}`}</style>
     </div>
   );
 }
