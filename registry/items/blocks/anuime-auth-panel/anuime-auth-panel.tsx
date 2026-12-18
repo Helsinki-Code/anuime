@@ -46,7 +46,7 @@ export function AnuimeAuthPanel({
         AnUIme access
       </div>
       <h2 className="mt-4 text-3xl font-semibold tracking-tight">{title}</h2>
-      <p className="mt-2 text-sm leading-6 opacity-70">{description}</p>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
       <form className="mt-7 grid gap-4" onSubmit={(event) => void submit(event)}>
         <label className="grid gap-2 text-sm font-medium">
           Email
@@ -78,7 +78,7 @@ export function AnuimeAuthPanel({
           {loading ? "Opening portal…" : "Enter Studio"}
         </button>
       </form>
-      <p className="mt-5 text-center text-xs opacity-60">
+      <p className="mt-5 text-center text-xs text-muted-foreground">
         Authentication provider not included. Connect your own secure handler.
       </p>
     </section>

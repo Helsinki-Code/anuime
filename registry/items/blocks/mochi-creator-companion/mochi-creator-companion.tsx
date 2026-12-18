@@ -28,7 +28,7 @@ export function MochiCreatorCompanion({
       <div>
         <p className={`${styles.accent} text-sm font-bold`}>Dream Cache · Comfort Guide</p>
         <h2 className="mt-3 text-3xl font-bold">Welcome back, {creatorName}.</h2>
-        <p className="mt-2 max-w-xl text-sm opacity-70">
+        <p className="mt-2 max-w-xl text-sm text-muted-foreground">
           Your Memory Charm restored the last safe working context. Nothing changed without your
           approval.
         </p>
@@ -63,7 +63,7 @@ export function MochiCreatorCompanion({
         </div>
         <details className="mt-5">
           <summary className="cursor-pointer font-semibold">Recovery Cloud</summary>
-          <p className="mt-2 text-sm opacity-70">
+          <p className="mt-2 text-sm text-muted-foreground">
             If publishing fails, the draft stays local and the next recovery step is explained.
           </p>
         </details>

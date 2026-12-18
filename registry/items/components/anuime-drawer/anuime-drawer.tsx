@@ -1,5 +1,6 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import { useRef, type ReactNode } from "react";
 
 import {
@@ -8,7 +9,7 @@ import {
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-export type AnuimeDrawerProps = {
+type AnuimeDrawerOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   triggerLabel?: string;
@@ -16,7 +17,11 @@ export type AnuimeDrawerProps = {
   description?: ReactNode;
   children?: ReactNode;
   placement?: "bottom" | "left" | "right";
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeDrawerProps = AnuimeDrawerOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeDrawerOwnProps>;
 
 export function AnuimeDrawer({
   character = "kira",
@@ -26,6 +31,8 @@ export function AnuimeDrawer({
   description = "More information about this item.",
   children,
   placement = "bottom",
+  className = "",
+  ...props
 }: AnuimeDrawerProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const styles = resolveAnuimeRecipe(recipe, character, "drawer");
@@ -44,16 +51,17 @@ export function AnuimeDrawer({
         {triggerLabel}
       </button>
       <dialog
+        {...props}
         ref={ref}
         data-character={styles.recipe.structureSystem}
         data-anuime-component="drawer"
-        className={`${styles.surface} ${styles.surfacePadding} ${position} max-w-lg backdrop:bg-foreground/30`}
+        className={`${styles.surface} ${styles.surfacePadding} ${position} max-w-lg backdrop:bg-foreground/30 ${className}`}
       >
         <div aria-hidden="true" className={styles.handle} />
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold">{title}</h2>
-            <p className="mt-1 text-sm opacity-70">{description}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{description}</p>
           </div>
           <button
             aria-label="Close drawer"

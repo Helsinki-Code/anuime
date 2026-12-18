@@ -1,5 +1,6 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 import {
@@ -15,13 +16,17 @@ export type AnuimeMenuItem = {
   destructive?: boolean;
   onSelect?: () => void;
 };
-export type AnuimeContextMenuProps = {
+type AnuimeContextMenuOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   children?: ReactNode;
   label?: string;
   items?: AnuimeMenuItem[];
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeContextMenuProps = AnuimeContextMenuOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeContextMenuOwnProps>;
 
 export function AnuimeContextMenu({
   character = "kira",
@@ -33,6 +38,8 @@ export function AnuimeContextMenu({
     { id: "duplicate", label: "Duplicate" },
     { id: "remove", label: "Remove", destructive: true },
   ],
+  className = "",
+  ...props
 }: AnuimeContextMenuProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "context-menu");
   const [open, setOpen] = useState(false);
@@ -53,10 +60,11 @@ export function AnuimeContextMenu({
   };
   return (
     <div
+      {...props}
       ref={rootRef}
       data-character={styles.recipe.structureSystem}
       data-anuime-component="context-menu"
-      className={`relative inline-block ${styles.typography}`}
+      className={`relative inline-block ${styles.typography} ${className}`}
     >
       <button
         type="button"

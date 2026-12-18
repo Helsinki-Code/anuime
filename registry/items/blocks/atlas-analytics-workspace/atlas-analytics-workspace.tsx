@@ -10,7 +10,7 @@ export function AtlasAnalyticsWorkspace({
   title = "Product intelligence",
 }: AtlasAnalyticsWorkspaceProps) {
   return (
-    <main data-character="atlas" className="grid gap-5 bg-background p-4 text-foreground sm:p-8">
+    <div data-character="atlas" className="grid gap-5 bg-background p-4 text-foreground sm:p-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs tracking-[0.2em] text-[var(--anuime-accent-foreground,var(--foreground))] uppercase">
@@ -44,6 +44,6 @@ export function AtlasAnalyticsWorkspace({
       </section>
       <AnuimeProgress recipe={recipe} label="Release acceptance" value={86} />
       <AtlasOperationsCenter recipe={recipe} />
-    </main>
+    </div>
   );
 }

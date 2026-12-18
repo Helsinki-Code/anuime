@@ -16,7 +16,7 @@ export function AnuimeAspectRatio({
   character = "kira",
   recipe,
   ratio = 16 / 9,
-  children = <span className="m-auto text-sm opacity-60">16:9 media</span>,
+  children = <span className="m-auto text-sm text-muted-foreground">16:9 media</span>,
   className = "",
   style,
   ...props

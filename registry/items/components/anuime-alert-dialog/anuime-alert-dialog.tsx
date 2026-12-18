@@ -1,5 +1,6 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import { useRef, type ReactNode } from "react";
 
 import {
@@ -8,7 +9,7 @@ import {
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-export type AnuimeAlertDialogProps = {
+type AnuimeAlertDialogOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   triggerLabel?: string;
@@ -18,7 +19,11 @@ export type AnuimeAlertDialogProps = {
   cancelLabel?: string;
   destructive?: boolean;
   onConfirm?: () => void;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeAlertDialogProps = AnuimeAlertDialogOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeAlertDialogOwnProps>;
 
 export function AnuimeAlertDialog({
   character = "kira",
@@ -30,6 +35,8 @@ export function AnuimeAlertDialog({
   cancelLabel = "Cancel",
   destructive = false,
   onConfirm,
+  className = "",
+  ...props
 }: AnuimeAlertDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const styles = resolveAnuimeRecipe(recipe, character, "alert-dialog");
@@ -43,10 +50,11 @@ export function AnuimeAlertDialog({
         {triggerLabel}
       </button>
       <dialog
+        {...props}
         ref={dialogRef}
         data-character={system}
         data-anuime-component="alert-dialog"
-        className={`${styles.surface} ${styles.surfacePadding} m-auto max-w-md backdrop:bg-foreground/30`}
+        className={`${styles.surface} ${styles.surfacePadding} m-auto max-w-md backdrop:bg-foreground/30 ${className}`}
       >
         <h2 className={`text-lg font-bold ${destructive ? styles.errorMarker : ""}`}>{title}</h2>
         <div className="mt-2 text-sm opacity-80">{description}</div>

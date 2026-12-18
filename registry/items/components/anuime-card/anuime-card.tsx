@@ -49,7 +49,9 @@ export function AnuimeCard({
       >
         {title}
       </h3>
-      {description ? <p className="mt-3 text-sm leading-6 opacity-70">{description}</p> : null}
+      {description ? (
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p>
+      ) : null}
       {action ? <div className="mt-6">{action}</div> : null}
     </article>
   );

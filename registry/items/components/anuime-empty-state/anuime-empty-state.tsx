@@ -42,7 +42,7 @@ export function AnuimeEmptyState({
         <span className={styles.node} />
       </div>
       <h3 className="mt-3 text-lg font-bold">{title}</h3>
-      <div className="mx-auto mt-2 max-w-sm text-sm opacity-70">{description}</div>
+      <div className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">{description}</div>
       {action ? <div className="mt-5 flex justify-center">{action}</div> : null}
     </div>
   );

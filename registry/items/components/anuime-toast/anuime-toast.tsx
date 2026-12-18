@@ -1,19 +1,25 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
+
 import {
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-export type AnuimeToastProps = {
+type AnuimeToastOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   title: string;
   description?: string;
   status?: "success" | "info" | "warning";
   onDismiss?: () => void;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeToastProps = AnuimeToastOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeToastOwnProps>;
 
 export function AnuimeToast({
   character = "kira",
@@ -22,6 +28,8 @@ export function AnuimeToast({
   description,
   status = "info",
   onDismiss,
+  className = "",
+  ...props
 }: AnuimeToastProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "toast");
   const system = styles.recipe.structureSystem;
@@ -34,18 +42,22 @@ export function AnuimeToast({
   }[system];
   return (
     <div
+      {...props}
       role="status"
       aria-live="polite"
       data-character={system}
-      className={`flex w-full max-w-[340px] items-start gap-3 px-4 py-3.5 shadow-[0_8px_24px_color-mix(in_oklab,var(--foreground)_18%,transparent)] ${styles.surface}`}
+      className={`flex w-full max-w-[340px] items-start gap-3 px-4 py-3.5 shadow-[0_8px_24px_color-mix(in_oklab,var(--foreground)_18%,transparent)] ${styles.surface} ${className}`}
     >
       <span
         className={`mt-1 shrink-0 ${status === "warning" ? "bg-[var(--anuime-secondary-accent,var(--accent))]" : status === "success" ? "bg-[var(--anuime-accent,var(--accent))]" : ""} ${marker}`}
+        role="img"
         aria-label={statusLabel}
       />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold">{title}</p>
-        {description ? <p className="mt-1 text-xs leading-5 opacity-70">{description}</p> : null}
+        {description ? (
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">{description}</p>
+        ) : null}
       </div>
       {onDismiss ? (
         <button

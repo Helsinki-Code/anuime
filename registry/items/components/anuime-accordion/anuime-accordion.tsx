@@ -1,3 +1,5 @@
+import type { HTMLAttributes } from "react";
+
 import {
   resolveAnuimeRecipe,
   type AnuimeCharacter,
@@ -5,19 +7,30 @@ import {
 } from "@/lib/anuime-recipe";
 
 export type AnuimeAccordionItem = { id: string; title: string; content: React.ReactNode };
-export type AnuimeAccordionProps = {
+type AnuimeAccordionOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   items: AnuimeAccordionItem[];
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeAccordionProps = AnuimeAccordionOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeAccordionOwnProps>;
 
-export function AnuimeAccordion({ character = "kira", recipe, items }: AnuimeAccordionProps) {
+export function AnuimeAccordion({
+  character = "kira",
+  recipe,
+  items,
+  className = "",
+  ...props
+}: AnuimeAccordionProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "accordion");
   return (
     <div
+      {...props}
       data-character={styles.recipe.structureSystem}
       data-anuime-component="accordion"
-      className={`grid w-full max-w-xl ${styles.gap} ${styles.typography}`}
+      className={`grid w-full max-w-xl ${styles.gap} ${styles.typography} ${className}`}
     >
       {items.map((item, index) => (
         <details key={item.id} open={index === 0} className={`${styles.surface} overflow-hidden`}>

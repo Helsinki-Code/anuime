@@ -64,7 +64,13 @@ export function AnuimeCodeWindow({
         ) : null}
       </header>
       {children ?? (
-        <pre className="overflow-x-auto p-4 font-mono text-xs leading-6">
+        <pre
+          // Scrolls sideways, so it must be reachable by keyboard.
+          tabIndex={0}
+          role="region"
+          aria-label={`${title} source`}
+          className="overflow-x-auto p-4 font-mono text-xs leading-6 focus-visible:outline-2 focus-visible:outline-[var(--anuime-accent,var(--ring))]"
+        >
           <code>
             {lines.map((line) => (
               <span key={line.id} className="block">

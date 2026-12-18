@@ -37,7 +37,7 @@ export function AnuimeInputOtp({
         className={`${styles.field} w-full border text-center font-mono text-xl tracking-[0.65em] outline-none focus-visible:ring-2 ${className}`}
         {...props}
       />
-      <span id="anuime-otp-hint" className="text-xs font-normal opacity-60">
+      <span id="anuime-otp-hint" className="text-xs font-normal text-muted-foreground">
         Enter the {length}-digit code.
       </span>
     </label>

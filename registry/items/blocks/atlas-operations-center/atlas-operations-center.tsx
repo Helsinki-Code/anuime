@@ -79,7 +79,7 @@ export function AtlasOperationsCenter({
         </div>
         <details className={`${styles.surface} ${styles.surfacePadding} mt-5`}>
           <summary className="cursor-pointer font-bold">Blueprint Inspector</summary>
-          <p className="mt-2 text-sm opacity-70">
+          <p className="mt-2 text-sm text-muted-foreground">
             Dependencies, ownership, and state remain progressively disclosed instead of crowding
             the primary grid.
           </p>

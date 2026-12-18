@@ -41,7 +41,7 @@ export function AnuimeAtlasDockNavigation({
           };
           const body = (
             <>
-              <span aria-hidden="true" className="text-[10px] opacity-60">
+              <span aria-hidden="true" className="text-[10px]">
                 {String(index + 1).padStart(2, "0")}
               </span>
               {item.label}

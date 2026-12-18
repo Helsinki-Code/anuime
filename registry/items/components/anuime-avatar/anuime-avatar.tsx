@@ -69,6 +69,7 @@ export function AnuimeAvatarGroup({
 }: HTMLAttributes<HTMLDivElement> & { children: ReactNode; label?: string }) {
   return (
     <div
+      role="group"
       aria-label={label}
       className={`flex -space-x-2 [&>span]:ring-2 [&>span]:ring-background ${className}`}
       {...props}

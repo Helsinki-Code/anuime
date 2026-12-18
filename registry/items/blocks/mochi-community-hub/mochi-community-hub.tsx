@@ -11,12 +11,12 @@ export function MochiCommunityHub({
   community = "Dream Makers",
 }: MochiCommunityHubProps) {
   return (
-    <main data-character="mochi" className="grid gap-6 bg-background p-4 text-foreground sm:p-8">
+    <div data-character="mochi" className="grid gap-6 bg-background p-4 text-foreground sm:p-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <AnuimeBadge recipe={recipe}>Mochi Community Hub</AnuimeBadge>
           <h1 className="mt-3 text-4xl font-bold">{community}</h1>
-          <p className="mt-2 opacity-70">
+          <p className="mt-2 text-muted-foreground">
             A welcoming home for creators, drafts, and gentle momentum.
           </p>
         </div>
@@ -50,6 +50,6 @@ export function MochiCommunityHub({
           description="Accessible critique and encouragement."
         />
       </section>
-    </main>
+    </div>
   );
 }

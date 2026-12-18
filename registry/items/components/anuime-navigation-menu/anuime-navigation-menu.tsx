@@ -1,5 +1,6 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import { useState } from "react";
 
 import {
@@ -9,14 +10,18 @@ import {
 } from "@/lib/anuime-recipe";
 
 export type AnuimeNavigationItem = { label: string; href: string };
-export type AnuimeNavigationMenuProps = {
+type AnuimeNavigationMenuOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   brand?: string;
   brandHref?: string;
   items: AnuimeNavigationItem[];
   action?: React.ReactNode;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeNavigationMenuProps = AnuimeNavigationMenuOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeNavigationMenuOwnProps>;
 
 export function AnuimeNavigationMenu({
   character = "kira",
@@ -25,15 +30,18 @@ export function AnuimeNavigationMenu({
   brandHref = "/",
   items,
   action,
+  className = "",
+  ...props
 }: AnuimeNavigationMenuProps) {
   const [open, setOpen] = useState(false);
   const styles = resolveAnuimeRecipe(recipe, character, "navigation-menu");
   return (
     <nav
-      aria-label="Primary navigation"
+      {...props}
+      aria-label={props["aria-label"] ?? "Primary navigation"}
       data-character={styles.recipe.structureSystem}
       data-anuime-component="navigation-menu"
-      className={`w-full ${styles.surface} ${styles.surfacePadding}`}
+      className={`w-full ${styles.surface} ${styles.surfacePadding} ${className}`}
     >
       <div className="flex items-center justify-between gap-4">
         <a href={brandHref} className={`font-bold ${styles.accent}`}>
@@ -53,7 +61,7 @@ export function AnuimeNavigationMenu({
             <a
               key={item.href}
               href={item.href}
-              className="flex items-center gap-2 rounded-[var(--anuime-control-radius,6px)] px-3 py-2 text-sm font-medium opacity-70 transition hover:bg-secondary hover:opacity-100"
+              className="flex items-center gap-2 rounded-[var(--anuime-control-radius,6px)] px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground"
             >
               <span aria-hidden="true" className={styles.marker} />
               {item.label}

@@ -1,5 +1,6 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import { useMemo, useRef, useState } from "react";
 
 import {
@@ -15,18 +16,24 @@ export type AnuimeCommand = {
   shortcut?: string;
   onSelect?: () => void;
 };
-export type AnuimeCommandPaletteProps = {
+type AnuimeCommandPaletteOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   commands: AnuimeCommand[];
   triggerLabel?: string;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeCommandPaletteProps = AnuimeCommandPaletteOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeCommandPaletteOwnProps>;
 
 export function AnuimeCommandPalette({
   character = "kira",
   recipe,
   commands,
   triggerLabel = "Open command palette",
+  className = "",
+  ...props
 }: AnuimeCommandPaletteProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
@@ -47,13 +54,14 @@ export function AnuimeCommandPalette({
         onClick={() => ref.current?.showModal()}
       >
         {triggerLabel}
-        <kbd className="ml-3 opacity-60">⌘K</kbd>
+        <kbd className="ml-3 text-muted-foreground">⌘K</kbd>
       </button>
       <dialog
+        {...props}
         ref={ref}
         data-character={system}
         data-anuime-component="command-palette"
-        className={`m-auto w-[min(38rem,calc(100%-2rem))] p-0 backdrop:bg-foreground/30 ${styles.surface}`}
+        className={`m-auto w-[min(38rem,calc(100%-2rem))] p-0 backdrop:bg-foreground/30 ${styles.surface} ${className}`}
       >
         <div className="p-3">
           <label className="sr-only" htmlFor="anuime-command-query">
@@ -82,20 +90,24 @@ export function AnuimeCommandPalette({
                     <span>
                       <span className="font-medium">{command.label}</span>
                       {command.group ? (
-                        <span className="ml-2 text-xs opacity-50">{command.group}</span>
+                        <span className="ml-2 text-xs text-muted-foreground">{command.group}</span>
                       ) : null}
                     </span>
                   </span>
-                  {command.shortcut ? <kbd className="opacity-50">{command.shortcut}</kbd> : null}
+                  {command.shortcut ? (
+                    <kbd className="text-muted-foreground">{command.shortcut}</kbd>
+                  ) : null}
                 </button>
               </li>
             ))}
             {results.length === 0 ? (
-              <li className="px-3 py-8 text-center text-sm opacity-60">No commands found.</li>
+              <li className="px-3 py-8 text-center text-sm text-muted-foreground">
+                No commands found.
+              </li>
             ) : null}
           </ul>
           <form method="dialog" className="mt-2 border-t pt-3 text-right">
-            <button className="px-3 py-2 text-xs opacity-70">Close</button>
+            <button className="px-3 py-2 text-xs text-muted-foreground">Close</button>
           </form>
         </div>
       </dialog>

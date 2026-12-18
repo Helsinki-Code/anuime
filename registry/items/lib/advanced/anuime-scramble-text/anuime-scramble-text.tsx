@@ -74,6 +74,7 @@ export function AnuimeScrambleText({
       data-anuime-component="scramble-text"
       data-anuime-tier="expressive"
       data-anuime-context="transition"
+      role="img"
       aria-label={text}
       className={`inline-flex items-center gap-2 text-foreground ${
         system === "mochi" ? "font-serif transition-opacity duration-[250ms] ease-out" : "font-mono"

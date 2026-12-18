@@ -1,5 +1,6 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import { useId, useState, type KeyboardEvent } from "react";
 
 import {
@@ -9,14 +10,26 @@ import {
 } from "@/lib/anuime-recipe";
 
 export type AnuimeTab = { id: string; label: string; content: React.ReactNode };
-export type AnuimeTabsProps = {
+type AnuimeTabsOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   tabs: AnuimeTab[];
   defaultTab?: string;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeTabsProps = AnuimeTabsOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeTabsOwnProps>;
 
-export function AnuimeTabs({ character = "kira", recipe, tabs, defaultTab }: AnuimeTabsProps) {
+export function AnuimeTabs({
+  character = "kira",
+  recipe,
+  tabs,
+  defaultTab,
+  className = "",
+  "aria-label": ariaLabel = "Sections",
+  ...props
+}: AnuimeTabsProps) {
   const baseId = useId();
   const [active, setActive] = useState(defaultTab ?? tabs[0]?.id ?? "");
   const styles = resolveAnuimeRecipe(recipe, character, "tabs");
@@ -32,10 +45,10 @@ export function AnuimeTabs({ character = "kira", recipe, tabs, defaultTab }: Anu
     }
   };
   return (
-    <div data-character={system} className="w-full max-w-xl">
+    <div {...props} data-character={system} className={`w-full max-w-xl ${className}`}>
       <div
         role="tablist"
-        aria-label="AnUIme sections"
+        aria-label={ariaLabel}
         className={`flex ${
           system === "atlas"
             ? "gap-1 border-b"

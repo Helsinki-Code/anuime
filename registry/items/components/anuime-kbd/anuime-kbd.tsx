@@ -39,7 +39,11 @@ export function AnuimeShortcutHint({
   ...props
 }: Omit<AnuimeKbdProps, "children"> & { keys?: string[]; label?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5" aria-label={`${label}: ${keys.join(" ")}`}>
+    <span
+      role="group"
+      className="inline-flex items-center gap-1.5"
+      aria-label={`${label}: ${keys.join(" ")}`}
+    >
       {keys.map((key) => (
         <AnuimeKbd key={key} aria-hidden="true" {...props}>
           {key}

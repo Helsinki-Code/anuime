@@ -1,3 +1,5 @@
+import type { HTMLAttributes } from "react";
+
 import {
   resolveAnuimeRecipe,
   type AnuimeCharacter,
@@ -9,14 +11,18 @@ export type AnuimeColumn<Row> = {
   header: string;
   render?: (value: Row[keyof Row], row: Row) => React.ReactNode;
 };
-export type AnuimeDataTableProps<Row extends { id: string }> = {
+type AnuimeDataTableOwnProps<Row extends { id: string }> = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   caption: string;
   columns: AnuimeColumn<Row>[];
   rows: Row[];
   emptyMessage?: string;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeDataTableProps<Row extends { id: string }> = AnuimeDataTableOwnProps<Row> &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeDataTableOwnProps<Row>>;
 
 export function AnuimeDataTable<Row extends { id: string }>({
   character = "atlas",
@@ -25,6 +31,8 @@ export function AnuimeDataTable<Row extends { id: string }>({
   columns,
   rows,
   emptyMessage = "No records found.",
+  className = "",
+  ...props
 }: AnuimeDataTableProps<Row>) {
   const styles = resolveAnuimeRecipe(recipe, character, "data-table");
   const system = styles.recipe.structureSystem;
@@ -36,7 +44,11 @@ export function AnuimeDataTable<Row extends { id: string }>({
     atlas: "size-1.5 rotate-45 bg-[var(--anuime-accent,var(--accent))]",
   }[system];
   return (
-    <div data-character={system} className={`w-full overflow-x-auto ${styles.surface}`}>
+    <div
+      {...props}
+      data-character={system}
+      className={`w-full overflow-x-auto ${styles.surface} ${className}`}
+    >
       <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
