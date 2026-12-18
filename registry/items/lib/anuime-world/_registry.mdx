@@ -31,4 +31,14 @@ const experience = resolveExperience(preferences, {
 // experience.mode === "still"; preferences.mode remains "cinematic".
 ```
 
+## Colours
+
+`worldCssVariables` reads the installed character theme where a matching token exists: `--world-surface` from `--anuime-surface`, `--world-structure` from `--anuime-border-strong`, `--world-accent` from `--anuime-accent`, `--world-secondary` from `--anuime-secondary-accent` and `--world-text` from `--foreground`. Each keeps the scene colour as its fallback, so it still works with no theme installed. Place the element inside the matching `data-character` scope so the tokens resolve to that character.
+
+Sky, horizon and lighting have no theme token and stay scene colours. `world.palettes` holds concrete values because a 3D renderer cannot read CSS variables. Pass `{ colors: "scene" }` when a stage keeps its own light or dark mode, separate from the page around it:
+
+```ts
+const variables = worldCssVariables(world, "dark", { colors: "scene" });
+```
+
 Asset URLs point to the AnUIme site's public asset tree. Consumers must supply assets on their own host or replace those URLs. Installing this contract does not download models or grant asset distribution rights. Current GLBs are unrigged source assets; reviewed desktop/mobile variants and animation clips are still pending. `getCharacterAsset` returns null until an approved variant is available, allowing renderers to use the illustrated fallback.

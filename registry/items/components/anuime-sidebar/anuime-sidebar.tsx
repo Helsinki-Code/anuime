@@ -1,6 +1,8 @@
+import type { HTMLAttributes } from "react";
 import type { ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -13,19 +15,23 @@ export type AnuimeSidebarItem = {
   icon?: ReactNode;
   active?: boolean;
 };
-export type AnuimeSidebarProps = {
+type AnuimeSidebarOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   title?: ReactNode;
   items?: AnuimeSidebarItem[];
   footer?: ReactNode;
   collapsed?: boolean;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeSidebarProps = AnuimeSidebarOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeSidebarOwnProps>;
 
 export function AnuimeSidebar({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
-  title = "AnUIme",
+  title = "Menu",
   items = [
     { id: "overview", label: "Overview", href: "#", active: true },
     { id: "components", label: "Components", href: "#" },
@@ -33,14 +39,17 @@ export function AnuimeSidebar({
   ],
   footer,
   collapsed = false,
+  className = "",
+  ...props
 }: AnuimeSidebarProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "sidebar");
   return (
     <aside
-      aria-label="Application sidebar"
+      {...props}
+      aria-label={props["aria-label"] ?? "Application sidebar"}
       data-character={styles.recipe.structureSystem}
       data-anuime-component="sidebar"
-      className={`${styles.surface} ${styles.surfacePadding} flex min-h-80 ${collapsed ? "w-20" : "w-64"} flex-col`}
+      className={`${styles.surface} ${styles.surfacePadding} flex min-h-80 ${collapsed ? "w-20" : "w-64"} flex-col ${className}`}
     >
       <div className={`${styles.accent} font-bold`}>{collapsed ? "A" : title}</div>
       <nav className={`mt-6 grid ${styles.gap}`}>

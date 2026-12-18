@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -41,7 +42,7 @@ const signalStyles = {
 } as const;
 
 export function AnuimeSignalCard({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label = "System signal",
   title,

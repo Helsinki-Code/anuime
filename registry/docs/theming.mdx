@@ -46,8 +46,31 @@ wrapper:
 <section data-character="mochi">{/* everything here resolves Mochi tokens */}</section>
 ```
 
-Dark mode follows the nearest `.dark` ancestor, as usual. Fonts stay global: load each character's
-fonts yourself if you mix them.
+Dark mode follows the nearest `.dark` ancestor, as usual. Each scope also sets its character's
+typeface, so text inside a Kira component uses Kira's font in a Mochi project.
+
+The themes name their fonts but do not load them. Each theme's page lists the one-line `@import`
+for its families; add the line for every character you use.
+
+## Setting the character once
+
+Every component takes a `character` prop, and each has its own built-in default. To give the whole
+project one character, set it once in the installed recipe file, `lib/anuime-recipe.ts`:
+
+```ts
+const ANUIME_DEFAULT_CHARACTER: AnuimeCharacter | undefined = "mochi";
+```
+
+Or set it at runtime, before anything renders:
+
+```ts
+import { setAnuimeDefaultCharacter } from "@/lib/anuime-recipe";
+
+setAnuimeDefaultCharacter("mochi");
+```
+
+A `character` prop on a component still wins. The constant is the safer choice in apps that render
+on the server and the client, because both read the same file.
 
 ## Geometry parity
 

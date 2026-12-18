@@ -1,36 +1,45 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import { useId, useState, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-export type AnuimePopoverProps = {
+type AnuimePopoverOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   trigger: ReactNode;
   title: string;
   children: ReactNode;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimePopoverProps = AnuimePopoverOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimePopoverOwnProps>;
 
 export function AnuimePopover({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   trigger,
   title,
   children,
+  className = "",
+  ...props
 }: AnuimePopoverProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const styles = resolveAnuimeRecipe(recipe, character, "popover");
   return (
     <div
+      {...props}
       data-character={styles.recipe.structureSystem}
       data-anuime-component="popover"
-      className={`relative inline-block ${styles.typography}`}
+      className={`relative inline-block ${styles.typography} ${className}`}
     >
       <button
         type="button"

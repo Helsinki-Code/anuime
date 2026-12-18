@@ -11,7 +11,7 @@ export function AnuimeAtlasAssemblyButton({
   loading = false,
   disabled,
   className = "",
-  children = "Engage",
+  children = "Button",
   type = "button",
   ...props
 }: AnuimeAtlasAssemblyButtonProps) {

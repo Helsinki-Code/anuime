@@ -3,6 +3,7 @@
 import { useEffect, useState, type HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -24,7 +25,7 @@ const markers = {
 } as const;
 
 export function AnuimeWordCycle({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   words,
   intervalMs = 1700,

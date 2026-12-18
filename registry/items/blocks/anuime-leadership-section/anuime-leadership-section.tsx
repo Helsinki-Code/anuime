@@ -6,7 +6,7 @@ import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeComparisonCard } from "@/components/ui/anuime-comparison-card";
 import { AnuimeLineReveal } from "@/components/ui/anuime-line-reveal";
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeLeadershipSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeLeadershipSectionProps = {
 };
 
 export function AnuimeLeadershipSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeLeadershipSectionProps) {
   return (

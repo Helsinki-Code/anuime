@@ -6,7 +6,7 @@ import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeButtonGroup } from "@/components/ui/anuime-button-group";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeFramedBackground } from "@/components/ui/anuime-framed-background";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeCtaBannerSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeCtaBannerSectionProps = {
 };
 
 export function AnuimeCtaBannerSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeCtaBannerSectionProps) {
   return (

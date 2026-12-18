@@ -1,8 +1,10 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import type { ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -13,16 +15,20 @@ export type AnuimeMenubarItem = {
   label: string;
   items: { id: string; label: string; shortcut?: string; onSelect?: () => void }[];
 };
-export type AnuimeMenubarProps = {
+type AnuimeMenubarOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   label?: string;
   items?: AnuimeMenubarItem[];
   endContent?: ReactNode;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeMenubarProps = AnuimeMenubarOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeMenubarOwnProps>;
 
 export function AnuimeMenubar({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   label = "Application menu",
   items = [
@@ -37,14 +43,17 @@ export function AnuimeMenubar({
     { id: "view", label: "View", items: [{ id: "grid", label: "Construction grid" }] },
   ],
   endContent,
+  className = "",
+  ...props
 }: AnuimeMenubarProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "menubar");
   return (
     <nav
+      {...props}
       aria-label={label}
       data-character={styles.recipe.structureSystem}
       data-anuime-component="menubar"
-      className={`${styles.surface} flex items-center gap-1 p-1 ${styles.typography}`}
+      className={`${styles.surface} flex items-center gap-1 p-1 ${styles.typography} ${className}`}
     >
       {items.map((menu) => (
         <details key={menu.id} className="group relative">
@@ -69,7 +78,7 @@ export function AnuimeMenubar({
               >
                 <span>{item.label}</span>
                 {item.shortcut ? (
-                  <span className="font-mono text-xs opacity-60">{item.shortcut}</span>
+                  <span className="font-mono text-xs text-muted-foreground">{item.shortcut}</span>
                 ) : null}
               </button>
             ))}

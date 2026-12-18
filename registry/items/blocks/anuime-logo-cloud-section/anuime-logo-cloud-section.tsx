@@ -5,7 +5,7 @@ import { AnuimeLineGridBackground } from "@/components/ui/anuime-line-grid-backg
 import { AnuimeSeparator } from "@/components/ui/anuime-separator";
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
 import { AnuimeTraceCard } from "@/components/ui/anuime-trace-card";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeLogoCloudSectionProps = {
   character?: AnuimeCharacter;
@@ -13,7 +13,7 @@ export type AnuimeLogoCloudSectionProps = {
 };
 
 export function AnuimeLogoCloudSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeLogoCloudSectionProps) {
   return (

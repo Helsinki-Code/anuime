@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ImgHTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -24,11 +25,11 @@ const statuses = {
 } as const;
 
 export function AnuimeAvatar({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   src,
   alt = "",
-  fallback = "AN",
+  fallback = "?",
   size = "md",
   status,
   className = "",
@@ -69,6 +70,7 @@ export function AnuimeAvatarGroup({
 }: HTMLAttributes<HTMLDivElement> & { children: ReactNode; label?: string }) {
   return (
     <div
+      role="group"
       aria-label={label}
       className={`flex -space-x-2 [&>span]:ring-2 [&>span]:ring-background ${className}`}
       {...props}

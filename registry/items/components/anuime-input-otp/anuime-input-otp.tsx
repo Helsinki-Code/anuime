@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -12,7 +13,7 @@ export type AnuimeInputOtpProps = Omit<
 > & { character?: AnuimeCharacter; recipe?: AnuimeRecipeV2; label?: string; length?: number };
 
 export function AnuimeInputOtp({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label = "Verification code",
   length = 6,
@@ -37,7 +38,7 @@ export function AnuimeInputOtp({
         className={`${styles.field} w-full border text-center font-mono text-xl tracking-[0.65em] outline-none focus-visible:ring-2 ${className}`}
         {...props}
       />
-      <span id="anuime-otp-hint" className="text-xs font-normal opacity-60">
+      <span id="anuime-otp-hint" className="text-xs font-normal text-muted-foreground">
         Enter the {length}-digit code.
       </span>
     </label>

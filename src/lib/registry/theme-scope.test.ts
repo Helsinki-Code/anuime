@@ -20,6 +20,7 @@ describe("getScopedThemeCss", () => {
         "--anuime-directional-axis": "114deg",
         "--background": "#f7f5fa",
         "--anuime-accent": "#0aa3c2",
+        "font-family": "Space Grotesk",
       },
       '.dark [data-character="kira"], [data-character="kira"].dark': {
         "--background": "#171226",

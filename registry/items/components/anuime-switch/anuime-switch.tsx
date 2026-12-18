@@ -1,14 +1,16 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import { useId, useState } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-export type AnuimeSwitchProps = {
+type AnuimeSwitchOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   label: string;
@@ -17,7 +19,11 @@ export type AnuimeSwitchProps = {
   defaultChecked?: boolean;
   disabled?: boolean;
   onCheckedChange?: (checked: boolean) => void;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeSwitchProps = AnuimeSwitchOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeSwitchOwnProps>;
 
 const switchConstruction = {
   kira: {
@@ -35,7 +41,7 @@ const switchConstruction = {
 } as const;
 
 export function AnuimeSwitch({
-  character = "mochi",
+  character = anuimeCharacter("mochi"),
   recipe,
   label,
   description,
@@ -43,6 +49,8 @@ export function AnuimeSwitch({
   defaultChecked = false,
   disabled,
   onCheckedChange,
+  className = "",
+  ...props
 }: AnuimeSwitchProps) {
   const id = useId();
   const [internal, setInternal] = useState(defaultChecked);
@@ -67,8 +75,9 @@ export function AnuimeSwitch({
 
   return (
     <div
+      {...props}
       data-character={system}
-      className="flex max-w-sm items-center justify-between gap-4 text-foreground"
+      className={`flex max-w-sm items-center justify-between gap-4 text-foreground ${className}`}
     >
       <div className="min-w-0">
         <span id={`${id}-label`} className="block text-sm leading-5 font-semibold">

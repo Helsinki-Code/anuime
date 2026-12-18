@@ -1,6 +1,7 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -27,7 +28,7 @@ const nodeStyles = {
 } as const;
 
 export function AnuimeNodeFieldBackground({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   children,
   className = "",

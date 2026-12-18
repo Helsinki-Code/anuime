@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -15,7 +16,7 @@ export type AnuimeCalendarProps = Omit<InputHTMLAttributes<HTMLInputElement>, "t
 };
 
 export function AnuimeCalendar({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label = "Choose a date",
   mode = "single",
@@ -33,10 +34,15 @@ export function AnuimeCalendar({
     >
       <legend className="mb-2 text-sm font-semibold">{label}</legend>
       <div className={`flex flex-wrap ${styles.gap}`}>
-        <input type="date" className={inputClass} {...props} />
+        <input
+          type="date"
+          aria-label={mode === "range" ? `${label} start` : label}
+          className={inputClass}
+          {...props}
+        />
         {mode === "range" ? (
           <>
-            <span className="self-center text-sm opacity-60">to</span>
+            <span className="self-center text-sm text-muted-foreground">to</span>
             <input type="date" name={endName} aria-label={`${label} end`} className={inputClass} />
           </>
         ) : null}

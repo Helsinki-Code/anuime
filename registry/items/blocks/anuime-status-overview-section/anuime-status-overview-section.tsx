@@ -8,7 +8,7 @@ import { AnuimeProgress } from "@/components/ui/anuime-progress";
 import { AnuimeSignalCard } from "@/components/ui/anuime-signal-card";
 import { AnuimeTimelineFlow } from "@/components/ui/anuime-timeline-flow";
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeStatusOverviewSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimeStatusOverviewSectionProps = {
 };
 
 export function AnuimeStatusOverviewSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeStatusOverviewSectionProps) {
   return (

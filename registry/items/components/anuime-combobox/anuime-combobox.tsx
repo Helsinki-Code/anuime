@@ -1,6 +1,7 @@
 import { useId, type InputHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -16,7 +17,7 @@ export type AnuimeComboboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "l
 };
 
 export function AnuimeCombobox({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label,
   options,

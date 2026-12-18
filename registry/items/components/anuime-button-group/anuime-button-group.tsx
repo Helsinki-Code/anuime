@@ -3,6 +3,7 @@
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -11,7 +12,7 @@ import {
 type RecipeProps = { character?: AnuimeCharacter; recipe?: AnuimeRecipeV2 };
 
 export function AnuimeButtonGroup({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   className = "",
   ...props
@@ -29,7 +30,7 @@ export function AnuimeButtonGroup({
 }
 
 export function AnuimeButtonGroupItem({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   className = "",
   type = "button",
@@ -46,10 +47,10 @@ export function AnuimeButtonGroupItem({
 }
 
 export function AnuimeSplitButton({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
-  children = "Deploy",
-  menuLabel = "More deploy options",
+  children = "Action",
+  menuLabel = "More options",
   onPrimary,
   onMenu,
 }: RecipeProps & {

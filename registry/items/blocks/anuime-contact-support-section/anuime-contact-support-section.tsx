@@ -6,7 +6,7 @@ import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeCommandDock } from "@/components/ui/anuime-command-dock";
 import { AnuimeSignalCard } from "@/components/ui/anuime-signal-card";
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeContactSupportSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeContactSupportSectionProps = {
 };
 
 export function AnuimeContactSupportSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeContactSupportSectionProps) {
   return (

@@ -8,7 +8,7 @@ import { AnuimeFileTree } from "@/components/ui/anuime-file-tree";
 import { AnuimeSidebar } from "@/components/ui/anuime-sidebar";
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";
 import { AnuimeTerminalWindow } from "@/components/ui/anuime-terminal-window";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeDashboardDeveloperSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimeDashboardDeveloperSectionProps = {
 };
 
 export function AnuimeDashboardDeveloperSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeDashboardDeveloperSectionProps) {
   return (

@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -32,7 +33,7 @@ const fields = {
 } as const;
 
 export function AnuimeLineGridBackground({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   children,
   className = "",

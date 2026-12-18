@@ -6,7 +6,7 @@ import { AnuimeBentoCard } from "@/components/ui/anuime-bento-card";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";
 import { AnuimeTraceCard } from "@/components/ui/anuime-trace-card";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeFaqCategoriesSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeFaqCategoriesSectionProps = {
 };
 
 export function AnuimeFaqCategoriesSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeFaqCategoriesSectionProps) {
   return (

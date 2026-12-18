@@ -75,6 +75,22 @@ checks:
 }
 ```
 
+Paths are normalised, so `/app` and `/app/` are one scope. Giving one scope two owners is an error.
+A nested scope with a different owner (`/app` for Kira, `/app/help` for Mochi) is allowed and listed
+under `warnings`; `scopes` gives the theme item and `data-character` attribute for each path.
+
+### Review contexts
+
+`anuime_review` takes a `context`:
+
+- `workhorse` (default): everyday components. No character animation.
+- `expressive`: loaders, reveals, success and empty states, where a character's power may animate.
+- `waiting`: spinners, skeletons and loading buttons. They may animate, and every other workhorse
+  rule still applies.
+
+Custom properties must be tokens the character's theme defines. `var(--rose)` fails;
+`var(--anuime-accent)` passes. A variable declared in the same code is accepted.
+
 In addition to normal errors and warnings, scoped review can return
 `"severity": "cross-contamination"` when another character's positive motif appears in the code.
 

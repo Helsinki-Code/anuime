@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -17,7 +18,7 @@ export type AnuimeCodeWindowProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeCodeWindow({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   title = "component.tsx",
   language = "tsx",
@@ -64,7 +65,14 @@ export function AnuimeCodeWindow({
         ) : null}
       </header>
       {children ?? (
-        <pre className="overflow-x-auto p-4 font-mono text-xs leading-6">
+        <pre
+          // Scrolls sideways, so it must be reachable by keyboard (axe: scrollable-region-focusable).
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+          tabIndex={0}
+          role="region"
+          aria-label={`${title} source`}
+          className="overflow-x-auto p-4 font-mono text-xs leading-6 focus-visible:outline-2 focus-visible:outline-[var(--anuime-accent,var(--ring))]"
+        >
           <code>
             {lines.map((line) => (
               <span key={line.id} className="block">

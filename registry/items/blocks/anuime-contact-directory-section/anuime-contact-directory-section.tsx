@@ -6,7 +6,7 @@ import { AnuimeBentoCard } from "@/components/ui/anuime-bento-card";
 import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeNodeMap } from "@/components/ui/anuime-node-map";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeContactDirectorySectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeContactDirectorySectionProps = {
 };
 
 export function AnuimeContactDirectorySection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeContactDirectorySectionProps) {
   return (

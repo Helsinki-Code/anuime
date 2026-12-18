@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeInput } from "@/components/ui/anuime-input";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeCheckoutSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeCheckoutSectionProps = {
 };
 
 export function AnuimeCheckoutSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
   onCheckout,
   product = {

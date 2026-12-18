@@ -6,7 +6,7 @@ import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeNumberTicker } from "@/components/ui/anuime-number-ticker";
 import { AnuimeParticleField } from "@/components/ui/anuime-particle-field";
 import { AnuimeSuccessBurst } from "@/components/ui/anuime-success-burst";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeWaitlistSuccessSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeWaitlistSuccessSectionProps = {
 };
 
 export function AnuimeWaitlistSuccessSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeWaitlistSuccessSectionProps) {
   return (

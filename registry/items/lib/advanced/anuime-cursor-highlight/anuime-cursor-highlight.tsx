@@ -3,6 +3,7 @@
 import { useEffect, useState, type HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -14,7 +15,7 @@ export type AnuimeCursorHighlightProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeCursorHighlight({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   className = "",
   children,

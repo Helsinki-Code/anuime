@@ -1,6 +1,8 @@
+import type { HTMLAttributes } from "react";
 import { useId } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -12,7 +14,7 @@ export type AnuimeRadioOption = {
   description?: string;
   disabled?: boolean;
 };
-export type AnuimeRadioGroupProps = {
+type AnuimeRadioGroupOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   legend: string;
@@ -20,25 +22,32 @@ export type AnuimeRadioGroupProps = {
   options: AnuimeRadioOption[];
   defaultValue?: string;
   disabled?: boolean;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeRadioGroupProps = AnuimeRadioGroupOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeRadioGroupOwnProps>;
 
 export function AnuimeRadioGroup({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   legend,
   name,
   options,
   defaultValue,
   disabled,
+  className = "",
+  ...props
 }: AnuimeRadioGroupProps) {
   const id = useId();
   const styles = resolveAnuimeRecipe(recipe, character, "radio-group");
   return (
     <fieldset
+      {...props}
       disabled={disabled}
       data-character={styles.recipe.structureSystem}
       data-anuime-component="radio-group"
-      className={`grid max-w-md ${styles.gap} ${styles.typography}`}
+      className={`grid max-w-md ${styles.gap} ${styles.typography} ${className}`}
     >
       <legend className="mb-2 text-sm font-semibold">{legend}</legend>
       {options.map((option) => (

@@ -5,7 +5,7 @@ import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeLoadingButton } from "@/components/ui/anuime-loading-button";
 import { AnuimeSuccessBurst } from "@/components/ui/anuime-success-burst";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeCtaSuccessSectionProps = {
   character?: AnuimeCharacter;
@@ -13,7 +13,7 @@ export type AnuimeCtaSuccessSectionProps = {
 };
 
 export function AnuimeCtaSuccessSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeCtaSuccessSectionProps) {
   return (

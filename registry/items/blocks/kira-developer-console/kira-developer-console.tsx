@@ -10,7 +10,7 @@ export function KiraDeveloperConsole({
   project = "anuime-production",
 }: KiraDeveloperConsoleProps) {
   return (
-    <main data-character="kira" className="grid gap-5 bg-background p-4 text-foreground sm:p-8">
+    <div data-character="kira" className="grid gap-5 bg-background p-4 text-foreground sm:p-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="font-mono text-xs tracking-[0.2em] text-[var(--anuime-accent-foreground,var(--foreground))] uppercase">
@@ -49,6 +49,6 @@ export function KiraDeveloperConsole({
           description="Serverless-safe initialization."
         />
       </section>
-    </main>
+    </div>
   );
 }

@@ -56,7 +56,7 @@ export function KiraCommandCenter({
           </AnuimeBadge>
         </div>
         <h2 className="mt-5 text-3xl font-bold tracking-tight">{mission}</h2>
-        <p className="mt-3 text-sm opacity-70">
+        <p className="mt-3 text-sm text-muted-foreground">
           Signal Cut isolates the next action while the full command chain remains keyboard
           reachable.
         </p>

@@ -7,7 +7,7 @@ import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeLineReveal } from "@/components/ui/anuime-line-reveal";
 import { AnuimeTraceCard } from "@/components/ui/anuime-trace-card";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeBlogFeaturedSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeBlogFeaturedSectionProps = {
 };
 
 export function AnuimeBlogFeaturedSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeBlogFeaturedSectionProps) {
   return (

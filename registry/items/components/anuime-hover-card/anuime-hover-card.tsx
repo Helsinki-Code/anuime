@@ -1,30 +1,39 @@
+import type { HTMLAttributes } from "react";
 import type { ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-export type AnuimeHoverCardProps = {
+type AnuimeHoverCardOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   trigger?: ReactNode;
   children?: ReactNode;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeHoverCardProps = AnuimeHoverCardOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeHoverCardOwnProps>;
 
 export function AnuimeHoverCard({
-  character = "mochi",
+  character = anuimeCharacter("mochi"),
   recipe,
   trigger = "Focus or hover for details",
-  children = "Helpful context appears without blocking the active task.",
+  children = "More information",
+  className = "",
+  ...props
 }: AnuimeHoverCardProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "hover-card");
   return (
     <span
+      {...props}
       data-character={styles.recipe.structureSystem}
       data-anuime-component="hover-card"
-      className={`group relative inline-block ${styles.typography}`}
+      className={`group relative inline-block ${styles.typography} ${className}`}
     >
       <button
         type="button"

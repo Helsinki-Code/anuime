@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCheckbox } from "@/components/ui/anuime-checkbox";
 import { AnuimeInput } from "@/components/ui/anuime-input";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeSignInSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeSignInSectionProps = {
 };
 
 export function AnuimeSignInSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
   onSignIn,
   onRecover,

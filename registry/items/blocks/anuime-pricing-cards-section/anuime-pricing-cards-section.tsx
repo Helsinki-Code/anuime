@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCard } from "@/components/ui/anuime-card";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimePricingCardsSectionProps = {
   character?: AnuimeCharacter;
@@ -13,7 +13,7 @@ export type AnuimePricingCardsSectionProps = {
 };
 
 export function AnuimePricingCardsSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
   onChoose,
   plans = [

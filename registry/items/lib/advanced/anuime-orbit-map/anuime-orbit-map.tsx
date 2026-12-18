@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -30,7 +31,7 @@ const crescentPositions = [
 ] as const;
 
 export function AnuimeOrbitMap({
-  character = "mochi",
+  character = anuimeCharacter("mochi"),
   recipe,
   label = "Active orbit",
   stations = ["North", "East", "South", "West"],

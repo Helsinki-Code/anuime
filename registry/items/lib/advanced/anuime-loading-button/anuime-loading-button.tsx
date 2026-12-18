@@ -1,6 +1,6 @@
 import type { AnuimeButtonProps } from "@/components/ui/anuime-button";
 import { AnuimeButton } from "@/components/ui/anuime-button";
-import { resolveAnuimeRecipe } from "@/lib/anuime-recipe";
+import { anuimeCharacter, resolveAnuimeRecipe } from "@/lib/anuime-recipe";
 
 export type AnuimeLoadingButtonProps = AnuimeButtonProps & {
   loading?: boolean;
@@ -8,7 +8,7 @@ export type AnuimeLoadingButtonProps = AnuimeButtonProps & {
 };
 
 export function AnuimeLoadingButton({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   loading = false,
   loadingLabel = "Working",

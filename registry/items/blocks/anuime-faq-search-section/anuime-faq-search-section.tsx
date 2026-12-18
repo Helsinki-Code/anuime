@@ -6,7 +6,7 @@ import { AnuimeCommandDock } from "@/components/ui/anuime-command-dock";
 import { AnuimeCommandPalette } from "@/components/ui/anuime-command-palette";
 import { AnuimeInput } from "@/components/ui/anuime-input";
 import { AnuimeKbd } from "@/components/ui/anuime-kbd";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeFaqSearchSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeFaqSearchSectionProps = {
 };
 
 export function AnuimeFaqSearchSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeFaqSearchSectionProps) {
   return (

@@ -5,7 +5,7 @@ import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeConfettiField } from "@/components/ui/anuime-confetti-field";
 import { AnuimeSuccessBurst } from "@/components/ui/anuime-success-burst";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeOnboardingCompleteSectionProps = {
   character?: AnuimeCharacter;
@@ -13,7 +13,7 @@ export type AnuimeOnboardingCompleteSectionProps = {
 };
 
 export function AnuimeOnboardingCompleteSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeOnboardingCompleteSectionProps) {
   return (

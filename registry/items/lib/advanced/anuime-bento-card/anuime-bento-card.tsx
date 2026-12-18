@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -30,7 +31,7 @@ const joins = {
 } as const;
 
 export function AnuimeBentoCard({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   eyebrow,
   title,

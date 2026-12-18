@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes, HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -8,9 +9,9 @@ import {
 
 type RecipeProps = { character?: AnuimeCharacter; recipe?: AnuimeRecipeV2 };
 export function AnuimeToolbar({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
-  label = "Editor tools",
+  label = "Toolbar",
   className = "",
   ...props
 }: HTMLAttributes<HTMLDivElement> & RecipeProps & { label?: string }) {
@@ -27,7 +28,7 @@ export function AnuimeToolbar({
   );
 }
 export function AnuimeToolbarButton({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   className = "",
   type = "button",

@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -23,10 +24,10 @@ const toneStyles = {
 } as const;
 
 export function AnuimeAlert({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
-  title = "Signal received",
-  description = "The operation completed with an accessible status message.",
+  title = "Notice",
+  description = "Something needs your attention.",
   icon,
   tone = "info",
   className = "",

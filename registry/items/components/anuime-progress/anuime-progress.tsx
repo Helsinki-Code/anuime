@@ -1,26 +1,35 @@
+import type { HTMLAttributes } from "react";
+
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-export type AnuimeProgressProps = {
+type AnuimeProgressOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   label: string;
   value?: number;
   max?: number;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeProgressProps = AnuimeProgressOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeProgressOwnProps>;
 
 const atlasSegments = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const nodePositions = [0, 25, 50, 75, 100] as const;
 
 export function AnuimeProgress({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   label,
   value,
   max = 100,
+  className = "",
+  ...props
 }: AnuimeProgressProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "progress");
   const system = styles.recipe.structureSystem;
@@ -30,8 +39,9 @@ export function AnuimeProgress({
 
   return (
     <div
+      {...props}
       data-character={system}
-      className="grid w-full max-w-md gap-2 text-foreground"
+      className={`grid w-full max-w-md gap-2 text-foreground ${className}`}
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}

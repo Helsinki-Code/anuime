@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -22,9 +23,9 @@ const sliderConstruction = {
 } as const;
 
 export function AnuimeSlider({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
-  label = "Signal intensity",
+  label = "Value",
   output,
   min = 0,
   max = 100,
@@ -53,7 +54,7 @@ export function AnuimeSlider({
 }
 
 export function AnuimeRangeSlider({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   label = "Range",
   min = 0,

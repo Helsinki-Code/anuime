@@ -51,4 +51,31 @@ describe("AnUIme persona packs", () => {
       }),
     ).toThrow("cast requires at least two distinct characters.");
   });
+
+  it("publishes token ladders under the names the theme installs", () => {
+    const pack = getPersonaPack("mochi");
+    expect(Object.keys(pack.tokenLadders.light)).toEqual(Object.keys(pack.tokenLadders.dark));
+    expect(pack.tokenLadders.light["--anuime-accent"]).toMatch(/^#/u);
+    expect(pack.tokenLadders.light["--muted-foreground"]).toMatch(/^#/u);
+    expect(pack.tokenLadders.light).not.toHaveProperty("--rose");
+    expect(pack.tokenLadders.light).not.toHaveProperty("--muted-fg");
+  });
+
+  it("treats /app and /app/ as one scope", () => {
+    const merged = castCharacters({ "/app": "kira", "/app/": "kira", "/blog": "mochi" });
+    expect(Object.keys(merged.assignments)).toEqual(["/app", "/blog"]);
+    expect(merged.warnings.join(" ")).toContain("same scope");
+    expect(merged.personaPacks.map((pack) => pack.character)).toEqual(["kira", "mochi"]);
+
+    expect(() => castCharacters({ "/app": "kira", "/app/": "mochi" })).toThrow("same scope");
+  });
+
+  it("flags a nested scope with a different owner and gives per-scope guidance", () => {
+    const result = castCharacters({ "/app": "kira", "/app/help": "mochi" });
+    expect(result.warnings.join(" ")).toContain("nested scope wins");
+    expect(result.scopes.find((scope) => scope.path === "/app/help")).toMatchObject({
+      character: "mochi",
+      themeItem: "anuime-theme-mochi",
+    });
+  });
 });

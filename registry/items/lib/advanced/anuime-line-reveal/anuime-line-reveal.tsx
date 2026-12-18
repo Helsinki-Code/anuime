@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -29,7 +30,7 @@ const reveals = {
 } as const;
 
 export function AnuimeLineReveal({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   children,
   active = true,

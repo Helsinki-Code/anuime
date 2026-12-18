@@ -7,7 +7,7 @@ export type AnuimeMochiTextRevealProps = Omit<HTMLAttributes<HTMLSpanElement>, "
 const bloomSlots = ["first", "second", "third"] as const;
 
 export function AnuimeMochiTextReveal({
-  words = ["Make", "something", "lovely"],
+  words = ["Ready", "when", "you are"],
   className = "",
   ...props
 }: AnuimeMochiTextRevealProps) {

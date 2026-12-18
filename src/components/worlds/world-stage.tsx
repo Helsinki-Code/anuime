@@ -169,7 +169,8 @@ export function WorldStage({
       data-world-theme={theme}
       style={
         {
-          ...worldCssVariables(world, theme),
+          // The stage keeps its own light or dark mode, so it uses the scene's colours.
+          ...worldCssVariables(world, theme, { colors: "scene" }),
           ...(layout
             ? {
                 "--slot-left": `${layout.slot.left}px`,

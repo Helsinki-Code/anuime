@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -15,7 +16,7 @@ export type AnuimeSpinnerProps = HTMLAttributes<HTMLSpanElement> & {
 
 const sizes = { sm: "size-4 border-2", md: "size-6 border-[3px]", lg: "size-10 border-4" } as const;
 export function AnuimeSpinner({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label = "Loading",
   size = "md",

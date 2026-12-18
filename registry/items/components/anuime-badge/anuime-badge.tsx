@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -36,9 +37,9 @@ const statusConstruction = {
 } as const;
 
 export function AnuimeBadge({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
-  children = "Ready",
+  children = "Badge",
   tone = "neutral",
   className = "",
   ...props
@@ -57,9 +58,9 @@ export function AnuimeBadge({
 }
 
 export function AnuimeStatusIndicator({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
-  label = "Online",
+  label = "Status",
   tone = "success",
   ...props
 }: Omit<AnuimeBadgeProps, "children"> & { label?: string }) {

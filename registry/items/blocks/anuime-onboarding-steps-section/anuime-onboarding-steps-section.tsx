@@ -7,7 +7,7 @@ import { AnuimeInput } from "@/components/ui/anuime-input";
 import { AnuimeLoadingButton } from "@/components/ui/anuime-loading-button";
 import { AnuimeProgress } from "@/components/ui/anuime-progress";
 import { AnuimeTimelineFlow } from "@/components/ui/anuime-timeline-flow";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeOnboardingStepsSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeOnboardingStepsSectionProps = {
 };
 
 export function AnuimeOnboardingStepsSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeOnboardingStepsSectionProps) {
   return (

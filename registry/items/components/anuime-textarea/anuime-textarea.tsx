@@ -1,6 +1,7 @@
 import { useId, type TextareaHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -15,7 +16,7 @@ export type AnuimeTextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & 
 };
 
 export function AnuimeTextarea({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label,
   hint,

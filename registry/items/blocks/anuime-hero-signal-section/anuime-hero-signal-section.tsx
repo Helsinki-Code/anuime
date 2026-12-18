@@ -7,7 +7,7 @@ import { AnuimeButtonGroup } from "@/components/ui/anuime-button-group";
 import { AnuimeLineGridBackground } from "@/components/ui/anuime-line-grid-background";
 import { AnuimeLineReveal } from "@/components/ui/anuime-line-reveal";
 import { AnuimeTypography } from "@/components/ui/anuime-typography";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeHeroSignalSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeHeroSignalSectionProps = {
 };
 
 export function AnuimeHeroSignalSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeHeroSignalSectionProps) {
   return (

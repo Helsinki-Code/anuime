@@ -1,34 +1,44 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
+
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-export type AnuimePaginationProps = {
+type AnuimePaginationOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   page: number;
   pageCount: number;
   onPageChange?: (page: number) => void;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimePaginationProps = AnuimePaginationOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimePaginationOwnProps>;
 
 export function AnuimePagination({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   page,
   pageCount,
   onPageChange,
+  className = "",
+  ...props
 }: AnuimePaginationProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "pagination");
   const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
   return (
     <nav
-      aria-label="Pagination"
+      {...props}
+      aria-label={props["aria-label"] ?? "Pagination"}
       data-character={styles.recipe.structureSystem}
       data-anuime-component="pagination"
-      className={`flex flex-wrap items-center gap-2 ${styles.typography}`}
+      className={`flex flex-wrap items-center gap-2 ${styles.typography} ${className}`}
     >
       <button
         type="button"

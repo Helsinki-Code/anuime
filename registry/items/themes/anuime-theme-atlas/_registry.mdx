@@ -2,9 +2,7 @@
 name: anuime-theme-atlas
 type: registry:theme
 title: "AnUIme Theme: Atlas"
-description: "Atlas’s engineered cool-paper and cobalt system, activated in dark mode with the .dark class."
-registryDependencies:
-  - button
+description: "Atlas’s engineered cool-paper and cobalt system. Written to :root and scoped to [data-character=\"atlas\"] so characters can be mixed; dark values apply under .dark."
 cssVars:
   theme:
     font-sans: '"Archivo", sans-serif'
@@ -14,6 +12,7 @@ cssVars:
     anuime-compact-control-height: "2rem"
     anuime-control-radius: "0.4375rem"
     anuime-surface-radius: "0.5625rem"
+    anuime-panel-radius: "0.5625rem"
     anuime-directional-axis: "76deg"
     anuime-transition-duration: "180ms"
   light:
@@ -44,6 +43,8 @@ cssVars:
     anuime-border-strong: "#c8d2e0"
     anuime-accent: "#2458c5"
     anuime-accent-foreground: "#2458c5"
+    anuime-secondary-accent: "#c8d2e0"
+    anuime-secondary-accent-foreground: "#2a3340"
     anuime-destructive-hover: "#aa353e"
   dark:
     background: "#0e1420"
@@ -73,8 +74,27 @@ cssVars:
     anuime-border-strong: "#3a4b6b"
     anuime-accent: "#5b8cff"
     anuime-accent-foreground: "#5b8cff"
+    anuime-secondary-accent: "#3a4b6b"
+    anuime-secondary-accent-foreground: "#e7edf6"
     anuime-destructive-hover: "#e87482"
 ---
 
 Atlas uses structural rectangles, cool paper and ink, and cobalt linework. Geometry is identical
 in both modes; `.dark` lets the same drafted lines emit a restrained holographic signal.
+
+## Scope
+
+The tokens are written twice: to `:root` (and `.dark`) for a single-character project, and to
+`[data-character="atlas"]` so a Atlas component keeps its own colours, radii and typeface
+inside another character's project.
+
+## Fonts
+
+The theme names Archivo and JetBrains Mono but does not load them. Add the import once, above your Tailwind
+import, or self-host the same families:
+
+```css
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+```
+
+Without it, text falls back to the system sans-serif and monospace fonts.

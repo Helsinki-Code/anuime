@@ -459,8 +459,11 @@ html.theme-switching [data-theme-control] {
   --anuime-border-strong: #d5cfe3;
   --anuime-accent: #0aa3c2;
   --anuime-accent-foreground: #07718f;
+  --anuime-secondary-accent: #d5cfe3;
+  --anuime-secondary-accent-foreground: #241d31;
   --anuime-control-radius: 0.3125rem;
   --anuime-surface-radius: 0.5rem;
+  --anuime-panel-radius: 0.5rem;
   --anuime-directional-axis: 114deg;
   --anuime-transition-duration: 120ms;
 }
@@ -497,6 +500,7 @@ html.theme-switching [data-theme-control] {
   --anuime-secondary-accent-foreground: #826439;
   --anuime-control-radius: 0.625rem;
   --anuime-surface-radius: 0.875rem;
+  --anuime-panel-radius: 0.875rem;
   --anuime-transition-duration: 250ms;
 }
 .anuime-system-atlas {
@@ -528,8 +532,11 @@ html.theme-switching [data-theme-control] {
   --anuime-border-strong: #c8d2e0;
   --anuime-accent: #2458c5;
   --anuime-accent-foreground: #2458c5;
+  --anuime-secondary-accent: #c8d2e0;
+  --anuime-secondary-accent-foreground: #2a3340;
   --anuime-control-radius: 0.4375rem;
   --anuime-surface-radius: 0.5625rem;
+  --anuime-panel-radius: 0.5625rem;
   --anuime-directional-axis: 76deg;
   --anuime-transition-duration: 180ms;
 }
@@ -562,6 +569,8 @@ html.theme-switching [data-theme-control] {
   --anuime-border-strong: #453b58;
   --anuime-accent: #4fd8f0;
   --anuime-accent-foreground: #4fd8f0;
+  --anuime-secondary-accent: #453b58;
+  --anuime-secondary-accent-foreground: #ece8f4;
 }
 .dark .anuime-system-mochi:not([data-mode="light"]),
 .anuime-system-mochi.dark {
@@ -624,6 +633,8 @@ html.theme-switching [data-theme-control] {
   --anuime-border-strong: #3a4b6b;
   --anuime-accent: #5b8cff;
   --anuime-accent-foreground: #5b8cff;
+  --anuime-secondary-accent: #3a4b6b;
+  --anuime-secondary-accent-foreground: #e7edf6;
 }
 @layer components {
   .anuime-system-kira .anuime-signature-panel {

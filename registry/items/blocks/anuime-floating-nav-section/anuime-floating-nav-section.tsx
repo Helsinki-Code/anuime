@@ -5,7 +5,7 @@ import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeFloatingDock } from "@/components/ui/anuime-floating-dock";
 import { AnuimeScrollProgress } from "@/components/ui/anuime-scroll-progress";
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeFloatingNavSectionProps = {
   character?: AnuimeCharacter;
@@ -13,7 +13,7 @@ export type AnuimeFloatingNavSectionProps = {
 };
 
 export function AnuimeFloatingNavSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeFloatingNavSectionProps) {
   return (

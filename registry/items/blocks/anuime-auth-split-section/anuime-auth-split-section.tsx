@@ -8,7 +8,7 @@ import { AnuimeInput } from "@/components/ui/anuime-input";
 import { AnuimeRadialFieldBackground } from "@/components/ui/anuime-radial-field-background";
 import { AnuimeTraceCard } from "@/components/ui/anuime-trace-card";
 import { AnuimeTypography } from "@/components/ui/anuime-typography";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeAuthSplitSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimeAuthSplitSectionProps = {
 };
 
 export function AnuimeAuthSplitSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeAuthSplitSectionProps) {
   return (

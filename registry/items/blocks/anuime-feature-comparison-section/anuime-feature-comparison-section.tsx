@@ -6,7 +6,7 @@ import { AnuimeChartCallout } from "@/components/ui/anuime-chart-callout";
 import { AnuimeComparisonCard } from "@/components/ui/anuime-comparison-card";
 import { AnuimeTable } from "@/components/ui/anuime-table";
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeFeatureComparisonSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeFeatureComparisonSectionProps = {
 };
 
 export function AnuimeFeatureComparisonSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeFeatureComparisonSectionProps) {
   return (

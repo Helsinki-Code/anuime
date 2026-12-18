@@ -8,7 +8,7 @@ import { AnuimeCard } from "@/components/ui/anuime-card";
 import { AnuimeRadioGroup } from "@/components/ui/anuime-radio-group";
 import { AnuimeSignalCard } from "@/components/ui/anuime-signal-card";
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeProductDetailSectionProps = {
   character?: AnuimeCharacter;
@@ -16,7 +16,7 @@ export type AnuimeProductDetailSectionProps = {
 };
 
 export function AnuimeProductDetailSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeProductDetailSectionProps) {
   return (

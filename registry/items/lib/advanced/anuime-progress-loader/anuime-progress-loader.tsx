@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -16,7 +17,7 @@ export type AnuimeProgressLoaderProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeProgressLoader({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   value,
   label = "Loading progress",

@@ -1,6 +1,7 @@
 import { useId, type SelectHTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -16,7 +17,7 @@ export type AnuimeSelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
 };
 
 export function AnuimeSelect({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label,
   options,

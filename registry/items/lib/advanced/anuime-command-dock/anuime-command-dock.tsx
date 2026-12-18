@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -23,7 +24,7 @@ export type AnuimeCommandDockProps = Omit<HTMLAttributes<HTMLElement>, "onSelect
 };
 
 export function AnuimeCommandDock({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   commands,
   activeId,

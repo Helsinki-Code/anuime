@@ -18,7 +18,7 @@ const defaultMeters: AnuimeKiraCombatHudMeter[] = [
 /** A compact status HUD for dashboards and game-like flows. */
 export function AnuimeKiraCombatHud({
   title = "Combat HUD",
-  objective = "Ship the release before midnight",
+  objective = "No objective set",
   meters = defaultMeters,
   combo = 12,
   className = "",
@@ -58,7 +58,7 @@ export function AnuimeKiraCombatHud({
                   {meter.value}/{max}
                 </span>
               </dt>
-              <dd className="h-1.5 skew-x-[-24deg] bg-[var(--anuime-secondary,var(--muted))]">
+              <dd className="h-1.5 skew-x-[-24deg] bg-[var(--anuime-subtle,var(--muted))]">
                 <span
                   className="block h-full bg-[var(--anuime-accent,var(--primary))]"
                   style={{ width: `${pct}%` }}

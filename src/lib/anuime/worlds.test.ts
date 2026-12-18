@@ -56,6 +56,23 @@ describe("world contracts", () => {
     }
   });
 
+  it("reads theme tokens where one matches and keeps scene colours as fallbacks", () => {
+    for (const world of Object.values(worlds)) {
+      for (const theme of ["light", "dark"] as const) {
+        const palette = world.palettes[theme];
+        const themed = worldCssVariables(world, theme);
+        expect(themed["--world-accent"]).toBe(`var(--anuime-accent, ${palette.accent})`);
+        expect(themed["--world-surface"]).toBe(`var(--anuime-surface, ${palette.surface})`);
+        expect(themed["--world-text"]).toBe(`var(--foreground, ${palette.text})`);
+        expect(themed["--world-sky"]).toBe(palette.sky);
+        expect(themed["--world-horizon"]).toBe(palette.horizon);
+        const scene = worldCssVariables(world, theme, { colors: "scene" });
+        for (const role of Object.keys(palette) as (keyof typeof palette)[])
+          expect(scene[`--world-${role}`]).toBe(palette[role]);
+      }
+    }
+  });
+
   it("does not silently load a large desktop model on mobile", () => {
     const world = structuredClone(worlds.kira);
     world.assets.character.mobile = null;

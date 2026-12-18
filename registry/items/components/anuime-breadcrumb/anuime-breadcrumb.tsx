@@ -1,21 +1,26 @@
-import type { AnchorHTMLAttributes } from "react";
+import type { AnchorHTMLAttributes, HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
 export type AnuimeBreadcrumbItem = { label: string; href?: string };
-export type AnuimeBreadcrumbProps = {
+type AnuimeBreadcrumbOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   items?: AnuimeBreadcrumbItem[];
   linkProps?: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeBreadcrumbProps = AnuimeBreadcrumbOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeBreadcrumbOwnProps>;
 
 export function AnuimeBreadcrumb({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   items = [
     { label: "Registry", href: "#" },
@@ -23,13 +28,17 @@ export function AnuimeBreadcrumb({
     { label: "Breadcrumb" },
   ],
   linkProps,
+  className = "",
+  ...props
 }: AnuimeBreadcrumbProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "breadcrumb");
   return (
     <nav
-      aria-label="Breadcrumb"
+      {...props}
+      aria-label={props["aria-label"] ?? "Breadcrumb"}
       data-character={styles.recipe.structureSystem}
       data-anuime-component="breadcrumb"
+      className={className || undefined}
     >
       <ol className={`flex flex-wrap items-center gap-2 text-sm ${styles.typography}`}>
         {items.map((item, index) => (

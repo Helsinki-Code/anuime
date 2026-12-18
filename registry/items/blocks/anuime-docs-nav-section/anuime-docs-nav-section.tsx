@@ -6,7 +6,7 @@ import { AnuimeCommandDock } from "@/components/ui/anuime-command-dock";
 import { AnuimeCommandPalette } from "@/components/ui/anuime-command-palette";
 import { AnuimeKbd } from "@/components/ui/anuime-kbd";
 import { AnuimeStickyRail } from "@/components/ui/anuime-sticky-rail";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeDocsNavSectionProps = {
   character?: AnuimeCharacter;
@@ -14,7 +14,7 @@ export type AnuimeDocsNavSectionProps = {
 };
 
 export function AnuimeDocsNavSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeDocsNavSectionProps) {
   return (

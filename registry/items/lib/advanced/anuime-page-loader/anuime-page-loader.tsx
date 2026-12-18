@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -73,7 +74,7 @@ function AtlasLoader() {
 }
 
 export function AnuimePageLoader({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label = "Loading",
   className = "",

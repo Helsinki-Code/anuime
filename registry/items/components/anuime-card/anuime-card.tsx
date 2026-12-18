@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -16,7 +17,7 @@ export type AnuimeCardProps = HTMLAttributes<HTMLElement> & {
 };
 
 export function AnuimeCard({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   eyebrow,
   title,
@@ -49,7 +50,9 @@ export function AnuimeCard({
       >
         {title}
       </h3>
-      {description ? <p className="mt-3 text-sm leading-6 opacity-70">{description}</p> : null}
+      {description ? (
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p>
+      ) : null}
       {action ? <div className="mt-6">{action}</div> : null}
     </article>
   );

@@ -52,7 +52,7 @@ export function AnuimeMochiOrbitNavigation({
     <nav aria-label={ariaLabel} data-character="mochi" className={`mon ${className}`}>
       <ul
         ref={list}
-        className="relative inline-flex flex-wrap gap-1 rounded-xl bg-[var(--anuime-secondary,var(--muted))] p-1"
+        className="relative inline-flex flex-wrap gap-1 rounded-xl bg-[var(--anuime-subtle,var(--muted))] p-1"
       >
         {marker ? (
           <li

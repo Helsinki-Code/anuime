@@ -2,8 +2,18 @@
 name: anuime
 type: registry:base
 title: "AnUIme Base"
-description: "Semantic tokens and shared foundations for AnUIme character systems."
+description: "Shared dimension and motion tokens that every AnUIme character theme overrides."
+cssVars:
+  theme:
+    anuime-control-height: "2.25rem"
+    anuime-compact-control-height: "2rem"
+    anuime-control-radius: "0.375rem"
+    anuime-surface-radius: "0.5rem"
+    anuime-panel-radius: "0.5rem"
+    anuime-transition-duration: "150ms"
 ---
 
-The AnUIme base defines the shared contract behind every character system: semantic colors, explicit
-shape and motion dimensions, visible focus, and reduced-motion behavior.
+The AnUIme base defines the shared contract behind every character system: control heights, the
+control, surface and panel radii, and the transition duration. Each character theme
+(`anuime-theme-kira`, `anuime-theme-mochi`, `anuime-theme-atlas`) overrides these values and adds
+its colours, so install a theme for the full look. The base on its own gives neutral geometry.

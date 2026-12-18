@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -15,7 +16,7 @@ export type AnuimeScrollStackProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeScrollStack({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   items,
   className = "",

@@ -7,7 +7,7 @@ import { AnuimeCodeDiff } from "@/components/ui/anuime-code-diff";
 import { AnuimeCopyButton } from "@/components/ui/anuime-copy-button";
 import { AnuimeLineReveal } from "@/components/ui/anuime-line-reveal";
 import { AnuimeTypography } from "@/components/ui/anuime-typography";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeReleaseDetailSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeReleaseDetailSectionProps = {
 };
 
 export function AnuimeReleaseDetailSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeReleaseDetailSectionProps) {
   return (

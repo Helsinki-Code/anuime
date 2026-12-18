@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -43,7 +44,7 @@ const markers = {
 } as const;
 
 export function AnuimeComparisonCard({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   eyebrow,
   title,

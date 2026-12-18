@@ -1,29 +1,43 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import { useId, useState, type ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-export type AnuimeTooltipProps = {
+type AnuimeTooltipOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   label: string;
   children: ReactNode;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeTooltipProps = AnuimeTooltipOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeTooltipOwnProps>;
 
-export function AnuimeTooltip({ character = "kira", recipe, label, children }: AnuimeTooltipProps) {
+export function AnuimeTooltip({
+  character = anuimeCharacter("kira"),
+  recipe,
+  label,
+  children,
+  className = "",
+  ...props
+}: AnuimeTooltipProps) {
   const id = useId();
   const [visible, setVisible] = useState(false);
   const styles = resolveAnuimeRecipe(recipe, character, "tooltip");
   const system = styles.recipe.structureSystem;
   return (
     <span
+      {...props}
       data-character={system}
-      className="relative inline-flex"
+      className={`relative inline-flex ${className}`}
       onMouseEnter={() => setVisible(true)}
       onMouseLeave={() => setVisible(false)}
     >

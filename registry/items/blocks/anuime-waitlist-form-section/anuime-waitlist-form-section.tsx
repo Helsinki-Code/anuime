@@ -7,7 +7,7 @@ import { AnuimeField } from "@/components/ui/anuime-field";
 import { AnuimeInput } from "@/components/ui/anuime-input";
 import { AnuimeLoadingButton } from "@/components/ui/anuime-loading-button";
 import { AnuimeRadialFieldBackground } from "@/components/ui/anuime-radial-field-background";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimeWaitlistFormSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimeWaitlistFormSectionProps = {
 };
 
 export function AnuimeWaitlistFormSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimeWaitlistFormSectionProps) {
   return (

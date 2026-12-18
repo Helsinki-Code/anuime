@@ -28,6 +28,7 @@ export function getScopedThemeCss(
   const light = {
     ...toDeclarations(pickRuntimeThemeVars(cssVars.theme)),
     ...toDeclarations(cssVars.light),
+    ...scopedFont(cssVars.theme),
   };
   const dark = toDeclarations(cssVars.dark);
   const css: ScopedThemeCss = {};
@@ -38,8 +39,14 @@ export function getScopedThemeCss(
   return Object.keys(css).length > 0 ? css : undefined;
 }
 
-// Fonts stay global: Tailwind inlines `--font-*` theme values into utilities,
-// so a scoped override would not change them.
+// Tailwind inlines `--font-*` theme values into its utilities, so overriding the
+// variables in a scope changes nothing. Setting font-family on the scope itself
+// does: text inside a character's component inherits that character's typeface.
+function scopedFont(theme: CssVarSet | undefined): Record<string, string> {
+  const sans = theme?.["font-sans"];
+  return sans ? { "font-family": sans } : {};
+}
+
 function pickRuntimeThemeVars(theme: CssVarSet | undefined): CssVarSet {
   return Object.fromEntries(
     Object.entries(theme ?? {}).filter(([key]) => key === "radius" || key.startsWith("anuime-")),

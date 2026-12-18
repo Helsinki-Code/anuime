@@ -1,21 +1,30 @@
+import type { HTMLAttributes } from "react";
+
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-export type AnuimeSkeletonProps = {
+type AnuimeSkeletonOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   label?: string;
   lines?: number;
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeSkeletonProps = AnuimeSkeletonOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeSkeletonOwnProps>;
 
 export function AnuimeSkeleton({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   label = "Loading content",
   lines = 3,
+  className = "",
+  ...props
 }: AnuimeSkeletonProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "skeleton");
   const system = styles.recipe.structureSystem;
@@ -27,7 +36,13 @@ export function AnuimeSkeleton({
       "rounded-[4px] bg-[linear-gradient(76deg,var(--secondary)_32%,color-mix(in_oklab,var(--anuime-accent,var(--accent))_10%,var(--secondary))_46%,var(--secondary)_60%)] [background-size:620px_100%] [animation:anuime-atlas-sweep_2.2s_linear_infinite]",
   }[system];
   return (
-    <div data-character={system} className="w-full max-w-md" role="status" aria-label={label}>
+    <div
+      {...props}
+      data-character={system}
+      className={`w-full max-w-md ${className}`}
+      role="status"
+      aria-label={label}
+    >
       <style>{`
         @keyframes anuime-kira-sweep { to { background-position: 620px 0; } }
         @keyframes anuime-mochi-sweep { 50% { background-position: 620px 0; } }

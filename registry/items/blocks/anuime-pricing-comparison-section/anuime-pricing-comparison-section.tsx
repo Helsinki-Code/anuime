@@ -7,7 +7,7 @@ import { AnuimeComparisonCard } from "@/components/ui/anuime-comparison-card";
 import { AnuimeStickyRail } from "@/components/ui/anuime-sticky-rail";
 import { AnuimeTable } from "@/components/ui/anuime-table";
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
-import type { AnuimeCharacter } from "@/lib/anuime-recipe";
+import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 export type AnuimePricingComparisonSectionProps = {
   character?: AnuimeCharacter;
@@ -15,7 +15,7 @@ export type AnuimePricingComparisonSectionProps = {
 };
 
 export function AnuimePricingComparisonSection({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   className = "",
 }: AnuimePricingComparisonSectionProps) {
   return (

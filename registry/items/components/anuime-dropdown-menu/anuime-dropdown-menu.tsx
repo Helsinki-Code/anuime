@@ -1,8 +1,10 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import type { ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -14,16 +16,20 @@ export type AnuimeDropdownItem = {
   disabled?: boolean;
   onSelect?: () => void;
 };
-export type AnuimeDropdownMenuProps = {
+type AnuimeDropdownMenuOwnProps = {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   trigger?: ReactNode;
   label?: string;
   items?: AnuimeDropdownItem[];
+  /** Added to the root element's classes. */
+  className?: string;
 };
+export type AnuimeDropdownMenuProps = AnuimeDropdownMenuOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeDropdownMenuOwnProps>;
 
 export function AnuimeDropdownMenu({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   trigger = "Open actions",
   label = "Actions",
@@ -31,6 +37,8 @@ export function AnuimeDropdownMenu({
     { id: "edit", label: "Edit recipe" },
     { id: "share", label: "Share signal" },
   ],
+  className = "",
+  ...props
 }: AnuimeDropdownMenuProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "dropdown-menu");
   const system = styles.recipe.structureSystem;
@@ -54,7 +62,11 @@ export function AnuimeDropdownMenu({
     },
   }[system];
   return (
-    <details data-character={system} className="group relative inline-block">
+    <details
+      {...props}
+      data-character={system}
+      className={`group relative inline-block ${className}`}
+    >
       <summary
         className={`${styles.primary} ${styles.control} cursor-pointer list-none marker:hidden`}
       >

@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -15,7 +16,7 @@ export type AnuimeScrollAreaProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeScrollArea({
-  character = "atlas",
+  character = anuimeCharacter("atlas"),
   recipe,
   children = Array.from({ length: 8 }, (_, index) => (
     <p key={index} className="border-b py-3 last:border-0">

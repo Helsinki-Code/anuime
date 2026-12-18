@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -15,9 +16,9 @@ export type AnuimeInputGroupProps = InputHTMLAttributes<HTMLInputElement> & {
 };
 
 export function AnuimeInputGroup({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
-  label = "Search components",
+  label = "Search",
   leading = "⌕",
   trailing,
   className = "",

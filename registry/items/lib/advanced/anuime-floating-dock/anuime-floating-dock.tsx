@@ -3,6 +3,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import {
+  anuimeCharacter,
   resolveAnuimeRecipe,
   type AnuimeCharacter,
   type AnuimeRecipeV2,
@@ -29,7 +30,7 @@ const duration = {
 } as const;
 
 export function AnuimeFloatingDock({
-  character = "kira",
+  character = anuimeCharacter("kira"),
   recipe,
   items,
   activeId,
