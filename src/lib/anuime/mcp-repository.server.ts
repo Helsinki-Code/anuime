@@ -39,6 +39,8 @@ function toMcpRegistryItem(item: RegistryCatalogItem): RegistryItem {
       path: getAuthoredSourcePath(item.registryMdxFilePath, file.sourcePath, file.path),
       content: file.source,
     })),
+    ...(item.cssVars ? { cssVars: item.cssVars as RegistryItem["cssVars"] } : {}),
+    ...(item.css ? { css: item.css as RegistryItem["css"] } : {}),
   };
 }
 

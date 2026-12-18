@@ -71,7 +71,7 @@ test("the production app exposes the complete AnUIme MCP contract", async ({
     }
 
     const components = await client.callTool({ name: "list_components", arguments: {} });
-    expect(components.structuredContent).toMatchObject({ count: 63 });
+    expect((components.structuredContent as { count: number }).count).toBeGreaterThan(87);
 
     const component = await client.callTool({
       name: "get_component",

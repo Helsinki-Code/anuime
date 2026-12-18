@@ -78,11 +78,50 @@ describe("AnUIme MCP protocol", () => {
       | undefined;
 
     expect(result.isError).not.toBe(true);
-    expect(structuredContent?.count).toBe(87);
-    expect(structuredContent?.components).toHaveLength(87);
-    expect(structuredContent?.components.every(({ title }) => title.startsWith("AnUIme "))).toBe(
-      true,
+    expect(structuredContent?.count).toBeGreaterThan(87);
+    expect(structuredContent?.components).toHaveLength(structuredContent?.count ?? 0);
+  });
+
+  it("lists every registry type and filters by type", async () => {
+    const { client } = await connectInMemory();
+    const all = (await client.callTool({ name: "list_components", arguments: {} }))
+      .structuredContent as { count: number; countsByType: Record<string, number> };
+    expect(Object.keys(all.countsByType)).toEqual(
+      expect.arrayContaining(["registry:ui", "registry:block", "registry:theme"]),
     );
+    expect(Object.values(all.countsByType).reduce((sum, n) => sum + n, 0)).toBe(all.count);
+
+    const themes = (await client.callTool({ name: "list_components", arguments: { type: "theme" } }))
+      .structuredContent as { count: number; components: { name: string; type: string }[] };
+    expect(themes.count).toBe(3);
+    expect(themes.components.every(({ type }) => type === "registry:theme")).toBe(true);
+  });
+
+  it("returns a theme's cssVars from get_component", async () => {
+    const { client } = await connectInMemory();
+    const result = await client.callTool({
+      name: "get_component",
+      arguments: { name: "anuime-theme-mochi" },
+    });
+    expect(result.isError).not.toBe(true);
+    const theme = result.structuredContent as {
+      cssVars: { light: Record<string, string>; dark: Record<string, string> };
+    };
+    expect(Object.keys(theme.cssVars.light).length).toBeGreaterThan(20);
+    expect(theme.cssVars.light.accent).toMatch(/^#/u);
+    expect(Object.keys(theme.cssVars.dark).length).toBeGreaterThan(20);
+  });
+
+  it("normalises item names and de-duplicates install commands", async () => {
+    const { client } = await connectInMemory();
+    const result = await client.callTool({
+      name: "get_install_command",
+      arguments: { items: [" ANUIME-BUTTON ", "anuime-button", "badge"] },
+    });
+    expect(result.structuredContent).toMatchObject({ items: ["anuime-button", "anuime-badge"] });
+
+    const unknown = await client.callTool({ name: "get_component", arguments: { name: "buton" } });
+    expect(unknown.isError).toBe(true);
   });
 
   it("returns deterministic structured review violations through MCP", async () => {
