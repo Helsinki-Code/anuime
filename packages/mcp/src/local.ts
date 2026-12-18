@@ -13,14 +13,12 @@ export async function startLocalMcpServer(
 ) {
   const host = options.host ?? DEFAULT_HOST;
   const port = options.port ?? DEFAULT_PORT;
-  const server = createServer(async (request, response) => {
-    try {
-      await routeRequest(request, response, host, port);
-    } catch (error) {
+  const server = createServer((request, response) => {
+    routeRequest(request, response, host, port).catch((error: unknown) => {
       const message = error instanceof Error ? error.message : "Unknown local server error.";
       response.writeHead(500, { "content-type": "application/json" });
       response.end(JSON.stringify({ error: message }));
-    }
+    });
   });
 
   await new Promise<void>((resolve, reject) => {

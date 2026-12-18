@@ -27,6 +27,7 @@
     "mcp:verify-remote": "node packages/mcp/scripts/verify-remote.mjs",
     "mcp:start": "node packages/mcp/dist/local.js",
     "mcp:test": "vp test run packages/mcp/tests",
+    "content:generate": "node scripts/content-collections.mjs",
     "fixtures:sync": "node scripts/sync-consumer-fixtures.mjs",
     "fixtures:check": "node scripts/sync-consumer-fixtures.mjs && node scripts/check-consumer-fixtures.mjs",
     "fixtures:build": "node scripts/sync-consumer-fixtures.mjs && node scripts/check-consumer-fixtures.mjs && node scripts/build-consumer-fixtures.mjs",

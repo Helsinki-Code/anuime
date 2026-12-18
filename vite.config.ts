@@ -103,6 +103,8 @@ const config = defineConfig({
       "**/.tanstack/**",
       "**/dist/**",
       "**/node_modules/**",
+      // Consumer fixtures install their own dependencies and are built by their own CI job.
+      "fixtures/**",
       "src/routeTree.gen.ts",
     ],
   },
