@@ -39,7 +39,7 @@ export function AnuimeMochiWishToast({
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss notification"
-          className="-m-1 grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-[var(--anuime-secondary,var(--muted))] hover:text-foreground focus-visible:outline-2 focus-visible:outline-[var(--anuime-accent,var(--ring))]"
+          className="-m-1 grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-[var(--anuime-subtle,var(--muted))] hover:text-foreground focus-visible:outline-2 focus-visible:outline-[var(--anuime-accent,var(--ring))]"
         >
           <span aria-hidden="true">×</span>
         </button>

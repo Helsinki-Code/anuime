@@ -46,8 +46,11 @@ wrapper:
 <section data-character="mochi">{/* everything here resolves Mochi tokens */}</section>
 ```
 
-Dark mode follows the nearest `.dark` ancestor, as usual. Fonts stay global: load each character's
-fonts yourself if you mix them.
+Dark mode follows the nearest `.dark` ancestor, as usual. Each scope also sets its character's
+typeface, so text inside a Kira component uses Kira's font in a Mochi project.
+
+The themes name their fonts but do not load them. Each theme's page lists the one-line `@import`
+for its families; add the line for every character you use.
 
 ## Geometry parity
 

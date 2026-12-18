@@ -20,10 +20,10 @@ export function AnuimeMochiLoader({
         aria-hidden="true"
         className="absolute inset-0 motion-safe:animate-[mspin_2.6s_ease-in-out_infinite]"
       >
-        <span className="absolute top-0 left-[31px] size-[9px] rounded-full bg-[var(--anuime-secondary,var(--secondary))]" />
-        <span className="absolute top-[31px] right-0 size-2 rounded-full bg-[var(--anuime-secondary,var(--secondary))] opacity-70" />
-        <span className="absolute bottom-0 left-[32px] size-[7px] rounded-full bg-[var(--anuime-secondary,var(--secondary))] opacity-45" />
-        <span className="absolute top-8 left-0 size-1.5 rounded-full bg-[var(--anuime-secondary,var(--secondary))] opacity-30" />
+        <span className="absolute top-0 left-[31px] size-[9px] rounded-full bg-[var(--anuime-accent,var(--primary))]" />
+        <span className="absolute top-[31px] right-0 size-2 rounded-full bg-[var(--anuime-accent,var(--primary))] opacity-70" />
+        <span className="absolute bottom-0 left-[32px] size-[7px] rounded-full bg-[var(--anuime-accent,var(--primary))] opacity-45" />
+        <span className="absolute top-8 left-0 size-1.5 rounded-full bg-[var(--anuime-accent,var(--primary))] opacity-30" />
       </div>
       <span
         aria-hidden="true"

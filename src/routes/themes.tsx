@@ -104,7 +104,7 @@ function ElementDemo({
     case "Motion":
       return (
         <div className="grid w-full max-w-64 gap-2">
-          <div className="relative h-2 overflow-hidden bg-[var(--anuime-secondary,var(--muted))]">
+          <div className="relative h-2 overflow-hidden bg-[var(--anuime-subtle,var(--muted))]">
             <span
               key={replay}
               className="themes-motion-dot absolute inset-y-0 left-0 w-1/4 bg-[var(--anuime-accent,var(--primary))]"

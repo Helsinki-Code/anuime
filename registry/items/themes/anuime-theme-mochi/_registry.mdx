@@ -2,9 +2,7 @@
 name: anuime-theme-mochi
 type: registry:theme
 title: "AnUIme Theme: Mochi"
-description: "Mochi’s tender ivory, rose, and champagne system, activated in dark mode with the .dark class."
-registryDependencies:
-  - button
+description: "Mochi’s tender ivory, rose, and champagne system. Written to :root and scoped to [data-character=\"mochi\"] so characters can be mixed; dark values apply under .dark."
 cssVars:
   theme:
     font-sans: '"Karla", sans-serif'
@@ -15,6 +13,7 @@ cssVars:
     anuime-compact-control-height: "2rem"
     anuime-control-radius: "0.625rem"
     anuime-surface-radius: "0.875rem"
+    anuime-panel-radius: "0.875rem"
     anuime-transition-duration: "250ms"
   light:
     background: "#faf6f1"
@@ -82,3 +81,20 @@ cssVars:
 
 Mochi uses soft rectangles, intentional pearls, rose state, and champagne-gold rims. Geometry is
 identical in both modes; `.dark` gives the same construction restrained candlelit warmth.
+
+## Scope
+
+The tokens are written twice: to `:root` (and `.dark`) for a single-character project, and to
+`[data-character="mochi"]` so a Mochi component keeps its own colours, radii and typeface
+inside another character's project.
+
+## Fonts
+
+The theme names Karla, Cormorant Garamond and JetBrains Mono but does not load them. Add the import once, above your Tailwind
+import, or self-host the same families:
+
+```css
+@import url("https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+```
+
+Without it, text falls back to the system sans-serif and monospace fonts.

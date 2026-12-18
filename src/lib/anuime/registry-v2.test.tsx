@@ -28,7 +28,8 @@ describe("AnUIme registry v2 themes and signatures", () => {
     (name, path) => {
       const source = readFileSync(resolve(workspace, path), "utf8").replaceAll("\r\n", "\n");
       expect(source).toContain(`name: anuime-theme-${name}`);
-      expect(source).toContain("registryDependencies:\n  - button");
+      // A theme only carries tokens; it must not pull in shadcn's plain button.
+      expect(source).not.toContain("registryDependencies:");
       expect(source).toContain("  light:");
       expect(source).toContain("  dark:");
       expect(source).not.toMatch(/\bskin\b/i);

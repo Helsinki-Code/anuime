@@ -144,7 +144,7 @@ export type DesignSystemElement = (typeof designSystemElements)[number]["element
 export const cardShape: Record<CharacterId, string> = {
   kira: "[clip-path:polygon(14px_0,100%_0,100%_calc(100%-14px),calc(100%-14px)_100%,0_100%,0_14px)] border border-[var(--anuime-border-strong,var(--border))]",
   mochi:
-    "rounded-3xl border border-[var(--anuime-border-strong,var(--border))] shadow-[0_14px_0_-8px_var(--anuime-secondary,var(--muted)),0_24px_40px_-24px_var(--anuime-accent,var(--primary))]",
+    "rounded-3xl border border-[var(--anuime-border-strong,var(--border))] shadow-[0_14px_0_-8px_var(--anuime-subtle,var(--muted)),0_24px_40px_-24px_var(--anuime-accent,var(--primary))]",
   atlas:
     "rounded-[2px] border border-[var(--anuime-border-strong,var(--border))] bg-[linear-gradient(var(--anuime-border-strong,var(--border)),var(--anuime-border-strong,var(--border)))_0_2.5rem/100%_1px_no-repeat]",
 };

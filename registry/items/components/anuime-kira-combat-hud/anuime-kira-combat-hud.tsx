@@ -58,7 +58,7 @@ export function AnuimeKiraCombatHud({
                   {meter.value}/{max}
                 </span>
               </dt>
-              <dd className="h-1.5 skew-x-[-24deg] bg-[var(--anuime-secondary,var(--muted))]">
+              <dd className="h-1.5 skew-x-[-24deg] bg-[var(--anuime-subtle,var(--muted))]">
                 <span
                   className="block h-full bg-[var(--anuime-accent,var(--primary))]"
                   style={{ width: `${pct}%` }}

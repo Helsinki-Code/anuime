@@ -74,7 +74,7 @@ export function AnuimeMochiDreamJournal({
             {moodOptions.map((option) => (
               <label
                 key={option}
-                className="cursor-pointer rounded-md border border-transparent px-3 py-1 text-xs has-checked:border-[var(--anuime-accent,var(--primary))] has-checked:bg-[var(--anuime-secondary,var(--muted))] has-focus-visible:ring-2 has-focus-visible:ring-[var(--anuime-accent,var(--ring))]"
+                className="cursor-pointer rounded-md border border-transparent px-3 py-1 text-xs has-checked:border-[var(--anuime-accent,var(--primary))] has-checked:bg-[var(--anuime-subtle,var(--muted))] has-focus-visible:ring-2 has-focus-visible:ring-[var(--anuime-accent,var(--ring))]"
               >
                 <input
                   type="radio"
@@ -104,7 +104,7 @@ export function AnuimeMochiDreamJournal({
           {list.map((entry) => (
             <li
               key={entry.id}
-              className="flex gap-3 rounded-lg bg-[var(--anuime-secondary,var(--muted))] p-3 text-sm"
+              className="flex gap-3 rounded-lg bg-[var(--anuime-subtle,var(--muted))] p-3 text-sm"
             >
               <span aria-label={entry.mood}>{moods[entry.mood]}</span>
               <span>{entry.text}</span>

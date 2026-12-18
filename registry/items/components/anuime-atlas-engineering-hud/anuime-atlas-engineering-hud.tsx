@@ -62,7 +62,7 @@ export function AnuimeAtlasEngineeringHud({
               className={
                 i < Math.round(clamped / 5)
                   ? "bg-[var(--anuime-accent,var(--primary))]"
-                  : "bg-[var(--anuime-secondary,var(--muted))]"
+                  : "bg-[var(--anuime-subtle,var(--muted))]"
               }
             />
           ))}

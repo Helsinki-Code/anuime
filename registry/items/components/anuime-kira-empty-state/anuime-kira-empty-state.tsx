@@ -20,7 +20,7 @@ export function AnuimeKiraEmptyState({
       {...props}
     >
       <div aria-hidden="true" className="relative h-[74px] w-[130px]">
-        <span className="absolute top-[22px] left-[26px] h-7 w-16 bg-[radial-gradient(ellipse,var(--anuime-secondary,var(--secondary)),transparent_70%)] blur-md motion-safe:animate-[kfloat_3.2s_ease-in-out_infinite]" />
+        <span className="absolute top-[22px] left-[26px] h-7 w-16 bg-[radial-gradient(ellipse,var(--anuime-subtle,var(--secondary)),transparent_70%)] blur-md motion-safe:animate-[kfloat_3.2s_ease-in-out_infinite]" />
         <span className="absolute top-3.5 left-[78px] h-[13px] w-[5px] skew-x-[-18deg] bg-[var(--anuime-accent,var(--accent))] motion-safe:animate-[kglow_2.6s_ease-in-out_infinite]" />
       </div>
       <h3 className="text-base font-semibold tracking-tight">{title}</h3>
