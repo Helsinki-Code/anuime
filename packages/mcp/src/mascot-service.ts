@@ -342,7 +342,27 @@ async function jobView(backend: MascotBackend, job: MascotJob, plan: MascotPlan,
       .toSorted((left, right) => left.slotId.localeCompare(right.slotId, "en", { numeric: true }))
       .map((slot) => {
         const planned = bySlot.get(slot.slotId);
-        return Object.assign({slotId:slot.slotId,status:slot.status,attempts:slot.attempts}, planned?{kind:planned.kind,route:planned.route,section:planned.section,targetComponent:planned.targetComponent,placement:planned.placement,sizePx:planned.sizePx,aspectRatio:planned.aspectRatio}:{}, slot.status===`delivered`&&slot.result?slot.result:{}, slot.status===`flagged`?{review:`Off-model after 2 free retries. Flagged for AnUIme's review; no credit was spent.`}:{}, slot.status===`failed`?{failures:slot.failures??[]}:{});
+        return Object.assign(
+          { slotId: slot.slotId, status: slot.status, attempts: slot.attempts },
+          planned
+            ? {
+                kind: planned.kind,
+                route: planned.route,
+                section: planned.section,
+                targetComponent: planned.targetComponent,
+                placement: planned.placement,
+                sizePx: planned.sizePx,
+                aspectRatio: planned.aspectRatio,
+              }
+            : {},
+          slot.status === `delivered` && slot.result ? slot.result : {},
+          slot.status === `flagged`
+            ? {
+                review: `Off-model after 2 free retries. Flagged for AnUIme's review; no credit was spent.`,
+              }
+            : {},
+          slot.status === `failed` ? { failures: slot.failures ?? [] } : {},
+        );
       }),
     creditsSpent: count("delivered"),
     licence: LICENCE_SUMMARY,
