@@ -5,19 +5,27 @@ order: 1
 group: Getting Started
 ---
 
-Install an item with the command shown on its component page:
+Set up your project once and pick a character theme:
 
 ```sh
-npx shadcn@latest add https://anuime.com/r/anuime-button.json
+npx anuime init --theme kira
 ```
 
-The CLI installs the selected component and its local `anuime-recipe` dependency into the aliases defined by your `components.json`.
+Then add components by name:
+
+```sh
+npx anuime add card button
+```
+
+`init` writes an `anuime.json` file, adds the character's color and shape tokens to your global CSS, and copies the shared `anuime-recipe` helper. `add` copies each component and everything it needs into your project, and installs any npm packages it uses.
 
 ## Requirements
 
 - React 19 or a compatible React project
-- Tailwind CSS 4
-- A shadcn-compatible `components.json`
+- Tailwind CSS 4, imported in your global CSS with `@import "tailwindcss";`
+- Node.js 18.17 or newer
+
+The CLI follows the import alias in your `tsconfig.json` (for example `@/*`). Without one, it writes relative imports, so the files work in any Vite or Next.js project.
 
 ## Verify the Result
 

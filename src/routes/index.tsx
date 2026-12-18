@@ -19,7 +19,7 @@ import { characterIds, characterSystems } from "@/lib/anuime/characters";
 import { StoreIntro, StoreEnd } from "@/shop/Shop";
 
 import { getSeoHead } from "../lib/seo";
-import { getCanonicalRegistryItemUrl, siteConfig } from "../lib/site-config";
+import { getCliAddCommand, getCliInitCommand, siteConfig } from "../lib/site-config";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -31,9 +31,8 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const installThemeCommand = (character: CharacterId) =>
-  `npx shadcn@latest add ${getCanonicalRegistryItemUrl("anuime-theme-" + character)}`;
-const installComponentCommand = `npx shadcn@latest add ${getCanonicalRegistryItemUrl("anuime-checkbox")}`;
+const installThemeCommand = (character: CharacterId) => getCliInitCommand(character);
+const installComponentCommand = getCliAddCommand("anuime-checkbox");
 const mcpEndpoint = `${siteConfig.homepage}/mcp`;
 
 function HomePage() {

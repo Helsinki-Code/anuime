@@ -88,7 +88,7 @@ export function AnuimeDashboardDeveloperSection({
               character={character}
               entries={[
                 {
-                  command: "npx shadcn@latest add anuime-dashboard-developer-section",
+                  command: "npx anuime add dashboard-developer-section",
                   output: "Installed composed section and dependencies.",
                 },
                 { command: "vp test run", output: "Composition checks passed." },

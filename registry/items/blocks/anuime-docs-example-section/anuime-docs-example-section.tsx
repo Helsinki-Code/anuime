@@ -91,7 +91,7 @@ export function AnuimeDocsExampleSection({
               character={character}
               entries={[
                 {
-                  command: "npx shadcn@latest add anuime-docs-example-section",
+                  command: "npx anuime add docs-example-section",
                   output: "Installed composed section and dependencies.",
                 },
                 { command: "vp test run", output: "Composition checks passed." },
@@ -115,10 +115,7 @@ export function AnuimeDocsExampleSection({
             />
           </div>
           <div className="min-w-0" data-composes="anuime-copy-button">
-            <AnuimeCopyButton
-              character={character}
-              value="npx shadcn@latest add https://anuime.com/r/anuime-docs-example-section.json"
-            />
+            <AnuimeCopyButton character={character} value="npx anuime add docs-example-section" />
           </div>
         </div>
       </div>

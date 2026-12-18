@@ -90,7 +90,7 @@ export function AnuimeLead({
 export function AnuimeCode({
   character = "kira",
   recipe,
-  children = "npx shadcn@latest add …",
+  children = "npx anuime add …",
   className = "",
   ...props
 }: TypographyProps) {

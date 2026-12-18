@@ -96,10 +96,7 @@ export function AnuimeApiReferenceSection({
             />
           </div>
           <div className="min-w-0" data-composes="anuime-copy-button">
-            <AnuimeCopyButton
-              character={character}
-              value="npx shadcn@latest add https://anuime.com/r/anuime-api-reference-section.json"
-            />
+            <AnuimeCopyButton character={character} value="npx anuime add api-reference-section" />
           </div>
           <div className="min-w-0 lg:col-span-2" data-composes="anuime-file-tree">
             <AnuimeFileTree

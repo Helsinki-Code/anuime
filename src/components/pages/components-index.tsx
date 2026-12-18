@@ -10,7 +10,7 @@ import qualityData from "../../lib/anuime/component-quality.json";
 import { conceptArt } from "../../lib/anuime/concept-art";
 import { characterCanon } from "../../lib/anuime/universe";
 import { getRegistrySectionIdForType, type RegistryRouteItem } from "../../lib/registry/sections";
-import { getCanonicalRegistryItemUrl } from "../../lib/site-config";
+import { getCliAddCommand } from "../../lib/site-config";
 import { useUniverse } from "../universe/universe-provider";
 import { CompanionBust } from "./companion";
 import { MiniTriptych } from "./mini-triptych";
@@ -268,7 +268,7 @@ function Satchel({
   onClear: () => void;
 }) {
   const [copied, setCopied] = useState(false);
-  const command = `npx shadcn@latest add ${items.map((item) => getCanonicalRegistryItemUrl(item.name)).join(" ")}`;
+  const command = getCliAddCommand(items.map((item) => item.name));
   return (
     <aside
       className="satchel"
@@ -434,7 +434,7 @@ function AskPalette({
           {pick ? (
             <>
               <p>You want the {pick.title}. Here’s the install.</p>
-              <code>npx shadcn@latest add {getCanonicalRegistryItemUrl(pick.name)}</code>
+              <code>{getCliAddCommand(pick.name)}</code>
             </>
           ) : (
             <p>

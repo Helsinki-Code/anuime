@@ -68,10 +68,7 @@ export function AnuimeReleaseDetailSection({
             />
           </div>
           <div className="min-w-0" data-composes="anuime-copy-button">
-            <AnuimeCopyButton
-              character={character}
-              value="npx shadcn@latest add https://anuime.com/r/anuime-release-detail-section.json"
-            />
+            <AnuimeCopyButton character={character} value="npx anuime add release-detail-section" />
           </div>
         </div>
       </div>

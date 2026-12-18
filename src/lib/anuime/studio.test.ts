@@ -45,8 +45,6 @@ describe("Component Lab URL state", () => {
   });
 
   it("builds canonical install commands", () => {
-    expect(getInstallCommand("checkbox")).toBe(
-      "npx shadcn@latest add https://anuime.com/r/anuime-checkbox.json",
-    );
+    expect(getInstallCommand("checkbox")).toBe("npx anuime add checkbox");
   });
 });

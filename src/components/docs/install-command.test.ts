@@ -5,7 +5,6 @@ import {
   getAliasRegistryItemPaths,
   getCanonicalRegistryIndexPath,
   getCanonicalRegistryItemPath,
-  getCanonicalRegistryItemUrl,
 } from "../../lib/site-config";
 import {
   getInstallCommand,
@@ -14,10 +13,12 @@ import {
 } from "./install-command";
 
 describe("install commands", () => {
-  test("uses canonical registry item URLs", () => {
-    expect(getInstallCommand("sample-item", "npm")).toBe(
-      `npx shadcn@latest add ${getCanonicalRegistryItemUrl("sample-item")}`,
+  test("uses the anuime CLI with short item names", () => {
+    expect(getInstallCommand("anuime-card", "npm")).toBe("npx anuime add card");
+    expect(getInstallCommand("kira-developer-console", "npm")).toBe(
+      "npx anuime add kira-developer-console",
     );
+    expect(getInstallCommand("anuime-card", "deno")).toBe("deno run -A npm:anuime add card");
   });
 
   test("builds registry paths from site config policy", () => {
@@ -28,15 +29,9 @@ describe("install commands", () => {
   });
 
   test("switches command syntax by package manager", () => {
-    expect(getInstallCommand("sample-item", "pnpm")).toBe(
-      `pnpm dlx shadcn@latest add ${getCanonicalRegistryItemUrl("sample-item")}`,
-    );
-    expect(getInstallCommand("sample-item", "yarn")).toBe(
-      `yarn dlx shadcn@latest add ${getCanonicalRegistryItemUrl("sample-item")}`,
-    );
-    expect(getInstallCommand("sample-item", "bun")).toBe(
-      `bunx --bun shadcn@latest add ${getCanonicalRegistryItemUrl("sample-item")}`,
-    );
+    expect(getInstallCommand("sample-item", "pnpm")).toBe("pnpm dlx anuime add sample-item");
+    expect(getInstallCommand("sample-item", "yarn")).toBe("yarn dlx anuime add sample-item");
+    expect(getInstallCommand("sample-item", "bun")).toBe("bunx anuime add sample-item");
   });
 
   test("builds package install commands by package manager", () => {

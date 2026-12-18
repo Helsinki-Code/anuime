@@ -8,7 +8,7 @@ import {
   createLinkedMarkdownResponse,
   createMarkdownNotFoundResponse,
 } from "../content/responses.server";
-import { getCanonicalDocsUrl, getCanonicalRegistryItemUrl } from "../site-config";
+import { getCanonicalDocsUrl, getCanonicalRegistryItemUrl, getCliAddCommand } from "../site-config";
 import { getRegistryCatalogWithItems, getRegistryItem, registryItems } from "./catalog";
 import type { RegistryCatalogItem } from "./catalog-builder";
 import { getRegistryDisplaySource } from "./display-source.server";
@@ -153,10 +153,7 @@ export function createRegistryItemMarkdown(itemWithSources: RegistryItemMarkdown
     `# ${itemWithSources.title}`,
     itemWithSources.description,
     "## Installation",
-    formatCodeBlock(
-      `npx shadcn@latest add ${getCanonicalRegistryItemUrl(itemWithSources.name)}`,
-      "bash",
-    ),
+    formatCodeBlock(getCliAddCommand(itemWithSources.name), "bash"),
     `[Registry JSON](${getCanonicalRegistryItemUrl(itemWithSources.name)})`,
     previewSource ? joinMarkdownBlocks(["## Preview", formatCodeBlock(previewSource, "tsx")]) : "",
     sourceBlocks.length > 0 ? joinMarkdownBlocks(["## Source", ...sourceBlocks]) : "",

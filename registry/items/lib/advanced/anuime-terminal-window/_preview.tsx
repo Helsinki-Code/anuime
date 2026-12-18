@@ -10,7 +10,7 @@ export function Preview({ character = "kira" }: { character?: AnuimeCharacter })
       character={character}
       entries={[
         {
-          command: "npx shadcn@latest add anuime-button",
+          command: "npx anuime add button",
           output: "Created components/ui/anuime-button.tsx",
         },
         { command: "vp test run", output: "Tests 305 passed" },

@@ -57,7 +57,7 @@ export function AnuimeHeroTerminalSection({
                 character={character}
                 entries={[
                   {
-                    command: "npx shadcn@latest add anuime-hero-terminal-section",
+                    command: "npx anuime add hero-terminal-section",
                     output: "Installed composed section and dependencies.",
                   },
                   { command: "vp test run", output: "Composition checks passed." },
