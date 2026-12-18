@@ -294,7 +294,7 @@ export async function quotePlan(
   await backend.savePlan(next);
   const quote = await quoteView(backend, owner, next);
   const checkout: { sku: string; label: string; url: string }[] = [];
-  for (const sku of [...new Set(quote.packsToBuy.map((pack) => pack.sku))]) {
+  for (const sku of new Set(quote.packsToBuy.map((pack) => pack.sku))) {
     const count = quote.packsToBuy.filter((pack) => pack.sku === sku).length;
     checkout.push({
       sku,
