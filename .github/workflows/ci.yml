@@ -14,6 +14,8 @@ jobs:
         with:
           bun-version: 1.3.13
       - run: bun install --frozen-lockfile
+      # The type-aware lint needs the generated "content-collections" module.
+      - run: bun run content:generate
       - run: bunx vp check
       - run: bun --bun ./scripts/doctor.ts
       - run: bunx vp test run

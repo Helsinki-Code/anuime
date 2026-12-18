@@ -90,7 +90,7 @@ const ANUIME_MCP_ICONS = [
     mimeType: "image/png",
     sizes: ["32x32"],
   },
-] as const;
+];
 
 export function createAnuimeMcpServer(): McpServer {
   const server = new McpServer({
@@ -99,7 +99,7 @@ export function createAnuimeMcpServer(): McpServer {
     version: "2.1.0",
     description: "Character-aware registry, persona, composition, and deterministic review tools.",
     websiteUrl: ANUIME_WEBSITE_URL,
-    icons: [...ANUIME_MCP_ICONS],
+    icons: ANUIME_MCP_ICONS,
   });
 
   server.registerTool(
@@ -121,7 +121,7 @@ export function createAnuimeMcpServer(): McpServer {
       },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
-    async ({ type = "all" }) => {
+    ({ type = "all" }) => {
       const registryType = REGISTRY_TYPE_FILTERS[type];
       const all = listRegistryItems();
       const components = all
@@ -156,7 +156,7 @@ export function createAnuimeMcpServer(): McpServer {
       },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
-    async ({ name }) => {
+    ({ name }) => {
       const item = resolveRegistryItem(name);
       // kind follows the registry type, not the folder the source lives in.
       return toolResult({ ...item, kind: KIND_BY_TYPE[item.type] ?? item.kind });
@@ -177,7 +177,7 @@ export function createAnuimeMcpServer(): McpServer {
       },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
-    async ({ items }) => {
+    ({ items }) => {
       const names = [...new Set(items.map((item) => resolveRegistryItem(item).name))];
       return toolResult({ items: names, command: getInstallCommand(names) });
     },
@@ -195,7 +195,7 @@ export function createAnuimeMcpServer(): McpServer {
       },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
-    async () => toolResult({ count: 3 as const, characters: listCharacters() }),
+    () => toolResult({ count: 3 as const, characters: listCharacters() }),
   );
 
   server.registerTool(
@@ -207,7 +207,7 @@ export function createAnuimeMcpServer(): McpServer {
       outputSchema: PersonaPackSchema.shape,
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
-    async ({ character }) => toolResult(getPersonaPack(character)),
+    ({ character }) => toolResult(getPersonaPack(character)),
   );
 
   for (const character of CharacterIdSchema.options) {
@@ -220,7 +220,7 @@ export function createAnuimeMcpServer(): McpServer {
         outputSchema: PersonaPackSchema.shape,
         annotations: { readOnlyHint: true, idempotentHint: true },
       },
-      async () => toolResult(getPersonaPack(character)),
+      () => toolResult(getPersonaPack(character)),
     );
   }
 
@@ -239,7 +239,7 @@ export function createAnuimeMcpServer(): McpServer {
       outputSchema: CastResultSchema.shape,
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
-    async ({ assignments, intent }) => toolResult(castCharacters(assignments, intent)),
+    ({ assignments, intent }) => toolResult(castCharacters(assignments, intent)),
   );
 
   server.registerTool(
@@ -267,7 +267,7 @@ export function createAnuimeMcpServer(): McpServer {
       outputSchema: ReviewResultSchema.shape,
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
-    async ({ character, scopeCharacter, code, context }) =>
+    ({ character, scopeCharacter, code, context }) =>
       toolResult(reviewCode(character, code, context, scopeCharacter)),
   );
 
