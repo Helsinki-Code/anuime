@@ -1,0 +1,45 @@
+{
+  "name": "anuime",
+  "version": "0.1.0",
+  "description": "Add AnUIme character-driven React components to your project: npx anuime add card",
+  "keywords": [
+    "anime-ui",
+    "anuime",
+    "cli",
+    "components",
+    "react",
+    "tailwindcss"
+  ],
+  "homepage": "https://anuime.com",
+  "bugs": {
+    "url": "https://github.com/rishithay265/anuime/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rishithay265/anuime.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "anuime": "bin/anuime.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "type": "module",
+  "types": "./src/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

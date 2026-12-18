@@ -4,7 +4,7 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import * as React from "react";
 
-import { getCanonicalRegistryItemUrl } from "../../lib/site-config";
+import { cliPackageName, getCliAddCommand, getCliItemName } from "../../lib/site-config";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
 import { CopyButton } from "../ui/copy-button";
@@ -204,21 +204,19 @@ type InstallCommandProps = {
 };
 
 export function getInstallCommand(itemName: string, packageManager: PackageManager): string {
-  const registryItemUrl = getCanonicalRegistryItemUrl(itemName);
-
   switch (packageManager) {
     case "bun":
-      return `bunx --bun shadcn@latest add ${registryItemUrl}`;
+      return getCliAddCommand(itemName, "bunx");
     case "pnpm":
-      return `pnpm dlx shadcn@latest add ${registryItemUrl}`;
+      return getCliAddCommand(itemName, "pnpm dlx");
     case "yarn":
-      return `yarn dlx shadcn@latest add ${registryItemUrl}`;
+      return getCliAddCommand(itemName, "yarn dlx");
     case "npm":
-      return `npx shadcn@latest add ${registryItemUrl}`;
+      return getCliAddCommand(itemName, "npx");
     case "deno":
-      return `deno run -A npm:shadcn@latest add ${registryItemUrl}`;
+      return `deno run -A npm:${cliPackageName} add ${getCliItemName(itemName)}`;
     case "vite-plus":
-      return `vpx shadcn@latest add ${registryItemUrl}`;
+      return getCliAddCommand(itemName, "vpx");
   }
 
   return assertNever(packageManager);

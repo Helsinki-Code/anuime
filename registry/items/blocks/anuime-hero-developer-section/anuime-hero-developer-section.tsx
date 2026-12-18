@@ -93,10 +93,7 @@ export function AnuimeHeroDeveloperSection({
             />
           </div>
           <div className="min-w-0" data-composes="anuime-copy-button">
-            <AnuimeCopyButton
-              character={character}
-              value="npx shadcn@latest add https://anuime.com/r/anuime-hero-developer-section.json"
-            />
+            <AnuimeCopyButton character={character} value="npx anuime add hero-developer-section" />
           </div>
         </div>
       </div>

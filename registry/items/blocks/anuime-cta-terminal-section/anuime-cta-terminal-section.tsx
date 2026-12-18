@@ -59,7 +59,7 @@ export function AnuimeCtaTerminalSection({
               character={character}
               entries={[
                 {
-                  command: "npx shadcn@latest add anuime-cta-terminal-section",
+                  command: "npx anuime add cta-terminal-section",
                   output: "Installed composed section and dependencies.",
                 },
                 { command: "vp test run", output: "Composition checks passed." },
@@ -67,10 +67,7 @@ export function AnuimeCtaTerminalSection({
             />
           </div>
           <div className="min-w-0" data-composes="anuime-copy-button">
-            <AnuimeCopyButton
-              character={character}
-              value="npx shadcn@latest add https://anuime.com/r/anuime-cta-terminal-section.json"
-            />
+            <AnuimeCopyButton character={character} value="npx anuime add cta-terminal-section" />
           </div>
         </div>
       </div>

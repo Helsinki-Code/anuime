@@ -75,9 +75,7 @@ describe("registry markdown", () => {
 
     expect(markdown).toContain("# Alpha Card");
     expect(markdown).toContain("## Installation");
-    expect(markdown).toContain(
-      `npx shadcn@latest add ${getCanonicalRegistryItemUrl("alpha-card")}`,
-    );
+    expect(markdown).toContain("npx anuime add alpha-card");
     expect(markdown).toContain(`[Registry JSON](${getCanonicalRegistryItemUrl("alpha-card")})`);
     expect(markdown).toContain("## Preview");
     expect(markdown).toContain("## Source");

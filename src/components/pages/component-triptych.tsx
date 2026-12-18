@@ -16,7 +16,7 @@ import { conceptArt } from "../../lib/anuime/concept-art";
 import { sceneCatalog, supportsCharacter } from "../../lib/anuime/scene-catalog";
 import type { JsonValue } from "../../lib/anuime/scenes";
 import { characterCanon } from "../../lib/anuime/universe";
-import { getCanonicalRegistryItemUrl } from "../../lib/site-config";
+import { getCliAddCommand } from "../../lib/site-config";
 import { playgroundComponentId, playgroundScene, studioLink } from "../docs/component-playground";
 import { ScenePreview } from "../studio/scene-preview";
 import { useUniverse } from "../universe/universe-provider";
@@ -68,7 +68,7 @@ export function ComponentTriptych({ itemName, title }: { itemName: string; title
   if (!componentId || !definition) return null;
 
   const booleans = Object.entries(definition.props).filter(([, field]) => field.type === "boolean");
-  const command = `npx shadcn@latest add ${getCanonicalRegistryItemUrl(itemName)}`;
+  const command = getCliAddCommand(itemName);
   const art = conceptArt[character];
 
   const moveTo = (handle: 0 | 1, clientX: number) => {

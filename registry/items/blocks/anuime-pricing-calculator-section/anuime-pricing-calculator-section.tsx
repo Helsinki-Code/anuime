@@ -87,7 +87,7 @@ export function AnuimePricingCalculatorSection({
           <div className="min-w-0" data-composes="anuime-copy-button">
             <AnuimeCopyButton
               character={character}
-              value="npx shadcn@latest add https://anuime.com/r/anuime-pricing-calculator-section.json"
+              value="npx anuime add pricing-calculator-section"
             />
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { getCanonicalRegistryItemUrl } from "../site-config";
+import { getCliAddCommand } from "../site-config";
 import previews from "./generated-preview-sources.json";
 import { sceneCatalog } from "./scene-catalog";
 import { validateScene } from "./scenes";
@@ -144,7 +144,7 @@ export function exportSceneSource(input: SceneDocumentV1): SceneSourceExport {
   const font = worlds[scene.recipe.colorSystem].typography;
   const css = `${fonts.map((name) => `@import "${name}";`).join("\n")}\n.anuime-exported-scene { container-type: inline-size; padding: 24px; background: var(--background); color: var(--foreground); font-family: "${font.body}", sans-serif; }\n.anuime-exported-scene .scene-layout { display: grid; grid-template-columns: repeat(var(--scene-mobile-columns), minmax(0, 1fr)); }\n.anuime-exported-scene .scene-layout > * { min-width: 0; }\n@container (min-width: 600px) { .anuime-exported-scene .scene-layout { grid-template-columns: repeat(var(--scene-tablet-columns), minmax(0, 1fr)); } }\n@container (min-width: 1000px) { .anuime-exported-scene .scene-layout { grid-template-columns: repeat(var(--scene-desktop-columns), minmax(0, 1fr)); } }\n.anuime-exported-scene .scene-layout > [data-span-item] { grid-column: span var(--scene-mobile-span, 1); }\n@container (min-width: 600px) { .anuime-exported-scene .scene-layout > [data-span-item] { grid-column: span var(--scene-tablet-span, 1); } }\n@container (min-width: 1000px) { .anuime-exported-scene .scene-layout > [data-span-item] { grid-column: span var(--scene-desktop-span, 1); } }\n.anuime-scene-pages { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }\n.anuime-scene-pages a { padding: 6px 12px; border-radius: 999px; color: inherit; }\n.anuime-scene-pages a[aria-current="page"] { background: var(--primary); color: var(--primary-foreground); }\n`;
   const registryItems = [...registry].toSorted();
-  const installCommand = `npx shadcn@latest add ${registryItems.map(getCanonicalRegistryItemUrl).join(" ")}`;
+  const installCommand = getCliAddCommand(registryItems);
   return {
     source,
     css,

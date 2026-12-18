@@ -27,10 +27,11 @@ Open the local URL shown in the terminal. The public registry index is available
 ## Install a Component
 
 ```sh
-npx shadcn@latest add https://anuime.com/r/anuime-button.json
+npx anuime init --theme kira
+npx anuime add button
 ```
 
-Installed components depend on the local `anuime-recipe` registry utility, which contains the shared character types and style contract.
+The `anuime` CLI lives in [`packages/cli`](packages/cli) and is published to npm automatically (see [Releasing the CLI](packages/cli/README.md#releasing)). Installed components depend on the local `anuime-recipe` registry utility, which contains the shared character types and style contract.
 
 ## Author a Registry Item
 

@@ -13,11 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CharacterBible } from "@/components/universe/character-bible";
 import { characterSystems, isCharacterId } from "@/lib/anuime/characters";
 import { componentCatalog } from "@/lib/anuime/studio";
-import {
-  getCanonicalRegistryItemUrl,
-  getCanonicalSiteUrl,
-  getDocsMarkdownPath,
-} from "@/lib/site-config";
+import { getCanonicalSiteUrl, getCliAddCommand, getDocsMarkdownPath } from "@/lib/site-config";
 
 import { getSeoHead } from "../lib/seo";
 
@@ -52,7 +48,7 @@ function CharacterPage() {
   const character = characterSystems[characterId];
   const pagePath = `/characters/${characterId}`;
   const registryName = componentCatalog[character.specialty.signatureComponent].registryName;
-  const installCommand = `npx shadcn@latest add ${getCanonicalRegistryItemUrl(`anuime-theme-${characterId}`)} ${getCanonicalRegistryItemUrl(registryName)}`;
+  const installCommand = getCliAddCommand([`anuime-theme-${characterId}`, registryName]);
   const usageCode = getUsageCode(characterId);
 
   return (

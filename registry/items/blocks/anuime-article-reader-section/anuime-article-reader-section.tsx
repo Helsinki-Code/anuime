@@ -78,10 +78,7 @@ export function AnuimeArticleReaderSection({
             />
           </div>
           <div className="min-w-0" data-composes="anuime-copy-button">
-            <AnuimeCopyButton
-              character={character}
-              value="npx shadcn@latest add https://anuime.com/r/anuime-article-reader-section.json"
-            />
+            <AnuimeCopyButton character={character} value="npx anuime add article-reader-section" />
           </div>
         </div>
       </div>

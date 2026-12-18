@@ -1,0 +1,61 @@
+name: Publish CLI
+
+# Publishes packages/cli to npm as `anuime` whenever its version in package.json
+# is not on npm yet. To release: bump "version" in packages/cli/package.json and merge.
+on:
+  push:
+    branches: [main]
+    paths: ["packages/cli/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the cli-v* tag
+  id-token: write # npm provenance
+
+concurrency:
+  group: publish-cli
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/cli
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Check whether this version is already published
+        id: version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view "anuime@$VERSION" version > /dev/null 2>&1; then
+            echo "anuime@$VERSION is already on npm; nothing to publish."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Smoke test
+        if: steps.version.outputs.published == 'false'
+        run: |
+          node bin/anuime.mjs --version
+          node bin/anuime.mjs --help > /dev/null
+          npm pack --dry-run
+
+      - name: Publish to npm
+        if: steps.version.outputs.published == 'false'
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Tag the release
+        if: steps.version.outputs.published == 'false'
+        run: |
+          git tag "cli-v${{ steps.version.outputs.version }}"
+          git push origin "cli-v${{ steps.version.outputs.version }}"

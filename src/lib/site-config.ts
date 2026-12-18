@@ -20,6 +20,23 @@ export function getCanonicalRegistryItemUrl(itemName: string): string {
   return `${getSiteOrigin()}${getCanonicalRegistryItemPath(itemName)}`;
 }
 
+/** The npm package published from packages/cli. Commands read `npx anuime add card`. */
+export const cliPackageName = "anuime";
+
+/** CLI names drop the shared "anuime-" prefix: anuime-card -> card, anuime-theme-kira -> theme-kira. */
+export function getCliItemName(itemName: string): string {
+  return itemName.replace(/^anuime-/u, "");
+}
+
+export function getCliAddCommand(itemNames: string | readonly string[], runner = "npx"): string {
+  const names = typeof itemNames === "string" ? [itemNames] : itemNames;
+  return `${runner} ${cliPackageName} add ${names.map(getCliItemName).join(" ")}`;
+}
+
+export function getCliInitCommand(theme: string): string {
+  return `npx ${cliPackageName} init --theme ${theme}`;
+}
+
 export function getCanonicalDocsUrl(path: string): string {
   return getCanonicalSiteUrl(path);
 }
