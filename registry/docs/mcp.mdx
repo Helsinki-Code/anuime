@@ -66,6 +66,15 @@ The cast must contain at least two distinct characters. Its output also includes
 Pass the resolved owner to `anuime_review` as `scopeCharacter` to enable cross-contamination
 checks:
 
+```json
+{
+  "character": "kira",
+  "scopeCharacter": "kira",
+  "context": "workhorse",
+  "code": "<button className=\"mochi-pearl-thumb\">Deploy</button>"
+}
+```
+
 Paths are normalised, so `/app` and `/app/` are one scope. Giving one scope two owners is an error.
 A nested scope with a different owner (`/app` for Kira, `/app/help` for Mochi) is allowed and listed
 under `warnings`; `scopes` gives the theme item and `data-character` attribute for each path.
@@ -81,15 +90,6 @@ under `warnings`; `scopes` gives the theme item and `data-character` attribute f
 
 Custom properties must be tokens the character's theme defines. `var(--rose)` fails;
 `var(--anuime-accent)` passes. A variable declared in the same code is accepted.
-
-```json
-{
-  "character": "kira",
-  "scopeCharacter": "kira",
-  "context": "workhorse",
-  "code": "<button className=\"mochi-pearl-thumb\">Deploy</button>"
-}
-```
 
 In addition to normal errors and warnings, scoped review can return
 `"severity": "cross-contamination"` when another character's positive motif appears in the code.
