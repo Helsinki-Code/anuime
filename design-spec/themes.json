@@ -54,7 +54,7 @@
             { "name": "--surface", "value": "#fdfcff", "status": "declared" },
             { "name": "--border", "value": "#e4dfee", "status": "declared" },
             { "name": "--foreground", "value": "#241d31", "status": "declared" },
-            { "name": "--muted-fg", "value": "#6f6880", "status": "declared" },
+            { "name": "--muted-fg", "value": "#6b657c", "status": "declared" },
             { "name": "--primary", "value": "#241d31", "status": "declared" },
             { "name": "--accent-edge", "value": "#0aa3c2", "status": "declared" },
             { "name": "--destructive", "value": "#c13851", "status": "declared" }
@@ -110,7 +110,7 @@
             },
             {
               "name": "mutedForeground",
-              "value": "#6f6880",
+              "value": "#6b657c",
               "status": "normalized",
               "usage": "secondary text"
             },
@@ -122,7 +122,7 @@
             },
             {
               "name": "accentForeground",
-              "value": "#087e9f",
+              "value": "#07718f",
               "status": "normalized",
               "usage": "accent text that needs stronger contrast"
             },
@@ -146,11 +146,11 @@
             }
           ],
           "sourceColorInventory": [
-            "#087e9f",
+            "#07718f",
             "#0aa3c2",
             "#241d31",
             "#372d49",
-            "#6f6880",
+            "#6b657c",
             "#ad2f46",
             "#c13851",
             "#c9c2d6",
@@ -253,7 +253,7 @@
             },
             {
               "name": "accentForeground",
-              "value": "#0e7d99",
+              "value": "#4fd8f0",
               "status": "normalized",
               "usage": "dark text where cyan is a fill"
             },
@@ -279,7 +279,7 @@
           "sourceColorInventory": [
             "#0d0b12",
             "#0e1420",
-            "#0e7d99",
+            "#4fd8f0",
             "#171226",
             "#1c0e13",
             "#1f1830",
@@ -357,7 +357,7 @@
             { "name": "--foreground", "value": "#3d2e33", "status": "declared" },
             {
               "name": "--muted-fg",
-              "value": "#826c72",
+              "value": "#79646a",
               "status": "approved-contrast-adjustment",
               "originalBoardValue": "#8a7a80"
             },
@@ -416,7 +416,7 @@
             },
             {
               "name": "mutedForeground",
-              "value": "#826c72",
+              "value": "#79646a",
               "status": "approved-contrast-adjustment",
               "usage": "secondary text"
             },
@@ -428,7 +428,7 @@
             },
             {
               "name": "roseForeground",
-              "value": "#a05a72",
+              "value": "#98556c",
               "status": "normalized",
               "usage": "rose text that needs stronger contrast"
             },
@@ -440,7 +440,7 @@
             },
             {
               "name": "goldForeground",
-              "value": "#8a6a3c",
+              "value": "#826439",
               "status": "normalized",
               "usage": "gold status text"
             },
@@ -466,10 +466,10 @@
           "sourceColorInventory": [
             "#3d2e33",
             "#54424a",
-            "#8a6a3c",
+            "#826439",
             "#8a7a80",
             "#953646",
-            "#a05a72",
+            "#98556c",
             "#a83e50",
             "#b08d57",
             "#c2708a",
@@ -665,7 +665,7 @@
             { "name": "--foreground", "value": "#2a3340", "status": "declared" },
             {
               "name": "--muted-fg",
-              "value": "#677282",
+              "value": "#606b79",
               "status": "approved-contrast-adjustment",
               "originalBoardValue": "#6b7686"
             },
@@ -724,7 +724,7 @@
             },
             {
               "name": "mutedForeground",
-              "value": "#677282",
+              "value": "#606b79",
               "status": "approved-contrast-adjustment",
               "usage": "secondary text"
             },
@@ -936,10 +936,10 @@
         "character": "kira",
         "theme": "light",
         "foregroundToken": "--muted-fg",
-        "foregroundValue": "#6f6880",
+        "foregroundValue": "#6b657c",
         "backgroundToken": "--background",
         "backgroundValue": "#f7f5fa",
-        "ratio": 4.8885,
+        "ratio": 5.1344,
         "bodyTextAAPass": true,
         "largeTextAndUiComponentPass": true
       },
@@ -980,10 +980,10 @@
         "character": "mochi",
         "theme": "light",
         "foregroundToken": "--muted-fg",
-        "foregroundValue": "#826c72",
+        "foregroundValue": "#79646a",
         "backgroundToken": "--background",
         "backgroundValue": "#faf6f1",
-        "ratio": 4.5,
+        "ratio": 5.0774,
         "bodyTextAAPass": true,
         "largeTextAndUiComponentPass": true
       },
@@ -1024,10 +1024,10 @@
         "character": "atlas",
         "theme": "light",
         "foregroundToken": "--muted-fg",
-        "foregroundValue": "#677282",
+        "foregroundValue": "#606b79",
         "backgroundToken": "--background",
         "backgroundValue": "#f4f6f9",
-        "ratio": 4.5046,
+        "ratio": 5.0037,
         "bodyTextAAPass": true,
         "largeTextAndUiComponentPass": true
       },

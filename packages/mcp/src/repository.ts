@@ -11,6 +11,8 @@ export type RegistryFile = {
   content: string;
 };
 
+export type RegistryCssVars = Partial<Record<"theme" | "light" | "dark", Record<string, string>>>;
+
 export type RegistryItem = {
   name: string;
   type: string;
@@ -20,6 +22,10 @@ export type RegistryItem = {
   localRegistryDependencies: string[];
   installCommand: string;
   files: RegistryFile[];
+  /** CSS variables a theme or base installs (theme, light and dark sets). */
+  cssVars?: RegistryCssVars;
+  /** Extra CSS rules the item installs, keyed by selector. */
+  css?: Record<string, unknown>;
 };
 
 export type AnuimeRepository = {
@@ -41,6 +47,8 @@ type RegistryFrontmatter = {
   description?: unknown;
   localRegistryDependencies?: unknown;
   files?: unknown;
+  cssVars?: unknown;
+  css?: unknown;
 };
 
 type FrontmatterFile = {
@@ -203,7 +211,13 @@ function readRegistryItem(registryPath: string, kind: RegistryItem["kind"]): Reg
     localRegistryDependencies,
     installCommand: getInstallCommand([name]),
     files,
+    ...(isPlainObject(frontmatter.cssVars) ? { cssVars: frontmatter.cssVars as RegistryCssVars } : {}),
+    ...(isPlainObject(frontmatter.css) ? { css: frontmatter.css } : {}),
   };
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function parseFrontmatter(source: string): RegistryFrontmatter {

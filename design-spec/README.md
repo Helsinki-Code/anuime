@@ -39,5 +39,8 @@ The six HTML boards in `Character Design Systems 3/` are the only source of desi
 The current registry contains 51 component items. Sixteen have explicit workhorse constructions on all three boards. The remaining 35 are listed for review in `derived-not-specified.json`; several have close source anatomy (for example `table`, `field`, `empty-state`, and `spinner`) but no explicit standalone board construction, so they remain flagged rather than being treated as specified.
 
 The three interpretations above are approved. `themes.json` also contains the required computed
-contrast audit. The approved Mochi Light (`#826c72`) and Atlas Light (`#677282`)
-muted-foreground corrections are applied and clear the 4.5:1 body-text threshold.
+contrast audit. Muted-foreground was first corrected against `--background` (Mochi Light
+`#826c72`, Atlas Light `#677282`). The 19 Dec 2026 audit showed those still fail on the darker
+subtle/secondary surfaces, so muted-foreground is now Kira Light `#6b657c`, Mochi Light `#79646a`
+and Atlas Light `#606b79`, which clear 4.5:1 on every theme surface. Accent text uses
+`--anuime-accent-foreground` (Kira Light `#07718f`, Mochi Light `#98556c`), not `--anuime-accent`.

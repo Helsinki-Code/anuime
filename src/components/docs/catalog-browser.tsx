@@ -132,7 +132,7 @@ export function CatalogBrowser({ items }: { items: CatalogItem[] }) {
               <span className="mt-1 text-sm leading-6 text-muted-foreground">
                 {item.description}
               </span>
-              <span className="mt-auto pt-5 text-xs font-semibold text-[var(--anuime-accent,var(--accent))] opacity-0 transition-opacity group-hover:opacity-100">
+              <span className="mt-auto pt-5 text-xs font-semibold text-[var(--anuime-accent-foreground,var(--foreground))] opacity-0 transition-opacity group-hover:opacity-100">
                 Inspect construction →
               </span>
               <span className="pointer-events-none absolute right-0 bottom-0 h-px w-0 bg-[var(--anuime-accent,var(--accent))] transition-[width] duration-300 group-hover:w-full" />

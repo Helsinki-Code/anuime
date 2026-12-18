@@ -1,0 +1,51 @@
+type CssVarSet = Record<string, string>;
+
+type ThemeCssVars = {
+  theme?: CssVarSet;
+  light?: CssVarSet;
+  dark?: CssVarSet;
+};
+
+type ScopedThemeCss = Record<string, Record<string, string>>;
+
+const characterThemeName = /^anuime-theme-([a-z]+)$/u;
+
+/**
+ * shadcn writes a theme's cssVars to `:root` and `.dark`, and never overwrites
+ * keys that already exist. Two character themes in one project therefore
+ * collide: the second one changes nothing. This derives a second copy of the
+ * theme scoped to `[data-character="<id>"]`, which every AnUIme component sets
+ * on its root, so characters can be mixed per route or per component.
+ */
+export function getScopedThemeCss(
+  name: string,
+  cssVars: ThemeCssVars | undefined,
+): ScopedThemeCss | undefined {
+  const character = characterThemeName.exec(name)?.[1];
+  if (!character || !cssVars) return undefined;
+
+  const scope = `[data-character="${character}"]`;
+  const light = {
+    ...toDeclarations(pickRuntimeThemeVars(cssVars.theme)),
+    ...toDeclarations(cssVars.light),
+  };
+  const dark = toDeclarations(cssVars.dark);
+  const css: ScopedThemeCss = {};
+
+  if (Object.keys(light).length > 0) css[scope] = light;
+  if (Object.keys(dark).length > 0) css[`.dark ${scope}, ${scope}.dark`] = dark;
+
+  return Object.keys(css).length > 0 ? css : undefined;
+}
+
+// Fonts stay global: Tailwind inlines `--font-*` theme values into utilities,
+// so a scoped override would not change them.
+function pickRuntimeThemeVars(theme: CssVarSet | undefined): CssVarSet {
+  return Object.fromEntries(
+    Object.entries(theme ?? {}).filter(([key]) => key === "radius" || key.startsWith("anuime-")),
+  );
+}
+
+function toDeclarations(vars: CssVarSet | undefined): Record<string, string> {
+  return Object.fromEntries(Object.entries(vars ?? {}).map(([key, value]) => [`--${key}`, value]));
+}

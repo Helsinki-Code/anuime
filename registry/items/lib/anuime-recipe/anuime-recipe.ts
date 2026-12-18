@@ -439,7 +439,7 @@ const colorStyles = {
       "border-[var(--anuime-border-strong,var(--border))] bg-secondary text-secondary-foreground hover:bg-[var(--anuime-subtle-hover,var(--secondary))]",
     field:
       "border-[var(--anuime-border-strong,var(--input))] bg-[var(--anuime-surface,var(--background))] text-foreground placeholder:text-muted-foreground focus-visible:ring-[var(--anuime-accent,var(--ring))]",
-    accent: "text-[var(--anuime-accent,var(--foreground))]",
+    accent: "text-[var(--anuime-accent-foreground,var(--foreground))]",
     checkbox: "accent-[var(--anuime-accent,var(--accent))]",
   },
   mochi: {
@@ -448,7 +448,7 @@ const colorStyles = {
       "border-border bg-secondary text-secondary-foreground hover:bg-[var(--anuime-subtle-hover,var(--secondary))]",
     field:
       "border-[var(--anuime-border-strong,var(--input))] bg-[var(--anuime-surface,var(--background))] text-foreground placeholder:text-muted-foreground focus-visible:ring-[var(--anuime-accent,var(--ring))]",
-    accent: "text-[var(--anuime-accent,var(--foreground))]",
+    accent: "text-[var(--anuime-accent-foreground,var(--foreground))]",
     checkbox: "accent-[var(--anuime-accent,var(--accent))]",
   },
   atlas: {
@@ -457,7 +457,7 @@ const colorStyles = {
       "border-[var(--anuime-border-strong,var(--border))] bg-secondary text-secondary-foreground hover:bg-[var(--anuime-subtle-hover,var(--secondary))]",
     field:
       "border-[var(--anuime-border-strong,var(--input))] bg-[var(--anuime-surface,var(--background))] text-foreground placeholder:text-muted-foreground focus-visible:ring-[var(--anuime-accent,var(--ring))]",
-    accent: "text-[var(--anuime-accent,var(--foreground))]",
+    accent: "text-[var(--anuime-accent-foreground,var(--foreground))]",
     checkbox: "accent-[var(--anuime-accent,var(--accent))]",
   },
 } as const;
@@ -586,13 +586,19 @@ export function resolveAnuimeRecipe(
       : "";
   const indicator = component ? characterIndicatorStyles[resolved.structureSystem] : "";
   const rule = carrier === "rule" ? characterRuleStyles[resolved.structureSystem] : "";
+  // Fields take the character's control radius unless the component sets its own.
+  const extendedField = extendedComponent?.field ?? "";
+  // The 114° slash on textarea is Kira's axis; other characters keep a plain field.
+  const fieldSignature =
+    component === "textarea" && resolved.structureSystem !== "kira" ? "" : extendedField;
+  const fieldShape = /(?:^|\s)rounded-/u.test(fieldSignature) ? "" : shape.control;
   return {
     recipe: resolved,
     component,
     construction: component ? anuimeComponentConstructionMap[component] : undefined,
     primary: `${color.primary} ${motion} ${control}`,
     secondary: `border ${color.secondary} ${motion} ${control}`,
-    field: `border ${color.field} ${control} ${extendedComponent?.field ?? ""}`,
+    field: `border ${fieldShape} ${color.field} ${control} ${fieldSignature}`,
     surface: `${shape.surface} border ${structureStyles[resolved.structureSystem]} ${motion} ${frame} ${extendedComponent?.surface ?? ""}`,
     accent: `${color.accent} ${rule} ${extendedComponent?.accent ?? ""}`,
     checkbox: color.checkbox,

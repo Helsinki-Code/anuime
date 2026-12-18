@@ -1,3 +1,5 @@
+"use client";
+
 import type { HTMLAttributes } from "react";
 
 export type AnuimeAtlasSystemToastProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> & {

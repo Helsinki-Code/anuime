@@ -13,7 +13,7 @@ export function KiraDeveloperConsole({
     <main data-character="kira" className="grid gap-5 bg-background p-4 text-foreground sm:p-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-xs tracking-[0.2em] text-[var(--anuime-accent,var(--accent))] uppercase">
+          <p className="font-mono text-xs tracking-[0.2em] text-[var(--anuime-accent-foreground,var(--foreground))] uppercase">
             Kira Developer Console
           </p>
           <h1 className="mt-2 text-3xl font-bold">{project}</h1>

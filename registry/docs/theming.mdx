@@ -31,6 +31,24 @@ The system is gracious, never sweet; dark mode comes from mauve rather than blac
 Atlas uses load-bearing rectangles, segmented bands, survey diamonds, cobalt linework, and a
 deliberate 76° beam. Ornament without structural function is forbidden.
 
+## Mixing characters in one project
+
+Each theme installs its tokens twice: once on `:root` and `.dark`, and once scoped to
+`[data-character="kira"]`, `[data-character="mochi"]`, or `[data-character="atlas"]`. The first
+theme you install sets the project default. Any later theme only adds its scoped copy, so it never
+overwrites the default.
+
+Every AnUIme component sets `data-character` on its root, so a Kira button keeps Kira's colours
+inside a Mochi project. To hand a whole route or section to a character, put the attribute on a
+wrapper:
+
+```tsx
+<section data-character="mochi">{/* everything here resolves Mochi tokens */}</section>
+```
+
+Dark mode follows the nearest `.dark` ancestor, as usual. Fonts stay global: load each character's
+fonts yourself if you mix them.
+
 ## Geometry parity
 
 Light and dark variants never introduce different geometry. Daylight draws the approved lines;

@@ -33,7 +33,7 @@ export function AnuimeBreadcrumb({
     >
       <ol className={`flex flex-wrap items-center gap-2 text-sm ${styles.typography}`}>
         {items.map((item, index) => (
-          <li key={item.href ?? item.label} className="flex items-center gap-2">
+          <li key={`${index}-${item.label}`} className="flex items-center gap-2">
             {index ? <span aria-hidden="true" className={`${styles.marker} opacity-60`} /> : null}
             {item.href && index < items.length - 1 ? (
               <a

@@ -34,7 +34,7 @@ export function RegistryItemList({ catalog }: RegistryItemListProps) {
           <div className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full border border-[var(--anuime-accent,var(--accent))]/20" />
           <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
             <div>
-              <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[var(--anuime-accent,var(--accent))] uppercase">
+              <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[var(--anuime-accent-foreground,var(--foreground))] uppercase">
                 Character Design Systems 4
               </p>
               <h2 className="mt-2 max-w-xl font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -79,7 +79,7 @@ export function RegistryItemList({ catalog }: RegistryItemListProps) {
                 </span>
                 <span className="mt-2 block text-sm font-semibold tracking-tight">
                   Browse {world.character} components
-                  <span className="ml-1 text-[var(--anuime-accent,var(--accent))] transition-transform group-hover:translate-x-0.5">
+                  <span className="ml-1 text-[var(--anuime-accent-foreground,var(--foreground))] transition-transform group-hover:translate-x-0.5">
                     →
                   </span>
                 </span>

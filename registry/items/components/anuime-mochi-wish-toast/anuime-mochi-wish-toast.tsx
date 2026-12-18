@@ -1,3 +1,5 @@
+"use client";
+
 import type { HTMLAttributes } from "react";
 
 export type AnuimeMochiWishToastProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> & {

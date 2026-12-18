@@ -191,7 +191,7 @@ export function AnuimeHeroOrbitSection({
 
             <h1 className="anuime-hero-orbit__headline leading-[0.88] font-bold tracking-[-0.065em] text-balance">
               Design with
-              <span className="mt-2 block text-[var(--anuime-accent,var(--accent))]">
+              <span className="mt-2 block text-[var(--anuime-accent-foreground,var(--foreground))]">
                 <AnuimeWordCycle
                   character={character}
                   recipe={recipe}

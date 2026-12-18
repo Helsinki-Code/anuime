@@ -5,7 +5,6 @@ import { castCharacters, getPersonaPack, listCharacters } from "./personas.js";
 import {
   getInstallCommand,
   getRegistryItem,
-  listComponentItems,
   listRegistryItems,
   type RegistryItem,
 } from "./repository.js";
@@ -18,6 +17,23 @@ import {
   ReviewResultSchema,
 } from "./schema.js";
 
+const REGISTRY_TYPE_FILTERS = {
+  all: undefined,
+  component: "registry:ui",
+  block: "registry:block",
+  lib: "registry:lib",
+  theme: "registry:theme",
+  base: "registry:base",
+} as const;
+
+const KIND_BY_TYPE: Record<string, string> = {
+  "registry:ui": "components",
+  "registry:block": "blocks",
+  "registry:lib": "lib",
+  "registry:theme": "themes",
+  "registry:base": "bases",
+};
+
 const RegistrySummarySchema = z.object({
   name: z.string(),
   type: z.string(),
@@ -25,6 +41,14 @@ const RegistrySummarySchema = z.object({
   description: z.string(),
   installCommand: z.string(),
 });
+
+const CssVarsSchema = z
+  .object({
+    theme: z.record(z.string()).optional(),
+    light: z.record(z.string()).optional(),
+    dark: z.record(z.string()).optional(),
+  })
+  .passthrough();
 
 const RegistryFileSchema = z.object({
   path: z.string(),
@@ -80,19 +104,31 @@ export function createAnuimeMcpServer(): McpServer {
   server.registerTool(
     "list_components",
     {
-      title: "List AnUIme components",
+      title: "List AnUIme registry items",
       description:
-        "List every AnUIme registry item: shared character-aware workhorses, character-native components, and each character's Expressive Moments. The result includes the current count.",
-      inputSchema: {},
+        "List AnUIme registry items: components (registry:ui), blocks, libraries, themes and the base. Returns every item by default; pass type to narrow it. Each entry has its registry type, so use get_component for its source, cssVars and install command.",
+      inputSchema: {
+        type: z
+          .enum(["all", "component", "block", "lib", "theme", "base"])
+          .optional()
+          .describe("Which items to list. Default all."),
+      },
       outputSchema: {
         count: z.number().int(),
+        countsByType: z.record(z.number().int()),
         components: z.array(RegistrySummarySchema),
       },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
-    async () => {
-      const components = listComponentItems().map(toRegistrySummary);
-      return toolResult({ count: components.length, components });
+    async ({ type = "all" }) => {
+      const registryType = REGISTRY_TYPE_FILTERS[type];
+      const all = listRegistryItems();
+      const components = all
+        .filter((item) => !registryType || item.type === registryType)
+        .map(toRegistrySummary);
+      const countsByType: Record<string, number> = {};
+      for (const item of all) countsByType[item.type] = (countsByType[item.type] ?? 0) + 1;
+      return toolResult({ count: components.length, countsByType, components });
     },
   );
 
@@ -101,7 +137,7 @@ export function createAnuimeMcpServer(): McpServer {
     {
       title: "Get an AnUIme registry item",
       description:
-        "Return registry metadata, dependencies, exact install command, and authored source files for an item.",
+        "Return registry metadata, dependencies, exact install command, authored source files, and for themes their cssVars (theme, light and dark token values) and css.",
       inputSchema: {
         name: z.string().min(1).describe("Registry item name, for example anuime-checkbox."),
       },
@@ -114,13 +150,15 @@ export function createAnuimeMcpServer(): McpServer {
         localRegistryDependencies: z.array(z.string()),
         installCommand: z.string(),
         files: z.array(RegistryFileSchema),
+        cssVars: CssVarsSchema.optional(),
+        css: z.record(z.unknown()).optional(),
       },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
     async ({ name }) => {
-      const item = getRegistryItem(name);
-      if (!item) throw new Error(`Unknown AnUIme registry item: ${name}`);
-      return toolResult(item);
+      const item = resolveRegistryItem(name);
+      // kind follows the registry type, not the folder the source lives in.
+      return toolResult({ ...item, kind: KIND_BY_TYPE[item.type] ?? item.kind });
     },
   );
 
@@ -139,12 +177,8 @@ export function createAnuimeMcpServer(): McpServer {
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
     async ({ items }) => {
-      const knownNames = new Set(listRegistryItems().map((item) => item.name));
-      const unknown = items.filter((item) => !knownNames.has(item));
-      if (unknown.length > 0) {
-        throw new Error(`Unknown AnUIme registry item(s): ${unknown.join(", ")}`);
-      }
-      return toolResult({ items, command: getInstallCommand(items) });
+      const names = [...new Set(items.map((item) => resolveRegistryItem(item).name))];
+      return toolResult({ items: names, command: getInstallCommand(names) });
     },
   );
 
@@ -218,7 +252,10 @@ export function createAnuimeMcpServer(): McpServer {
         scopeCharacter: CharacterIdSchema.optional().describe(
           "Declared cast assignment owner for this code scope. Enables cross-character motif contamination checks.",
         ),
-        code: z.string().min(1).max(200_000),
+        code: z
+          .string()
+          .max(200_000)
+          .refine((value) => value.trim().length > 0, "code must contain JSX or CSS to review"),
         context: z.enum(["workhorse", "expressive"]).default("workhorse"),
       },
       outputSchema: ReviewResultSchema.shape,
@@ -229,6 +266,21 @@ export function createAnuimeMcpServer(): McpServer {
   );
 
   return server;
+}
+
+// Accept " anuime-badge ", "ANUIME-BUTTON" and "button"; suggest close names otherwise.
+function resolveRegistryItem(input: string): RegistryItem {
+  const normalized = input.trim().toLowerCase();
+  const exact = getRegistryItem(normalized) ?? getRegistryItem(`anuime-${normalized}`);
+  if (exact) return exact;
+
+  const names = listRegistryItems().map((item) => item.name);
+  const bare = normalized.replace(/^anuime-/u, "");
+  const suggestions = names
+    .filter((name) => name.includes(bare) || bare.includes(name.replace(/^anuime-/u, "")))
+    .slice(0, 5);
+  const hint = suggestions.length > 0 ? ` Did you mean: ${suggestions.join(", ")}?` : "";
+  throw new Error(`Unknown AnUIme registry item: ${input}.${hint}`);
 }
 
 function toRegistrySummary(item: RegistryItem) {

@@ -40,7 +40,7 @@ const RADIUS_MAX_PX: Record<CharacterId, number> = { kira: 8, mochi: 14, atlas: 
 // (kira 5px, mochi 10px, atlas 7px). rounded-2xl (x1.8) and above overshoot every
 // ladder; rounded-full is a pill unless the element is a true circle.
 const radiusValue =
-  /(?<![\w-])rounded(?:-[trblsexy]{1,2})?-(?:(full|2xl|3xl|4xl)|\[(\d+(?:\.\d+)?)(px|rem)\])(?![\w-])|border(?:-[a-z]+)*-radius\s*:\s*(\d+(?:\.\d+)?)(px|rem|%)/giu;
+  /(?<![\w-])rounded(?:-[trblsexy]{1,2})?-(?:(full|2xl|3xl|4xl)|\[(\d+(?:\.\d+)?)(px|rem)\])(?![\w-])|(?:border(?:-[a-z]+)*-radius|border(?:[A-Z][a-z]+)*Radius)\s*:\s*["'`]?(\d+(?:\.\d+)?)(px|rem|%)?/giu;
 
 function radiusLadderRule(character: CharacterId): Rule {
   const max = RADIUS_MAX_PX[character];
@@ -62,7 +62,7 @@ function radiusLadderRule(character: CharacterId): Rule {
       }
       if (named) return true;
       const value = Number(arbitrary ?? css);
-      const unit = arbitraryUnit ?? cssUnit;
+      const unit = arbitraryUnit ?? cssUnit ?? "px";
       if (unit === "%") return false;
       return (unit === "rem" ? value * 16 : value) > max;
     },
@@ -75,6 +75,31 @@ const KIRA_MAX_TRANSITION_MS = 240;
 const ATLAS_MAX_TRANSITION_MS = 360;
 // Mochi: "gentle, settling, never brisk" at 250ms.
 const MOCHI_MIN_TRANSITION_MS = 250;
+
+// CSS animations, Tailwind's built-in loops, and arbitrary animate-[...] utilities.
+const animatedOutput =
+  /@keyframes\b|animation(?:-name)?\s*:|(?<![\w-])animate-(?:spin|pulse|bounce|ping|\[)/giu;
+
+// The CSS named colors people actually reach for. Custom properties and
+// keywords such as currentColor, transparent and inherit stay allowed.
+const namedCssColor =
+  /(?<![\w-])(?:color|background(?:-color|Color)?|border(?:-color|Color)?|outline(?:-color|Color)?|fill|stroke)\s*:\s*["'`]?(?:red|blue|green|yellow|orange|purple|pink|black|white|gray|grey|cyan|magenta|teal|navy|maroon|olive|lime|aqua|fuchsia|silver|gold|indigo|violet|brown|crimson|coral|salmon|tomato|hotpink|deeppink|skyblue|royalblue|slategray|slategrey)\b/giu;
+
+/**
+ * Blank out comments and JSX text so prose that mentions a class name
+ * ("use rounded-full here") is not reviewed as code. Offsets are preserved,
+ * so line and column numbers stay correct.
+ */
+function maskNonCode(code: string): string {
+  const blank = (text: string) => text.replace(/[^\n]/gu, " ");
+  return code
+    .replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}|\/\*[\s\S]*?\*\//gu, blank)
+    .replace(/(^|\s)\/\/[^\n]*/gu, (match, lead: string) => lead + blank(match.slice(lead.length)))
+    .replace(
+      /(<[A-Za-z](?:[^<>]*[^=<>/])?>)([^<>{}]+)(?=<\/)/gu,
+      (_match, tag: string, text: string) => tag + blank(text),
+    );
+}
 
 type Rule = {
   ruleId: string;
@@ -100,15 +125,22 @@ const globalRules: Rule[] = [
     fix: "Use a token utility instead, such as bg-[var(--surface)], text-[var(--foreground)], border-[var(--border)], or bg-primary / text-primary-foreground.",
   },
   {
+    ruleId: "global.token-only-color",
+    pattern: namedCssColor,
+    message: "Named CSS colors are off-token: they bypass the character's approved color ladder.",
+    fix: "Replace the named color with a canonical CSS variable such as var(--foreground) or var(--anuime-accent).",
+  },
+  {
     ruleId: "global.reduced-motion",
-    pattern: /@keyframes\b|animation(?:-name)?\s*:|animate-(?:spin|pulse|bounce)\b/giu,
+    pattern: animatedOutput,
     message: "Animated output has no reduced-motion guard with a recognizable static state.",
     fix: "Add @media (prefers-reduced-motion: reduce), set animation: none !important, and keep the final geometry visible.",
-    when: (code) => !/prefers-reduced-motion\s*:\s*reduce/iu.test(code),
+    when: (code) =>
+      !/prefers-reduced-motion\s*:\s*reduce|\bmotion-(?:reduce|safe):/iu.test(code),
   },
   {
     ruleId: "global.two-tier",
-    pattern: /@keyframes\b|animation(?:-name)?\s*:|animate-(?:spin|pulse|bounce)\b/giu,
+    pattern: animatedOutput,
     message: "Power animation is not allowed on a workhorse component.",
     fix: "Keep the workhorse static except for functional state transitions, or move this effect into an Expressive Moment item.",
     when: (_code, _match, context) => context === "workhorse",
@@ -119,7 +151,8 @@ const characterRules: Record<CharacterId, Rule[]> = {
   kira: [
     {
       ruleId: "kira.no-pills",
-      pattern: /rounded-full\b|border-radius\s*:\s*(?:9999?px|50%)/giu,
+      pattern:
+        /rounded-full\b|border-radius\s*:\s*(?:9999?px|50%)|borderRadius\s*:\s*["'`]?(?:9999?(?:px)?|50%)/giu,
       message: "Elongated pill/capsule geometry contradicts Kira's buckle construction.",
       fix: "Use Kira's rectangular radius ladder; reserve true circles for circuit nodes and the collar ring.",
       when: (code, match) => {
@@ -188,7 +221,8 @@ const characterRules: Record<CharacterId, Rule[]> = {
     },
     {
       ruleId: "mochi.motion-never-brisk",
-      pattern: /animation\s*:[^;\n]*(\d+(?:\.\d+)?)(ms|s)[^;\n]*linear|animate-spin\b/giu,
+      pattern:
+        /animat(?:ion\s*:|e-\[)[^;\n\]]*?(\d+(?:\.\d+)?)(ms|s)[^;\n\]]*linear|animate-spin\b/giu,
       message: "Mochi motion is brisk or linear instead of settling like fabric.",
       fix: "Use a measured duration (2.6s for shimmer) with ease-in-out, then settle.",
       when: (_code, match) => {
@@ -219,7 +253,7 @@ const characterRules: Record<CharacterId, Rule[]> = {
     {
       ruleId: "mochi.excess-ornament",
       pattern:
-        /(?:sparkle|sparkles|star)[\s\S]*(?:sparkle|sparkles|star)[\s\S]*(?:sparkle|sparkles|star)/giu,
+        /\b(?:sparkles?|stars?)\b[\s\S]*\b(?:sparkles?|stars?)\b[\s\S]*\b(?:sparkles?|stars?)\b/giu,
       message: "Repeated sparkle ornament exceeds Mochi's restrained artifact vocabulary.",
       fix: "Keep a single small star as a state marker or move bloom-magic into an Expressive Moment.",
     },
@@ -289,13 +323,14 @@ export function reviewCode(
   scopeCharacter?: CharacterId,
 ): ReviewResult {
   const scopedRules = scopeCharacter ? crossContaminationRules(scopeCharacter) : [];
+  const reviewable = maskNonCode(code);
   const violations = [
-    ...globalRules,
-    ...characterRules[character],
-    radiusLadderRule(character),
-    ...scopedRules,
+    ...[...globalRules, ...characterRules[character], radiusLadderRule(character)].flatMap(
+      (rule) => collectRuleViolations(rule, reviewable, context),
+    ),
+    // Cast ownership is often declared in comments, so motif checks read the raw code.
+    ...scopedRules.flatMap((rule) => collectRuleViolations(rule, code, context)),
   ]
-    .flatMap((rule) => collectRuleViolations(rule, code, context))
     .filter(
       (violation, index, all) =>
         all.findIndex(
