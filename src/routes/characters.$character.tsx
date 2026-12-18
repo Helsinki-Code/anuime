@@ -9,6 +9,7 @@ import {
 } from "@/components/anuime-v2/system-preview";
 import { DocsPageActions } from "@/components/docs/docs-page-actions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CharacterBible } from "@/components/universe/character-bible";
 import { ExperienceControls } from "@/components/worlds/experience-provider";
 import { WorldStage } from "@/components/worlds/world-stage";
 import { characterSystems, isCharacterId } from "@/lib/anuime/characters";
@@ -129,7 +130,11 @@ function CharacterPage() {
         </CharacterThemeSurface>
       </WorldStage>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8" id="bible">
+        <CharacterBible character={characterId} />
+      </section>
+
+      <section className="mx-auto max-w-7xl border-t px-5 py-16 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
           <div>
             <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">

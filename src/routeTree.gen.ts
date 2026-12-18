@@ -30,6 +30,7 @@ import { Route as RegistryDotjsonRouteImport } from './routes/registry[.]json'
 import { Route as RegistryDotmdRouteImport } from './routes/registry[.]md'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ShowcaseRouteImport } from './routes/showcase'
+import { Route as StoryRouteImport } from './routes/story'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as ThemesRouteImport } from './routes/themes'
 import { Route as UtilitiesDotmdRouteImport } from './routes/utilities[.]md'
@@ -170,6 +171,11 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
 const ShowcaseRoute = ShowcaseRouteImport.update({
   id: '/showcase',
   path: '/showcase',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoryRoute = StoryRouteImport.update({
+  id: '/story',
+  path: '/story',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudioRoute = StudioRouteImport.update({
@@ -379,6 +385,7 @@ export interface FileRoutesByFullPath {
   '/registry.md': typeof RegistryDotmdRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
+  '/story': typeof StoryRoute
   '/studio': typeof StudioRoute
   '/themes': typeof ThemesRoute
   '/utilities.md': typeof UtilitiesDotmdRoute
@@ -438,6 +445,7 @@ export interface FileRoutesByTo {
   '/registry.md': typeof RegistryDotmdRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
+  '/story': typeof StoryRoute
   '/studio': typeof StudioRoute
   '/themes': typeof ThemesRoute
   '/utilities.md': typeof UtilitiesDotmdRoute
@@ -498,6 +506,7 @@ export interface FileRoutesById {
   '/registry.md': typeof RegistryDotmdRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
+  '/story': typeof StoryRoute
   '/studio': typeof StudioRoute
   '/themes': typeof ThemesRoute
   '/utilities.md': typeof UtilitiesDotmdRoute
@@ -559,6 +568,7 @@ export interface FileRouteTypes {
     | '/registry.md'
     | '/robots.txt'
     | '/showcase'
+    | '/story'
     | '/studio'
     | '/themes'
     | '/utilities.md'
@@ -618,6 +628,7 @@ export interface FileRouteTypes {
     | '/registry.md'
     | '/robots.txt'
     | '/showcase'
+    | '/story'
     | '/studio'
     | '/themes'
     | '/utilities.md'
@@ -677,6 +688,7 @@ export interface FileRouteTypes {
     | '/registry.md'
     | '/robots.txt'
     | '/showcase'
+    | '/story'
     | '/studio'
     | '/themes'
     | '/utilities.md'
@@ -737,6 +749,7 @@ export interface RootRouteChildren {
   RegistryDotmdRoute: typeof RegistryDotmdRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ShowcaseRoute: typeof ShowcaseRoute
+  StoryRoute: typeof StoryRoute
   StudioRoute: typeof StudioRoute
   ThemesRoute: typeof ThemesRoute
   UtilitiesDotmdRoute: typeof UtilitiesDotmdRoute
@@ -922,6 +935,13 @@ declare module '@tanstack/react-router' {
       path: '/showcase'
       fullPath: '/showcase'
       preLoaderRoute: typeof ShowcaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/story': {
+      id: '/story'
+      path: '/story'
+      fullPath: '/story'
+      preLoaderRoute: typeof StoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/studio': {
@@ -1201,6 +1221,7 @@ const rootRouteChildren: RootRouteChildren = {
   RegistryDotmdRoute: RegistryDotmdRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   ShowcaseRoute: ShowcaseRoute,
+  StoryRoute: StoryRoute,
   StudioRoute: StudioRoute,
   ThemesRoute: ThemesRoute,
   UtilitiesDotmdRoute: UtilitiesDotmdRoute,

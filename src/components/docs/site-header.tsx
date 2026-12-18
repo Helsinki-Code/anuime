@@ -58,6 +58,7 @@ export function SiteHeader() {
               <a href="/components">All components</a>
               <a href="/blocks">Application blocks</a>
               <a href="/characters">Characters</a>
+              <a href="/story">The story</a>
               <a href="/utilities">Utilities</a>
               <a href="/gallery">Examples</a>
             </div>
