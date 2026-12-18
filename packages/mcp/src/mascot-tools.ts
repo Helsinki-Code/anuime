@@ -1,0 +1,217 @@
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod/v3";
+
+import { MOODS, POSES, SLOT_KINDS } from "./mascot-catalog.js";
+import { MOTION_FORMATS } from "./mascot-motion.js";
+import { MascotError } from "./mascot-plan.js";
+import {
+  authenticate,
+  generateMascot,
+  type MascotBackend,
+  motionPlan,
+  quotePlan,
+  scanSite,
+} from "./mascot-service.js";
+import { CharacterIdSchema } from "./schema.js";
+
+let configuredBackend: MascotBackend | undefined;
+
+/** The hosted site wires accounts, credits, the image gateway and storage in here. */
+export function configureMascotBackend(backend: MascotBackend | undefined): void {
+  configuredBackend = backend;
+}
+
+const ApiKey = z
+  .string()
+  .min(1)
+  .max(200)
+  .optional()
+  .describe(
+    "AnUIme account API key from https://anuime.com/account/library. May be left out when the key is sent as an Authorization: Bearer header.",
+  );
+
+const SectionSchema = z.object({
+  name: z.string().min(1).max(120).describe("Section name, for example hero, pricing, empty list."),
+  copy: z.string().max(2000).optional().describe("The section's visible text."),
+});
+const PageSchema = z.object({
+  route: z.string().min(1).max(200).describe("Route, for example / or /pricing."),
+  purpose: z.string().max(300).optional().describe("What the page is for."),
+  sections: z.array(SectionSchema).max(30).optional(),
+});
+
+type Extra = { requestInfo?: { headers?: Record<string, string | string[] | undefined> } };
+
+function bearer(extra: Extra): string | undefined {
+  const header = extra.requestInfo?.headers?.authorization;
+  const value = Array.isArray(header) ? header[0] : header;
+  return value?.match(/^Bearer\s+(.+)$/iu)?.[1];
+}
+
+function result<T extends object>(value: T) {
+  return {
+    content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }],
+    structuredContent: value,
+  };
+}
+
+// Expected failures (no key, no credits, rate limits) are answers the agent
+// should read and act on, so they come back as tool errors with their detail.
+async function guarded<T extends object>(work: () => Promise<T>) {
+  try {
+    return result(await work());
+  } catch (error) {
+    if (!(error instanceof MascotError)) {
+      // Internal failures (database, gateway, missing configuration) are logged
+      // by name only and never described to the caller.
+      console.error("Make Mascot failed", error instanceof Error ? error.name : "Unknown");
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text" as const,
+            text: JSON.stringify(
+              {
+                error: "unavailable",
+                message: "Make Mascot is temporarily unavailable. Try again later.",
+              },
+              null,
+              2,
+            ),
+          },
+        ],
+      };
+    }
+    return {
+      isError: true,
+      content: [
+        {
+          type: "text" as const,
+          text: JSON.stringify(
+            { error: error.code, message: error.message, ...error.detail },
+            null,
+            2,
+          ),
+        },
+      ],
+    };
+  }
+}
+
+export function registerMascotTools(server: McpServer): void {
+  server.registerTool(
+    "anuime_scan_site",
+    {
+      title: "Make Mascot: scan a site",
+      description:
+        "Plan where Kira, Mochi or Atlas belongs on a customer's site as its mascot. Send what you already have from the codebase (routes, page purposes, section outline and copy), or a short brief for a new site, or up to 5 public URLs to read. Returns a mascot plan with one slot per useful spot (pose, mood, size, aspect ratio, reason), the slot count and a price quote. Needs an AnUIme account API key; spends no credits and generates nothing.",
+      inputSchema: {
+        apiKey: ApiKey,
+        character: CharacterIdSchema,
+        siteName: z.string().max(80).optional(),
+        pages: z.array(PageSchema).max(60).optional(),
+        urls: z
+          .array(z.string().url().max(500))
+          .max(5)
+          .optional()
+          .describe(
+            "Public https pages to read. Only these exact pages are fetched; nothing is crawled.",
+          ),
+        brief: z.string().max(2000).optional().describe("For a site that does not exist yet."),
+        brandColours: z
+          .array(z.string().max(9))
+          .max(5)
+          .optional()
+          .describe("Brand colours as hex, for example #0ea5e9."),
+      },
+      annotations: { readOnlyHint: false, idempotentHint: false, openWorldHint: true },
+    },
+    async ({ apiKey, ...input }, extra) =>
+      guarded(async () => {
+        const { backend, owner } = await authenticate(configuredBackend, apiKey ?? bearer(extra));
+        return scanSite(backend, owner, input);
+      }),
+  );
+
+  server.registerTool(
+    "anuime_quote",
+    {
+      title: "Make Mascot: quote a plan",
+      description:
+        "Approve a mascot plan and get its final price. Optionally remove slots, add slots (from the fixed kind, pose and mood lists) or ask for an exclusive variant. Returns credits needed, the current balance and a Stripe checkout link when the balance is short. Needs an API key; spends no credits.",
+      inputSchema: {
+        apiKey: ApiKey,
+        planId: z.string().uuid(),
+        removeSlotIds: z.array(z.string().max(20)).max(40).optional(),
+        addSlots: z
+          .array(
+            z.object({
+              kind: z.enum(SLOT_KINDS),
+              route: z.string().max(200).optional(),
+              section: z.string().max(80).optional(),
+              pose: z.enum(POSES).optional(),
+              mood: z.enum(MOODS).optional(),
+              note: z
+                .string()
+                .max(160)
+                .optional()
+                .describe("Optional styling note. Filtered; cannot change the character."),
+            }),
+          )
+          .max(40)
+          .optional(),
+        exclusiveVariant: z
+          .boolean()
+          .optional()
+          .describe("A customer-only outfit or colourway, sold once and reviewed by AnUIme."),
+      },
+      annotations: { readOnlyHint: false, idempotentHint: true },
+    },
+    async ({ apiKey, ...input }, extra) =>
+      guarded(async () => {
+        const { backend, owner } = await authenticate(configuredBackend, apiKey ?? bearer(extra));
+        return quotePlan(backend, owner, input);
+      }),
+  );
+
+  server.registerTool(
+    "anuime_generate_mascot",
+    {
+      title: "Make Mascot: generate images",
+      description:
+        "Start generating an approved plan (send planId) or poll a running job (send jobId). Starting returns a job id at once. Each image is made from the character's locked reference pack and checked against it; off-model results are retried free, and one credit is spent per delivered image. Returns per slot: image URLs (WebP and PNG), alt text, target component and placement. Send jobId with regenerateSlotId to redo one delivered image for 1 credit.",
+      inputSchema: {
+        apiKey: ApiKey,
+        planId: z.string().uuid().optional().describe("Approved plan to start."),
+        jobId: z.string().uuid().optional().describe("Job to poll."),
+        regenerateSlotId: z.string().max(20).optional(),
+      },
+      annotations: { readOnlyHint: false, idempotentHint: false, openWorldHint: true },
+    },
+    async ({ apiKey, ...input }, extra) =>
+      guarded(async () => {
+        const { backend, owner } = await authenticate(configuredBackend, apiKey ?? bearer(extra));
+        return generateMascot(backend, owner, input);
+      }),
+  );
+
+  server.registerTool(
+    "anuime_motion_plan",
+    {
+      title: "Make Mascot: motion plan",
+      description:
+        "Return motion code tuned to the character: Kira fast 114° slashes, Mochi slow drifting pearls, Atlas linear blueprint lines and 76° beams. Code is CSS (with SVG where needed), Motion or GSAP, never video, and every move ships with a prefers-reduced-motion fallback and has passed anuime_review. Without full, returns the character's free preset moves. With full: true and a planId or site outline, returns code scoped to every section plus how each mascot image animates, for a flat number of credits.",
+      inputSchema: {
+        apiKey: ApiKey,
+        character: CharacterIdSchema.optional(),
+        planId: z.string().uuid().optional(),
+        outline: z.array(PageSchema).max(60).optional(),
+        format: z.enum(MOTION_FORMATS).optional().describe("Default css."),
+        full: z.boolean().optional().describe("Full site plan. Spends credits once per plan."),
+      },
+      annotations: { readOnlyHint: false, idempotentHint: true },
+    },
+    async ({ apiKey, ...input }, extra) =>
+      guarded(() => motionPlan(configuredBackend, apiKey ?? bearer(extra), input)),
+  );
+}
