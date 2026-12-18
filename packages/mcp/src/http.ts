@@ -2,7 +2,24 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 
 import { createAnuimeMcpServer } from "./server.js";
 
+// The server is stateless (no sessions), so there is no standalone SSE stream
+// to open on GET and no session to end on DELETE. The MCP Streamable HTTP spec
+// says such servers answer 405, which tells clients to use POST only. Opening
+// an SSE stream here would hand clients a stream that closes immediately.
+function methodNotAllowed(): Response {
+  return Response.json(
+    {
+      jsonrpc: "2.0",
+      error: { code: -32000, message: "Method not allowed. Send JSON-RPC requests with POST." },
+      id: null,
+    },
+    { status: 405, headers: { allow: "POST" } },
+  );
+}
+
 export async function handleMcpRequest(request: Request): Promise<Response> {
+  if (request.method !== "POST") return methodNotAllowed();
+
   const server = createAnuimeMcpServer();
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
