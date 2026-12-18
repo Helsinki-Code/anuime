@@ -5,7 +5,7 @@ export type AnuimeAtlasTextRevealProps = Omit<HTMLAttributes<HTMLSpanElement>, "
 };
 
 export function AnuimeAtlasTextReveal({
-  children = "STRUCTURE LOCKED",
+  children = "READY",
   className = "",
   ...props
 }: AnuimeAtlasTextRevealProps) {

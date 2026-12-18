@@ -37,7 +37,7 @@ export function AnuimeTypography({
 export function AnuimeHeading({
   character = "kira",
   recipe,
-  children = "Where characters become systems.",
+  children = "Heading",
   className = "",
   ...props
 }: TypographyProps) {
@@ -56,7 +56,7 @@ export function AnuimeHeading({
 export function AnuimeText({
   character = "kira",
   recipe,
-  children = "Production-owned interface copy with a clear reading rhythm.",
+  children = "Body text",
   className = "",
   ...props
 }: TypographyProps) {
@@ -73,7 +73,7 @@ export function AnuimeText({
 export function AnuimeLead({
   character = "kira",
   recipe,
-  children = "A concise introduction for an important section.",
+  children = "Lead text",
   className = "",
   ...props
 }: TypographyProps) {
@@ -90,7 +90,7 @@ export function AnuimeLead({
 export function AnuimeCode({
   character = "kira",
   recipe,
-  children = "npx anuime add …",
+  children = "code",
   className = "",
   ...props
 }: TypographyProps) {

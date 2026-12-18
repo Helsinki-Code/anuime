@@ -19,7 +19,7 @@ export type AnuimeFieldProps = HTMLAttributes<HTMLDivElement> &
 export function AnuimeField({
   character = "kira",
   recipe,
-  label = "Field label",
+  label = "Label",
   htmlFor,
   description,
   error,

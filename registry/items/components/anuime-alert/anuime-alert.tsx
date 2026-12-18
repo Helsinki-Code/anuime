@@ -25,8 +25,8 @@ const toneStyles = {
 export function AnuimeAlert({
   character = "kira",
   recipe,
-  title = "Signal received",
-  description = "The operation completed with an accessible status message.",
+  title = "Notice",
+  description = "Something needs your attention.",
   icon,
   tone = "info",
   className = "",

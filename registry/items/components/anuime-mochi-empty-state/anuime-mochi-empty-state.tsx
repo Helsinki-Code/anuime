@@ -7,8 +7,8 @@ export type AnuimeMochiEmptyStateProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeMochiEmptyState({
-  title = "No reservations tonight",
-  description = "There is room for something lovely.",
+  title = "Nothing here yet",
+  description = "There is nothing to show yet.",
   action,
   className = "",
   ...props

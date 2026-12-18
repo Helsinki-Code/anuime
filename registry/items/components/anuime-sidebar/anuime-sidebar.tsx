@@ -25,7 +25,7 @@ export type AnuimeSidebarProps = {
 export function AnuimeSidebar({
   character = "kira",
   recipe,
-  title = "AnUIme",
+  title = "Menu",
   items = [
     { id: "overview", label: "Overview", href: "#", active: true },
     { id: "components", label: "Components", href: "#" },

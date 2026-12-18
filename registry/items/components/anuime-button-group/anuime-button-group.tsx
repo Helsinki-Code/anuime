@@ -48,8 +48,8 @@ export function AnuimeButtonGroupItem({
 export function AnuimeSplitButton({
   character = "kira",
   recipe,
-  children = "Deploy",
-  menuLabel = "More deploy options",
+  children = "Action",
+  menuLabel = "More options",
   onPrimary,
   onMenu,
 }: RecipeProps & {

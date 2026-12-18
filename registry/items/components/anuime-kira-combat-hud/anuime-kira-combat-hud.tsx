@@ -18,7 +18,7 @@ const defaultMeters: AnuimeKiraCombatHudMeter[] = [
 /** A compact status HUD for dashboards and game-like flows. */
 export function AnuimeKiraCombatHud({
   title = "Combat HUD",
-  objective = "Ship the release before midnight",
+  objective = "No objective set",
   meters = defaultMeters,
   combo = 12,
   className = "",

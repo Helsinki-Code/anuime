@@ -38,7 +38,7 @@ const statusConstruction = {
 export function AnuimeBadge({
   character = "kira",
   recipe,
-  children = "Ready",
+  children = "Badge",
   tone = "neutral",
   className = "",
   ...props
@@ -59,7 +59,7 @@ export function AnuimeBadge({
 export function AnuimeStatusIndicator({
   character = "kira",
   recipe,
-  label = "Online",
+  label = "Status",
   tone = "success",
   ...props
 }: Omit<AnuimeBadgeProps, "children"> & { label?: string }) {

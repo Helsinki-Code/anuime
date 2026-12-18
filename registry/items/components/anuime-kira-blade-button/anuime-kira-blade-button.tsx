@@ -13,7 +13,7 @@ export function AnuimeKiraBladeButton({
   loading = false,
   disabled,
   className = "",
-  children = "Strike",
+  children = "Button",
   type = "button",
   ...props
 }: AnuimeKiraBladeButtonProps) {

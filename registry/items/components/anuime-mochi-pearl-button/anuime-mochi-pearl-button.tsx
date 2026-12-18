@@ -11,7 +11,7 @@ export function AnuimeMochiPearlButton({
   loading = false,
   disabled,
   className = "",
-  children = "Make a wish",
+  children = "Button",
   type = "button",
   ...props
 }: AnuimeMochiPearlButtonProps) {

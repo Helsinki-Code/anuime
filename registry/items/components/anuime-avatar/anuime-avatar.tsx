@@ -28,7 +28,7 @@ export function AnuimeAvatar({
   recipe,
   src,
   alt = "",
-  fallback = "AN",
+  fallback = "?",
   size = "md",
   status,
   className = "",

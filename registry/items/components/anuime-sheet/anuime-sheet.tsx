@@ -23,8 +23,8 @@ export function AnuimeSheet({
   recipe,
   side = "right",
   triggerLabel = "Open sheet",
-  title = "System inspector",
-  description = "Inspect context without leaving the current task.",
+  title = "Details",
+  description = "More information about this item.",
   children,
 }: AnuimeSheetProps) {
   const ref = useRef<HTMLDialogElement>(null);

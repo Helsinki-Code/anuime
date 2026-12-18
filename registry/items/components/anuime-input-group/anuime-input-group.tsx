@@ -17,7 +17,7 @@ export type AnuimeInputGroupProps = InputHTMLAttributes<HTMLInputElement> & {
 export function AnuimeInputGroup({
   character = "kira",
   recipe,
-  label = "Search components",
+  label = "Search",
   leading = "⌕",
   trailing,
   className = "",

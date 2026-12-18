@@ -7,8 +7,8 @@ export type AnuimeAtlasEmptyStateProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function AnuimeAtlasEmptyState({
-  title = "No structures loaded",
-  description = "The survey field is standing by.",
+  title = "Nothing here yet",
+  description = "There is nothing to show yet.",
   action,
   className = "",
   ...props

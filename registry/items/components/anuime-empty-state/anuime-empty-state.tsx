@@ -20,7 +20,7 @@ export function AnuimeEmptyState({
   recipe,
   icon = "✦",
   title = "Nothing here yet",
-  description = "Begin with one small action and this space will grow with you.",
+  description = "There is nothing to show yet.",
   action,
   className = "",
   ...props

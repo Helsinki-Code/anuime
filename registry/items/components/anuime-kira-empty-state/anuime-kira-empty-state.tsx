@@ -8,7 +8,7 @@ export type AnuimeKiraEmptyStateProps = HTMLAttributes<HTMLDivElement> & {
 
 export function AnuimeKiraEmptyState({
   title = "Nothing here yet",
-  description = "The circuit is quiet.",
+  description = "There is nothing to show yet.",
   action,
   className = "",
   ...props

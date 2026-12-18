@@ -5,7 +5,7 @@ export type AnuimeKiraTextRevealProps = Omit<HTMLAttributes<HTMLSpanElement>, "c
 };
 
 export function AnuimeKiraTextReveal({
-  children = "Circuit online",
+  children = "Ready",
   className = "",
   ...props
 }: AnuimeKiraTextRevealProps) {

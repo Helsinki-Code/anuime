@@ -16,8 +16,8 @@ export type AnuimeCollapsibleProps = Omit<DetailsHTMLAttributes<HTMLDetailsEleme
 export function AnuimeCollapsible({
   character = "kira",
   recipe,
-  title = "Reveal transmission",
-  children = "Hidden details remain keyboard accessible through native disclosure semantics.",
+  title = "Details",
+  children = "Content",
   className = "",
   ...props
 }: AnuimeCollapsibleProps) {

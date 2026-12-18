@@ -22,8 +22,8 @@ export function AnuimeDrawer({
   character = "kira",
   recipe,
   triggerLabel = "Open drawer",
-  title = "Mission drawer",
-  description = "A focused secondary workflow.",
+  title = "Details",
+  description = "More information about this item.",
   children,
   placement = "bottom",
 }: AnuimeDrawerProps) {

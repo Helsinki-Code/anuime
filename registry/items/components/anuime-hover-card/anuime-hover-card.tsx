@@ -17,7 +17,7 @@ export function AnuimeHoverCard({
   character = "mochi",
   recipe,
   trigger = "Focus or hover for details",
-  children = "Helpful context appears without blocking the active task.",
+  children = "More information",
 }: AnuimeHoverCardProps) {
   const styles = resolveAnuimeRecipe(recipe, character, "hover-card");
   return (

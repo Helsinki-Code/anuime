@@ -24,7 +24,7 @@ const sliderConstruction = {
 export function AnuimeSlider({
   character = "kira",
   recipe,
-  label = "Signal intensity",
+  label = "Value",
   output,
   min = 0,
   max = 100,

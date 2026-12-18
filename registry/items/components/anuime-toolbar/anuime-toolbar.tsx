@@ -10,7 +10,7 @@ type RecipeProps = { character?: AnuimeCharacter; recipe?: AnuimeRecipeV2 };
 export function AnuimeToolbar({
   character = "atlas",
   recipe,
-  label = "Editor tools",
+  label = "Toolbar",
   className = "",
   ...props
 }: HTMLAttributes<HTMLDivElement> & RecipeProps & { label?: string }) {
