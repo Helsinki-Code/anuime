@@ -23,16 +23,20 @@ const baseMdxComponents = {
 async function renderMdxContent({
   Content,
   components,
+  className,
 }: {
   Content: NonNullable<MdxContentModule["default"]>;
   components?: Record<string, unknown>;
+  className?: string;
 }) {
-  return renderServerComponent(<MdxContent Content={Content} components={components} />);
+  return renderServerComponent(
+    <MdxContent Content={Content} components={components} className={className} />,
+  );
 }
 
 export async function renderMdxContentModule(
   loadContent: MdxContentLoader | undefined,
-  options: { components?: Record<string, unknown> } = {},
+  options: { components?: Record<string, unknown>; className?: string } = {},
 ): Promise<RenderedMdxContent | null> {
   if (!loadContent) {
     return null;
@@ -40,22 +44,32 @@ export async function renderMdxContentModule(
 
   const Content = (await loadContent()).default;
 
-  return Content ? renderMdxContent({ Content, components: options.components }) : null;
+  return Content
+    ? renderMdxContent({ Content, components: options.components, className: options.className })
+    : null;
 }
 
 function MdxContent({
   Content,
   components,
+  className,
 }: {
   Content: NonNullable<MdxContentModule["default"]>;
   components?: Record<string, unknown>;
+  className?: string;
 }) {
   const mdxComponents = components
     ? Object.assign({}, baseMdxComponents, components)
     : baseMdxComponents;
 
   return (
-    <div className="prose prose-sm max-w-none prose-neutral dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-primary prose-p:text-foreground/90 prose-a:font-medium prose-a:text-primary prose-a:underline prose-a:underline-offset-3 prose-blockquote:*:before:content-none prose-blockquote:*:after:content-none prose-strong:text-primary prose-code:rounded-sm prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:text-[0.9em] prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-li:text-foreground/80 prose-hr:border-foreground/20 prose-blockquote:[&_p]:text-foreground/75 [&_table]:!border-[color:var(--border)] [&_td]:!border-[color:var(--border)] [&_th]:!border-[color:var(--border)]">
+    <div
+      className={cn(
+        className?.includes("prose-base") ? "prose" : "prose prose-sm",
+        "max-w-none prose-neutral dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-primary prose-p:text-foreground/90 prose-a:font-medium prose-a:text-primary prose-a:underline prose-a:underline-offset-3 prose-blockquote:*:before:content-none prose-blockquote:*:after:content-none prose-strong:text-primary prose-code:rounded-sm prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:text-[0.9em] prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-li:text-foreground/80 prose-hr:border-foreground/20 prose-blockquote:[&_p]:text-foreground/75 [&_table]:!border-[color:var(--border)] [&_td]:!border-[color:var(--border)] [&_th]:!border-[color:var(--border)]",
+        className,
+      )}
+    >
       <Content components={mdxComponents} />
     </div>
   );

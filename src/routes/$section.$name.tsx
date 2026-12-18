@@ -12,7 +12,14 @@ import {
   getRegistrySectionItem,
   isRegistrySectionId,
 } from "../lib/registry/sections";
-import { getMarkdownAlternatePath, getSeoHead, getTechArticleJsonLd } from "../lib/seo";
+import {
+  getBreadcrumbJsonLd,
+  getMarkdownAlternatePath,
+  getRegistryItemSeo,
+  getSeoHead,
+  getTechArticleJsonLd,
+} from "../lib/seo";
+import { getCliAddCommand } from "../lib/site-config";
 
 export const Route = createFileRoute("/$section/$name")({
   loader: async ({ params }) => {
@@ -51,19 +58,31 @@ export const Route = createFileRoute("/$section/$name")({
     const section = getRegistrySectionForType(item.type);
     const path = getRegistryItemRoutePath(item);
 
-    return getSeoHead({
+    const seo = getRegistryItemSeo({
       title: item.title,
       description: item.description,
+      sectionTitle: section.title,
+      installCommand: getCliAddCommand(item.name),
+    });
+
+    return getSeoHead({
+      title: seo.title,
+      description: seo.description,
       path,
       markdownPath: getMarkdownAlternatePath(path),
       ogType: "article",
       jsonLd: [
         getTechArticleJsonLd({
-          title: item.title,
-          description: item.description,
+          title: seo.title,
+          description: seo.description,
           path,
           section: section.title,
         }),
+        getBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: section.title, path: section.basePath },
+          { name: item.title, path },
+        ]),
       ],
     });
   },

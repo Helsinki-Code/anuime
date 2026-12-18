@@ -1,6 +1,7 @@
 import { defineCollection, defineConfig, defineParser } from "@content-collections/core";
 import { z } from "zod/v4";
 
+import { parseArticleSource } from "./src/lib/articles/core.ts";
 import { parseDocsPageMetadataSource, parseDocsPageSource } from "./src/lib/docs/catalog-core.ts";
 import { getDefaultRegistryTitle } from "./src/lib/registry/item-title.ts";
 import {
@@ -35,6 +36,22 @@ const authoredDocs = defineCollection({
     const page = parseDocsPageSource(getSourcePath("registry/docs", document), document.source);
 
     return page ?? context.skip("Draft docs page.");
+  },
+});
+
+const articles = defineCollection({
+  name: "articles",
+  directory: "content/articles",
+  include: "*.md",
+  parser: sourceParser,
+  schema: sourceSchema,
+  transform: (document, context) => {
+    const article = parseArticleSource(
+      getSourcePath("content/articles", document),
+      document.source,
+    );
+
+    return article ?? context.skip("Draft article.");
   },
 });
 
@@ -103,6 +120,7 @@ const registryPreviews = defineCollection({
 
 export default defineConfig({
   content: [
+    articles,
     authoredDocs,
     docsNavigationItems,
     registryMdxItems,

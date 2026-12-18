@@ -174,7 +174,11 @@ const config = defineConfig({
       isEnabled: (viteUserConfig) => viteUserConfig.mode !== "test",
     }),
     createMdx({
-      include: ["**/registry/docs/*.{md,mdx}", "**/registry/items/**/_registry.mdx"],
+      include: [
+        "**/registry/docs/*.{md,mdx}",
+        "**/registry/items/**/_registry.mdx",
+        "**/content/articles/*.md",
+      ],
       remarkPlugins: [remarkFrontmatter, remarkGfm],
     }),
     tailwindcss(),

@@ -1,3 +1,5 @@
+import { articles } from "./articles/catalog";
+import { renderArticleMarkdown } from "./articles/markdown.server";
 import {
   escapeMarkdownLinkText,
   joinMarkdownBlocks,
@@ -113,6 +115,15 @@ function getLlmsSections(): LlmsSection[] {
         url: getCanonicalSiteUrl(getDocsMarkdownPath(page.routePath)),
         description: page.description || "Documentation page.",
         renderMarkdown: () => getAuthoredDocsPageMarkdown(page.slug) ?? "",
+      })),
+    },
+    {
+      title: "Guides and comparisons",
+      documents: articles.map((article) => ({
+        title: article.title,
+        url: getCanonicalSiteUrl(`${article.routePath}.md`),
+        description: article.description,
+        renderMarkdown: () => renderArticleMarkdown(article),
       })),
     },
     ...getRegistrySectionsWithItems(registryItems).map((section) => ({
