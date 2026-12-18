@@ -1,0 +1,27 @@
+---
+name: anuime-kira-slash-navigation
+type: registry:ui
+title: "AnUIme Kira Slash Navigation"
+description: "Kira's navigation with a directional underline that cuts toward the active item."
+localRegistryDependencies:
+  - anuime-theme-kira
+---
+
+Kira's navigation with a directional underline that cuts toward the active item. Part of the AnUIme 2.5 Kira character-native set. Works in light and dark, honours reduced motion and ships its own keyframes, so the installed source has no extra dependencies.
+
+```tsx
+import { AnuimeKiraSlashNavigation } from "@/components/ui/anuime-kira-slash-navigation";
+```
+
+## Properties
+
+| Prop | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `items` | `AnuimeKiraSlashNavigationItem[]` | Yes |  |
+| `value` | `string` | No |  |
+| `defaultValue` | `string` | No |  |
+| `onValueChange` | `(value: string) => void` | No |  |
+| `aria-label` | `string` | No |  |
+| `className` | `string` | No |  |
+
+Native element attributes are forwarded where the props type extends them.

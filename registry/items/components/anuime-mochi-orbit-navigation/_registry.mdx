@@ -1,0 +1,27 @@
+---
+name: anuime-mochi-orbit-navigation
+type: registry:ui
+title: "AnUIme Mochi Orbit Navigation"
+description: "Mochi's navigation with a floating active marker."
+localRegistryDependencies:
+  - anuime-theme-mochi
+---
+
+Mochi's navigation with a floating active marker. Part of the AnUIme 2.5 Mochi character-native set. Works in light and dark, honours reduced motion and ships its own keyframes, so the installed source has no extra dependencies.
+
+```tsx
+import { AnuimeMochiOrbitNavigation } from "@/components/ui/anuime-mochi-orbit-navigation";
+```
+
+## Properties
+
+| Prop | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `items` | `AnuimeMochiOrbitNavigationItem[]` | Yes |  |
+| `value` | `string` | No |  |
+| `defaultValue` | `string` | No |  |
+| `onValueChange` | `(value: string) => void` | No |  |
+| `aria-label` | `string` | No |  |
+| `className` | `string` | No |  |
+
+Native element attributes are forwarded where the props type extends them.

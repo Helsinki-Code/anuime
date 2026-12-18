@@ -109,6 +109,9 @@
       "@/components/ui/anuime-framed-background": [
         "./registry/items/lib/advanced/anuime-framed-background/anuime-framed-background.tsx"
       ],
+      "@/components/ui/anuime-switch": [
+        "./registry/items/components/anuime-switch/anuime-switch.tsx"
+      ],
       "@/components/ui/anuime-input": ["./registry/items/components/anuime-input/anuime-input.tsx"],
       "@/components/ui/anuime-input-group": [
         "./registry/items/components/anuime-input-group/anuime-input-group.tsx"

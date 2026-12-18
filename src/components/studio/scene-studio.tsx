@@ -1,6 +1,6 @@
 import { toPng } from "html-to-image";
 import type { ComponentType } from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 
 import { CharacterThemeSurface, ExpressiveMomentRow } from "@/components/anuime-v2/system-preview";
@@ -26,6 +26,16 @@ import {
 import type { SceneEdit, SceneHistory } from "@/lib/anuime/scene-editor";
 import { exportSceneSource } from "@/lib/anuime/scene-export";
 import {
+  addPage,
+  commitPage,
+  homePageId,
+  listPages,
+  movePage,
+  removePage,
+  renamePage,
+  viewPage,
+} from "@/lib/anuime/scene-pages";
+import {
   deleteLocalProject,
   listLocalProjects,
   readLocalProject,
@@ -43,6 +53,7 @@ import type { SceneDocumentV1, SceneNode } from "@/lib/anuime/scenes";
 import type { StudioDocument } from "@/lib/anuime/studio";
 import { worldIds, worlds, isWorldId } from "@/lib/anuime/worlds";
 
+import { CharacterDirector } from "./character-director";
 import { ScenePreview } from "./scene-preview";
 
 const newId = () => crypto.randomUUID();
@@ -112,12 +123,15 @@ function flatten(
 export function SceneStudio({
   initial,
   initialScene,
+  initialProjectId,
   legacyLink,
   onOpenLab,
   director: Director,
 }: {
   initial: StudioDocument;
   initialScene?: SceneDocumentV1;
+  /** Open this saved project once storage is ready (from /studio/projects). */
+  initialProjectId?: string;
   legacyLink: boolean;
   onOpenLab: () => void;
   director?: ComponentType<{
@@ -180,7 +194,13 @@ export function SceneStudio({
       }
     }
   }, []);
-  const scene = history.present;
+  /** The whole project, every page included. Saving, sharing and export use this. */
+  const project = history.present;
+  const [page, setPage] = useState(homePageId);
+  const pages = listPages(project);
+  const activePage = pages.some((p) => p.id === page) ? page : homePageId;
+  /** The page being edited, presented as a standalone document for the editor. */
+  const scene = useMemo(() => viewPage(project, activePage), [project, activePage]);
   const [selected, setSelected] = useState<string | null>(scene.sections[0]?.id ?? null);
   const [panel, setPanel] = useState("build");
   const [component, setComponent] = useState("button");
@@ -201,6 +221,16 @@ export function SceneStudio({
   const rows = flatten(scene.sections);
   const selectedRow = rows.find((row) => row.node.id === selected);
   const node = selectedRow?.node;
+  const parentNode = selectedRow?.parentId
+    ? rows.find((row) => row.node.id === selectedRow.parentId)?.node
+    : undefined;
+  const parentGrid =
+    parentNode &&
+    parentNode.kind !== "component" &&
+    parentNode.layout.kind === "grid" &&
+    !selectedRow?.slot
+      ? parentNode.layout.columns
+      : undefined;
   const validation = validateScene(scene, sceneCatalog);
 
   const refreshProjects = useCallback(async () => {
@@ -226,11 +256,16 @@ export function SceneStudio({
     currentId.current = scene.id;
   }, [scene.id]);
 
-  const commit = useCallback((next: SceneDocumentV1) => {
+  const commitProject = useCallback((next: SceneDocumentV1) => {
     const value = next.id === "unsaved-scene" ? { ...next, id: newId() } : next;
     setHistory((previous) => recordScene(previous, value));
     setDirty(true);
   }, []);
+  /** Edits arrive for the visible page; map them back into the project before recording. */
+  const commit = useCallback(
+    (next: SceneDocumentV1) => commitProject(commitPage(next, activePage)),
+    [commitProject, activePage],
+  );
   const apply = (edit: SceneEdit) => {
     const result = editScene(scene, edit, sceneCatalog);
     if (result.changed) {
@@ -263,15 +298,15 @@ export function SceneStudio({
   }, [undo, redo]);
 
   useEffect(() => {
-    if (!dirty || scene.id === "unsaved-scene") return;
+    if (!dirty || project.id === "unsaved-scene") return;
     setSaveState("Unsaved changes");
     saveQueue.current = saveQueue.current.then(async () => {
       try {
-        if (currentId.current === scene.id) setSaveState("Saving…");
+        if (currentId.current === project.id) setSaveState("Saving…");
         const saved = await saveLocalProject(
-          scene,
+          project,
           sceneCatalog,
-          revisions.current.get(scene.id) ?? 0,
+          revisions.current.get(project.id) ?? 0,
         );
         revisions.current.set(saved.id, saved.revision);
         setRecoveryDrafts((previous) => {
@@ -282,8 +317,8 @@ export function SceneStudio({
         if (currentId.current === saved.id) setSaveState("Saved on this device");
         await refreshProjects();
       } catch (error) {
-        setRecoveryDrafts((previous) => ({ ...previous, [scene.id]: scene }));
-        if (currentId.current === scene.id) {
+        setRecoveryDrafts((previous) => ({ ...previous, [project.id]: project }));
+        if (currentId.current === project.id) {
           setSaveState("Not saved");
           setNotice(
             error instanceof Error ? error.message : "Save failed. Export your scene JSON.",
@@ -291,13 +326,14 @@ export function SceneStudio({
         }
       }
     });
-  }, [scene, dirty, refreshProjects]);
+  }, [project, dirty, refreshProjects]);
 
   const openScene = (next: SceneDocumentV1, saved = false) => {
     start(false);
     changeMode("Design");
     setPanel("build");
     setHistory({ past: [], present: next, future: [] });
+    setPage(homePageId);
     setSelected(next.sections[0]?.id ?? null);
     setDirty(!saved);
     setSaveState(saved ? "Saved on this device" : "Unsaved changes");
@@ -305,14 +341,22 @@ export function SceneStudio({
   const loadProject = async (id: string) => {
     try {
       await saveQueue.current;
-      const project = await readLocalProject(id, sceneCatalog);
-      revisions.current.set(id, project.revision);
-      openScene(project.scene, true);
-      setNotice(`Opened ${project.name}.`);
+      const stored = await readLocalProject(id, sceneCatalog);
+      revisions.current.set(id, stored.revision);
+      openScene(stored.scene, true);
+      setNotice(`Opened ${stored.name}.`);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not open project.");
     }
   };
+  const openedInitial = useRef(false);
+  useEffect(() => {
+    if (!initialProjectId || openedInitial.current) return;
+    openedInitial.current = true;
+    void loadProject(initialProjectId);
+    // loadProject is stable for this purpose; run once per requested project.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialProjectId]);
   const importFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
@@ -333,20 +377,20 @@ export function SceneStudio({
       setNotice("The file could not be read. Your current scene is unchanged.");
     }
   };
-  const removeProject = async (project: LocalSceneProject) => {
+  const removeProject = async (stored: LocalSceneProject) => {
     try {
       await saveQueue.current;
       await deleteLocalProject(
-        project.id,
+        stored.id,
         sceneCatalog,
-        revisions.current.get(project.id) ?? project.revision,
+        revisions.current.get(stored.id) ?? stored.revision,
       );
       await refreshProjects();
-      if (scene.id === project.id) {
-        openScene({ ...scene, id: "unsaved-scene" }, true);
+      if (history.present.id === stored.id) {
+        openScene({ ...history.present, id: "unsaved-scene" }, true);
         setSaveState("Not saved yet");
       }
-      setNotice(`Deleted ${project.name} from local storage.`);
+      setNotice(`Deleted ${stored.name} from local storage.`);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not delete project.");
     }
@@ -450,7 +494,7 @@ export function SceneStudio({
               />
             </div>
             <span role="status">{saveState}</span>
-            {["Design", "Preview", "Code", "Motion", "Assets"].map((view) => (
+            {["Design", "Preview", "Code", "Motion", "Character", "Assets"].map((view) => (
               <Button
                 key={view}
                 aria-pressed={mode === view}
@@ -468,7 +512,7 @@ export function SceneStudio({
                     const link =
                       location.origin +
                       "/studio#scene=" +
-                      encodeURIComponent(JSON.stringify(scene));
+                      encodeURIComponent(JSON.stringify(project));
                     if (link.length > 24000) {
                       setNotice("Use JSON export for projects this large.");
                       return;
@@ -501,9 +545,9 @@ export function SceneStudio({
               variant="secondary"
               onClick={() => {
                 openScene({
-                  ...structuredClone(scene),
+                  ...structuredClone(project),
                   id: newId(),
-                  name: `${scene.name.slice(0, 110)} copy`,
+                  name: `${project.name.slice(0, 110)} copy`,
                 });
                 setNotice("Created a separate project copy.");
               }}
@@ -588,6 +632,33 @@ export function SceneStudio({
               >
                 Add section
               </Button>
+              <h3>Pages</h3>
+              <PagesPanel
+                pages={pages}
+                active={activePage}
+                onOpen={(id) => {
+                  setPage(id);
+                  setSelected(null);
+                }}
+                onAdd={(name) => {
+                  const added = addPage(project, name, newId);
+                  if (!added) {
+                    setNotice("A project can have at most 12 pages.");
+                    return;
+                  }
+                  commitProject(added.scene);
+                  setPage(added.page.id);
+                  setSelected(added.page.sections[0]?.id ?? null);
+                  setNotice(`Added ${added.page.name}.`);
+                }}
+                onRename={(id, name) => commitProject(renamePage(project, id, name))}
+                onMove={(id, offset) => commitProject(movePage(project, id, offset))}
+                onRemove={(id) => {
+                  commitProject(removePage(project, id));
+                  setPage(homePageId);
+                  setNotice("Page removed. Undo restores it.");
+                }}
+              />
               <h3>Layers</h3>
               <ol className="scene-outline">
                 {rows.map((row) => (
@@ -650,15 +721,15 @@ export function SceneStudio({
               )}
               <h3>Local projects</h3>
               <ul className="scene-project-list">
-                {projects.map((project) => (
-                  <li key={project.id}>
-                    <Button variant="secondary" onClick={() => void loadProject(project.id)}>
-                      {project.name}
+                {projects.map((saved) => (
+                  <li key={saved.id}>
+                    <Button variant="secondary" onClick={() => void loadProject(saved.id)}>
+                      {saved.name}
                     </Button>
                     <Button
                       variant="secondary"
-                      aria-label={`Delete ${project.name}`}
-                      onClick={() => void removeProject(project)}
+                      aria-label={`Delete ${saved.name}`}
+                      onClick={() => void removeProject(saved)}
                     >
                       Delete
                     </Button>
@@ -722,8 +793,16 @@ export function SceneStudio({
                     <ExpressiveMomentRow character={scene.world} />
                   </div>
                 </CharacterThemeSurface>
+              ) : mode === "Character" ? (
+                <CharacterDirector
+                  scene={scene}
+                  onChange={(direction) => {
+                    const { direction: _previous, ...rest } = scene;
+                    commit(direction ? { ...rest, direction } : rest);
+                  }}
+                />
               ) : mode === "Code" ? (
-                <CodeView scene={scene} />
+                <CodeView scene={project} />
               ) : mode === "Assets" ? (
                 <div className="studio-assets">
                   {worldIds.map((id) => (
@@ -741,7 +820,9 @@ export function SceneStudio({
               ) : null}
               <div
                 className="scene-preview-scroll"
-                hidden={mode === "Code" || mode === "Assets" || mode === "Motion"}
+                hidden={
+                  mode === "Code" || mode === "Assets" || mode === "Motion" || mode === "Character"
+                }
               >
                 <div
                   className="scene-preview-device"
@@ -753,8 +834,34 @@ export function SceneStudio({
                       theme={scene.lighting}
                       className="scene-editor-world"
                     >
+                      {mode === "Preview" && pages.length > 1 && (
+                        <nav className="scene-page-nav" aria-label="Pages">
+                          {pages.map((p) => (
+                            <a
+                              key={p.id}
+                              href={`#/${p.slug}`}
+                              aria-current={p.id === activePage ? "page" : undefined}
+                              onClick={(event) => {
+                                event.preventDefault();
+                                setPage(p.id);
+                              }}
+                            >
+                              {p.name}
+                            </a>
+                          ))}
+                        </nav>
+                      )}
                       <ScenePreview
                         scene={scene}
+                        breakpoint={viewport}
+                        onResize={
+                          mode === "Design"
+                            ? (id, breakpoint, span) => {
+                                apply({ type: "span", id, breakpoint, span });
+                                setNotice(`Width set to ${span} columns on ${breakpoint}.`);
+                              }
+                            : undefined
+                        }
                         selected={mode === "Design" ? selected : null}
                         onSelect={
                           mode === "Design"
@@ -941,7 +1048,78 @@ export function SceneStudio({
                           <option value="grid">Responsive grid</option>
                         </select>
                       </label>
+                      {node.layout.kind === "grid" && (
+                        <fieldset className="scene-breakpoints">
+                          <legend>Columns per breakpoint</legend>
+                          {(
+                            [
+                              ["mobile", "Mobile", 4],
+                              ["tablet", "Tablet", 8],
+                              ["desktop", "Desktop", 12],
+                            ] as const
+                          ).map(([bp, label, max]) => (
+                            <label key={bp}>
+                              {label}
+                              <input
+                                type="number"
+                                min={1}
+                                max={max}
+                                value={node.layout.columns[bp]}
+                                onChange={(event) => {
+                                  const value = Math.round(Number(event.target.value));
+                                  if (!Number.isFinite(value) || value < 1 || value > max) return;
+                                  const next = structuredClone(scene);
+                                  const match = flatten(next.sections).find(
+                                    (row) => row.node.id === node.id,
+                                  )?.node;
+                                  if (match && match.kind !== "component") {
+                                    match.layout.columns = { ...match.layout.columns, [bp]: value };
+                                    commit(next);
+                                  }
+                                }}
+                              />
+                            </label>
+                          ))}
+                        </fieldset>
+                      )}
                     </>
+                  )}
+                  {parentGrid && (
+                    <fieldset className="scene-breakpoints">
+                      <legend>Width on {viewport}</legend>
+                      <label>
+                        Columns spanned
+                        <input
+                          type="number"
+                          min={1}
+                          max={parentGrid[viewport]}
+                          value={Math.min(node.span?.[viewport] ?? 1, parentGrid[viewport])}
+                          onChange={(event) => {
+                            const value = Math.round(Number(event.target.value));
+                            if (value >= 1 && value <= parentGrid[viewport])
+                              apply({
+                                type: "span",
+                                id: node.id,
+                                breakpoint: viewport,
+                                span: value,
+                              });
+                          }}
+                        />
+                      </label>
+                      {node.span && (
+                        <Button
+                          variant="secondary"
+                          onClick={() =>
+                            apply({ type: "span", id: node.id, breakpoint: viewport, span: null })
+                          }
+                        >
+                          Reset width
+                        </Button>
+                      )}
+                      <p className="text-xs">
+                        Or drag the handle on the canvas. Guides show the grid columns.
+                      </p>
+                    </fieldset>
                   )}
                   <div className="scene-node-actions">
                     <Button
@@ -1012,7 +1190,7 @@ export function SceneStudio({
                     disabled={!validation.valid}
                     onClick={() => {
                       try {
-                        downloadSourceFile(scene, kind);
+                        downloadSourceFile(project, kind);
                       } catch (error) {
                         setNotice(error instanceof Error ? error.message : "Source export failed.");
                       }
@@ -1036,7 +1214,7 @@ export function SceneStudio({
                 <Button
                   variant="secondary"
                   disabled={!validation.valid}
-                  onClick={() => downloadJson(scene)}
+                  onClick={() => downloadJson(project)}
                 >
                   Download scene JSON
                 </Button>
@@ -1071,13 +1249,106 @@ export function SceneStudio({
               </p>
               <details>
                 <summary>Scene JSON</summary>
-                <pre>{JSON.stringify(scene, null, 2)}</pre>
+                <pre>{JSON.stringify(project, null, 2)}</pre>
               </details>
             </section>
           </div>
         </>
       )}{" "}
     </main>
+  );
+}
+
+function PagesPanel({
+  pages,
+  active,
+  onOpen,
+  onAdd,
+  onRename,
+  onMove,
+  onRemove,
+}: {
+  pages: { id: string; name: string; slug: string }[];
+  active: string;
+  onOpen: (id: string) => void;
+  onAdd: (name: string) => void;
+  onRename: (id: string, name: string) => void;
+  onMove: (id: string, offset: -1 | 1) => void;
+  onRemove: (id: string) => void;
+}) {
+  const [name, setName] = useState("");
+  const current = pages.find((p) => p.id === active);
+  return (
+    <div className="scene-pages">
+      <ol>
+        {pages.map((p, index) => (
+          <li key={p.id}>
+            <Button variant="secondary" aria-pressed={p.id === active} onClick={() => onOpen(p.id)}>
+              {p.name}
+              <small>/{p.slug}</small>
+            </Button>
+            {index > 0 && (
+              <span className="scene-node-actions">
+                <Button
+                  variant="secondary"
+                  aria-label={`Move ${p.name} up`}
+                  disabled={index === 1}
+                  onClick={() => onMove(p.id, -1)}
+                >
+                  ↑
+                </Button>
+                <Button
+                  variant="secondary"
+                  aria-label={`Move ${p.name} down`}
+                  disabled={index === pages.length - 1}
+                  onClick={() => onMove(p.id, 1)}
+                >
+                  ↓
+                </Button>
+                <Button
+                  variant="secondary"
+                  aria-label={`Remove ${p.name}`}
+                  onClick={() => onRemove(p.id)}
+                >
+                  Remove
+                </Button>
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+      {current && current.id !== homePageId && (
+        <label>
+          Page name
+          <input
+            key={current.id}
+            defaultValue={current.name}
+            maxLength={60}
+            onBlur={(event) => onRename(current.id, event.target.value)}
+          />
+        </label>
+      )}
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          onAdd(name);
+          setName("");
+        }}
+      >
+        <label>
+          New page
+          <input
+            value={name}
+            maxLength={60}
+            placeholder="Pricing"
+            onChange={(event) => setName(event.target.value)}
+          />
+        </label>
+        <Button variant="secondary" type="submit" disabled={pages.length >= 12}>
+          Add page
+        </Button>
+      </form>
+    </div>
   );
 }
 

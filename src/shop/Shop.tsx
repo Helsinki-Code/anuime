@@ -1,3 +1,4 @@
+import { ProCollection, proVariantCount } from "@/components/premium/pro-collection";
 import { AnuimeButton as Button } from "@/components/ui/anuime-button";
 import { AnuimeInput as Input } from "@/components/ui/anuime-input";
 import { AnuimeSelect as Select } from "@/components/ui/anuime-select";
@@ -474,7 +475,12 @@ export function Shop({ page, slug }: { page: string; slug?: string }) {
       )}
       {((page === "pro" && !slug) || page === "agency") && (
         <>
-          <Demo />
+          <p>
+            {Object.keys(collections).length} collections ·{" "}
+            {Object.values(collections).flat().length} screens · {proVariantCount} themed variants
+            across Kira, Mochi and Atlas.
+          </p>
+          <ProCollection collection="authentication" />
           <div className="shelf">
             {Object.entries(collections).map(([key, items]) => (
               <article key={key}>
@@ -489,7 +495,7 @@ export function Shop({ page, slug }: { page: string; slug?: string }) {
       )}
       {screens && (
         <>
-          <Demo screens={screens} />
+          <ProCollection collection={slug ?? ""} />
           <p>{screens.join(" · ")} / Includes source and interaction tests.</p>
           <a href="/pro">Get Pro · $49/year →</a>
         </>

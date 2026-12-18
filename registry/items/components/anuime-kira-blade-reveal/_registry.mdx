@@ -1,0 +1,22 @@
+---
+name: anuime-kira-blade-reveal
+type: registry:ui
+title: "AnUIme Kira Blade Reveal"
+description: "Kira's split reveal for dialogs, panels and content."
+localRegistryDependencies:
+  - anuime-theme-kira
+---
+
+Kira's split reveal for dialogs, panels and content. Part of the AnUIme 2.5 Kira character-native set. Works in light and dark, honours reduced motion and ships its own keyframes, so the installed source has no extra dependencies.
+
+```tsx
+import { AnuimeKiraBladeReveal } from "@/components/ui/anuime-kira-blade-reveal";
+```
+
+## Properties
+
+| Prop | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `open` | `boolean` | No | Renders and plays the split reveal when true; renders nothing when false. |
+
+Native element attributes are forwarded where the props type extends them.

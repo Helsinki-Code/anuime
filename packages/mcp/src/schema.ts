@@ -40,6 +40,7 @@ export const PersonaPackSchema = z.object({
     themeItem: z.string(),
     workhorseItems: z.array(z.string()).length(51),
     expressiveItems: z.array(z.string()).length(4),
+    nativeItems: z.array(z.string()).length(8),
   }),
   expressiveMoments: z.object({
     allowedOnlyFor: z.array(z.string()),

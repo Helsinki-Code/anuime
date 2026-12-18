@@ -296,6 +296,8 @@ export function resolveExperience(
     graphics: boolean;
     visible: boolean;
     lowPerformance: boolean;
+    /** The browser asked to save data (Save-Data / navigator.connection.saveData). */
+    saveData?: boolean;
   },
 ) {
   const mode = capabilities.reducedMotion || !capabilities.graphics ? "still" : preferences.mode;
@@ -311,6 +313,8 @@ export function resolveExperience(
         : ("high" as const),
     characterVisible: preferences.characterVisible,
     sound: preferences.sound && capabilities.visible && !preferences.paused,
+    /** Skip cinematic and model preloads; models still load when a visitor asks for them. */
+    saveData: Boolean(capabilities.saveData),
   };
 }
 

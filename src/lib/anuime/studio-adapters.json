@@ -1,4 +1,68 @@
 {
+  "atlas-assembly-button": {
+    "name": "anuime-atlas-assembly-button",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return (\n    <div className=\"flex flex-wrap gap-4\">\n      <AnuimeAtlasAssemblyButton>Engage</AnuimeAtlasAssemblyButton>\n      <AnuimeAtlasAssemblyButton variant=\"outline\">Standby</AnuimeAtlasAssemblyButton>\n      <AnuimeAtlasAssemblyButton loading>Assembling</AnuimeAtlasAssemblyButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-assembly-button",
+        "names": ["AnuimeAtlasAssemblyButton"]
+      }
+    ],
+    "registry": ["anuime-atlas-assembly-button"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-assembly-reveal": {
+    "name": "anuime-atlas-assembly-reveal",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return (\n    <AnuimeAtlasAssemblyReveal>\n      <div className=\"w-72 border bg-background p-5\">\n        <p className=\"font-semibold\">Atlas panel</p>\n        <p className=\"mt-1 text-sm text-muted-foreground\">Revealed with the Atlas entrance.</p>\n      </div>\n    </AnuimeAtlasAssemblyReveal>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-assembly-reveal",
+        "names": ["AnuimeAtlasAssemblyReveal"]
+      }
+    ],
+    "registry": ["anuime-atlas-assembly-reveal"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-diagnostic-input": {
+    "name": "anuime-atlas-diagnostic-input",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return (\n    <div className=\"grid w-72 gap-4\">\n      <AnuimeAtlasDiagnosticInput label=\"Endpoint\" placeholder=\"api.atlas.dev\" hint=\"HTTPS only\" />\n      <AnuimeAtlasDiagnosticInput\n        label=\"Port\"\n        defaultValue=\"99999\"\n        error=\"Port out of range (1–65535).\"\n      />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-diagnostic-input",
+        "names": ["AnuimeAtlasDiagnosticInput"]
+      }
+    ],
+    "registry": ["anuime-atlas-diagnostic-input"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-dock-navigation": {
+    "name": "anuime-atlas-dock-navigation",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return (\n    <AnuimeAtlasDockNavigation\n      aria-label=\"Sections\"\n      defaultValue=\"studio\"\n      items={[\n        { value: \"home\", label: \"Home\" },\n        { value: \"studio\", label: \"Studio\" },\n        { value: \"docs\", label: \"Docs\" },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-dock-navigation",
+        "names": ["AnuimeAtlasDockNavigation"]
+      }
+    ],
+    "registry": ["anuime-atlas-dock-navigation"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "atlas-empty-state": {
     "name": "anuime-atlas-empty-state",
     "category": "ui",
@@ -11,6 +75,38 @@
       }
     ],
     "registry": ["anuime-atlas-empty-state"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-engineering-hud": {
+    "name": "anuime-atlas-engineering-hud",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return <AnuimeAtlasEngineeringHud />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-engineering-hud",
+        "names": ["AnuimeAtlasEngineeringHud"]
+      }
+    ],
+    "registry": ["anuime-atlas-engineering-hud"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-grid-loader": {
+    "name": "anuime-atlas-grid-loader",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return <AnuimeAtlasGridLoader />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-grid-loader",
+        "names": ["AnuimeAtlasGridLoader"]
+      }
+    ],
+    "registry": ["anuime-atlas-grid-loader"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -31,6 +127,22 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "atlas-structural-divider": {
+    "name": "anuime-atlas-structural-divider",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return (\n    <div className=\"w-80\">\n      <AnuimeAtlasStructuralDivider label=\"Section B\" />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-structural-divider",
+        "names": ["AnuimeAtlasStructuralDivider"]
+      }
+    ],
+    "registry": ["anuime-atlas-structural-divider"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "atlas-success": {
     "name": "anuime-atlas-success",
     "category": "ui",
@@ -43,6 +155,22 @@
       }
     ],
     "registry": ["anuime-atlas-success"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-system-toast": {
+    "name": "anuime-atlas-system-toast",
+    "category": "ui",
+    "fixed": "atlas",
+    "body": "return (\n    <div className=\"grid gap-3\">\n      <AnuimeAtlasSystemToast\n        tone=\"success\"\n        title=\"Configuration locked\"\n        description=\"All 12 checks passed.\"\n      />\n      <AnuimeAtlasSystemToast\n        tone=\"error\"\n        code=\"E-204\"\n        title=\"Disk pressure\"\n        description=\"Volume at 94%. Rotate logs.\"\n      />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-atlas-system-toast",
+        "names": ["AnuimeAtlasSystemToast"]
+      }
+    ],
+    "registry": ["anuime-atlas-system-toast"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -63,6 +191,54 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "kira-blade-button": {
+    "name": "anuime-kira-blade-button",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return (\n    <div className=\"flex flex-wrap gap-3\">\n      <AnuimeKiraBladeButton>Strike</AnuimeKiraBladeButton>\n      <AnuimeKiraBladeButton variant=\"outline\">Parry</AnuimeKiraBladeButton>\n      <AnuimeKiraBladeButton loading>Charging</AnuimeKiraBladeButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-blade-button",
+        "names": ["AnuimeKiraBladeButton"]
+      }
+    ],
+    "registry": ["anuime-kira-blade-button"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-blade-reveal": {
+    "name": "anuime-kira-blade-reveal",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return (\n    <AnuimeKiraBladeReveal>\n      <div className=\"w-72 border bg-background p-5\">\n        <p className=\"font-semibold\">Kira panel</p>\n        <p className=\"mt-1 text-sm text-muted-foreground\">Revealed with the Kira entrance.</p>\n      </div>\n    </AnuimeKiraBladeReveal>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-blade-reveal",
+        "names": ["AnuimeKiraBladeReveal"]
+      }
+    ],
+    "registry": ["anuime-kira-blade-reveal"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-combat-hud": {
+    "name": "anuime-kira-combat-hud",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return <AnuimeKiraCombatHud />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-combat-hud",
+        "names": ["AnuimeKiraCombatHud"]
+      }
+    ],
+    "registry": ["anuime-kira-combat-hud"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "kira-empty-state": {
     "name": "anuime-kira-empty-state",
     "category": "ui",
@@ -79,6 +255,38 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "kira-energy-loader": {
+    "name": "anuime-kira-energy-loader",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return (\n    <div className=\"grid w-64 gap-4\">\n      <AnuimeKiraEnergyLoader />\n      <AnuimeKiraEnergyLoader label=\"Upload\" value={64} />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-energy-loader",
+        "names": ["AnuimeKiraEnergyLoader"]
+      }
+    ],
+    "registry": ["anuime-kira-energy-loader"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-katana-divider": {
+    "name": "anuime-kira-katana-divider",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return (\n    <div className=\"w-80\">\n      <AnuimeKiraKatanaDivider label=\"Chapter two\" />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-katana-divider",
+        "names": ["AnuimeKiraKatanaDivider"]
+      }
+    ],
+    "registry": ["anuime-kira-katana-divider"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "kira-loader": {
     "name": "anuime-kira-loader",
     "category": "ui",
@@ -91,6 +299,54 @@
       }
     ],
     "registry": ["anuime-kira-loader"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-signal-input": {
+    "name": "anuime-kira-signal-input",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return (\n    <div className=\"grid w-72 gap-4\">\n      <AnuimeKiraSignalInput label=\"Callsign\" placeholder=\"KIRA-01\" hint=\"Visible to your squad\" />\n      <AnuimeKiraSignalInput\n        label=\"Frequency\"\n        defaultValue=\"88.0\"\n        error=\"Signal lost. Check the channel.\"\n      />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-signal-input",
+        "names": ["AnuimeKiraSignalInput"]
+      }
+    ],
+    "registry": ["anuime-kira-signal-input"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-signal-toast": {
+    "name": "anuime-kira-signal-toast",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return (\n    <div className=\"grid gap-3\">\n      <AnuimeKiraSignalToast\n        tone=\"success\"\n        title=\"Deployed\"\n        description=\"Production is live in 0.8s.\"\n      />\n      <AnuimeKiraSignalToast\n        tone=\"error\"\n        title=\"Signal interrupted\"\n        description=\"Retrying the connection.\"\n      />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-signal-toast",
+        "names": ["AnuimeKiraSignalToast"]
+      }
+    ],
+    "registry": ["anuime-kira-signal-toast"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "kira-slash-navigation": {
+    "name": "anuime-kira-slash-navigation",
+    "category": "ui",
+    "fixed": "kira",
+    "body": "return (\n    <AnuimeKiraSlashNavigation\n      aria-label=\"Sections\"\n      defaultValue=\"studio\"\n      items={[\n        { value: \"home\", label: \"Home\" },\n        { value: \"studio\", label: \"Studio\" },\n        { value: \"docs\", label: \"Docs\" },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-kira-slash-navigation",
+        "names": ["AnuimeKiraSlashNavigation"]
+      }
+    ],
+    "registry": ["anuime-kira-slash-navigation"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -127,6 +383,54 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "mochi-bloom-input": {
+    "name": "anuime-mochi-bloom-input",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return (\n    <div className=\"grid w-72 gap-4\">\n      <AnuimeMochiBloomInput label=\"Your name\" placeholder=\"Mochi\" hint=\"We'll greet you by it\" />\n      <AnuimeMochiBloomInput\n        label=\"Email\"\n        defaultValue=\"mochi@\"\n        error=\"That address drifted away. Try again?\"\n      />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-bloom-input",
+        "names": ["AnuimeMochiBloomInput"]
+      }
+    ],
+    "registry": ["anuime-mochi-bloom-input"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-dream-journal": {
+    "name": "anuime-mochi-dream-journal",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return <AnuimeMochiDreamJournal />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-dream-journal",
+        "names": ["AnuimeMochiDreamJournal"]
+      }
+    ],
+    "registry": ["anuime-mochi-dream-journal"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-dream-loader": {
+    "name": "anuime-mochi-dream-loader",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return <AnuimeMochiDreamLoader />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-dream-loader",
+        "names": ["AnuimeMochiDreamLoader"]
+      }
+    ],
+    "registry": ["anuime-mochi-dream-loader"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "mochi-empty-state": {
     "name": "anuime-mochi-empty-state",
     "category": "ui",
@@ -159,6 +463,70 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "mochi-magical-reveal": {
+    "name": "anuime-mochi-magical-reveal",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return (\n    <AnuimeMochiMagicalReveal>\n      <div className=\"w-72 border bg-background p-5\">\n        <p className=\"font-semibold\">Mochi panel</p>\n        <p className=\"mt-1 text-sm text-muted-foreground\">Revealed with the Mochi entrance.</p>\n      </div>\n    </AnuimeMochiMagicalReveal>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-magical-reveal",
+        "names": ["AnuimeMochiMagicalReveal"]
+      }
+    ],
+    "registry": ["anuime-mochi-magical-reveal"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-orbit-navigation": {
+    "name": "anuime-mochi-orbit-navigation",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return (\n    <AnuimeMochiOrbitNavigation\n      aria-label=\"Sections\"\n      defaultValue=\"studio\"\n      items={[\n        { value: \"home\", label: \"Home\" },\n        { value: \"studio\", label: \"Studio\" },\n        { value: \"docs\", label: \"Docs\" },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-orbit-navigation",
+        "names": ["AnuimeMochiOrbitNavigation"]
+      }
+    ],
+    "registry": ["anuime-mochi-orbit-navigation"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-pearl-button": {
+    "name": "anuime-mochi-pearl-button",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return (\n    <div className=\"flex flex-wrap gap-3\">\n      <AnuimeMochiPearlButton>Make a wish</AnuimeMochiPearlButton>\n      <AnuimeMochiPearlButton variant=\"soft\">Later</AnuimeMochiPearlButton>\n      <AnuimeMochiPearlButton loading>Sending</AnuimeMochiPearlButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-pearl-button",
+        "names": ["AnuimeMochiPearlButton"]
+      }
+    ],
+    "registry": ["anuime-mochi-pearl-button"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-petal-divider": {
+    "name": "anuime-mochi-petal-divider",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return (\n    <div className=\"w-80\">\n      <AnuimeMochiPetalDivider label=\"Today\" />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-petal-divider",
+        "names": ["AnuimeMochiPetalDivider"]
+      }
+    ],
+    "registry": ["anuime-mochi-petal-divider"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "mochi-success": {
     "name": "anuime-mochi-success",
     "category": "ui",
@@ -187,6 +555,22 @@
       }
     ],
     "registry": ["anuime-mochi-text-reveal"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mochi-wish-toast": {
+    "name": "anuime-mochi-wish-toast",
+    "category": "ui",
+    "fixed": "mochi",
+    "body": "return (\n    <div className=\"grid gap-3\">\n      <AnuimeMochiWishToast\n        tone=\"success\"\n        title=\"Wish granted\"\n        description=\"Your invite is on its way.\"\n      />\n      <AnuimeMochiWishToast\n        tone=\"error\"\n        title=\"It slipped away\"\n        description=\"We couldn't save that. Try once more.\"\n      />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mochi-wish-toast",
+        "names": ["AnuimeMochiWishToast"]
+      }
+    ],
+    "registry": ["anuime-mochi-wish-toast"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false

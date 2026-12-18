@@ -1,4 +1,5 @@
 @import "./components/studio/workbench.css";
+@import "./components/premium/premium.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -1403,16 +1404,45 @@ html.theme-switching [data-theme-control] {
 }
 .home-stage .world-stage-content {
   position: relative;
-  padding: clamp(22px, 4vw, 60px) 6vw 24px;
+  padding: clamp(22px, 4vw, 60px) max(6vw, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(6vw, env(safe-area-inset-left));
 }
-.home-stage .world-showcase-body {
-  grid-template-columns: 56% 44%;
-  align-items: center;
-  min-height: clamp(470px, 63svh, 780px);
-  padding: 52px 0;
+/* Desktop composition: copy on the left, the full-height character slot on the right. */
+.world-showcase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 54%) minmax(0, 46%);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "top cast"
+    "copy cast";
+  column-gap: 24px;
+  min-height: clamp(560px, calc(100svh - 160px), 860px);
+  padding-bottom: 24px;
 }
-.home-stage .world-showcase-copy {
+.world-showcase-layout > .world-showcase-top {
+  grid-area: top;
+}
+.world-showcase-layout > .world-showcase-copy {
+  grid-area: copy;
   max-width: 690px;
+  align-self: center;
+  padding: 32px 0;
+}
+.world-showcase-layout > .world-showcase-cast {
+  grid-area: cast;
+}
+/* The character slot is the only space the 3D character (or its illustration) may occupy. */
+.world-showcase-cast {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+}
+.world-character-slot {
+  flex: 1 1 auto;
+  min-height: 340px;
+  pointer-events: none;
 }
 .home-stage .world-showcase-copy h1 {
   font-size: clamp(60px, 7.2vw, 114px);
@@ -1430,6 +1460,24 @@ html.theme-switching [data-theme-control] {
   object-position: 50% 4%;
   mask-image: linear-gradient(100deg, transparent 0%, black 30%);
 }
+.home-stage .world-stage-character[data-slotted] {
+  object-fit: contain;
+  object-position: 50% 100%;
+  mask-image:
+    linear-gradient(transparent, black 6%, black 92%, transparent),
+    linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+  mask-composite: intersect;
+}
+.home-stage .world-stage-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      var(--world-sky) 5%,
+      color-mix(in srgb, var(--world-sky) 86%, transparent) 30%,
+      transparent var(--slot-left, 75%)
+    ),
+    linear-gradient(0deg, var(--world-sky), transparent 18%);
+}
 .home-stage .world-selector button {
   display: block;
   height: auto;
@@ -1437,10 +1485,33 @@ html.theme-switching [data-theme-control] {
   background: transparent;
 }
 .home-stage .world-location {
-  align-self: end;
-  justify-items: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 0;
   text-shadow: 0 2px 4px var(--world-sky);
+}
+.world-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
+}
+.world-location-caption {
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+}
+.world-location-caption strong {
+  font-family: var(--world-display-font);
+  font-size: 32px;
+  line-height: 1.1;
+}
+.world-location-caption span {
+  font-family: var(--world-mono-font);
+  font-size: 10px;
+  letter-spacing: 0.12em;
 }
 .home-stage .world-location button {
   background: var(--world-surface);
@@ -1554,13 +1625,22 @@ html.theme-switching [data-theme-control] {
   display: none;
 }
 @media (max-width: 760px) {
-  .home-stage .world-showcase-body {
+  /* Mobile composition: selector, then the character, then controls, then copy. */
+  .world-showcase-layout {
     display: flex;
-    flex-direction: column-reverse;
-    align-items: stretch;
+    flex-direction: column;
     min-height: 0;
-    gap: 16px;
-    padding: 16px 0;
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+  .world-showcase-layout > .world-showcase-copy {
+    order: 3;
+    padding: 4px 0 0;
+  }
+  .home-stage .world-character-slot {
+    flex: none;
+    min-height: 0;
+    height: clamp(260px, 52svh, 460px);
   }
   .home-stage .world-stage-character {
     width: 100%;
@@ -1570,23 +1650,22 @@ html.theme-switching [data-theme-control] {
     mask-image: linear-gradient(transparent, black 14%, black 58%, transparent 96%);
   }
   .home-stage .world-stage-scrim {
-    background: linear-gradient(transparent 28%, var(--world-sky) 53%);
+    background: linear-gradient(
+      transparent var(--slot-bottom, 45%),
+      var(--world-sky) calc(var(--slot-bottom, 45%) + 48px)
+    );
   }
   .home-stage .world-showcase-top {
     flex-wrap: wrap;
     gap: 8px;
   }
   .home-stage .world-location {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: end;
-    align-items: end;
-    justify-content: end;
-    min-height: 268px;
-    padding: 0;
+    align-items: stretch;
   }
-  .home-stage .world-location span,
-  .home-stage .world-location strong,
+  .home-stage .world-location-actions {
+    justify-content: flex-start;
+  }
+  .home-stage .world-location-caption,
   .home-stage .world-selector small {
     display: none;
   }
@@ -1627,4 +1706,230 @@ html.theme-switching [data-theme-control] {
   background: var(--world-surface);
   color: var(--world-text);
   text-transform: capitalize;
+}
+
+/* AnUIme 2.5 — scene 04 world actions, subtitles and panels. */
+.world-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.world-actions :is(button, a) {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--world-structure) 70%, transparent);
+  border-radius: var(--world-radius);
+  background: color-mix(in srgb, var(--world-surface) 70%, transparent);
+  color: var(--world-text);
+}
+.world-actions :is(button, a):hover {
+  border-color: var(--world-accent);
+}
+.world-subtitles {
+  min-height: 3.2em;
+}
+.world-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  border-top: 1px solid var(--world-structure);
+  padding-top: 18px;
+}
+.world-controls-row .world-experience-controls {
+  border-top: 0;
+  padding-top: 0;
+}
+.world-panel {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100svh - 48px);
+  margin: auto;
+  padding: 24px;
+  background: var(--world-surface);
+  color: var(--world-text);
+  border: 1px solid var(--world-structure);
+  border-radius: var(--world-radius);
+  font-family: var(--world-font);
+}
+.world-panel::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+.world-panel h2 {
+  font-family: var(--world-display-font);
+  font-size: 28px;
+  font-weight: 650;
+}
+.world-panel h2 small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.75;
+}
+.world-panel h3 {
+  margin-top: 16px;
+  font-weight: 650;
+}
+.world-panel p,
+.world-panel blockquote,
+.world-panel ol,
+.world-panel ul {
+  margin-top: 10px;
+  line-height: 1.65;
+  font-size: 14px;
+}
+.world-panel ol {
+  list-style: decimal;
+  padding-left: 1.3em;
+}
+.world-panel ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+.world-panel blockquote {
+  border-left: 2px solid var(--world-accent);
+  padding-left: 12px;
+  font-style: italic;
+}
+.world-panel form {
+  margin-top: 18px;
+}
+.world-panel form button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--world-radius);
+  background: var(--world-accent);
+  color: var(--world-sky);
+  font-weight: 600;
+}
+
+/* Motion library (/motion) */
+.motion-layout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  min-height: clamp(520px, calc(100svh - 200px), 760px);
+}
+.motion-slot {
+  min-height: 420px;
+}
+@media (max-width: 759px) {
+  .motion-layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .motion-slot {
+    order: -1;
+    min-height: 0;
+    height: clamp(260px, 50svh, 440px);
+  }
+}
+.motion-chip {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.75rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  min-height: 36px;
+}
+.motion-chip[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+}
+.motion-chip:focus-visible,
+.motion-clip:focus-visible {
+  outline: 2px solid var(--ring, currentColor);
+  outline-offset: 2px;
+}
+.motion-clip {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  text-align: left;
+}
+.motion-clip[aria-pressed="true"] {
+  box-shadow: inset 3px 0 0 var(--primary);
+  background: color-mix(in oklab, var(--primary) 8%, var(--background));
+}
+.motion-phases {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-top: 0.6rem;
+}
+.motion-phases > span {
+  background: color-mix(in oklab, var(--primary) 70%, transparent);
+}
+.motion-phases > span:nth-child(3) {
+  background: var(--primary);
+}
+.motion-phases > span:nth-child(5) {
+  background: color-mix(in oklab, var(--foreground) 25%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-clip,
+  .motion-chip {
+    transition: none;
+  }
+}
+
+/* Themes comparison (/themes) */
+.themes-motion-dot {
+  animation: themes-motion 1.2s 1 both;
+}
+@keyframes themes-motion {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .themes-motion-dot {
+    animation: none;
+  }
+}
+
+/* Component quality dashboard (/quality) */
+.quality-status {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.5rem;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.quality-status[data-status="Ready"] {
+  border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+}
+.quality-status[data-status="Rebuild"] {
+  border-color: var(--destructive);
+  color: var(--destructive);
+}
+.quality-status[data-status="Experimental"] {
+  border-style: dashed;
+}
+
+/* A slotted character has space reserved for it, so nothing reads over it: show it fully. */
+.world-stage-character[data-slotted] {
+  opacity: 1;
+}
+
+/* AnUIme 2.5: responsive spans inside scene grids. Values are clamped to the parent's columns. */
+.scene-layout > [data-span-item] {
+  grid-column: span var(--scene-mobile-span, 1);
+}
+@container (min-width: 600px) {
+  .scene-layout > [data-span-item] {
+    grid-column: span var(--scene-tablet-span, 1);
+  }
+}
+@container (min-width: 1000px) {
+  .scene-layout > [data-span-item] {
+    grid-column: span var(--scene-desktop-span, 1);
+  }
 }

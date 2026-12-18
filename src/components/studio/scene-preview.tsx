@@ -1,11 +1,16 @@
-import { createContext, useContext, useState } from "react";
-import type { CSSProperties } from "react";
+import { createContext, useContext, useRef, useState } from "react";
+import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { lazy, Suspense, type ComponentType } from "react";
 
 import { CharacterThemeSurface } from "@/components/anuime-v2/system-preview";
 import type { CharacterId } from "@/lib/anuime/characters";
 import { supportsCharacter } from "@/lib/anuime/scene-catalog";
-import type { SceneDocumentV1, SceneNode } from "@/lib/anuime/scenes";
+import type {
+  ResponsiveLayout,
+  SceneBreakpoint,
+  SceneDocumentV1,
+  SceneNode,
+} from "@/lib/anuime/scenes";
 import { isRegistryComponentId } from "@/lib/anuime/studio";
 
 import { AnuimeAlert } from "../../../registry/items/components/anuime-alert/anuime-alert";
@@ -37,19 +42,152 @@ const library = Object.fromEntries(
 function text(value: unknown) {
   return typeof value === "string" ? value : "";
 }
-type Editing = { selected?: string | null; onSelect?: (id: string) => void };
+type Editing = {
+  selected?: string | null;
+  onSelect?: (id: string) => void;
+  /** Breakpoint being edited; resize handles change the span at this breakpoint. */
+  breakpoint?: SceneBreakpoint;
+  onResize?: (id: string, breakpoint: SceneBreakpoint, span: number) => void;
+};
 const Editor = createContext<Editing>({});
+type Columns = ResponsiveLayout["columns"];
+const breakpoints: SceneBreakpoint[] = ["mobile", "tablet", "desktop"];
+
+/** Spans are clamped to the parent's columns, so a narrower breakpoint never overflows. */
+export function spanStyle(node: SceneNode, parent: Columns | undefined): CSSProperties | undefined {
+  if (!node.span || !parent) return undefined;
+  const span = node.span;
+  return Object.fromEntries(
+    breakpoints.map((bp) => [`--scene-${bp}-span`, Math.max(1, Math.min(span[bp], parent[bp]))]),
+  ) as CSSProperties;
+}
+
+function ResizeHandle({
+  node,
+  parent,
+  breakpoint,
+  onResize,
+}: {
+  node: SceneNode;
+  parent: Columns;
+  breakpoint: SceneBreakpoint;
+  onResize: (id: string, breakpoint: SceneBreakpoint, span: number) => void;
+}) {
+  const columns = parent[breakpoint];
+  const current = Math.min(node.span?.[breakpoint] ?? 1, columns);
+  const [guide, setGuide] = useState<{ lines: number[]; span: number } | null>(null);
+  const drag = useRef<{ startX: number; left: number; width: number; gap: number } | null>(null);
+  const measure = (handle: HTMLElement) => {
+    const item = handle.closest<HTMLElement>("[data-span-item]");
+    const grid = item?.parentElement;
+    if (!item || !grid) return null;
+    const gridBox = grid.getBoundingClientRect();
+    const gap = Number.parseFloat(getComputedStyle(grid).columnGap) || 0;
+    const width = (gridBox.width - gap * (columns - 1)) / columns;
+    return { grid: gridBox, item: item.getBoundingClientRect(), gap, width };
+  };
+  const spanAt = (clientX: number) => {
+    const state = drag.current;
+    if (!state) return current;
+    const extent = clientX - state.left + state.gap;
+    return Math.max(1, Math.min(columns, Math.round(extent / (state.width + state.gap))));
+  };
+  const begin = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    event.preventDefault();
+    const box = measure(event.currentTarget);
+    if (!box) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = { startX: event.clientX, left: box.item.left, width: box.width, gap: box.gap };
+    const offset = box.item.left - box.grid.left;
+    setGuide({
+      // Column edges relative to the item, so guides align with the grid behind it.
+      lines: Array.from(
+        { length: columns + 1 },
+        (_, i) => (i === 0 ? 0 : i * (box.width + box.gap) - box.gap) - offset,
+      ),
+      span: current,
+    });
+  };
+  const move = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (!drag.current) return;
+    const span = spanAt(event.clientX);
+    setGuide((g) => (g ? { ...g, span } : g));
+  };
+  const end = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (!drag.current) return;
+    const span = spanAt(event.clientX);
+    drag.current = null;
+    setGuide(null);
+    if (span !== current) onResize(node.id, breakpoint, span);
+  };
+  const key = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!delta) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const span = Math.max(1, Math.min(columns, current + delta));
+    if (span !== current) onResize(node.id, breakpoint, span);
+  };
+  return (
+    <>
+      {guide && (
+        <span className="scene-guides" aria-hidden="true">
+          {guide.lines.map((x, i) => (
+            <span
+              key={i}
+              className="scene-guide"
+              style={{ left: x }}
+              data-active={i === guide.span}
+            />
+          ))}
+          <span className="scene-guide-label">
+            {guide.span} / {columns} columns
+          </span>
+        </span>
+      )}
+      <button
+        type="button"
+        className="scene-resize-handle"
+        aria-label={`Resize width, ${current} of ${columns} columns on ${breakpoint}. Use the arrow keys.`}
+        title="Drag to resize"
+        onPointerDown={begin}
+        onPointerMove={move}
+        onPointerUp={end}
+        onPointerCancel={() => {
+          drag.current = null;
+          setGuide(null);
+        }}
+        onKeyDown={key}
+      />
+    </>
+  );
+}
+
 function SceneNodeView(props: {
   node: SceneNode;
   scene: SceneDocumentV1;
   onAction: (label: string) => void;
+  parent?: Columns;
 }) {
-  const { selected, onSelect } = useContext(Editor);
-  const { node } = props;
-  if (node.kind !== "component" || !onSelect) return <SceneNodeContent {...props} />;
+  const { selected, onSelect, breakpoint, onResize } = useContext(Editor);
+  const { node, parent } = props;
+  const style = spanStyle(node, parent);
+  const resizable =
+    Boolean(onResize && breakpoint && parent) && parent![breakpoint ?? "desktop"] > 1;
+  if (!onSelect || (node.kind !== "component" && !(resizable && selected === node.id)))
+    return node.kind === "component" && style ? (
+      <div data-span-item style={style}>
+        <SceneNodeContent {...props} />
+      </div>
+    ) : (
+      <SceneNodeContent {...props} spanned={style} />
+    );
   return (
     <div
       className="canvas-node"
+      data-span-item
+      style={style}
       data-selected={selected === node.id}
       onPointerDown={(e) => {
         e.stopPropagation();
@@ -61,6 +199,9 @@ function SceneNodeView(props: {
       }}
     >
       <SceneNodeContent {...props} />
+      {resizable && selected === node.id && (
+        <ResizeHandle node={node} parent={parent!} breakpoint={breakpoint!} onResize={onResize!} />
+      )}
     </div>
   );
 }
@@ -68,22 +209,37 @@ function SceneNodeContent({
   node,
   scene,
   onAction,
+  spanned,
 }: {
   node: SceneNode;
   scene: SceneDocumentV1;
   onAction: (label: string) => void;
+  parent?: Columns;
+  spanned?: CSSProperties;
 }) {
   if (node.kind !== "component") {
     const style = {
+      ...spanned,
       "--scene-mobile-columns": node.layout.columns.mobile,
       "--scene-tablet-columns": node.layout.columns.tablet,
       "--scene-desktop-columns": node.layout.columns.desktop,
       gap: { none: 0, small: 8, medium: 16, large: 28 }[node.layout.gap],
     } as CSSProperties;
     return (
-      <section className="scene-layout" aria-label={node.label || "Scene section"} style={style}>
+      <section
+        className="scene-layout"
+        aria-label={node.label || "Scene section"}
+        style={style}
+        data-span-item={spanned ? "" : undefined}
+      >
         {node.children.map((child) => (
-          <SceneNodeView key={child.id} node={child} scene={scene} onAction={onAction} />
+          <SceneNodeView
+            key={child.id}
+            node={child}
+            scene={scene}
+            onAction={onAction}
+            parent={node.layout.columns}
+          />
         ))}
       </section>
     );
@@ -179,10 +335,16 @@ function SceneNodeContent({
       );
   }
 }
-export function ScenePreview({ scene, selected, onSelect }: { scene: SceneDocumentV1 } & Editing) {
+export function ScenePreview({
+  scene,
+  selected,
+  onSelect,
+  breakpoint,
+  onResize,
+}: { scene: SceneDocumentV1 } & Editing) {
   const [message, setMessage] = useState("");
   return (
-    <Editor.Provider value={{ selected, onSelect }}>
+    <Editor.Provider value={{ selected, onSelect, breakpoint, onResize }}>
       <CharacterThemeSurface
         character={scene.recipe.colorSystem}
         mode={scene.lighting}

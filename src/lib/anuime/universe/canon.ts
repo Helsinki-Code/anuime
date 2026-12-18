@@ -1,0 +1,183 @@
+import type { CharacterCanon, CharacterId } from "./types";
+
+/** Creative canon for the three original AnUIme characters (2.5 plan, section 3). */
+export const characterCanon: Record<CharacterId, CharacterCanon> = {
+  kira: {
+    version: 1,
+    id: "kira",
+    name: "Kira",
+    title: "The Blade of Silence",
+    quote: "One clean cut. That’s all it takes.",
+    archetype: "Cybernetic swordswoman",
+    personality: ["Composed", "Disciplined", "Quietly competitive"],
+    world: "Signal District",
+    weapon: {
+      name: "Hikari",
+      kind: "Photon katana",
+      description:
+        "A slim photon blade whose edge only ignites at the moment of the cut. The guard carries a single violet signal node.",
+    },
+    ability: {
+      name: "Signal Cut",
+      summary:
+        "Kira lowers her stance, draws, cuts through a corrupted interface and sheathes. The luminous cut separates into working UI components.",
+      beats: ["Lower stance", "Draw", "Cut", "Sheathe", "Components separate along the cut"],
+    },
+    colors: [
+      { name: "Midnight black", value: "#100e24" },
+      { name: "Electric violet", value: "#8b5cf6" },
+      { name: "Silver", value: "#c9cbd6" },
+    ],
+    voice: "Calm, controlled, confident",
+    music: "Cinematic electronic with restrained percussion",
+    designSystem: "Precision, sharp geometry, directional motion",
+    backstory: [
+      "Kira was once a guardian of Signal District, a city powered by interconnected streams of information.",
+      "When a corruption fractured its network, she became a wandering protector able to sever corrupted signals with her blade.",
+    ],
+    belief: "Every unnecessary element creates weakness.",
+    mannerisms: [
+      "Rests her thumb against the katana guard.",
+      "Studies the visitor before speaking.",
+      "Brushes her hair aside after combat.",
+      "Smiles briefly when something works perfectly.",
+      "Turns toward unexpected movement.",
+    ],
+    interaction: {
+      buttons: "Angled blade edges",
+      cards: "Cut corners and fine lines",
+      inputs: "Luminous focus trace",
+      navigation: "Directional underline",
+      loading: "Blade energy charge",
+      success: "Precision slash",
+      error: "Interrupted signal",
+      dialogs: "Split reveal",
+      typography: "Sharp editorial",
+      motion: "Rapid and decisive",
+    },
+    cinematic: {
+      setting: "Rainy futuristic rooftop",
+      beats: ["Approaching footsteps", "Blade draw", "A luminous slash", "Interface separates"],
+    },
+  },
+  mochi: {
+    version: 1,
+    id: "mochi",
+    name: "Mochi",
+    title: "The Weaver of Dreams",
+    quote: "Even the smallest dream deserves a little magic.",
+    archetype: "Celestial dream mage",
+    personality: ["Playful", "Empathetic", "Curious", "Mischievous"],
+    world: "Dream Atelier",
+    weapon: {
+      name: "Luminelle",
+      kind: "Celestial staff",
+      description:
+        "A moon-white staff crowned with a crescent that gathers drifting dream pearls into orbit.",
+    },
+    ability: {
+      name: "Dream Cache",
+      summary:
+        "Mochi spins her staff and releases a constellation of glowing pearls. Each pearl blossoms into an interface element before they assemble into a complete application.",
+      beats: ["Spin staff", "Release pearls", "Pearls blossom", "Elements assemble"],
+    },
+    colors: [
+      { name: "Sakura pink", value: "#f2afc5" },
+      { name: "Cream", value: "#fff4e9" },
+      { name: "Lavender", value: "#c7b8ea" },
+      { name: "Moonlight", value: "#dcc59f" },
+    ],
+    voice: "Warm, expressive, lighthearted",
+    music: "Music box, piano, strings and magical chimes",
+    designSystem: "Soft geometry, organic motion, tactile feedback",
+    backstory: [
+      "Mochi protects an atelier where forgotten dreams become floating pearls, each holding an unfinished idea.",
+      "She travels between worlds, helping people turn their ideas into something tangible.",
+    ],
+    belief: "Her magic occasionally gets ahead of her, and that is half the fun.",
+    mannerisms: [
+      "Tilts her head when curious.",
+      "Plays with orbiting magical pearls.",
+      "Claps when excited.",
+      "Pouts after mistakes.",
+      "Leans closer to inspect new creations.",
+      "Briefly loses control of her floating accessories.",
+    ],
+    interaction: {
+      buttons: "Soft tactile shapes",
+      cards: "Layered soft surfaces",
+      inputs: "Pearl focus animation",
+      navigation: "Floating active marker",
+      loading: "Orbiting pearls",
+      success: "Magical bloom",
+      error: "Fading sparkles",
+      dialogs: "Gentle expansion",
+      typography: "Expressive and elegant",
+      motion: "Elastic and playful",
+    },
+    cinematic: {
+      setting: "Floating dream garden",
+      beats: ["Gathering pearls", "Staff transformation", "Blooming UI"],
+    },
+  },
+  atlas: {
+    version: 1,
+    id: "atlas",
+    name: "Atlas",
+    title: "The Architect of Tomorrow",
+    quote: "Give me the impossible. I’ll build it.",
+    archetype: "Futuristic engineer and inventor",
+    personality: ["Analytical", "Dependable", "Dry sense of humor"],
+    world: "Architect Hangar",
+    weapon: {
+      name: "Gridforge",
+      kind: "Mechanical gauntlet and transforming hammer",
+      description:
+        "A segmented gauntlet that unfolds into a structural hammer; its knuckle plates project blueprints.",
+    },
+    ability: {
+      name: "Gridforge Assembly",
+      summary:
+        "Atlas projects a holographic blueprint, transforms his gauntlet into a hammer and strikes the ground. Mechanical panels emerge and lock into a complete dashboard.",
+      beats: ["Project blueprint", "Gauntlet becomes hammer", "Ground strike", "Panels lock"],
+    },
+    colors: [
+      { name: "Graphite", value: "#1f2733" },
+      { name: "Industrial blue", value: "#215db5" },
+      { name: "Cyan", value: "#5ad1e6" },
+      { name: "Steel", value: "#9ebacd" },
+    ],
+    voice: "Grounded, mature, reassuring",
+    music: "Industrial orchestral with mechanical rhythm",
+    designSystem: "Modular structures, grids, engineered motion",
+    backstory: [
+      "Atlas designed the infrastructure connecting the three worlds.",
+      "After witnessing its collapse, he dedicated himself to building systems that withstand failure and repair themselves.",
+    ],
+    belief: "Every problem is a structure waiting to be understood.",
+    mannerisms: [
+      "Adjusts his mechanical gauntlet.",
+      "Projects holographic blueprints.",
+      "Inspects objects from different angles.",
+      "Crosses his arms while thinking.",
+      "Raises an eyebrow when detecting errors.",
+      "Gives a subtle approving nod.",
+    ],
+    interaction: {
+      buttons: "Mechanical controls",
+      cards: "Modular panels",
+      inputs: "Scanning indicator",
+      navigation: "Docking brackets",
+      loading: "Assembly sequence",
+      success: "System lock",
+      error: "Diagnostic warning",
+      dialogs: "Mechanical unfolding",
+      typography: "Technical and structured",
+      motion: "Weighted and deliberate",
+    },
+    cinematic: {
+      setting: "Industrial hangar",
+      beats: ["Mechanical activation", "Blueprint projection", "Structural assembly"],
+    },
+  },
+};

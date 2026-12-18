@@ -257,3 +257,566 @@
 .studio-moments > div {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 }
+
+/* Character Director (Studio 3.0) */
+.director {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+  grid-template-areas: "stage settings" "rules settings" "timeline timeline";
+  padding: 1rem;
+}
+.director-stage-wrap {
+  grid-area: stage;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.director > fieldset {
+  grid-area: settings;
+}
+.director > section:nth-of-type(1) {
+  grid-area: rules;
+}
+.director-timeline {
+  grid-area: timeline;
+}
+@media (max-width: 899px) {
+  .director {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "settings" "rules" "timeline";
+  }
+}
+.director-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.director-frame {
+  position: absolute;
+  inset: 0;
+}
+.director-slot {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.director-subtitle {
+  position: absolute;
+  left: 50%;
+  bottom: 3.25rem;
+  transform: translateX(-50%);
+  max-width: min(90%, 36rem);
+  padding: 0.4rem 0.8rem;
+  text-align: center;
+  background: color-mix(in oklab, black 72%, transparent);
+  color: white;
+  font-size: 0.95rem;
+}
+.director-readout {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.director-toast {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: min(22rem, 70%);
+}
+.director-stage-actions,
+.director-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.director-warnings {
+  font-size: 0.85rem;
+  color: var(--destructive);
+}
+.director-panel {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  border: 1px solid var(--border);
+  padding: 1rem;
+  min-width: 0;
+}
+.director-panel legend,
+.director-panel h3 {
+  font-weight: 600;
+}
+.director-panel label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+.director-panel label output {
+  float: right;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+.director-panel select,
+.director-panel input:not([type="checkbox"]):not([type="range"]) {
+  min-height: 2.25rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0 0.5rem;
+  max-width: 100%;
+}
+.director-panel .director-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.director-inline {
+  display: inline-grid !important;
+}
+.director-rule {
+  display: grid;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+.director-actions {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 0.5rem;
+}
+.director-actions button {
+  min-width: 2rem;
+  min-height: 2rem;
+}
+.director-scrub {
+  display: flex !important;
+  align-items: center;
+  gap: 0.75rem;
+  grid-template-columns: none;
+}
+.director-scrub input {
+  flex: 1;
+}
+.director-tracks {
+  display: grid;
+  gap: 4px;
+}
+.director-track {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: stretch;
+  gap: 4px;
+}
+.director-track-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  background: var(--muted);
+}
+.director-track-head button {
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  font-weight: 700;
+}
+.director-lane {
+  position: relative;
+  min-height: 2.25rem;
+  background: color-mix(in oklab, var(--muted) 55%, transparent);
+}
+.director-key {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  min-width: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 0.35rem;
+  font-size: 11px;
+  text-align: left;
+  border: 1px solid var(--anuime-accent, var(--primary));
+  background: color-mix(in oklab, var(--anuime-accent, var(--primary)) 22%, var(--background));
+}
+.director-key[aria-pressed="true"] {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+  z-index: 1;
+}
+.director-key:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.director-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--destructive);
+  z-index: 2;
+  pointer-events: none;
+}
+.director-hint {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+.director-empty {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 2rem;
+  max-width: 36rem;
+}
+
+/* Director particle effects: one per character. */
+.director-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.director-fx span {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+}
+.director-fx-sparks span {
+  width: 18px;
+  height: 2px;
+  background: var(--anuime-accent, #4fd8f0);
+  animation: director-spark 520ms cubic-bezier(0.2, 0.9, 0.1, 1) forwards;
+  rotate: calc(var(--i) * 30deg);
+}
+.director-fx-pearls span {
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, white, var(--anuime-accent, #e0899f));
+  animation: director-pearl 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  rotate: calc(var(--i) * 30deg);
+}
+.director-fx-grid span {
+  border: 2px solid var(--anuime-accent, #5b8cff);
+  animation: director-grid 900ms cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  translate: calc((var(--i) - 6) * 14px) 0;
+  animation-delay: calc(var(--i) * 40ms);
+}
+@keyframes director-spark {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(140px);
+  }
+}
+@keyframes director-pearl {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(110px) scale(1);
+  }
+}
+@keyframes director-grid {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  40% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .director-fx span {
+    animation: none;
+    opacity: 0;
+  }
+  .director-slot {
+    transition: none !important;
+  }
+}
+.director-panel > *,
+.director-row > *,
+.director-actions select,
+.director-actions input {
+  min-width: 0;
+  max-width: 100%;
+}
+.director-actions li > select:last-of-type {
+  flex: 1 1 12rem;
+}
+@media (max-width: 599px) {
+  .director {
+    padding: 0.5rem;
+  }
+  .director-stage {
+    aspect-ratio: 4 / 5;
+  }
+  .director-readout {
+    right: 0.75rem;
+  }
+  .director-track {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+}
+.director-panel,
+.director-rule,
+.director-actions,
+.director-stage-wrap {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Resize handles and alignment guides (AnUIme 2.5). */
+.canvas-node {
+  position: relative;
+}
+.scene-resize-handle {
+  position: absolute;
+  top: 50%;
+  right: -10px;
+  width: 12px;
+  height: 32px;
+  translate: 0 -50%;
+  border-radius: 999px;
+  border: 2px solid var(--background);
+  background: var(--ring);
+  cursor: ew-resize;
+  touch-action: none;
+  z-index: 3;
+}
+.scene-resize-handle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.scene-guides {
+  position: absolute;
+  inset: -8px 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.scene-guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed color-mix(in oklab, var(--ring) 55%, transparent);
+}
+.scene-guide[data-active="true"] {
+  border-left: 2px solid var(--ring);
+}
+.scene-guide-label {
+  position: absolute;
+  top: -22px;
+  right: 0;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--ring);
+  color: var(--background);
+  white-space: nowrap;
+}
+
+/* Multi-page projects (AnUIme 2.5). */
+.scene-pages ol {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.scene-pages li {
+  display: grid;
+  gap: 4px;
+}
+.scene-pages li > button small {
+  margin-left: 6px;
+  opacity: 0.65;
+}
+.scene-pages form,
+.scene-pages > label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.scene-pages input {
+  min-width: 0;
+}
+.scene-page-nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.scene-page-nav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent);
+  background: var(--background);
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 13px;
+}
+.scene-page-nav a[aria-current="page"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: transparent;
+}
+.scene-breakpoints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 15%, transparent);
+  border-radius: 8px;
+}
+.scene-breakpoints legend {
+  padding: 0 4px;
+  font-size: 12px;
+}
+.scene-breakpoints label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.scene-breakpoints input {
+  min-width: 0;
+}
+.scene-breakpoints p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* Component docs playground (AnUIme 2.5 §11) */
+.component-playground {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.component-playground-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.component-playground-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .component-playground-grid {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+}
+.component-playground-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1rem;
+  font-size: 0.875rem;
+}
+.component-playground-controls fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.component-playground-controls legend,
+.component-playground-field > span {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.component-playground-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.component-playground-segments label {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+}
+.component-playground-segments label[data-checked] {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+.component-playground-segments label:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.component-playground-segments input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.component-playground-field {
+  display: flex;
+  flex-direction: column;
+}
+.component-playground-field input,
+.component-playground-field select {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  padding: 0.4rem 0.6rem;
+  min-height: 2.25rem;
+}
+.component-playground-check {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.component-playground-hint {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+.component-playground-stage {
+  min-width: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.component-playground-stage .scene-preview-surface {
+  min-height: 18rem;
+  padding: 1.5rem;
+}
+.component-playground-stage[data-motion="still"] * {
+  animation: none !important;
+  transition: none !important;
+}
+.component-playground-stage[data-motion="calm"] * {
+  animation-iteration-count: 1 !important;
+}

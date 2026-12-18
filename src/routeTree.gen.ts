@@ -23,12 +23,15 @@ import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as MotionRouteImport } from './routes/motion'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as QualityRouteImport } from './routes/quality'
 import { Route as RegistryDotjsonRouteImport } from './routes/registry[.]json'
 import { Route as RegistryDotmdRouteImport } from './routes/registry[.]md'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as StudioRouteImport } from './routes/studio'
+import { Route as ThemesRouteImport } from './routes/themes'
 import { Route as UtilitiesDotmdRouteImport } from './routes/utilities[.]md'
 import { Route as SectionIndexRouteImport } from './routes/$section.index'
 import { Route as SectionNameRouteImport } from './routes/$section.$name'
@@ -52,6 +55,7 @@ import { Route as RChar123nameChar125DotjsonRouteImport } from './routes/r/{$nam
 import { Route as RegistryIndexRouteImport } from './routes/registry.index'
 import { Route as RegistryNameRouteImport } from './routes/registry.$name'
 import { Route as RegistryChar123nameChar125DotmdRouteImport } from './routes/registry.{$name}[.]md'
+import { Route as StudioProjectsRouteImport } from './routes/studio_.projects'
 import { Route as TemplatesIndexRouteImport } from './routes/templates.index'
 import { Route as TemplatesSlugRouteImport } from './routes/templates.$slug'
 import { Route as ApiDirectorProposeRouteImport } from './routes/api.director.propose'
@@ -133,9 +137,19 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MotionRoute = MotionRouteImport.update({
+  id: '/motion',
+  path: '/motion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QualityRoute = QualityRouteImport.update({
+  id: '/quality',
+  path: '/quality',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegistryDotjsonRoute = RegistryDotjsonRouteImport.update({
@@ -161,6 +175,11 @@ const ShowcaseRoute = ShowcaseRouteImport.update({
 const StudioRoute = StudioRouteImport.update({
   id: '/studio',
   path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThemesRoute = ThemesRouteImport.update({
+  id: '/themes',
+  path: '/themes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UtilitiesDotmdRoute = UtilitiesDotmdRouteImport.update({
@@ -282,6 +301,11 @@ const RegistryChar123nameChar125DotmdRoute =
     path: '/registry/{$name}.md',
     getParentRoute: () => rootRouteImport,
   } as any)
+const StudioProjectsRoute = StudioProjectsRouteImport.update({
+  id: '/studio_/projects',
+  path: '/studio/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TemplatesIndexRoute = TemplatesIndexRouteImport.update({
   id: '/templates/',
   path: '/templates/',
@@ -348,12 +372,15 @@ export interface FileRoutesByFullPath {
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/motion': typeof MotionRoute
   '/pricing': typeof PricingRoute
+  '/quality': typeof QualityRoute
   '/registry.json': typeof RegistryDotjsonRoute
   '/registry.md': typeof RegistryDotmdRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
   '/studio': typeof StudioRoute
+  '/themes': typeof ThemesRoute
   '/utilities.md': typeof UtilitiesDotmdRoute
   '/$section/$name': typeof SectionNameRoute
   '/$section/{$name}.md': typeof SectionChar123nameChar125DotmdRoute
@@ -371,6 +398,7 @@ export interface FileRoutesByFullPath {
   '/r/{$name}.json': typeof RChar123nameChar125DotjsonRoute
   '/registry/$name': typeof RegistryNameRoute
   '/registry/{$name}.md': typeof RegistryChar123nameChar125DotmdRoute
+  '/studio/projects': typeof StudioProjectsRoute
   '/templates/$slug': typeof TemplatesSlugRoute
   '/$section/': typeof SectionIndexRoute
   '/account/': typeof AccountIndexRoute
@@ -403,12 +431,15 @@ export interface FileRoutesByTo {
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/motion': typeof MotionRoute
   '/pricing': typeof PricingRoute
+  '/quality': typeof QualityRoute
   '/registry.json': typeof RegistryDotjsonRoute
   '/registry.md': typeof RegistryDotmdRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
   '/studio': typeof StudioRoute
+  '/themes': typeof ThemesRoute
   '/utilities.md': typeof UtilitiesDotmdRoute
   '/$section/$name': typeof SectionNameRoute
   '/$section/{$name}.md': typeof SectionChar123nameChar125DotmdRoute
@@ -426,6 +457,7 @@ export interface FileRoutesByTo {
   '/r/{$name}.json': typeof RChar123nameChar125DotjsonRoute
   '/registry/$name': typeof RegistryNameRoute
   '/registry/{$name}.md': typeof RegistryChar123nameChar125DotmdRoute
+  '/studio/projects': typeof StudioProjectsRoute
   '/templates/$slug': typeof TemplatesSlugRoute
   '/$section': typeof SectionIndexRoute
   '/account': typeof AccountIndexRoute
@@ -459,12 +491,15 @@ export interface FileRoutesById {
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/motion': typeof MotionRoute
   '/pricing': typeof PricingRoute
+  '/quality': typeof QualityRoute
   '/registry.json': typeof RegistryDotjsonRoute
   '/registry.md': typeof RegistryDotmdRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
   '/studio': typeof StudioRoute
+  '/themes': typeof ThemesRoute
   '/utilities.md': typeof UtilitiesDotmdRoute
   '/$section/$name': typeof SectionNameRoute
   '/$section/{$name}.md': typeof SectionChar123nameChar125DotmdRoute
@@ -482,6 +517,7 @@ export interface FileRoutesById {
   '/r/{$name}.json': typeof RChar123nameChar125DotjsonRoute
   '/registry/$name': typeof RegistryNameRoute
   '/registry/{$name}.md': typeof RegistryChar123nameChar125DotmdRoute
+  '/studio_/projects': typeof StudioProjectsRoute
   '/templates/$slug': typeof TemplatesSlugRoute
   '/$section/': typeof SectionIndexRoute
   '/account/': typeof AccountIndexRoute
@@ -516,12 +552,15 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/login'
     | '/mcp'
+    | '/motion'
     | '/pricing'
+    | '/quality'
     | '/registry.json'
     | '/registry.md'
     | '/robots.txt'
     | '/showcase'
     | '/studio'
+    | '/themes'
     | '/utilities.md'
     | '/$section/$name'
     | '/$section/{$name}.md'
@@ -539,6 +578,7 @@ export interface FileRouteTypes {
     | '/r/{$name}.json'
     | '/registry/$name'
     | '/registry/{$name}.md'
+    | '/studio/projects'
     | '/templates/$slug'
     | '/$section/'
     | '/account/'
@@ -571,12 +611,15 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/login'
     | '/mcp'
+    | '/motion'
     | '/pricing'
+    | '/quality'
     | '/registry.json'
     | '/registry.md'
     | '/robots.txt'
     | '/showcase'
     | '/studio'
+    | '/themes'
     | '/utilities.md'
     | '/$section/$name'
     | '/$section/{$name}.md'
@@ -594,6 +637,7 @@ export interface FileRouteTypes {
     | '/r/{$name}.json'
     | '/registry/$name'
     | '/registry/{$name}.md'
+    | '/studio/projects'
     | '/templates/$slug'
     | '/$section'
     | '/account'
@@ -626,12 +670,15 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/login'
     | '/mcp'
+    | '/motion'
     | '/pricing'
+    | '/quality'
     | '/registry.json'
     | '/registry.md'
     | '/robots.txt'
     | '/showcase'
     | '/studio'
+    | '/themes'
     | '/utilities.md'
     | '/$section/$name'
     | '/$section/{$name}.md'
@@ -649,6 +696,7 @@ export interface FileRouteTypes {
     | '/r/{$name}.json'
     | '/registry/$name'
     | '/registry/{$name}.md'
+    | '/studio_/projects'
     | '/templates/$slug'
     | '/$section/'
     | '/account/'
@@ -682,12 +730,15 @@ export interface RootRouteChildren {
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
+  MotionRoute: typeof MotionRoute
   PricingRoute: typeof PricingRoute
+  QualityRoute: typeof QualityRoute
   RegistryDotjsonRoute: typeof RegistryDotjsonRoute
   RegistryDotmdRoute: typeof RegistryDotmdRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ShowcaseRoute: typeof ShowcaseRoute
   StudioRoute: typeof StudioRoute
+  ThemesRoute: typeof ThemesRoute
   UtilitiesDotmdRoute: typeof UtilitiesDotmdRoute
   SectionNameRoute: typeof SectionNameRoute
   SectionChar123nameChar125DotmdRoute: typeof SectionChar123nameChar125DotmdRoute
@@ -705,6 +756,7 @@ export interface RootRouteChildren {
   RChar123nameChar125DotjsonRoute: typeof RChar123nameChar125DotjsonRoute
   RegistryNameRoute: typeof RegistryNameRoute
   RegistryChar123nameChar125DotmdRoute: typeof RegistryChar123nameChar125DotmdRoute
+  StudioProjectsRoute: typeof StudioProjectsRoute
   TemplatesSlugRoute: typeof TemplatesSlugRoute
   SectionIndexRoute: typeof SectionIndexRoute
   AccountIndexRoute: typeof AccountIndexRoute
@@ -823,11 +875,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/motion': {
+      id: '/motion'
+      path: '/motion'
+      fullPath: '/motion'
+      preLoaderRoute: typeof MotionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quality': {
+      id: '/quality'
+      path: '/quality'
+      fullPath: '/quality'
+      preLoaderRoute: typeof QualityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/registry.json': {
@@ -863,6 +929,13 @@ declare module '@tanstack/react-router' {
       path: '/studio'
       fullPath: '/studio'
       preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/themes': {
+      id: '/themes'
+      path: '/themes'
+      fullPath: '/themes'
+      preLoaderRoute: typeof ThemesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/utilities.md': {
@@ -1026,6 +1099,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegistryChar123nameChar125DotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio_/projects': {
+      id: '/studio_/projects'
+      path: '/studio/projects'
+      fullPath: '/studio/projects'
+      preLoaderRoute: typeof StudioProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/templates/': {
       id: '/templates/'
       path: '/templates'
@@ -1114,12 +1194,15 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsDottxtRoute: LlmsDottxtRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
+  MotionRoute: MotionRoute,
   PricingRoute: PricingRoute,
+  QualityRoute: QualityRoute,
   RegistryDotjsonRoute: RegistryDotjsonRoute,
   RegistryDotmdRoute: RegistryDotmdRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   ShowcaseRoute: ShowcaseRoute,
   StudioRoute: StudioRoute,
+  ThemesRoute: ThemesRoute,
   UtilitiesDotmdRoute: UtilitiesDotmdRoute,
   SectionNameRoute: SectionNameRoute,
   SectionChar123nameChar125DotmdRoute: SectionChar123nameChar125DotmdRoute,
@@ -1137,6 +1220,7 @@ const rootRouteChildren: RootRouteChildren = {
   RChar123nameChar125DotjsonRoute: RChar123nameChar125DotjsonRoute,
   RegistryNameRoute: RegistryNameRoute,
   RegistryChar123nameChar125DotmdRoute: RegistryChar123nameChar125DotmdRoute,
+  StudioProjectsRoute: StudioProjectsRoute,
   TemplatesSlugRoute: TemplatesSlugRoute,
   SectionIndexRoute: SectionIndexRoute,
   AccountIndexRoute: AccountIndexRoute,

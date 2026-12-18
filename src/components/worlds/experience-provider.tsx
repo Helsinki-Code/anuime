@@ -26,6 +26,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   const [reducedMotion, setReducedMotion] = useState(true);
   const [visible, setVisible] = useState(false);
   const [lowPerformance, setLowPerformance] = useState(false);
+  const [saveData, setSaveData] = useState(false);
 
   useEffect(() => {
     try {
@@ -47,6 +48,9 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
         setStorageUnavailable(true);
       }
     };
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    setSaveData(Boolean(connection?.saveData));
     syncMotion();
     syncVisibility();
     setReady(true);
@@ -86,6 +90,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
         graphics: ready,
         visible,
         lowPerformance,
+        saveData,
       }),
     }),
     [
@@ -97,6 +102,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       ready,
       visible,
       lowPerformance,
+      saveData,
     ],
   );
   return <ExperienceContext.Provider value={value}>{children}</ExperienceContext.Provider>;
