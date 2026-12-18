@@ -1,9 +1,8 @@
-import { createHash, randomBytes } from "node:crypto";
-
 import { createClient } from "@supabase/supabase-js";
 import Stripe from "stripe";
 
 import { CREDIT_PACKS, EXCLUSIVE_VARIANT } from "../../packages/mcp/src/mascot-catalog";
+import { resolveCredential } from "../account/store.server";
 import { annual, permits, products, type SKU } from "./catalog";
 const env = process.env;
 const origin = env.SHOP_ORIGIN || "https://anuime.com";
@@ -19,13 +18,12 @@ function database() {
 }
 type DB = ReturnType<typeof database>;
 const stripe = () => new Stripe(need("STRIPE_SECRET_KEY"));
-const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "cache-control": "private,no-store" } });
 function deny(message = "Access denied", status = 403): never {
   throw json({ error: message }, status);
 }
-async function mail(to: string, subject: string, text: string) {
+export async function mail(to: string, subject: string, text: string) {
   if (!env.RESEND_API_KEY) return;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -52,7 +50,7 @@ async function team(db: DB, owner: string) {
     .throwOnError();
   return !!data.length && !blocked.length;
 }
-async function library(db: DB, owner: string) {
+export async function library(db: DB, owner: string) {
   const { data: access } = await db
     .from("shop_access")
     .select("*")
@@ -120,7 +118,7 @@ async function mascotSession(
       mode: "payment",
       line_items: [{ price: price.id, quantity: count }],
       metadata: { owner: profile.id, sku, ...(exclusive ? { character } : {}) },
-      success_url: origin + "/account/billing",
+      success_url: origin + "/account/billing?paid=1",
       cancel_url: origin + "/account/billing",
     },
     {
@@ -356,7 +354,7 @@ async function webhook(request: Request) {
     notify = event.type === "invoice.paid";
   }
   await db.from("shop_events").upsert({ id: event.id }).throwOnError();
-  if (notify) await mail(profile.email, "Your AnUIme library", origin + "/account/library");
+  if (notify) await mail(profile.email, "Your AnUIme library", origin + "/account/purchases");
   return json({ received: true });
 }
 export async function shop(request: Request, mode = "account") {
@@ -366,13 +364,9 @@ export async function shop(request: Request, mode = "account") {
       bearer = request.headers.get("Authorization")?.match(/^Bearer (.+)$/)?.[1];
     if (!bearer) deny("Sign in required", 401);
     if (mode === "registry") {
-      const { data } = await db
-        .from("shop_tokens")
-        .select("owner")
-        .eq("digest", hash(bearer))
-        .maybeSingle()
-        .throwOnError();
-      if (!data) deny();
+      const credential = await resolveCredential(bearer);
+      if (!credential) deny();
+      const data = { owner: credential.owner };
       const release = (await library(db, data.owner)).find((r) => r.sku === "pro");
       if (!release) deny();
       const file = await db.storage.from("premium").download(release.path + ".json");
@@ -443,7 +437,7 @@ export async function shop(request: Request, mode = "account") {
           line_items: [{ price: price.id, quantity: 1 }],
           metadata: { owner, sku },
           ...(annual(sku) ? { subscription_data: { metadata: { owner, sku } } } : {}),
-          success_url: origin + "/account/library",
+          success_url: origin + "/account/purchases?paid=1",
           cancel_url: origin + "/pricing",
         },
         { idempotencyKey: [owner, sku, Math.floor(Date.now() / 300)].join("-") },
@@ -474,18 +468,6 @@ export async function shop(request: Request, mode = "account") {
       if (!link.data) deny("Download unavailable", 503);
       await audit(db, owner, "download", item.id);
       return json({ url: link.data.signedUrl });
-    }
-    if (action === "token") {
-      const token = randomBytes(32).toString("hex");
-      await db
-        .from("shop_tokens")
-        .upsert({ owner, digest: hash(token) })
-        .throwOnError();
-      return json({ token });
-    }
-    if (action === "revoke") {
-      await db.from("shop_tokens").delete().eq("owner", owner).throwOnError();
-      return json({ message: "Revoked" });
     }
 
     if (action === "brief") {

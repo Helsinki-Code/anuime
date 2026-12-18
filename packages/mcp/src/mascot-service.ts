@@ -142,11 +142,15 @@ export async function authenticate(
   if (!key) {
     throw new MascotError(
       "unauthorized",
-      "Make Mascot needs an AnUIme account API key. Create one at https://anuime.com/account/library and pass it as apiKey or as an Authorization: Bearer header.",
+      "Make Mascot needs your AnUIme account. Easiest: add the connector https://anuime.com/mcp/account and sign in in the browser. Or create an API key at https://anuime.com/account/keys and pass it as apiKey or as an Authorization: Bearer header.",
     );
   }
   const owner = await backend.ownerForKey(key);
-  if (!owner) throw new MascotError("unauthorized", "This API key is not valid or was revoked.");
+  if (!owner)
+    throw new MascotError(
+      "unauthorized",
+      "This API key or sign-in is not valid or was revoked. Sign in again or create a key at https://anuime.com/account/keys.",
+    );
   return { backend, owner };
 }
 

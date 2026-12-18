@@ -9,9 +9,12 @@ Make Mascot is a set of four tools on the AnUIme MCP server at `https://anuime.c
 
 Nothing is generated before the plan is approved and paid for. The number of images is never fixed: it comes from the scan.
 
-## API key
+## Your account
 
-Every tool needs an AnUIme account API key. Sign in, open [Account → Library](/account/library) and choose **Generate or replace registry token**. Pass it as `apiKey`, or send it as an `Authorization: Bearer` header on the MCP connection. Revoke it from the same page.
+Make Mascot charges your AnUIme account, so the server needs to know who you are. Two ways, see [MCP sign-in](/docs/mcp-sign-in):
+
+- **Browser sign-in (recommended).** Add `https://anuime.com/mcp/account` as the server. Your tool opens anuime.com once; sign in with Google, GitHub or an email link and choose **Allow**. No key to copy.
+- **API key.** Create one under [Account → API keys](/account/keys) and pass it as `apiKey`, or send it as an `Authorization: Bearer` header. Revoke it from the same page.
 
 ## The flow
 

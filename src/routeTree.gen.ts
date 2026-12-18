@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AgencyRouteImport } from './routes/agency'
 import { Route as AlternativesDotmdRouteImport } from './routes/alternatives[.]md'
@@ -41,16 +42,25 @@ import { Route as UtilitiesDotmdRouteImport } from './routes/utilities[.]md'
 import { Route as SectionIndexRouteImport } from './routes/$section.index'
 import { Route as SectionNameRouteImport } from './routes/$section.$name'
 import { Route as SectionChar123nameChar125DotmdRouteImport } from './routes/$section.{$name}[.]md'
+import { Route as DotwellKnownOauthAuthorizationServerRouteImport } from './routes/[.]well-known.oauth-authorization-server'
+import { Route as DotwellKnownOauthProtectedResourceRouteImport } from './routes/[.]well-known.oauth-protected-resource'
 import { Route as AccountIndexRouteImport } from './routes/account.index'
 import { Route as AccountBillingRouteImport } from './routes/account.billing'
+import { Route as AccountConnectRouteImport } from './routes/account.connect'
+import { Route as AccountKeysRouteImport } from './routes/account.keys'
 import { Route as AccountLibraryRouteImport } from './routes/account.library'
+import { Route as AccountMascotsRouteImport } from './routes/account.mascots'
+import { Route as AccountPurchasesRouteImport } from './routes/account.purchases'
+import { Route as AccountSettingsRouteImport } from './routes/account.settings'
 import { Route as AccountTeamRouteImport } from './routes/account.team'
 import { Route as AlternativesIndexRouteImport } from './routes/alternatives.index'
 import { Route as AlternativesSlugRouteImport } from './routes/alternatives.$slug'
 import { Route as AlternativesChar123slugChar125DotmdRouteImport } from './routes/alternatives.{$slug}[.]md'
+import { Route as ApiAccountRouteImport } from './routes/api.account'
 import { Route as ApiAnalyticsRouteImport } from './routes/api.analytics'
 import { Route as ApiShopRouteImport } from './routes/api.shop'
 import { Route as ApiStripeRouteImport } from './routes/api.stripe'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as CharactersIndexRouteImport } from './routes/characters.index'
 import { Route as CharactersCharacterRouteImport } from './routes/characters.$character'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
@@ -62,6 +72,11 @@ import { Route as DocsChar123slugChar125DotmdRouteImport } from './routes/docs.{
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as GuidesChar123slugChar125DotmdRouteImport } from './routes/guides.{$slug}[.]md'
+import { Route as McpAccountRouteImport } from './routes/mcp_.account'
+import { Route as OauthAuthorizeRouteImport } from './routes/oauth.authorize'
+import { Route as OauthRegisterRouteImport } from './routes/oauth.register'
+import { Route as OauthRevokeRouteImport } from './routes/oauth.revoke'
+import { Route as OauthTokenRouteImport } from './routes/oauth.token'
 import { Route as ProIndexRouteImport } from './routes/pro.index'
 import { Route as ProCollectionRouteImport } from './routes/pro.$collection'
 import { Route as RRegistryDotjsonRouteImport } from './routes/r/registry[.]json'
@@ -72,6 +87,7 @@ import { Route as RegistryChar123nameChar125DotmdRouteImport } from './routes/re
 import { Route as StudioProjectsRouteImport } from './routes/studio_.projects'
 import { Route as TemplatesIndexRouteImport } from './routes/templates.index'
 import { Route as TemplatesSlugRouteImport } from './routes/templates.$slug'
+import { Route as DotwellKnownOauthProtectedResourceSplatRouteImport } from './routes/[.]well-known.oauth-protected-resource.$'
 import { Route as ApiDirectorProposeRouteImport } from './routes/api.director.propose'
 import { Route as ApiDirectorSessionRouteImport } from './routes/api.director.session'
 import { Route as ApiGalleryAccountRouteImport } from './routes/api.gallery.account'
@@ -79,6 +95,7 @@ import { Route as ApiGalleryEntriesRouteImport } from './routes/api.gallery.entr
 import { Route as ApiGalleryModerationRouteImport } from './routes/api.gallery.moderation'
 import { Route as ApiGalleryReportsRouteImport } from './routes/api.gallery.reports'
 import { Route as ApiGallerySessionRouteImport } from './routes/api.gallery.session'
+import { Route as ApiOauthConsentRouteImport } from './routes/api.oauth.consent'
 import { Route as ApiPremiumProRouteImport } from './routes/api.premium.pro'
 
 const IndexRoute = IndexRouteImport.update({
@@ -89,6 +106,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -242,25 +264,62 @@ const SectionChar123nameChar125DotmdRoute =
     path: '/$section/{$name}.md',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DotwellKnownOauthAuthorizationServerRoute =
+  DotwellKnownOauthAuthorizationServerRouteImport.update({
+    id: '/.well-known/oauth-authorization-server',
+    path: '/.well-known/oauth-authorization-server',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DotwellKnownOauthProtectedResourceRoute =
+  DotwellKnownOauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AccountIndexRoute = AccountIndexRouteImport.update({
-  id: '/account/',
-  path: '/account/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AccountRoute,
 } as any)
 const AccountBillingRoute = AccountBillingRouteImport.update({
-  id: '/account/billing',
-  path: '/account/billing',
-  getParentRoute: () => rootRouteImport,
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountConnectRoute = AccountConnectRouteImport.update({
+  id: '/connect',
+  path: '/connect',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountKeysRoute = AccountKeysRouteImport.update({
+  id: '/keys',
+  path: '/keys',
+  getParentRoute: () => AccountRoute,
 } as any)
 const AccountLibraryRoute = AccountLibraryRouteImport.update({
-  id: '/account/library',
-  path: '/account/library',
-  getParentRoute: () => rootRouteImport,
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountMascotsRoute = AccountMascotsRouteImport.update({
+  id: '/mascots',
+  path: '/mascots',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountPurchasesRoute = AccountPurchasesRouteImport.update({
+  id: '/purchases',
+  path: '/purchases',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountSettingsRoute = AccountSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AccountRoute,
 } as any)
 const AccountTeamRoute = AccountTeamRouteImport.update({
-  id: '/account/team',
-  path: '/account/team',
-  getParentRoute: () => rootRouteImport,
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AccountRoute,
 } as any)
 const AlternativesIndexRoute = AlternativesIndexRouteImport.update({
   id: '/alternatives/',
@@ -278,6 +337,11 @@ const AlternativesChar123slugChar125DotmdRoute =
     path: '/alternatives/{$slug}.md',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiAccountRoute = ApiAccountRouteImport.update({
+  id: '/api/account',
+  path: '/api/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAnalyticsRoute = ApiAnalyticsRouteImport.update({
   id: '/api/analytics',
   path: '/api/analytics',
@@ -291,6 +355,11 @@ const ApiShopRoute = ApiShopRouteImport.update({
 const ApiStripeRoute = ApiStripeRouteImport.update({
   id: '/api/stripe',
   path: '/api/stripe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CharactersIndexRoute = CharactersIndexRouteImport.update({
@@ -351,6 +420,31 @@ const GuidesChar123slugChar125DotmdRoute =
     path: '/guides/{$slug}.md',
     getParentRoute: () => rootRouteImport,
   } as any)
+const McpAccountRoute = McpAccountRouteImport.update({
+  id: '/mcp_/account',
+  path: '/mcp/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthAuthorizeRoute = OauthAuthorizeRouteImport.update({
+  id: '/oauth/authorize',
+  path: '/oauth/authorize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthRegisterRoute = OauthRegisterRouteImport.update({
+  id: '/oauth/register',
+  path: '/oauth/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthRevokeRoute = OauthRevokeRouteImport.update({
+  id: '/oauth/revoke',
+  path: '/oauth/revoke',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthTokenRoute = OauthTokenRouteImport.update({
+  id: '/oauth/token',
+  path: '/oauth/token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProIndexRoute = ProIndexRouteImport.update({
   id: '/pro/',
   path: '/pro/',
@@ -403,6 +497,12 @@ const TemplatesSlugRoute = TemplatesSlugRouteImport.update({
   path: '/templates/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownOauthProtectedResourceSplatRoute =
+  DotwellKnownOauthProtectedResourceSplatRouteImport.update({
+    id: '/$',
+    path: '/$',
+    getParentRoute: () => DotwellKnownOauthProtectedResourceRoute,
+  } as any)
 const ApiDirectorProposeRoute = ApiDirectorProposeRouteImport.update({
   id: '/api/director/propose',
   path: '/api/director/propose',
@@ -438,6 +538,11 @@ const ApiGallerySessionRoute = ApiGallerySessionRouteImport.update({
   path: '/api/gallery/session',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOauthConsentRoute = ApiOauthConsentRouteImport.update({
+  id: '/api/oauth/consent',
+  path: '/api/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPremiumProRoute = ApiPremiumProRouteImport.update({
   id: '/api/premium/pro',
   path: '/api/premium/pro',
@@ -447,6 +552,7 @@ const ApiPremiumProRoute = ApiPremiumProRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRouteWithChildren
   '/admin': typeof AdminRoute
   '/agency': typeof AgencyRoute
   '/alternatives.md': typeof AlternativesDotmdRoute
@@ -476,14 +582,23 @@ export interface FileRoutesByFullPath {
   '/utilities.md': typeof UtilitiesDotmdRoute
   '/$section/$name': typeof SectionNameRoute
   '/$section/{$name}.md': typeof SectionChar123nameChar125DotmdRoute
+  '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRoute
+  '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/account/billing': typeof AccountBillingRoute
+  '/account/connect': typeof AccountConnectRoute
+  '/account/keys': typeof AccountKeysRoute
   '/account/library': typeof AccountLibraryRoute
+  '/account/mascots': typeof AccountMascotsRoute
+  '/account/purchases': typeof AccountPurchasesRoute
+  '/account/settings': typeof AccountSettingsRoute
   '/account/team': typeof AccountTeamRoute
   '/alternatives/$slug': typeof AlternativesSlugRoute
   '/alternatives/{$slug}.md': typeof AlternativesChar123slugChar125DotmdRoute
+  '/api/account': typeof ApiAccountRoute
   '/api/analytics': typeof ApiAnalyticsRoute
   '/api/shop': typeof ApiShopRoute
   '/api/stripe': typeof ApiStripeRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/characters/$character': typeof CharactersCharacterRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/compare/{$slug}.md': typeof CompareChar123slugChar125DotmdRoute
@@ -491,6 +606,11 @@ export interface FileRoutesByFullPath {
   '/docs/{$slug}.md': typeof DocsChar123slugChar125DotmdRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/{$slug}.md': typeof GuidesChar123slugChar125DotmdRoute
+  '/mcp/account': typeof McpAccountRoute
+  '/oauth/authorize': typeof OauthAuthorizeRoute
+  '/oauth/register': typeof OauthRegisterRoute
+  '/oauth/revoke': typeof OauthRevokeRoute
+  '/oauth/token': typeof OauthTokenRoute
   '/pro/$collection': typeof ProCollectionRoute
   '/r/registry.json': typeof RRegistryDotjsonRoute
   '/r/{$name}.json': typeof RChar123nameChar125DotjsonRoute
@@ -508,6 +628,7 @@ export interface FileRoutesByFullPath {
   '/pro/': typeof ProIndexRoute
   '/registry/': typeof RegistryIndexRoute
   '/templates/': typeof TemplatesIndexRoute
+  '/.well-known/oauth-protected-resource/$': typeof DotwellKnownOauthProtectedResourceSplatRoute
   '/api/director/propose': typeof ApiDirectorProposeRoute
   '/api/director/session': typeof ApiDirectorSessionRoute
   '/api/gallery/account': typeof ApiGalleryAccountRoute
@@ -515,6 +636,7 @@ export interface FileRoutesByFullPath {
   '/api/gallery/moderation': typeof ApiGalleryModerationRoute
   '/api/gallery/reports': typeof ApiGalleryReportsRoute
   '/api/gallery/session': typeof ApiGallerySessionRoute
+  '/api/oauth/consent': typeof ApiOauthConsentRoute
   '/api/premium/pro': typeof ApiPremiumProRoute
 }
 export interface FileRoutesByTo {
@@ -549,14 +671,23 @@ export interface FileRoutesByTo {
   '/utilities.md': typeof UtilitiesDotmdRoute
   '/$section/$name': typeof SectionNameRoute
   '/$section/{$name}.md': typeof SectionChar123nameChar125DotmdRoute
+  '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRoute
+  '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/account/billing': typeof AccountBillingRoute
+  '/account/connect': typeof AccountConnectRoute
+  '/account/keys': typeof AccountKeysRoute
   '/account/library': typeof AccountLibraryRoute
+  '/account/mascots': typeof AccountMascotsRoute
+  '/account/purchases': typeof AccountPurchasesRoute
+  '/account/settings': typeof AccountSettingsRoute
   '/account/team': typeof AccountTeamRoute
   '/alternatives/$slug': typeof AlternativesSlugRoute
   '/alternatives/{$slug}.md': typeof AlternativesChar123slugChar125DotmdRoute
+  '/api/account': typeof ApiAccountRoute
   '/api/analytics': typeof ApiAnalyticsRoute
   '/api/shop': typeof ApiShopRoute
   '/api/stripe': typeof ApiStripeRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/characters/$character': typeof CharactersCharacterRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/compare/{$slug}.md': typeof CompareChar123slugChar125DotmdRoute
@@ -564,6 +695,11 @@ export interface FileRoutesByTo {
   '/docs/{$slug}.md': typeof DocsChar123slugChar125DotmdRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/{$slug}.md': typeof GuidesChar123slugChar125DotmdRoute
+  '/mcp/account': typeof McpAccountRoute
+  '/oauth/authorize': typeof OauthAuthorizeRoute
+  '/oauth/register': typeof OauthRegisterRoute
+  '/oauth/revoke': typeof OauthRevokeRoute
+  '/oauth/token': typeof OauthTokenRoute
   '/pro/$collection': typeof ProCollectionRoute
   '/r/registry.json': typeof RRegistryDotjsonRoute
   '/r/{$name}.json': typeof RChar123nameChar125DotjsonRoute
@@ -581,6 +717,7 @@ export interface FileRoutesByTo {
   '/pro': typeof ProIndexRoute
   '/registry': typeof RegistryIndexRoute
   '/templates': typeof TemplatesIndexRoute
+  '/.well-known/oauth-protected-resource/$': typeof DotwellKnownOauthProtectedResourceSplatRoute
   '/api/director/propose': typeof ApiDirectorProposeRoute
   '/api/director/session': typeof ApiDirectorSessionRoute
   '/api/gallery/account': typeof ApiGalleryAccountRoute
@@ -588,12 +725,14 @@ export interface FileRoutesByTo {
   '/api/gallery/moderation': typeof ApiGalleryModerationRoute
   '/api/gallery/reports': typeof ApiGalleryReportsRoute
   '/api/gallery/session': typeof ApiGallerySessionRoute
+  '/api/oauth/consent': typeof ApiOauthConsentRoute
   '/api/premium/pro': typeof ApiPremiumProRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRouteWithChildren
   '/admin': typeof AdminRoute
   '/agency': typeof AgencyRoute
   '/alternatives.md': typeof AlternativesDotmdRoute
@@ -623,14 +762,23 @@ export interface FileRoutesById {
   '/utilities.md': typeof UtilitiesDotmdRoute
   '/$section/$name': typeof SectionNameRoute
   '/$section/{$name}.md': typeof SectionChar123nameChar125DotmdRoute
+  '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRoute
+  '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/account/billing': typeof AccountBillingRoute
+  '/account/connect': typeof AccountConnectRoute
+  '/account/keys': typeof AccountKeysRoute
   '/account/library': typeof AccountLibraryRoute
+  '/account/mascots': typeof AccountMascotsRoute
+  '/account/purchases': typeof AccountPurchasesRoute
+  '/account/settings': typeof AccountSettingsRoute
   '/account/team': typeof AccountTeamRoute
   '/alternatives/$slug': typeof AlternativesSlugRoute
   '/alternatives/{$slug}.md': typeof AlternativesChar123slugChar125DotmdRoute
+  '/api/account': typeof ApiAccountRoute
   '/api/analytics': typeof ApiAnalyticsRoute
   '/api/shop': typeof ApiShopRoute
   '/api/stripe': typeof ApiStripeRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/characters/$character': typeof CharactersCharacterRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/compare/{$slug}.md': typeof CompareChar123slugChar125DotmdRoute
@@ -638,6 +786,11 @@ export interface FileRoutesById {
   '/docs/{$slug}.md': typeof DocsChar123slugChar125DotmdRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/{$slug}.md': typeof GuidesChar123slugChar125DotmdRoute
+  '/mcp_/account': typeof McpAccountRoute
+  '/oauth/authorize': typeof OauthAuthorizeRoute
+  '/oauth/register': typeof OauthRegisterRoute
+  '/oauth/revoke': typeof OauthRevokeRoute
+  '/oauth/token': typeof OauthTokenRoute
   '/pro/$collection': typeof ProCollectionRoute
   '/r/registry.json': typeof RRegistryDotjsonRoute
   '/r/{$name}.json': typeof RChar123nameChar125DotjsonRoute
@@ -655,6 +808,7 @@ export interface FileRoutesById {
   '/pro/': typeof ProIndexRoute
   '/registry/': typeof RegistryIndexRoute
   '/templates/': typeof TemplatesIndexRoute
+  '/.well-known/oauth-protected-resource/$': typeof DotwellKnownOauthProtectedResourceSplatRoute
   '/api/director/propose': typeof ApiDirectorProposeRoute
   '/api/director/session': typeof ApiDirectorSessionRoute
   '/api/gallery/account': typeof ApiGalleryAccountRoute
@@ -662,6 +816,7 @@ export interface FileRoutesById {
   '/api/gallery/moderation': typeof ApiGalleryModerationRoute
   '/api/gallery/reports': typeof ApiGalleryReportsRoute
   '/api/gallery/session': typeof ApiGallerySessionRoute
+  '/api/oauth/consent': typeof ApiOauthConsentRoute
   '/api/premium/pro': typeof ApiPremiumProRoute
 }
 export interface FileRouteTypes {
@@ -669,6 +824,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/account'
     | '/admin'
     | '/agency'
     | '/alternatives.md'
@@ -698,14 +854,23 @@ export interface FileRouteTypes {
     | '/utilities.md'
     | '/$section/$name'
     | '/$section/{$name}.md'
+    | '/.well-known/oauth-authorization-server'
+    | '/.well-known/oauth-protected-resource'
     | '/account/billing'
+    | '/account/connect'
+    | '/account/keys'
     | '/account/library'
+    | '/account/mascots'
+    | '/account/purchases'
+    | '/account/settings'
     | '/account/team'
     | '/alternatives/$slug'
     | '/alternatives/{$slug}.md'
+    | '/api/account'
     | '/api/analytics'
     | '/api/shop'
     | '/api/stripe'
+    | '/auth/callback'
     | '/characters/$character'
     | '/compare/$slug'
     | '/compare/{$slug}.md'
@@ -713,6 +878,11 @@ export interface FileRouteTypes {
     | '/docs/{$slug}.md'
     | '/guides/$slug'
     | '/guides/{$slug}.md'
+    | '/mcp/account'
+    | '/oauth/authorize'
+    | '/oauth/register'
+    | '/oauth/revoke'
+    | '/oauth/token'
     | '/pro/$collection'
     | '/r/registry.json'
     | '/r/{$name}.json'
@@ -730,6 +900,7 @@ export interface FileRouteTypes {
     | '/pro/'
     | '/registry/'
     | '/templates/'
+    | '/.well-known/oauth-protected-resource/$'
     | '/api/director/propose'
     | '/api/director/session'
     | '/api/gallery/account'
@@ -737,6 +908,7 @@ export interface FileRouteTypes {
     | '/api/gallery/moderation'
     | '/api/gallery/reports'
     | '/api/gallery/session'
+    | '/api/oauth/consent'
     | '/api/premium/pro'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -771,14 +943,23 @@ export interface FileRouteTypes {
     | '/utilities.md'
     | '/$section/$name'
     | '/$section/{$name}.md'
+    | '/.well-known/oauth-authorization-server'
+    | '/.well-known/oauth-protected-resource'
     | '/account/billing'
+    | '/account/connect'
+    | '/account/keys'
     | '/account/library'
+    | '/account/mascots'
+    | '/account/purchases'
+    | '/account/settings'
     | '/account/team'
     | '/alternatives/$slug'
     | '/alternatives/{$slug}.md'
+    | '/api/account'
     | '/api/analytics'
     | '/api/shop'
     | '/api/stripe'
+    | '/auth/callback'
     | '/characters/$character'
     | '/compare/$slug'
     | '/compare/{$slug}.md'
@@ -786,6 +967,11 @@ export interface FileRouteTypes {
     | '/docs/{$slug}.md'
     | '/guides/$slug'
     | '/guides/{$slug}.md'
+    | '/mcp/account'
+    | '/oauth/authorize'
+    | '/oauth/register'
+    | '/oauth/revoke'
+    | '/oauth/token'
     | '/pro/$collection'
     | '/r/registry.json'
     | '/r/{$name}.json'
@@ -803,6 +989,7 @@ export interface FileRouteTypes {
     | '/pro'
     | '/registry'
     | '/templates'
+    | '/.well-known/oauth-protected-resource/$'
     | '/api/director/propose'
     | '/api/director/session'
     | '/api/gallery/account'
@@ -810,11 +997,13 @@ export interface FileRouteTypes {
     | '/api/gallery/moderation'
     | '/api/gallery/reports'
     | '/api/gallery/session'
+    | '/api/oauth/consent'
     | '/api/premium/pro'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/account'
     | '/admin'
     | '/agency'
     | '/alternatives.md'
@@ -844,14 +1033,23 @@ export interface FileRouteTypes {
     | '/utilities.md'
     | '/$section/$name'
     | '/$section/{$name}.md'
+    | '/.well-known/oauth-authorization-server'
+    | '/.well-known/oauth-protected-resource'
     | '/account/billing'
+    | '/account/connect'
+    | '/account/keys'
     | '/account/library'
+    | '/account/mascots'
+    | '/account/purchases'
+    | '/account/settings'
     | '/account/team'
     | '/alternatives/$slug'
     | '/alternatives/{$slug}.md'
+    | '/api/account'
     | '/api/analytics'
     | '/api/shop'
     | '/api/stripe'
+    | '/auth/callback'
     | '/characters/$character'
     | '/compare/$slug'
     | '/compare/{$slug}.md'
@@ -859,6 +1057,11 @@ export interface FileRouteTypes {
     | '/docs/{$slug}.md'
     | '/guides/$slug'
     | '/guides/{$slug}.md'
+    | '/mcp_/account'
+    | '/oauth/authorize'
+    | '/oauth/register'
+    | '/oauth/revoke'
+    | '/oauth/token'
     | '/pro/$collection'
     | '/r/registry.json'
     | '/r/{$name}.json'
@@ -876,6 +1079,7 @@ export interface FileRouteTypes {
     | '/pro/'
     | '/registry/'
     | '/templates/'
+    | '/.well-known/oauth-protected-resource/$'
     | '/api/director/propose'
     | '/api/director/session'
     | '/api/gallery/account'
@@ -883,12 +1087,14 @@ export interface FileRouteTypes {
     | '/api/gallery/moderation'
     | '/api/gallery/reports'
     | '/api/gallery/session'
+    | '/api/oauth/consent'
     | '/api/premium/pro'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AccountRoute: typeof AccountRouteWithChildren
   AdminRoute: typeof AdminRoute
   AgencyRoute: typeof AgencyRoute
   AlternativesDotmdRoute: typeof AlternativesDotmdRoute
@@ -918,14 +1124,15 @@ export interface RootRouteChildren {
   UtilitiesDotmdRoute: typeof UtilitiesDotmdRoute
   SectionNameRoute: typeof SectionNameRoute
   SectionChar123nameChar125DotmdRoute: typeof SectionChar123nameChar125DotmdRoute
-  AccountBillingRoute: typeof AccountBillingRoute
-  AccountLibraryRoute: typeof AccountLibraryRoute
-  AccountTeamRoute: typeof AccountTeamRoute
+  DotwellKnownOauthAuthorizationServerRoute: typeof DotwellKnownOauthAuthorizationServerRoute
+  DotwellKnownOauthProtectedResourceRoute: typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   AlternativesSlugRoute: typeof AlternativesSlugRoute
   AlternativesChar123slugChar125DotmdRoute: typeof AlternativesChar123slugChar125DotmdRoute
+  ApiAccountRoute: typeof ApiAccountRoute
   ApiAnalyticsRoute: typeof ApiAnalyticsRoute
   ApiShopRoute: typeof ApiShopRoute
   ApiStripeRoute: typeof ApiStripeRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
   CharactersCharacterRoute: typeof CharactersCharacterRoute
   CompareSlugRoute: typeof CompareSlugRoute
   CompareChar123slugChar125DotmdRoute: typeof CompareChar123slugChar125DotmdRoute
@@ -933,6 +1140,11 @@ export interface RootRouteChildren {
   DocsChar123slugChar125DotmdRoute: typeof DocsChar123slugChar125DotmdRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   GuidesChar123slugChar125DotmdRoute: typeof GuidesChar123slugChar125DotmdRoute
+  McpAccountRoute: typeof McpAccountRoute
+  OauthAuthorizeRoute: typeof OauthAuthorizeRoute
+  OauthRegisterRoute: typeof OauthRegisterRoute
+  OauthRevokeRoute: typeof OauthRevokeRoute
+  OauthTokenRoute: typeof OauthTokenRoute
   ProCollectionRoute: typeof ProCollectionRoute
   RRegistryDotjsonRoute: typeof RRegistryDotjsonRoute
   RChar123nameChar125DotjsonRoute: typeof RChar123nameChar125DotjsonRoute
@@ -941,7 +1153,6 @@ export interface RootRouteChildren {
   StudioProjectsRoute: typeof StudioProjectsRoute
   TemplatesSlugRoute: typeof TemplatesSlugRoute
   SectionIndexRoute: typeof SectionIndexRoute
-  AccountIndexRoute: typeof AccountIndexRoute
   AlternativesIndexRoute: typeof AlternativesIndexRoute
   CharactersIndexRoute: typeof CharactersIndexRoute
   CompareIndexRoute: typeof CompareIndexRoute
@@ -957,6 +1168,7 @@ export interface RootRouteChildren {
   ApiGalleryModerationRoute: typeof ApiGalleryModerationRoute
   ApiGalleryReportsRoute: typeof ApiGalleryReportsRoute
   ApiGallerySessionRoute: typeof ApiGallerySessionRoute
+  ApiOauthConsentRoute: typeof ApiOauthConsentRoute
   ApiPremiumProRoute: typeof ApiPremiumProRoute
 }
 
@@ -974,6 +1186,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -1186,33 +1405,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectionChar123nameChar125DotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/oauth-authorization-server': {
+      id: '/.well-known/oauth-authorization-server'
+      path: '/.well-known/oauth-authorization-server'
+      fullPath: '/.well-known/oauth-authorization-server'
+      preLoaderRoute: typeof DotwellKnownOauthAuthorizationServerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof DotwellKnownOauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account/': {
       id: '/account/'
-      path: '/account'
+      path: '/'
       fullPath: '/account/'
       preLoaderRoute: typeof AccountIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AccountRoute
     }
     '/account/billing': {
       id: '/account/billing'
-      path: '/account/billing'
+      path: '/billing'
       fullPath: '/account/billing'
       preLoaderRoute: typeof AccountBillingRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/connect': {
+      id: '/account/connect'
+      path: '/connect'
+      fullPath: '/account/connect'
+      preLoaderRoute: typeof AccountConnectRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/keys': {
+      id: '/account/keys'
+      path: '/keys'
+      fullPath: '/account/keys'
+      preLoaderRoute: typeof AccountKeysRouteImport
+      parentRoute: typeof AccountRoute
     }
     '/account/library': {
       id: '/account/library'
-      path: '/account/library'
+      path: '/library'
       fullPath: '/account/library'
       preLoaderRoute: typeof AccountLibraryRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/mascots': {
+      id: '/account/mascots'
+      path: '/mascots'
+      fullPath: '/account/mascots'
+      preLoaderRoute: typeof AccountMascotsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/purchases': {
+      id: '/account/purchases'
+      path: '/purchases'
+      fullPath: '/account/purchases'
+      preLoaderRoute: typeof AccountPurchasesRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/settings': {
+      id: '/account/settings'
+      path: '/settings'
+      fullPath: '/account/settings'
+      preLoaderRoute: typeof AccountSettingsRouteImport
+      parentRoute: typeof AccountRoute
     }
     '/account/team': {
       id: '/account/team'
-      path: '/account/team'
+      path: '/team'
       fullPath: '/account/team'
       preLoaderRoute: typeof AccountTeamRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AccountRoute
     }
     '/alternatives/': {
       id: '/alternatives/'
@@ -1235,6 +1503,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AlternativesChar123slugChar125DotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/account': {
+      id: '/api/account'
+      path: '/api/account'
+      fullPath: '/api/account'
+      preLoaderRoute: typeof ApiAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/analytics': {
       id: '/api/analytics'
       path: '/api/analytics'
@@ -1254,6 +1529,13 @@ declare module '@tanstack/react-router' {
       path: '/api/stripe'
       fullPath: '/api/stripe'
       preLoaderRoute: typeof ApiStripeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/characters/': {
@@ -1333,6 +1615,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesChar123slugChar125DotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp_/account': {
+      id: '/mcp_/account'
+      path: '/mcp/account'
+      fullPath: '/mcp/account'
+      preLoaderRoute: typeof McpAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/authorize': {
+      id: '/oauth/authorize'
+      path: '/oauth/authorize'
+      fullPath: '/oauth/authorize'
+      preLoaderRoute: typeof OauthAuthorizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/register': {
+      id: '/oauth/register'
+      path: '/oauth/register'
+      fullPath: '/oauth/register'
+      preLoaderRoute: typeof OauthRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/revoke': {
+      id: '/oauth/revoke'
+      path: '/oauth/revoke'
+      fullPath: '/oauth/revoke'
+      preLoaderRoute: typeof OauthRevokeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/token': {
+      id: '/oauth/token'
+      path: '/oauth/token'
+      fullPath: '/oauth/token'
+      preLoaderRoute: typeof OauthTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pro/': {
       id: '/pro/'
       path: '/pro'
@@ -1403,6 +1720,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TemplatesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/oauth-protected-resource/$': {
+      id: '/.well-known/oauth-protected-resource/$'
+      path: '/$'
+      fullPath: '/.well-known/oauth-protected-resource/$'
+      preLoaderRoute: typeof DotwellKnownOauthProtectedResourceSplatRouteImport
+      parentRoute: typeof DotwellKnownOauthProtectedResourceRoute
+    }
     '/api/director/propose': {
       id: '/api/director/propose'
       path: '/api/director/propose'
@@ -1452,6 +1776,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGallerySessionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/oauth/consent': {
+      id: '/api/oauth/consent'
+      path: '/api/oauth/consent'
+      fullPath: '/api/oauth/consent'
+      preLoaderRoute: typeof ApiOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/premium/pro': {
       id: '/api/premium/pro'
       path: '/api/premium/pro'
@@ -1462,9 +1793,52 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AccountRouteChildren {
+  AccountBillingRoute: typeof AccountBillingRoute
+  AccountConnectRoute: typeof AccountConnectRoute
+  AccountKeysRoute: typeof AccountKeysRoute
+  AccountLibraryRoute: typeof AccountLibraryRoute
+  AccountMascotsRoute: typeof AccountMascotsRoute
+  AccountPurchasesRoute: typeof AccountPurchasesRoute
+  AccountSettingsRoute: typeof AccountSettingsRoute
+  AccountTeamRoute: typeof AccountTeamRoute
+  AccountIndexRoute: typeof AccountIndexRoute
+}
+
+const AccountRouteChildren: AccountRouteChildren = {
+  AccountBillingRoute: AccountBillingRoute,
+  AccountConnectRoute: AccountConnectRoute,
+  AccountKeysRoute: AccountKeysRoute,
+  AccountLibraryRoute: AccountLibraryRoute,
+  AccountMascotsRoute: AccountMascotsRoute,
+  AccountPurchasesRoute: AccountPurchasesRoute,
+  AccountSettingsRoute: AccountSettingsRoute,
+  AccountTeamRoute: AccountTeamRoute,
+  AccountIndexRoute: AccountIndexRoute,
+}
+
+const AccountRouteWithChildren =
+  AccountRoute._addFileChildren(AccountRouteChildren)
+
+interface DotwellKnownOauthProtectedResourceRouteChildren {
+  DotwellKnownOauthProtectedResourceSplatRoute: typeof DotwellKnownOauthProtectedResourceSplatRoute
+}
+
+const DotwellKnownOauthProtectedResourceRouteChildren: DotwellKnownOauthProtectedResourceRouteChildren =
+  {
+    DotwellKnownOauthProtectedResourceSplatRoute:
+      DotwellKnownOauthProtectedResourceSplatRoute,
+  }
+
+const DotwellKnownOauthProtectedResourceRouteWithChildren =
+  DotwellKnownOauthProtectedResourceRoute._addFileChildren(
+    DotwellKnownOauthProtectedResourceRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AccountRoute: AccountRouteWithChildren,
   AdminRoute: AdminRoute,
   AgencyRoute: AgencyRoute,
   AlternativesDotmdRoute: AlternativesDotmdRoute,
@@ -1494,15 +1868,18 @@ const rootRouteChildren: RootRouteChildren = {
   UtilitiesDotmdRoute: UtilitiesDotmdRoute,
   SectionNameRoute: SectionNameRoute,
   SectionChar123nameChar125DotmdRoute: SectionChar123nameChar125DotmdRoute,
-  AccountBillingRoute: AccountBillingRoute,
-  AccountLibraryRoute: AccountLibraryRoute,
-  AccountTeamRoute: AccountTeamRoute,
+  DotwellKnownOauthAuthorizationServerRoute:
+    DotwellKnownOauthAuthorizationServerRoute,
+  DotwellKnownOauthProtectedResourceRoute:
+    DotwellKnownOauthProtectedResourceRouteWithChildren,
   AlternativesSlugRoute: AlternativesSlugRoute,
   AlternativesChar123slugChar125DotmdRoute:
     AlternativesChar123slugChar125DotmdRoute,
+  ApiAccountRoute: ApiAccountRoute,
   ApiAnalyticsRoute: ApiAnalyticsRoute,
   ApiShopRoute: ApiShopRoute,
   ApiStripeRoute: ApiStripeRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
   CharactersCharacterRoute: CharactersCharacterRoute,
   CompareSlugRoute: CompareSlugRoute,
   CompareChar123slugChar125DotmdRoute: CompareChar123slugChar125DotmdRoute,
@@ -1510,6 +1887,11 @@ const rootRouteChildren: RootRouteChildren = {
   DocsChar123slugChar125DotmdRoute: DocsChar123slugChar125DotmdRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   GuidesChar123slugChar125DotmdRoute: GuidesChar123slugChar125DotmdRoute,
+  McpAccountRoute: McpAccountRoute,
+  OauthAuthorizeRoute: OauthAuthorizeRoute,
+  OauthRegisterRoute: OauthRegisterRoute,
+  OauthRevokeRoute: OauthRevokeRoute,
+  OauthTokenRoute: OauthTokenRoute,
   ProCollectionRoute: ProCollectionRoute,
   RRegistryDotjsonRoute: RRegistryDotjsonRoute,
   RChar123nameChar125DotjsonRoute: RChar123nameChar125DotjsonRoute,
@@ -1518,7 +1900,6 @@ const rootRouteChildren: RootRouteChildren = {
   StudioProjectsRoute: StudioProjectsRoute,
   TemplatesSlugRoute: TemplatesSlugRoute,
   SectionIndexRoute: SectionIndexRoute,
-  AccountIndexRoute: AccountIndexRoute,
   AlternativesIndexRoute: AlternativesIndexRoute,
   CharactersIndexRoute: CharactersIndexRoute,
   CompareIndexRoute: CompareIndexRoute,
@@ -1534,6 +1915,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiGalleryModerationRoute: ApiGalleryModerationRoute,
   ApiGalleryReportsRoute: ApiGalleryReportsRoute,
   ApiGallerySessionRoute: ApiGallerySessionRoute,
+  ApiOauthConsentRoute: ApiOauthConsentRoute,
   ApiPremiumProRoute: ApiPremiumProRoute,
 }
 export const routeTree = rootRouteImport

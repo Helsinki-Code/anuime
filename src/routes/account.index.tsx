@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Shop } from "@/shop/Shop";
+import { OverviewPage } from "@/components/account/pages";
+
 export const Route = createFileRoute("/account/")({
-  component: Page,
+  component: OverviewPage,
   head: () => ({
-    meta: [{ title: "AnUIme · account" }, { name: "robots", content: "noindex, nofollow" }],
+    meta: [{ title: "Account · AnUIme" }, { name: "robots", content: "noindex, nofollow" }],
   }),
 });
-function Page() {
-  return <Shop page="account" />;
-}

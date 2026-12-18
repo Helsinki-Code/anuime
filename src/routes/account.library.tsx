@@ -1,12 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { Shop } from "@/shop/Shop";
+// Downloads moved to Purchases; API keys have their own page.
 export const Route = createFileRoute("/account/library")({
-  component: Page,
-  head: () => ({
-    meta: [{ title: "AnUIme · library" }, { name: "robots", content: "noindex, nofollow" }],
-  }),
+  beforeLoad: () => {
+    throw redirect({ to: "/account/purchases", statusCode: 301 });
+  },
 });
-function Page() {
-  return <Shop page="library" />;
-}

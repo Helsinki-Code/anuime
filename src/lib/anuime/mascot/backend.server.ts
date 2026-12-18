@@ -1,9 +1,7 @@
-import { createHash } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 
 import { createClient } from "@supabase/supabase-js";
-import { put } from "@vercel/blob";
 
 import { REFERENCE_SHEETS } from "../../../../packages/mcp/src/mascot-catalog";
 import type { MascotPlan, ScanPage } from "../../../../packages/mcp/src/mascot-plan";
@@ -13,6 +11,7 @@ import type {
   MascotJob,
   ReferenceSheet,
 } from "../../../../packages/mcp/src/mascot-service";
+import { resolveCredential } from "../../../account/store.server";
 import { mascotCheckoutUrl } from "../../../shop/shop.server";
 
 const env = process.env;
@@ -290,6 +289,9 @@ async function fetchPage(input: string): Promise<ScanPage> {
 
 async function storeImage(path: string, png: Uint8Array) {
   const token = need("BLOB_READ_WRITE_TOKEN");
+  // Loaded on first use: @vercel/blob pulls in CommonJS-only helpers that break the Vite dev
+  // server's SSR runner when imported at the top of every server route.
+  const { put } = await import("@vercel/blob");
   const body = Buffer.from(png);
   const stored = await put(`${path}.png`, body, {
     access: "public",
@@ -322,14 +324,7 @@ export function createMascotBackend(): MascotBackend {
   const db = () => database();
   return {
     async ownerForKey(apiKey) {
-      const digest = createHash("sha256").update(apiKey).digest("hex");
-      const { data } = await db()
-        .from("shop_tokens")
-        .select("owner")
-        .eq("digest", digest)
-        .maybeSingle()
-        .throwOnError();
-      return data?.owner as string | undefined;
+      return (await resolveCredential(apiKey))?.owner;
     },
     async recordEvent(owner, action, detail) {
       await db().from("shop_audit").insert({ actor: owner, action, detail }).throwOnError();
@@ -465,7 +460,7 @@ export function createMascotBackend(): MascotBackend {
       )
         .select("*")
         .throwOnError();
-      return (won as SlotRow[])[0] ? toSlot((won as SlotRow[])[0]!) : undefined;
+      return (won as SlotRow[])[0] ? toSlot((won as SlotRow[])[0]) : undefined;
     },
     async saveSlot(slot) {
       await db()

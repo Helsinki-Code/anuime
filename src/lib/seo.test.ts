@@ -129,6 +129,8 @@ describe("seo helpers", () => {
         "Disallow: /account",
         "Disallow: /admin",
         "Disallow: /login",
+        "Disallow: /auth/",
+        "Disallow: /oauth/",
         "Disallow: /api/",
         "",
         `Sitemap: ${getCanonicalSiteUrl("/sitemap.xml")}`,
