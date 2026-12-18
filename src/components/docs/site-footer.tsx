@@ -89,6 +89,18 @@ export function SiteFooter() {
           <Link to="/docs/$slug" params={{ slug: "agents" }} className={footerLinkClass}>
             Agent guide
           </Link>
+          <a className={footerLinkClass} href="/guides">
+            Guides
+          </a>
+          <a className={footerLinkClass} href="/compare">
+            Comparisons
+          </a>
+          <a className={footerLinkClass} href="/alternatives">
+            Alternatives
+          </a>
+          <a className={footerLinkClass} href="/about">
+            About
+          </a>
         </FooterGroup>
 
         <div>

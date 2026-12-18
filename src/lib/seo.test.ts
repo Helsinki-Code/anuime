@@ -123,9 +123,16 @@ describe("seo helpers", () => {
 
   test("builds robots text from the canonical site URL", () => {
     expect(getRobotsText()).toBe(
-      ["User-agent: *", "Allow: /", "", `Sitemap: ${getCanonicalSiteUrl("/sitemap.xml")}`].join(
-        "\n",
-      ),
+      [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /account",
+        "Disallow: /admin",
+        "Disallow: /login",
+        "Disallow: /api/",
+        "",
+        `Sitemap: ${getCanonicalSiteUrl("/sitemap.xml")}`,
+      ].join("\n"),
     );
   });
 });

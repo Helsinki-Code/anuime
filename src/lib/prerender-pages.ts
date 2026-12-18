@@ -2,7 +2,9 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { getArticleRoutePaths } from "./articles/paths.ts";
 import { getDocsRoutePathFromSourcePath } from "./docs/catalog-core.ts";
+import { additionalSitemapPaths, marketingPages } from "./marketing-pages.ts";
 import { registryCatalog, type RegistryItemType } from "./registry/item-types.ts";
 import { parseRegistryMdx } from "./registry/mdx.ts";
 import { getRegistryItemRoutePath, getRegistrySectionsWithItems } from "./registry/sections.ts";
@@ -29,6 +31,7 @@ type RegistryPrerenderItem = {
 
 type PrerenderPagesInput = {
   docsPagePaths: readonly string[];
+  articlePaths?: readonly string[];
   registryItems: readonly RegistryPrerenderItem[];
 };
 
@@ -38,12 +41,14 @@ const registryItemsRoot = fileURLToPath(new URL("../../registry/items", import.m
 export function getPrerenderPages(): PrerenderPage[] {
   return createPrerenderPages({
     docsPagePaths: getDocsPagePaths(),
+    articlePaths: getArticleRoutePaths(),
     registryItems: getRegistryPrerenderItems(),
   });
 }
 
 export function createPrerenderPages({
   docsPagePaths,
+  articlePaths = [],
   registryItems,
 }: PrerenderPagesInput): PrerenderPage[] {
   const paths = new Set<string>();
@@ -62,6 +67,17 @@ export function createPrerenderPages({
   addPath("/llms.txt");
   addPath("/llms-full.txt");
   addPath("/robots.txt");
+
+  for (const page of marketingPages) {
+    addPath(page.path);
+  }
+
+  additionalSitemapPaths.forEach(addPath);
+
+  for (const articlePath of articlePaths) {
+    addPath(articlePath);
+    addPath(getDocsMarkdownPath(articlePath));
+  }
 
   addPath(registryCatalog.basePath);
   addPath(getDocsMarkdownPath(registryCatalog.basePath));

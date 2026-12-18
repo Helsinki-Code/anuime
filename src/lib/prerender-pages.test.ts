@@ -77,6 +77,10 @@ describe("prerender pages", () => {
     expect(paths).toContain(getDocsMarkdownPath(registryCatalog.basePath));
     expect(paths).not.toContain("/studio");
 
+    for (const commercePath of ["/pricing", "/templates", "/templates/kira", "/pro", "/about"]) {
+      expect(paths).toContain(commercePath);
+    }
+
     for (const section of getRegistrySectionsWithItems(registryItems)) {
       expect(paths).toContain(section.basePath);
       expect(paths).toContain(getDocsMarkdownPath(section.basePath));

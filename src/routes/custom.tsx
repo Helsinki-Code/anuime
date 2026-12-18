@@ -1,9 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Shop } from "@/shop/Shop";
+
+import { getMarketingPageLabel, getMarketingPageSeo } from "../lib/marketing-pages";
+import { getBreadcrumbJsonLd, getSeoHead } from "../lib/seo";
+
 export const Route = createFileRoute("/custom")({
   component: Page,
-  head: () => ({ meta: [{ title: "AnUIme · custom" }] }),
+  head: () => {
+    const page = getMarketingPageSeo("/custom");
+
+    return getSeoHead({
+      ...page,
+      jsonLd: [
+        getBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: getMarketingPageLabel(page.path), path: page.path },
+        ]),
+      ],
+    });
+  },
 });
 function Page() {
   return <Shop page="custom" />;
