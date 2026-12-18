@@ -135,8 +135,7 @@ const globalRules: Rule[] = [
     pattern: animatedOutput,
     message: "Animated output has no reduced-motion guard with a recognizable static state.",
     fix: "Add @media (prefers-reduced-motion: reduce), set animation: none !important, and keep the final geometry visible.",
-    when: (code) =>
-      !/prefers-reduced-motion\s*:\s*reduce|\bmotion-(?:reduce|safe):/iu.test(code),
+    when: (code) => !/prefers-reduced-motion\s*:\s*reduce|\bmotion-(?:reduce|safe):/iu.test(code),
   },
   {
     ruleId: "global.two-tier",
@@ -325,8 +324,8 @@ export function reviewCode(
   const scopedRules = scopeCharacter ? crossContaminationRules(scopeCharacter) : [];
   const reviewable = maskNonCode(code);
   const violations = [
-    ...[...globalRules, ...characterRules[character], radiusLadderRule(character)].flatMap(
-      (rule) => collectRuleViolations(rule, reviewable, context),
+    ...[...globalRules, ...characterRules[character], radiusLadderRule(character)].flatMap((rule) =>
+      collectRuleViolations(rule, reviewable, context),
     ),
     // Cast ownership is often declared in comments, so motif checks read the raw code.
     ...scopedRules.flatMap((rule) => collectRuleViolations(rule, code, context)),

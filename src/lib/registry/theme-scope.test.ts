@@ -5,7 +5,11 @@ import { getScopedThemeCss } from "./theme-scope";
 describe("getScopedThemeCss", () => {
   it("scopes a character theme to its data-character selector", () => {
     const css = getScopedThemeCss("anuime-theme-kira", {
-      theme: { "font-sans": "Space Grotesk", radius: "0.3125rem", "anuime-directional-axis": "114deg" },
+      theme: {
+        "font-sans": "Space Grotesk",
+        radius: "0.3125rem",
+        "anuime-directional-axis": "114deg",
+      },
       light: { background: "#f7f5fa", "anuime-accent": "#0aa3c2" },
       dark: { background: "#171226" },
     });

@@ -91,8 +91,9 @@ describe("AnUIme MCP protocol", () => {
     );
     expect(Object.values(all.countsByType).reduce((sum, n) => sum + n, 0)).toBe(all.count);
 
-    const themes = (await client.callTool({ name: "list_components", arguments: { type: "theme" } }))
-      .structuredContent as { count: number; components: { name: string; type: string }[] };
+    const themes = (
+      await client.callTool({ name: "list_components", arguments: { type: "theme" } })
+    ).structuredContent as { count: number; components: { name: string; type: string }[] };
     expect(themes.count).toBe(3);
     expect(themes.components.every(({ type }) => type === "registry:theme")).toBe(true);
   });

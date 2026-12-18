@@ -211,7 +211,9 @@ function readRegistryItem(registryPath: string, kind: RegistryItem["kind"]): Reg
     localRegistryDependencies,
     installCommand: getInstallCommand([name]),
     files,
-    ...(isPlainObject(frontmatter.cssVars) ? { cssVars: frontmatter.cssVars as RegistryCssVars } : {}),
+    ...(isPlainObject(frontmatter.cssVars)
+      ? { cssVars: frontmatter.cssVars as RegistryCssVars }
+      : {}),
     ...(isPlainObject(frontmatter.css) ? { css: frontmatter.css } : {}),
   };
 }

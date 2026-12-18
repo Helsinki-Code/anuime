@@ -36,7 +36,9 @@ function readTokens(character: string, mode: string): Record<string, string> {
     `registry/items/themes/anuime-theme-${character}/_registry.mdx`,
     "utf8",
   );
-  const block = new RegExp(`\\n  ${mode}:\\n([\\s\\S]*?)(?=\\n  [a-z]+:\\n|\\n---)`, "u").exec(source);
+  const block = new RegExp(`\\n  ${mode}:\\n([\\s\\S]*?)(?=\\n  [a-z]+:\\n|\\n---)`, "u").exec(
+    source,
+  );
   return Object.fromEntries(
     [...(block?.[1] ?? "").matchAll(/^\s+([a-z-]+): "(#[\da-f]{6})"/gimu)].map((match) => [
       match[1]!,
