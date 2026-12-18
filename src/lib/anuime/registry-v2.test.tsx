@@ -38,8 +38,8 @@ describe("AnUIme registry v2 themes and signatures", () => {
   it("ships the approved AA muted-foreground corrections", () => {
     const mochi = readFileSync(resolve(workspace, themeFiles.mochi), "utf8");
     const atlas = readFileSync(resolve(workspace, themeFiles.atlas), "utf8");
-    expect(mochi).toContain('muted-foreground: "#826c72"');
-    expect(atlas).toContain('muted-foreground: "#677282"');
+    expect(mochi).toContain('muted-foreground: "#79646a"');
+    expect(atlas).toContain('muted-foreground: "#606b79"');
   });
 
   it("promotes all 34 Extended-board components from derived to specified", () => {

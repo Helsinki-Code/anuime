@@ -34,7 +34,7 @@ export function AnuimeKiraCombatHud({
       <header className="flex items-baseline justify-between gap-3">
         <h3 className="font-mono text-[11px] tracking-[0.2em] uppercase">{title}</h3>
         <p className="font-mono text-xs">
-          <span className="text-2xl font-bold text-[var(--anuime-accent,var(--primary))]">
+          <span className="text-2xl font-bold text-[var(--anuime-accent-foreground,var(--primary))]">
             {combo}
           </span>{" "}
           combo

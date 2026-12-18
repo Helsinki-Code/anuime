@@ -48,7 +48,7 @@ export function ComponentPreview({ preview, itemName }: ComponentPreviewProps) {
           <div className="flex items-center gap-2 text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
             <span className="rounded-full border px-2 py-1">Registry v2</span>
             {extendedName ? (
-              <span className="rounded-full border border-[var(--anuime-accent,var(--accent))] px-2 py-1 text-[var(--anuime-accent,var(--accent))]">
+              <span className="rounded-full border border-[var(--anuime-accent,var(--accent))] px-2 py-1 text-[var(--anuime-accent-foreground,var(--foreground))]">
                 Extended board
               </span>
             ) : (

@@ -439,7 +439,7 @@ const colorStyles = {
       "border-[var(--anuime-border-strong,var(--border))] bg-secondary text-secondary-foreground hover:bg-[var(--anuime-subtle-hover,var(--secondary))]",
     field:
       "border-[var(--anuime-border-strong,var(--input))] bg-[var(--anuime-surface,var(--background))] text-foreground placeholder:text-muted-foreground focus-visible:ring-[var(--anuime-accent,var(--ring))]",
-    accent: "text-[var(--anuime-accent,var(--foreground))]",
+    accent: "text-[var(--anuime-accent-foreground,var(--foreground))]",
     checkbox: "accent-[var(--anuime-accent,var(--accent))]",
   },
   mochi: {
@@ -448,7 +448,7 @@ const colorStyles = {
       "border-border bg-secondary text-secondary-foreground hover:bg-[var(--anuime-subtle-hover,var(--secondary))]",
     field:
       "border-[var(--anuime-border-strong,var(--input))] bg-[var(--anuime-surface,var(--background))] text-foreground placeholder:text-muted-foreground focus-visible:ring-[var(--anuime-accent,var(--ring))]",
-    accent: "text-[var(--anuime-accent,var(--foreground))]",
+    accent: "text-[var(--anuime-accent-foreground,var(--foreground))]",
     checkbox: "accent-[var(--anuime-accent,var(--accent))]",
   },
   atlas: {
@@ -457,7 +457,7 @@ const colorStyles = {
       "border-[var(--anuime-border-strong,var(--border))] bg-secondary text-secondary-foreground hover:bg-[var(--anuime-subtle-hover,var(--secondary))]",
     field:
       "border-[var(--anuime-border-strong,var(--input))] bg-[var(--anuime-surface,var(--background))] text-foreground placeholder:text-muted-foreground focus-visible:ring-[var(--anuime-accent,var(--ring))]",
-    accent: "text-[var(--anuime-accent,var(--foreground))]",
+    accent: "text-[var(--anuime-accent-foreground,var(--foreground))]",
     checkbox: "accent-[var(--anuime-accent,var(--accent))]",
   },
 } as const;

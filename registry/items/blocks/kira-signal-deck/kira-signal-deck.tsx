@@ -22,7 +22,7 @@ export function KiraSignalDeck({
     >
       <div className="flex min-h-72 flex-col justify-between border-l-2 border-[var(--anuime-accent,var(--accent))] pl-5">
         <div>
-          <p className="font-mono text-xs tracking-[0.2em] text-[var(--anuime-accent,var(--accent))] uppercase">
+          <p className="font-mono text-xs tracking-[0.2em] text-[var(--anuime-accent-foreground,var(--foreground))] uppercase">
             Kira · Signal Cut
           </p>
           <h2 className="mt-4 max-w-xl text-4xl font-semibold tracking-tight">{mission}</h2>

@@ -16,7 +16,7 @@ export function MochiDreamCache({
       data-character="mochi"
       className="rounded-[14px] border border-border bg-[var(--anuime-surface,var(--card))] p-6 text-foreground shadow-[0_12px_32px_-24px_color-mix(in_oklab,var(--foreground)_24%,transparent)]"
     >
-      <p className="font-mono text-xs tracking-[0.2em] text-[var(--anuime-accent,var(--accent))] uppercase">
+      <p className="font-mono text-xs tracking-[0.2em] text-[var(--anuime-accent-foreground,var(--foreground))] uppercase">
         Mochi · Dream Cache
       </p>
       <div className="mt-4 grid gap-5 lg:grid-cols-2">
