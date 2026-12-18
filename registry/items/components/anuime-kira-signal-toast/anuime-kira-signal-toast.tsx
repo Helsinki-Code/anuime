@@ -1,3 +1,5 @@
+"use client";
+
 import type { HTMLAttributes } from "react";
 
 export type AnuimeKiraSignalToastProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> & {

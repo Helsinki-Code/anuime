@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from "react";
 
 export type AnuimeKiraSlashNavigationItem = { value: string; label: string; href?: string };

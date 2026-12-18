@@ -1,3 +1,5 @@
+"use client";
+
 import { useLayoutEffect, useRef, useState } from "react";
 
 export type AnuimeMochiOrbitNavigationItem = { value: string; label: string; href?: string };
