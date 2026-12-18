@@ -124,7 +124,7 @@ const MOVES: Record<CharacterId, readonly Move[]> = {
       from: { transform: "translate3d(0, 10px, 0)" },
       to: { transform: "translate3d(6px, -14px, 0)" },
       baseCss:
-        "& { width: 10px; height: 10px; border-radius: 50%; background: var(--anuime-accent); opacity: 0.5; animation-delay: calc(var(--i, 0) * -900ms); }",
+        "& { width: 10px; height: 10px; border-radius: 50%; background: var(--anuime-accent); opacity: 0.5; --i: 0; animation-delay: calc(var(--i) * -900ms); }",
       markup:
         '<span class="{class}" style="--i: 0" aria-hidden="true"></span>\n<span class="{class}" style="--i: 1" aria-hidden="true"></span>',
       note: "Pearl dots float behind the hero; each one starts at a different point with --i.",
@@ -152,7 +152,7 @@ const MOVES: Record<CharacterId, readonly Move[]> = {
       ease: MOCHI_EASE,
       from: { opacity: 0, transform: "scale(0.96)" },
       to: { opacity: 1, transform: "scale(1)" },
-      baseCss: "& { animation-delay: calc(var(--i, 0) * 220ms); }",
+      baseCss: "& { --i: 0; animation-delay: calc(var(--i) * 220ms); }",
       markup:
         '<li class="{class}" style="--i: 0">…</li>\n<li class="{class}" style="--i: 1">…</li>',
       note: "Items return one after another, as if she is remembering them.",
