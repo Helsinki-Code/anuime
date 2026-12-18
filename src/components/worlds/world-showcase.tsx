@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnuimeButton as Button } from "@/components/ui/anuime-button";
 import { AudioControls, CharacterSubtitles } from "@/components/universe/audio-controls";
 import { performerCue, useUniverse } from "@/components/universe/universe-provider";
+import { conceptArt } from "@/lib/anuime/concept-art";
 import { characterCanon } from "@/lib/anuime/universe";
 import { characterCues, type CharacterCue, worldIds, worlds } from "@/lib/anuime/worlds";
 import type { WorldTheme } from "@/lib/anuime/worlds";
@@ -51,6 +52,7 @@ export function WorldShowcase() {
       model={showModel}
       worldId={worldId}
       theme={theme}
+      art={conceptArt[worldId].heroScene}
     >
       <div key={worldId + String(pulse)} aria-hidden="true" className="world-signature">
         {Array.from({ length: 8 }, (_, i) => (
@@ -96,19 +98,19 @@ export function WorldShowcase() {
             <em>a personality.</em>
           </h1>
           <p className="world-showcase-description">
-            Choose a character. Try the controls, build a screen in Studio and take the React source
-            with you.
+            An anime-themed React component library and studio. Pick a world, try the controls and
+            take the source with you.
           </p>
           <div className="world-showcase-actions">
-            <Link to="/studio" className="world-secondary-action">
-              Open Studio <span aria-hidden="true">↗</span>
-            </Link>
             <Link
               to="/$section"
               params={{ section: "components" }}
               className="world-primary-action"
             >
               Explore components
+            </Link>
+            <Link to="/studio" className="world-secondary-action">
+              Open Studio <span aria-hidden="true">↗</span>
             </Link>
           </div>
           <div className="world-actions" role="group" aria-label={`Interact with ${canon.name}`}>
@@ -142,7 +144,13 @@ export function WorldShowcase() {
           </div>
         </div>
         <div className="world-showcase-cast">
-          <div className="world-character-slot" data-character-slot aria-hidden="true" />
+          <div className="world-character-slot" data-character-slot aria-hidden="true">
+            {!showModel && (
+              <span key={worldId} className="world-hero-bubble">
+                {conceptArt[worldId].bubble}
+              </span>
+            )}
+          </div>
           <CharacterSubtitles className="world-subtitles" />
           <div className="world-location">
             <div className="world-location-actions">
@@ -214,6 +222,7 @@ export function WorldShowcase() {
           </div>
         </div>
       </div>
+      <div className="world-cut-line" aria-hidden="true" />
       <div className="world-controls-row">
         <ExperienceControls />
         <AudioControls />

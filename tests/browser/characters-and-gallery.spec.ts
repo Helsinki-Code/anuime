@@ -26,12 +26,8 @@ for (const path of [
 
 test("Extended component catalog exposes all three construction systems", async ({ page }) => {
   await page.goto("/components");
-  await expect(
-    page.getByRole("heading", {
-      name: "One production catalog. Three unmistakable interface voices.",
-    }),
-  ).toBeVisible();
-  await expect(page.getByText("34", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Components" })).toBeVisible();
+  await expect(page.getByText(/34 extended · 3 worlds/u)).toBeVisible();
 
   await page.goto("/components/anuime-radio-group");
   await expect(page.locator("[data-extended-construction]")).toHaveCount(1);

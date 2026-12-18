@@ -1,12 +1,12 @@
 import { IconArrowRight } from "@tabler/icons-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
-import {
-  CharacterSystemCard,
-  CharacterThemeSurface,
-  SignatureControl,
-} from "@/components/anuime-v2/system-preview";
+import { CharacterThemeSurface, SignatureControl } from "@/components/anuime-v2/system-preview";
+import { inkStyle } from "@/components/pages/team-loop";
 import { characterIds, characterSystems } from "@/lib/anuime/characters";
+import { conceptArt } from "@/lib/anuime/concept-art";
+import { characterCanon } from "@/lib/anuime/universe";
+import { characterBibles } from "@/lib/anuime/universe/bible";
 
 import { getSeoHead } from "../lib/seo";
 
@@ -24,26 +24,41 @@ export const Route = createFileRoute("/characters/")({
 function CharactersPage() {
   return (
     <main>
-      <section className="anuime-grid border-b px-5 py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl">
-          <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-            Three systems · six theme variants
+      <section className="cast-index">
+        <div className="cast-index-inner">
+          <p className="page-eyebrow">Three worlds · one story</p>
+          <h1>Meet the cast.</h1>
+          <p className="cast-index-lede">
+            Kira cuts, Mochi remembers, Atlas rebuilds. Each one brings a world, a weapon and a
+            complete design system you can install.
           </p>
-          <h1 className="mt-4 max-w-4xl text-5xl font-semibold tracking-tight text-balance sm:text-7xl">
-            Identity is a construction map.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-            Each character begins with seven authored artifacts, abstracts them into geometry, and
-            assigns that geometry to real component carriers.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-20">
-        <div className="grid gap-5 lg:grid-cols-3">
-          {characterIds.map((character) => (
-            <CharacterSystemCard key={character} character={character} />
-          ))}
+          <div className="cast-index-grid">
+            {characterIds.map((character) => {
+              const art = conceptArt[character];
+              const outfit = art.outfits[art.defaultOutfit] ?? art.outfits[0];
+              const canon = characterCanon[character];
+              return (
+                <Link
+                  key={character}
+                  to="/characters/$character"
+                  params={{ character }}
+                  className="cast-card"
+                  data-character={character}
+                  style={inkStyle(character)}
+                >
+                  <img src={outfit.src} alt="" width={520} height={1100} loading="lazy" />
+                  <span className="cast-card-copy">
+                    <span className="cast-card-title">{canon.title}</span>
+                    <span className="cast-card-name">{characterBibles[character].fullName}</span>
+                    <span className="cast-card-quote">“{canon.quote}”</span>
+                    <span className="cast-card-cta">
+                      Enter {canon.name}’s world <IconArrowRight className="size-4" />
+                    </span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
