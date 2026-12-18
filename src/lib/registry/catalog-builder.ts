@@ -16,6 +16,7 @@ import {
   isInvalidRegistryRelativePath,
   normalizeRegistryRelativePath,
 } from "./paths";
+import { getScopedThemeCss } from "./theme-scope";
 
 export { compareRegistryItemNames, getDefaultRegistryTitle } from "./item-title";
 
@@ -311,8 +312,14 @@ function toRegistryDisplayItemDefinition(
   item: RegistryItemAuthoringDefinition,
   files: RegistrySourceFileDefinition[],
 ): RegistryDisplayItem {
+  const scopedThemeCss =
+    item.type === "registry:theme" && !item.css
+      ? getScopedThemeCss(item.name, item.cssVars)
+      : undefined;
+
   return {
     ...item,
+    ...(scopedThemeCss ? { css: scopedThemeCss } : {}),
     title: item.title ?? getDefaultRegistryTitle(item.name),
     description: item.description ?? "",
     files: files.map(toRegistryFileDefinition),
