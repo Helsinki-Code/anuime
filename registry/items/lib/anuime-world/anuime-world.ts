@@ -327,19 +327,48 @@ export function getCharacterAsset(
   return asset?.status === "approved" ? asset : null;
 }
 
+/**
+ * Scene colours that have a matching theme token. Sky and horizon are scene-only: no theme
+ * token describes them, and lighting always needs concrete colours for the renderer.
+ */
+export const worldThemeTokens = {
+  surface: "--anuime-surface",
+  structure: "--anuime-border-strong",
+  accent: "--anuime-accent",
+  secondary: "--anuime-secondary-accent",
+  text: "--foreground",
+} as const satisfies Partial<Record<keyof WorldPalette, `--${string}`>>;
+
+export interface WorldCssVariableOptions {
+  /**
+   * "theme" (default) reads the installed character theme where a matching token exists and
+   * falls back to the scene colour. "scene" always uses the scene's own colours, for a stage
+   * whose light or dark mode differs from the page around it.
+   */
+  colors?: "theme" | "scene";
+}
+
 export function worldCssVariables(
   world: WorldDefinition,
   theme: WorldTheme,
+  options: WorldCssVariableOptions = {},
 ): Record<`--world-${string}`, string> {
   const palette = world.palettes[theme];
+  const color = (role: keyof WorldPalette) => {
+    const token =
+      options.colors === "scene" || !(role in worldThemeTokens)
+        ? undefined
+        : worldThemeTokens[role as keyof typeof worldThemeTokens];
+    return token ? `var(${token}, ${palette[role]})` : palette[role];
+  };
   return {
-    "--world-sky": palette.sky,
-    "--world-horizon": palette.horizon,
-    "--world-surface": palette.surface,
-    "--world-structure": palette.structure,
-    "--world-accent": palette.accent,
-    "--world-secondary": palette.secondary,
-    "--world-text": palette.text,
+    "--world-sky": color("sky"),
+    "--world-horizon": color("horizon"),
+    "--world-surface": color("surface"),
+    "--world-structure": color("structure"),
+    "--world-accent": color("accent"),
+    "--world-secondary": color("secondary"),
+    "--world-text": color("text"),
     "--world-radius": `${world.geometry.radius}px`,
     "--world-font": `"${world.typography.body}", sans-serif`,
     "--world-display-font": `"${world.typography.display}", ${world.id === "mochi" ? "serif" : "sans-serif"}`,
