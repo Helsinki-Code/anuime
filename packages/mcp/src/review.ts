@@ -33,6 +33,42 @@ function scopedToOtherCharacter(code: string, index: number, character: Characte
   return others.some((id) => new RegExp(`\\b${id}\\b`, "iu").test(prefix));
 }
 
+// Top of each character's radius ladder (design-spec/themes.json radiusLadderPx.surface).
+const RADIUS_MAX_PX: Record<CharacterId, number> = { kira: 8, mochi: 14, atlas: 9 };
+
+// Tailwind radius utilities scale with the character's --radius token
+// (kira 5px, mochi 10px, atlas 7px). rounded-2xl (x1.8) and above overshoot every
+// ladder; rounded-full is a pill unless the element is a true circle.
+const radiusValue =
+  /(?<![\w-])rounded(?:-[trblsexy]{1,2})?-(?:(full|2xl|3xl|4xl)|\[(\d+(?:\.\d+)?)(px|rem)\])(?![\w-])|border(?:-[a-z]+)*-radius\s*:\s*(\d+(?:\.\d+)?)(px|rem|%)/giu;
+
+function radiusLadderRule(character: CharacterId): Rule {
+  const max = RADIUS_MAX_PX[character];
+  return {
+    ruleId: `${character}.radius-ladder`,
+    pattern: radiusValue,
+    message: `This radius is beyond ${capitalize(character)}'s radius ladder, which tops out at ${max}px for surfaces.`,
+    fix: `Use a step from ${capitalize(character)}'s radius ladder (rounded-sm/md/lg/xl follow the character's --radius token, max ${max}px); keep rounded-full for true circles such as dots, avatars, or nodes.`,
+    when: (code, match) => {
+      const nearby = code.slice(Math.max(0, match.index - 80), match.index + match[0].length + 80);
+      const isTrueCircle =
+        /(?:aspect-square|\bsize-(?:\d|\[)|\bcircle\b|\bdot\b|\bnode\b|avatar|pearl|collar|circuit)/iu.test(
+          nearby,
+        );
+      const [, named, arbitrary, arbitraryUnit, css, cssUnit] = match;
+      if (named === "full" || (cssUnit === "%" && Number(css) >= 50) || Number(css) >= 999) {
+        // Kira already reports pills through kira.no-pills.
+        return character !== "kira" && !isTrueCircle;
+      }
+      if (named) return true;
+      const value = Number(arbitrary ?? css);
+      const unit = arbitraryUnit ?? cssUnit;
+      if (unit === "%") return false;
+      return (unit === "rem" ? value * 16 : value) > max;
+    },
+  };
+}
+
 // Kira: "fast, decisive, ease-out" at 120ms; the focus trace (240ms) is the slowest allowed.
 const KIRA_MAX_TRANSITION_MS = 240;
 // Atlas: "deliberate, linear, structural" at 180ms docking.
@@ -253,7 +289,12 @@ export function reviewCode(
   scopeCharacter?: CharacterId,
 ): ReviewResult {
   const scopedRules = scopeCharacter ? crossContaminationRules(scopeCharacter) : [];
-  const violations = [...globalRules, ...characterRules[character], ...scopedRules]
+  const violations = [
+    ...globalRules,
+    ...characterRules[character],
+    radiusLadderRule(character),
+    ...scopedRules,
+  ]
     .flatMap((rule) => collectRuleViolations(rule, code, context))
     .filter(
       (violation, index, all) =>

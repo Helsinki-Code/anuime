@@ -204,6 +204,38 @@ describe("anuime_review", () => {
   });
 
   it.each([
+    ["atlas", '<section className="rounded-full p-6">Panel</section>'],
+    ["atlas", '<section className="rounded-2xl p-6">Panel</section>'],
+    ["atlas", ".panel { border-radius: 16px; }"],
+    ["mochi", '<section className="rounded-[20px]">Salon</section>'],
+    ["mochi", '<button className="rounded-full px-6">Save</button>'],
+    ["kira", '<section className="rounded-3xl">Panel</section>'],
+  ] as const)("flags radii beyond the %s radius ladder", (character, code) => {
+    const ruleIds = reviewCode(character, code).violations.map((violation) => violation.ruleId);
+    expect(ruleIds).toContain(`${character}.radius-ladder`);
+  });
+
+  it.each([
+    ["atlas", '<section className="rounded-lg p-6">Panel</section>'],
+    ["atlas", '<span className="size-2 rounded-full" />'],
+    ["atlas", ".panel { border-radius: 9px; }"],
+    ["mochi", '<section className="rounded-[14px]">Salon</section>'],
+    ["mochi", '<img className="avatar rounded-full" />'],
+  ] as const)("accepts radii on the %s radius ladder", (character, code) => {
+    const ruleIds = reviewCode(character, code).violations.map((violation) => violation.ruleId);
+    expect(ruleIds).not.toContain(`${character}.radius-ladder`);
+  });
+
+  it("leaves Kira pills to kira.no-pills instead of reporting them twice", () => {
+    const ruleIds = reviewCode(
+      "kira",
+      '<button className="rounded-full px-6">Run</button>',
+    ).violations.map((violation) => violation.ruleId);
+    expect(ruleIds).toContain("kira.no-pills");
+    expect(ruleIds).not.toContain("kira.radius-ladder");
+  });
+
+  it.each([
     ["kira", '<button className="transition-colors duration-[120ms] ease-out">Run</button>'],
     ["kira", ".cta { transition: border-color 240ms ease-out; }"],
     ["kira", '<button className="bg-[var(--surface)] text-primary-foreground">Run</button>'],

@@ -82,7 +82,7 @@ export function createAnuimeMcpServer(): McpServer {
     {
       title: "List AnUIme components",
       description:
-        "List the 51 character-aware workhorses and 12 character Expressive Moments in registry v2.",
+        "List every AnUIme registry item: shared character-aware workhorses, character-native components, and each character's Expressive Moments. The result includes the current count.",
       inputSchema: {},
       outputSchema: {
         count: z.number().int(),
