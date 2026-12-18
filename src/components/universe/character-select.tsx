@@ -160,7 +160,7 @@ export function CharacterOpening() {
     >
       <div className="universe-overlay-bar">
         <span className="universe-emblem-mini" aria-hidden="true">
-          // AnUIme
+          <img src="/logo/dark_theme_logo_site.png" alt="" decoding="async" draggable={false} />
         </span>
         {permanentLinks}
         <button type="button" className="universe-skip" onClick={skip}>
@@ -170,8 +170,13 @@ export function CharacterOpening() {
 
       {phase === "emblem" && (
         <div className="universe-emblem" aria-hidden="true">
-          <span className="universe-emblem-slash">//</span>
-          <span className="universe-emblem-word">AnUIme</span>
+          <img
+            className="universe-emblem-word"
+            src="/logo/dark_theme_logo_site.png"
+            alt=""
+            decoding="async"
+            draggable={false}
+          />
         </div>
       )}
 

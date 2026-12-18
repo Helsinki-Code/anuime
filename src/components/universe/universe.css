@@ -22,9 +22,13 @@
   font-size: 13px;
 }
 .universe-emblem-mini {
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  display: inline-flex;
   margin-right: auto;
+}
+.universe-emblem-mini img {
+  display: block;
+  height: 30px;
+  width: auto;
 }
 .universe-overlay-links {
   display: flex;
@@ -52,18 +56,13 @@
 .universe-emblem {
   place-self: center;
   display: flex;
-  gap: 0.2em;
-  font-size: clamp(48px, 12vw, 140px);
-  font-weight: 700;
-  letter-spacing: -0.06em;
 }
-.universe-emblem-slash {
-  color: var(--u-accent);
+.universe-emblem-word {
+  display: block;
+  width: min(80vw, 640px);
+  height: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .universe-emblem-slash {
-    animation: universe-slash 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
   .universe-emblem-word {
     animation: universe-rise 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
@@ -84,15 +83,6 @@
   }
   .universe-cinematic-shot {
     animation: universe-rise 0.5s both;
-  }
-}
-@keyframes universe-slash {
-  from {
-    clip-path: inset(0 100% 0 0);
-    transform: translateX(-0.4em) skewX(-18deg);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
   }
 }
 @keyframes universe-rise {
