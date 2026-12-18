@@ -3,6 +3,43 @@ import { ReviewResultSchema } from "./schema.js";
 
 type ReviewContext = "workhorse" | "expressive";
 
+// Tailwind's built-in palette (bg-pink-300, text-white, hover:border-sky-500/40, ...).
+// Every character forbids off-token colors, so these are as raw as a hex value.
+const tailwindPaletteColor =
+  /(?<![\w-])(?:bg|text|border(?:-[xytrblse])?|ring(?:-offset)?|outline|fill|stroke|from|via|to|decoration|shadow|divide|accent|caret|placeholder)-(?:(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)|white|black)(?:\/\d+)?(?![\w-])/gu;
+
+// Transition durations: Tailwind duration-300 / duration-[450ms], and CSS
+// transition / transition-duration declarations.
+const transitionDuration =
+  /(?<![\w-])duration-(?:(\d+)|\[(\d+(?:\.\d+)?)(ms|s)\])(?![\w-])|transition(?:-duration)?\s*:[^;\n}]*?(\d+(?:\.\d+)?)(ms|s)\b/giu;
+
+function durationMs(match: RegExpExecArray): number {
+  if (match[1]) return Number(match[1]);
+  const value = Number(match[2] ?? match[4]);
+  const unit = (match[3] ?? match[5] ?? "ms").toLowerCase();
+  return unit === "s" ? value * 1000 : value;
+}
+
+function lineBefore(code: string, index: number): string {
+  return code.slice(code.lastIndexOf("\n", index - 1) + 1, index);
+}
+
+// Multi-world components keep per-character values side by side
+// (`mochi: "duration-[250ms]"`, `system === "atlas" ? ...`). A value on a line
+// that names another character belongs to that character, not this one.
+function scopedToOtherCharacter(code: string, index: number, character: CharacterId): boolean {
+  const others = (["kira", "mochi", "atlas"] as const).filter((id) => id !== character);
+  const prefix = lineBefore(code, index);
+  return others.some((id) => new RegExp(`\\b${id}\\b`, "iu").test(prefix));
+}
+
+// Kira: "fast, decisive, ease-out" at 120ms; the focus trace (240ms) is the slowest allowed.
+const KIRA_MAX_TRANSITION_MS = 240;
+// Atlas: "deliberate, linear, structural" at 180ms docking.
+const ATLAS_MAX_TRANSITION_MS = 360;
+// Mochi: "gentle, settling, never brisk" at 250ms.
+const MOCHI_MIN_TRANSITION_MS = 250;
+
 type Rule = {
   ruleId: string;
   severity?: ReviewViolation["severity"];
@@ -18,6 +55,13 @@ const globalRules: Rule[] = [
     pattern: /#[\da-f]{3,8}\b|(?:rgb|hsl)a?\s*\(/giu,
     message: "Raw color values bypass the approved character token ladder.",
     fix: "Replace the raw value with a canonical CSS variable such as var(--foreground), var(--anuime-accent), or var(--border).",
+  },
+  {
+    ruleId: "global.token-only-color",
+    pattern: tailwindPaletteColor,
+    message:
+      "Tailwind palette colors are off-token: they bypass the character's approved color ladder.",
+    fix: "Use a token utility instead, such as bg-[var(--surface)], text-[var(--foreground)], border-[var(--border)], or bg-primary / text-primary-foreground.",
   },
   {
     ruleId: "global.reduced-motion",
@@ -70,6 +114,28 @@ const characterRules: Record<CharacterId, Rule[]> = {
       fix: "Withdraw cyan to a hairline, focus trace, state edge, or small motif; use foreground/surface mass for the carrier.",
       when: (_code, _match, context) => context === "workhorse",
     },
+    {
+      ruleId: "kira.decisive-motion",
+      pattern: transitionDuration,
+      message: `This transition is too slow for Kira: her motion is fast and decisive (120ms, at most ${KIRA_MAX_TRANSITION_MS}ms for the focus trace).`,
+      fix: "Use duration-[120ms] (or 240ms only for the focus trace) with ease-out.",
+      when: (code, match, context) =>
+        context === "workhorse" &&
+        durationMs(match) > KIRA_MAX_TRANSITION_MS &&
+        !scopedToOtherCharacter(code, match.index, "kira"),
+    },
+    {
+      ruleId: "kira.decisive-motion",
+      pattern:
+        /(?<![\w-])ease-(?:in-out|in|linear)(?![\w-])|transition(?:-timing-function)?\s*:[^;\n}]*?\b(?:ease-in-out|ease-in|linear)\b/giu,
+      message:
+        "Kira's motion eases out: it starts fast and lands decisively. Ease-in, ease-in-out, and linear read as hesitant.",
+      fix: "Use ease-out (Tailwind ease-out) with duration-[120ms].",
+      when: (code, match, context) =>
+        context === "workhorse" &&
+        !/animation/iu.test(lineBefore(code, match.index)) &&
+        !scopedToOtherCharacter(code, match.index, "kira"),
+    },
   ],
   mochi: [
     {
@@ -97,6 +163,16 @@ const characterRules: Record<CharacterId, Rule[]> = {
       },
     },
     {
+      ruleId: "mochi.motion-never-brisk",
+      pattern: transitionDuration,
+      message: `This transition is brisk for Mochi: her motion is gentle and settling (${MOCHI_MIN_TRANSITION_MS}ms or slower).`,
+      fix: `Use duration-[${MOCHI_MIN_TRANSITION_MS}ms] or longer with ease-in-out.`,
+      when: (code, match, context) =>
+        context === "workhorse" &&
+        durationMs(match) < MOCHI_MIN_TRANSITION_MS &&
+        !scopedToOtherCharacter(code, match.index, "mochi"),
+    },
+    {
       ruleId: "mochi.warmth-as-feedback",
       pattern:
         /(?:background|box-shadow)\s*:[^;\n]*(?:radial-gradient|rose|gold)|\bbg-(?:rose|amber|yellow)-\d+\b/giu,
@@ -119,6 +195,16 @@ const characterRules: Record<CharacterId, Rule[]> = {
       message: "Atlas beam geometry uses an angle other than its deliberate 76° pitch.",
       fix: "Set beam and shimmer direction to 76°; reserve 45° rotation for survey diamonds.",
       when: (_code, match) => Number(match[1]) !== 76,
+    },
+    {
+      ruleId: "atlas.deliberate-motion",
+      pattern: transitionDuration,
+      message: `This transition drags for Atlas: his motion is deliberate and structural (180ms, at most ${ATLAS_MAX_TRANSITION_MS}ms).`,
+      fix: "Use duration-[180ms]; save longer timing for loaders and transition-state Expressive Moments.",
+      when: (code, match, context) =>
+        context === "workhorse" &&
+        durationMs(match) > ATLAS_MAX_TRANSITION_MS &&
+        !scopedToOtherCharacter(code, match.index, "atlas"),
     },
     {
       ruleId: "atlas.selection-structural",

@@ -34,6 +34,41 @@ const violationCases: {
     ruleId: "global.reduced-motion",
   },
   {
+    character: "kira",
+    code: '<button className="bg-pink-300 px-4">Run</button>',
+    ruleId: "global.token-only-color",
+  },
+  {
+    character: "atlas",
+    code: '<p className="hover:text-sky-500/80">Survey</p>',
+    ruleId: "global.token-only-color",
+  },
+  {
+    character: "kira",
+    code: '<button className="transition duration-700">Run</button>',
+    ruleId: "kira.decisive-motion",
+  },
+  {
+    character: "kira",
+    code: '<button className="transition duration-[120ms] ease-in-out">Run</button>',
+    ruleId: "kira.decisive-motion",
+  },
+  {
+    character: "kira",
+    code: ".cta { transition: transform 0.5s ease-out; }",
+    ruleId: "kira.decisive-motion",
+  },
+  {
+    character: "mochi",
+    code: '<button className="transition duration-100">Save</button>',
+    ruleId: "mochi.motion-never-brisk",
+  },
+  {
+    character: "atlas",
+    code: '<button className="transition duration-1000">Dock</button>',
+    ruleId: "atlas.deliberate-motion",
+  },
+  {
     character: "mochi",
     code: '<section className="bg-black">Salon</section>',
     ruleId: "mochi.dark-not-black",
@@ -150,6 +185,32 @@ describe("anuime_review", () => {
       violationCount: 0,
       violations: [],
     });
+  });
+
+  it("catches all three rule breaks in a pink, pill-shaped, slow Kira button", () => {
+    const code = [
+      "<button",
+      '  className="rounded-full bg-pink-300 px-6 py-2 transition-all duration-700 ease-in-out"',
+      ">",
+      "  Run",
+      "</button>",
+    ].join("\n");
+    const ruleIds = reviewCode("kira", code).violations.map((violation) => violation.ruleId);
+
+    expect(ruleIds).toEqual(
+      expect.arrayContaining(["kira.no-pills", "global.token-only-color", "kira.decisive-motion"]),
+    );
+    expect(ruleIds.filter((id) => id === "kira.decisive-motion")).toHaveLength(2);
+  });
+
+  it.each([
+    ["kira", '<button className="transition-colors duration-[120ms] ease-out">Run</button>'],
+    ["kira", ".cta { transition: border-color 240ms ease-out; }"],
+    ["kira", '<button className="bg-[var(--surface)] text-primary-foreground">Run</button>'],
+    ["mochi", '<button className="transition duration-300 ease-in-out">Save</button>'],
+    ["atlas", '<button className="transition duration-[180ms] ease-linear">Dock</button>'],
+  ] as const)("accepts on-brand %s color and motion", (character, code) => {
+    expect(reviewCode(character, code).violations).toEqual([]);
   });
 
   it("allows expressive animation when a reduced-motion fallback is present", () => {
