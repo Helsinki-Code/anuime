@@ -33,9 +33,30 @@ The agent can replace any part with `theme` on the scan (outfit, up to 4 props, 
 
 Only the outfit, props, setting and activity change. Face, hair, eyes, skin, build and signature marks always come from the reference pack, and the vision check grades identity, outfit and activity. If no business is sent or recognised, the scan says so in `themeHint` and the character wears their own outfit.
 
+## AnUIme's own agent
+
+Your coding agent only hands over the site. AnUIme's own agent (claude-sonnet-5-5) reads the pages and copy, works out the business and how the mascot should come across, picks the spots where an image helps, and plans the outfit and activity for each. Everything it decides is checked against the same rules as your input. If it is unavailable, the built-in planner takes over and the scan says `planner: "rules"`.
+
+## Finished images
+
+Images are delivered ready to publish, with nothing left to fix by hand. Every image goes through three steps:
+
+1. **Generation** from the reference pack. Cut-outs are painted on a flat chroma-key colour (green, or magenta when green is part of the business look).
+2. **Pixel repair.** The backdrop is removed to real transparency, including patches trapped between arms, legs and body, and painted checkerboards or white boxes. Key-colour spill and edge halos are cleaned and stray specks are cleared. An image whose background cannot be removed cleanly is retried, never delivered.
+3. **Inspection** by AnUIme's agent. The cut-out is shown on a dark backdrop where any leftover box, halo or speck is visible, and compared with the reference sheets. The agent checks identity, the business outfit and activity, hands, limbs and props, and whether the image is finished enough to publish. It also writes the alt text from what is in the finished image.
+
+An image that fails any step is retried with the reasons it failed, at AnUIme's cost. Every delivered image comes as WebP and PNG, and `repairs` lists what was fixed automatically.
+
+## When something goes wrong
+
+- If AnUIme is missing a server setting, generation does not start. Nothing is charged and the plan is unchanged.
+- A temporary server problem pauses the job until the next poll. It does not use up an image's tries or credits.
+- Sending the `planId` again returns the plan's job, so a plan is never stuck.
+- Failed or flagged images were never charged. Retry them free with `jobId` and `retryFailed: true`.
+
 ## Consistency
 
-Every image is drawn from the character's locked reference pack: 8 fixed sheets that are made once and never regenerated. Each request sends 3 to 4 of them, always including the face close-up, plus the written character spec. A vision check compares every result with the pack. Off-model results are retried twice at AnUIme's cost, then flagged for review instead of delivered.
+Every image is drawn from the character's locked reference pack: 8 fixed sheets that are made once and never regenerated. Each request sends 3 to 4 of them, always including the face close-up, plus the written character spec.
 
 Each account has a fixed style seed, so your images share lighting and framing and differ from other customers' images.
 

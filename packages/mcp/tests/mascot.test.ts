@@ -2,6 +2,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { parseSiteBrief } from "../src/mascot-agent.js";
 import { LIMITS, REFERENCE_SHEETS } from "../src/mascot-catalog.js";
 import { MOTION_FORMATS, motionPresets, siteMotionPlan } from "../src/mascot-motion.js";
 import {
@@ -420,10 +421,10 @@ describe("Make Mascot MCP tools", () => {
   });
 
   it("runs a job by polling, retries off-model images free and charges per delivered image", async () => {
-    // slot-1 fails the check once, slot-2 fails three times and is flagged.
+    // slot-1 fails the check once, slot-2 fails every try and is flagged.
     const { backend, calls, ledger } = memoryBackend({
       credits: 20,
-      verdicts: [false, true, false, false, false],
+      verdicts: [false, true, ...Array.from({ length: LIMITS.maxAttemptsPerSlot }, () => false)],
     });
     configureMascotBackend(backend);
     const scan = await session.call("anuime_scan_site", {
@@ -443,7 +444,8 @@ describe("Make Mascot MCP tools", () => {
       apiKey: KEY,
       planId: scan.data.planId,
     });
-    expect(second.data.error).toBe("conflict");
+    // Sending the planId again leads back to the same job instead of locking the plan.
+    expect(second.data.jobId).toBe(started.data.jobId);
 
     let job = started;
     for (let poll = 0; poll < 20 && job.data.status !== "done"; poll += 1) {
@@ -462,7 +464,7 @@ describe("Make Mascot MCP tools", () => {
     );
     expect(delivered).toMatchObject({
       targetComponent: expect.any(String),
-      alt: expect.stringContaining("Kira"),
+      alt: expect.stringMatching(/black chin-length hair/u),
     });
     expect(delivered.webpUrl).toMatch(/\.webp$/u);
     expect(
@@ -566,6 +568,202 @@ describe("Make Mascot MCP tools", () => {
     });
     expect(plain.data.theme).toBeUndefined();
     expect(plain.data.themeHint).toMatch(/business/u);
+  });
+
+  async function approvedPlan(backend: MascotBackend, extra: Record<string, unknown> = {}) {
+    configureMascotBackend(backend);
+    const scan = await session.call("anuime_scan_site", {
+      apiKey: KEY,
+      character: "kira",
+      pages: PAGES,
+      ...extra,
+    });
+    await session.call("anuime_quote", { apiKey: KEY, planId: scan.data.planId });
+    return scan;
+  }
+
+  async function pollToEnd(jobId: string) {
+    let job = await session.call("anuime_generate_mascot", { apiKey: KEY, jobId });
+    for (let poll = 0; poll < 40 && job.data.status !== "done"; poll += 1) {
+      job = await session.call("anuime_generate_mascot", { apiKey: KEY, jobId });
+    }
+    return job;
+  }
+
+  it("lets AnUIme's agent read the site and plan the theme and slots", async () => {
+    const { backend } = memoryBackend({ credits: 20 });
+    const prompts: string[] = [];
+    backend.askAgent = (prompt) => {
+      prompts.push(prompt);
+      return Promise.resolve(
+        JSON.stringify({
+          business: "Family dental clinic",
+          tone: "calm and reassuring for nervous patients",
+          theme: {
+            outfit: "light blue scrubs with a white coat",
+            props: ["a dental mirror", "a toothbrush model"],
+            setting: "a bright, friendly dental surgery",
+            activities: { hero: "showing a child how to brush with a big toothbrush model" },
+          },
+          slots: [
+            { kind: "hero", route: "/", section: "Hero", reason: "First impression" },
+            { kind: "empty-state", route: "/app", section: "Empty list" },
+            { kind: "hero", route: "/not-a-page", section: "Ghost" },
+            { kind: "laser-show", route: "/", section: "Bad kind" },
+          ],
+        }),
+      );
+    };
+    const scan = await approvedPlan(backend);
+    expect(prompts[0]).toContain("Notes that think with you");
+    expect(scan.data.planner).toBe("agent");
+    expect(scan.data.tone).toMatch(/reassuring/u);
+    expect(scan.data.theme.outfit).toBe("light blue scrubs with a white coat");
+    expect(scan.data.slots.map((slot: { route: string }) => slot.route)).toEqual(["/", "/app"]);
+    expect(scan.data.slots[0].reason).toBe("First impression");
+    expect(scan.data.slots[0].activity).toMatch(/toothbrush/u);
+
+    backend.askAgent = () => Promise.reject(new Error("gateway down"));
+    const fallback = await session.call("anuime_scan_site", {
+      apiKey: KEY,
+      character: "kira",
+      pages: PAGES,
+    });
+    expect(fallback.data.planner).toBe("rules");
+    expect(fallback.data.slotCount).toBe(5);
+  });
+
+  it("drops agent output that breaks the rules", () => {
+    const brief = parseSiteBrief(
+      '{"business": "Gun shop", "theme": {"outfit": "a superhero costume", "setting": "a clinic"}}',
+      [],
+    );
+    expect(brief.business).toBeUndefined();
+    expect(brief.theme).toEqual({ setting: "a clinic" });
+    expect(parseSiteBrief("no json here", [])).toEqual({});
+  });
+
+  it("never delivers an image the repair pass could not fix and tells the retry why", async () => {
+    const { backend, calls, ledger } = memoryBackend({ credits: 20 });
+    let finishes = 0;
+    backend.finishImage = (image, { transparent }) => {
+      finishes += 1;
+      return Promise.resolve({
+        png: image,
+        preview: image,
+        issues: finishes === 1 ? ["A checkerboard pattern is still painted inside the image."] : [],
+        repairs: transparent
+          ? ["Removed a painted plain backdrop and made it truly transparent."]
+          : [],
+      });
+    };
+    backend.checkImage = () => {
+      calls.check += 1;
+      return Promise.resolve(
+        '{"pass": true, "failures": [], "alt": "A plumber in navy coveralls tightening a pipe under a sink"}',
+      );
+    };
+    const scan = await approvedPlan(backend);
+    const started = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+    });
+    const job = await pollToEnd(started.data.jobId);
+    expect(job.data.progress).toMatchObject({ delivered: 5, flagged: 0, failed: 0 });
+    // The rejected try never reached the inspector or the customer.
+    expect(calls.generate).toBe(6);
+    expect(calls.check).toBe(5);
+    expect(calls.prompts[1]).toMatch(/previous try was rejected for: A checkerboard/u);
+    const hero = job.data.images.find((image: { kind: string }) => image.kind === "hero");
+    expect(hero.alt).toBe("A plumber in navy coveralls tightening a pipe under a sink");
+    expect(hero.transparentCutout).toBe("verified");
+    expect(hero.repairs[0]).toMatch(/truly transparent/u);
+    expect([...ledger.values()].reduce((sum, value) => sum + value, 0)).toBe(15);
+  });
+
+  it("rides out a server problem without using up tries or credits", async () => {
+    const { backend, calls, ledger } = memoryBackend({ credits: 20 });
+    const generate = backend.generateImage.bind(backend);
+    let failures = 2;
+    backend.generateImage = (request) => {
+      if (failures > 0) {
+        failures -= 1;
+        return Promise.reject(new Error("Image gateway answered 503."));
+      }
+      return generate(request);
+    };
+    const scan = await approvedPlan(backend);
+    const started = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+    });
+    const first = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      jobId: started.data.jobId,
+    });
+    expect(first.data.waiting).toMatch(/temporary problem/iu);
+    const job = await pollToEnd(started.data.jobId);
+    expect(job.data.progress).toMatchObject({ delivered: 5, failed: 0 });
+    expect(job.data.images.every((image: { attempts: number }) => image.attempts === 1)).toBe(true);
+    expect(calls.generate).toBe(5);
+    expect([...ledger.values()].reduce((sum, value) => sum + value, 0)).toBe(15);
+  });
+
+  it("refuses to start while a server setting is missing and leaves the plan usable", async () => {
+    const { backend, calls, ledger } = memoryBackend({ credits: 20 });
+    let missing = ["BLOB_READ_WRITE_TOKEN"];
+    const alerts: string[] = [];
+    backend.missingSettings = () => missing;
+    backend.alert = (message) => alerts.push(message);
+    const scan = await approvedPlan(backend);
+    const refused = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+    });
+    expect(refused.data.error).toBe("unavailable");
+    expect(refused.data.message).not.toMatch(/BLOB/u);
+    expect(alerts[0]).toMatch(/BLOB_READ_WRITE_TOKEN/u);
+    expect(calls.generate).toBe(0);
+    expect([...ledger.values()].reduce((sum, value) => sum + value, 0)).toBe(20);
+
+    missing = [];
+    const started = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+    });
+    expect(started.data.status).toBe("running");
+  });
+
+  it("retries failed and flagged images free with retryFailed", async () => {
+    const { backend, calls, ledger } = memoryBackend({
+      credits: 20,
+      verdicts: Array.from({ length: LIMITS.maxAttemptsPerSlot }, () => false),
+    });
+    const scan = await approvedPlan(backend);
+    const started = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+    });
+    const job = await pollToEnd(started.data.jobId);
+    expect(job.data.progress).toMatchObject({ delivered: 4, flagged: 1 });
+    expect(job.data.next).toMatch(/retryFailed/u);
+
+    const retry = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+      retryFailed: true,
+    });
+    expect(retry.data.status).toBe("done");
+    expect(retry.data.progress).toMatchObject({ delivered: 5, flagged: 0 });
+    expect(calls.generate).toBe(5 + LIMITS.maxAttemptsPerSlot);
+    expect([...ledger.values()].reduce((sum, value) => sum + value, 0)).toBe(15);
+
+    const nothing = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      jobId: started.data.jobId,
+      retryFailed: true,
+    });
+    expect(nothing.data.error).toBe("invalid");
   });
 
   it("limits scans and quotes to 20 an hour", async () => {

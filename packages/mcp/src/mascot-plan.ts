@@ -50,6 +50,12 @@ export type MascotPlan = {
   createdAt: string;
   /** Outfit, props, setting and activities for the customer's business. */
   theme?: SiteTheme;
+  /** How the mascot and copy should come across for this business, from the agent. */
+  tone?: string;
+  /** Who planned the slots: AnUIme's agent, or the built-in rules as a fallback. */
+  planner?: "agent" | "rules";
+  /** The generation job, once started, so the plan never gets stuck. */
+  jobId?: string;
 };
 
 export type SlotAddition = {

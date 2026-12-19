@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 
+import { buildSiteBriefPrompt, parseSiteBrief, type SiteBrief } from "./mascot-agent.js";
 import {
   CREDIT_PACKS,
   type CreditPackSku,
@@ -54,8 +55,11 @@ export type JobSlot = {
   result?: {
     pngUrl: string;
     webpUrl?: string;
-    transparentCutout: "requested" | "not-needed";
+    /** "verified": the cut-out was repaired and checked pixel by pixel. */
+    transparentCutout: "verified" | "requested" | "not-needed";
     alt: string;
+    /** What AnUIme repaired automatically before delivery. */
+    repairs?: string[];
   };
   failures?: string[];
 };
@@ -66,6 +70,17 @@ export type MascotJob = {
   planId: string;
   status: "running" | "done";
   createdAt: string;
+};
+
+/** An image after AnUIme's pixel repair pass. */
+export type FinishedImage = {
+  /** The repaired PNG that is delivered. */
+  png: Uint8Array;
+  /** What the inspector looks at: a cut-out shown on flat dark slate, or the image itself. */
+  preview: Uint8Array;
+  /** Defects still present. Any issue means the image is retried, never delivered. */
+  issues: string[];
+  repairs: string[];
 };
 
 export type ReferenceSheet = { id: ReferenceSheetId; mimeType: string; data: Uint8Array };
@@ -116,6 +131,15 @@ export type MascotBackend = {
     sheets: readonly ReferenceSheet[];
   }): Promise<string>;
   storeImage(path: string, png: Uint8Array): Promise<{ pngUrl: string; webpUrl?: string }>;
+  /**
+   * AnUIme's own agent model (claude-sonnet-5-5 by default). Reads the site and
+   * plans the business theme and slots. Optional: without it the rules plan.
+   */
+  askAgent?(prompt: string): Promise<string>;
+  /** Pixel repair: real transparency, no checkerboard, no specks. */
+  finishImage?(image: Uint8Array, options: { transparent: boolean }): Promise<FinishedImage>;
+  /** Server settings that are missing. Generation does not start while any are. */
+  missingSettings?(): string[];
   /** Fetch a public page the agent listed. Optional: without it, URL scans are refused. */
   fetchPage?(url: string): Promise<ScanPage>;
   /** Daily AnUIme-wide cap on images started, with an alert at 80%. */
@@ -177,6 +201,8 @@ function planView(plan: MascotPlan) {
     character: plan.character,
     siteName: plan.siteName,
     theme: plan.theme,
+    ...(plan.tone ? { tone: plan.tone } : {}),
+    planner: plan.planner ?? "rules",
     brandColours: plan.brandColours,
     status: plan.status,
     slotCount: plan.slots.length,
@@ -206,6 +232,32 @@ async function quoteView(backend: MascotBackend, owner: string, plan: MascotPlan
         }
       : {}),
   };
+}
+
+function mergeOverrides(
+  agent: ThemeOverride | undefined,
+  caller: ThemeOverride | undefined,
+): ThemeOverride | undefined {
+  if (!agent) return caller;
+  if (!caller) return agent;
+  return {
+    ...agent,
+    ...caller,
+    activities: { ...agent.activities, ...caller.activities },
+  };
+}
+
+/** Ask AnUIme's agent to read the site. Any failure falls back to the rules, silently. */
+async function planWithAgent(
+  backend: MascotBackend,
+  input: { siteName?: string; pages: ScanPage[]; brief?: string; business?: string },
+): Promise<SiteBrief> {
+  if (!backend.askAgent || (input.pages.length === 0 && !input.brief?.trim())) return {};
+  try {
+    return parseSiteBrief(await backend.askAgent(buildSiteBriefPrompt(input)), input.pages);
+  } catch {
+    return {};
+  }
 }
 
 export async function scanSite(
@@ -246,8 +298,9 @@ export async function scanSite(
       "Send the site's pages (routes, purposes, sections and copy), public URLs, or a short brief for a new site.",
     );
   }
+  const agent = await planWithAgent(backend, { ...input, pages });
   const theme = deriveTheme({
-    business: input.business,
+    business: input.business ?? agent.business,
     hints: [
       input.siteName,
       input.brief?.slice(0, 2000),
@@ -259,9 +312,12 @@ export async function scanSite(
       .filter(Boolean)
       .join(" ")
       .slice(0, 6000),
-    override: input.theme,
+    override: mergeOverrides(agent.theme, input.theme),
   });
-  const slots = applyTheme(buildSlots({ pages, brief: input.brief?.slice(0, 2000) }), theme);
+  const slots = applyTheme(
+    agent.slots ?? buildSlots({ pages, brief: input.brief?.slice(0, 2000) }),
+    theme,
+  );
   if (slots.length === 0) {
     throw new MascotError(
       "invalid",
@@ -278,7 +334,9 @@ export async function scanSite(
     status: "draft",
     exclusiveVariant: false,
     createdAt: iso(now(backend)),
+    planner: agent.slots ? "agent" : "rules",
     ...(theme ? { theme } : {}),
+    ...(agent.tone ? { tone: agent.tone } : {}),
   };
   await backend.savePlan(plan);
   return {
@@ -408,18 +466,27 @@ async function jobView(backend: MascotBackend, job: MascotJob, plan: MascotPlan,
           slot.status === `delivered` && slot.result ? slot.result : {},
           slot.status === `flagged`
             ? {
-                review: `Off-model after 2 free retries. Flagged for AnUIme's review; no credit was spent.`,
+                review: `Did not pass AnUIme's inspection after ${LIMITS.maxAttemptsPerSlot} free tries. No credit was spent. Retry it free with retryFailed: true, or AnUIme reviews it.`,
               }
             : {},
-          slot.status === `failed` ? { failures: slot.failures ?? [] } : {},
+          slot.status === `failed`
+            ? {
+                failures: slot.failures ?? [],
+                retry:
+                  "No credit was spent. Call anuime_generate_mascot with this jobId and retryFailed: true to try again free.",
+              }
+            : {},
         );
       }),
     creditsSpent: count("delivered"),
     licence: LICENCE_SUMMARY,
     next:
-      job.status === "done"
-        ? "Wire the images in with get_component and get_install_command, then call anuime_motion_plan with this planId for the motion code."
-        : "Call anuime_generate_mascot again with this jobId to check progress. Poll about every 20 seconds.",
+      job.status === "done" &&
+      slots.some((slot) => slot.status === "failed" || slot.status === "flagged")
+        ? "Some images did not come through. Call anuime_generate_mascot with this jobId and retryFailed: true to try them again free, then wire the delivered images in with get_component and get_install_command."
+        : job.status === "done"
+          ? "Wire the images in with get_component and get_install_command, then call anuime_motion_plan with this planId for the motion code."
+          : "Call anuime_generate_mascot again with this jobId to check progress. Poll about every 20 seconds.",
   };
 }
 
@@ -491,7 +558,7 @@ async function advance(
       : undefined;
     const styleSeed = styleSeedFor(job.owner);
     const attempts = slot.attempts + 1;
-    const image = await backend.generateImage({
+    const raw = await backend.generateImage({
       prompt: buildSlotPrompt({
         character: plan.character,
         slot: planned,
@@ -499,21 +566,33 @@ async function advance(
         styleSeed,
         variantNote: variant?.status === "approved" ? variant.note : undefined,
         theme: plan.theme,
+        // A retry is told exactly what was wrong with the last try.
+        avoid: slot.attempts > 0 && !isTemporary(slot.failures) ? slot.failures : undefined,
       }),
       sheets,
       aspectRatio: planned.aspectRatio,
       seed: styleSeed.seed,
     });
-    const verdict = parseCheckAnswer(
-      await backend.checkImage({
-        prompt: buildCheckPrompt(plan.character, {
-          theme: plan.theme,
-          activity: planned.activity,
-        }),
-        image,
-        sheets,
-      }),
-    );
+    // Repair pixels first (real transparency, no checkerboard, no specks), then inspect
+    // the repaired image. Nothing reaches the customer that still needs hand repair.
+    const finished: FinishedImage = backend.finishImage
+      ? await backend.finishImage(raw, { transparent: planned.transparent })
+      : { png: raw, preview: raw, issues: [], repairs: [] };
+    const verdict =
+      finished.issues.length > 0
+        ? { pass: false, failures: finished.issues, alt: undefined }
+        : parseCheckAnswer(
+            await backend.checkImage({
+              prompt: buildCheckPrompt(plan.character, {
+                theme: plan.theme,
+                activity: planned.activity,
+                transparent: planned.transparent,
+              }),
+              image: finished.preview,
+              sheets,
+            }),
+          );
+    const image = finished.png;
     if (!verdict.pass) {
       // Retried at AnUIme's cost; after the last try it goes to review, not to the customer.
       if (attempts >= LIMITS.maxAttemptsPerSlot)
@@ -548,8 +627,13 @@ async function advance(
         failures: [],
         result: {
           ...stored,
-          transparentCutout: planned.transparent ? "requested" : "not-needed",
-          alt: buildAltText(plan.character, planned),
+          transparentCutout: planned.transparent
+            ? backend.finishImage
+              ? "verified"
+              : "requested"
+            : "not-needed",
+          alt: verdict.alt ?? buildAltText(plan.character, planned, plan.theme),
+          ...(finished.repairs.length > 0 ? { repairs: finished.repairs } : {}),
         },
       });
     } catch (error) {
@@ -559,14 +643,26 @@ async function advance(
       throw error;
     }
   } catch (error) {
-    // Infrastructure failures are not the customer's problem: the slot goes back in the queue.
-    const attempts = slot.attempts + 1;
-    const failures = [error instanceof Error ? error.message.slice(0, 200) : "Generation failed."];
-    if (attempts >= LIMITS.maxAttemptsPerSlot) await giveUp("failed", failures, attempts);
-    else await backend.saveSlot({ ...slot, attempts, status: "pending", failures });
+    // Infrastructure failures are not the customer's problem and do not use up the
+    // slot's tries: the slot goes back in the queue and the job waits for the next
+    // poll. Only a problem that persists marks the slot failed, and failed slots can
+    // be retried free with retryFailed.
+    const message = error instanceof Error ? error.message.slice(0, 200) : "Generation failed.";
+    const strikes = temporaryStrikes(slot.failures) + 1;
+    const failures = [`Temporary problem (${strikes}/${LIMITS.maxTemporaryStrikes}): ${message}`];
+    if (strikes >= LIMITS.maxTemporaryStrikes) await giveUp("failed", failures, slot.attempts);
+    else await backend.saveSlot({ ...slot, status: "pending", failures });
+    return `A temporary problem paused generation (${message}). It resumes on the next poll; no credit was spent on it.`;
   }
   return undefined;
 }
+
+function temporaryStrikes(failures: readonly string[] | undefined): number {
+  const match = failures?.[0]?.match(/^Temporary problem \((\d+)\//u);
+  return match ? Number(match[1]) : 0;
+}
+
+const isTemporary = (failures: readonly string[] | undefined) => temporaryStrikes(failures) > 0;
 
 async function settle(backend: MascotBackend, job: MascotJob, plan: MascotPlan) {
   const slots = await backend.listSlots(job.id);
@@ -585,11 +681,27 @@ async function drain(backend: MascotBackend, job: MascotJob, plan: MascotPlan, b
   }
 }
 
+/** Refuse to start, and touch nothing, while the server is missing a setting. */
+function missingSettingsGuard(backend: MascotBackend) {
+  const missing = backend.missingSettings?.() ?? [];
+  if (missing.length === 0) return;
+  backend.alert?.(`Make Mascot cannot generate: missing ${missing.join(", ")}.`);
+  throw new MascotError(
+    "unavailable",
+    "AnUIme's image service is being set up and cannot generate right now. AnUIme has been alerted. Nothing was charged and the plan is unchanged; try again later.",
+  );
+}
+
 export async function generateMascot(
   backend: MascotBackend,
   owner: string,
-  input: { planId?: string; jobId?: string; regenerateSlotId?: string },
+  input: { planId?: string; jobId?: string; regenerateSlotId?: string; retryFailed?: boolean },
 ) {
+  // A plan that already has a job is never stuck: its planId leads back to the job.
+  if (!input.jobId && input.planId) {
+    const started = await backend.getPlan(owner, input.planId);
+    if (started?.jobId && started.status !== "quoted") input = { ...input, jobId: started.jobId };
+  }
   if (input.jobId) {
     const found = await backend.getJob(owner, input.jobId);
     if (!found) throw new MascotError("not_found", "No job with this id belongs to this account.");
@@ -625,6 +737,30 @@ export async function generateMascot(
       job = { ...job, status: "running" };
     }
 
+    if (input.retryFailed) {
+      const stuck = (await backend.listSlots(job.id)).filter(
+        (slot) => slot.status === "failed" || slot.status === "flagged",
+      );
+      if (stuck.length === 0) {
+        throw new MascotError(
+          "invalid",
+          "No image in this job failed, so there is nothing to retry.",
+        );
+      }
+      const running = await backend.runningJob(owner);
+      if (running && running.id !== job.id) {
+        throw new MascotError("conflict", "Another job is running. Wait for it to finish first.");
+      }
+      missingSettingsGuard(backend);
+      // Free: failed and flagged images were never charged.
+      for (const slot of stuck) {
+        await backend.saveSlot({ ...slot, status: "pending", attempts: 0, failures: [] });
+      }
+      await backend.setJobStatus(job.id, "running");
+      await backend.savePlan({ ...plan, status: "generating" });
+      job = { ...job, status: "running" };
+    }
+
     let waiting: string | undefined;
     if (job.status === "running") {
       waiting = await advance(backend, job, plan);
@@ -646,6 +782,7 @@ export async function generateMascot(
   if (plan.status !== "quoted") {
     throw new MascotError("conflict", "This plan was already generated. Poll its job instead.");
   }
+  missingSettingsGuard(backend);
   if (await backend.runningJob(owner)) {
     throw new MascotError(
       "rate_limited",
@@ -700,7 +837,7 @@ export async function generateMascot(
     job,
     plan.slots.map((slot) => slot.id),
   );
-  const generating: MascotPlan = { ...plan, status: "generating" };
+  const generating: MascotPlan = { ...plan, status: "generating", jobId: job.id };
   await backend.savePlan(generating);
   await backend.recordEvent(owner, "mascot.generate", job.id);
   // The job id is returned at once; images are made after the response and on each poll.

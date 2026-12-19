@@ -104,7 +104,7 @@ export function registerMascotTools(server: McpServer): void {
     {
       title: "Make Mascot: scan a site",
       description:
-        "Plan where Kira, Mochi or Atlas belongs on a customer's site as its mascot. Send what you already have from the codebase (routes, page purposes, section outline and copy), or a short brief for a new site, or up to 5 public URLs to read. Send `business` too: AnUIme works out a work outfit, props, setting and a fitting activity per slot for that business (a plumbing site gets the character in plumber's workwear fixing pipes), while face, hair, eyes and signature marks stay locked. Returns a mascot plan with the theme and one slot per useful spot (pose, mood, activity, size, aspect ratio, reason), the slot count and a price quote. Needs an AnUIme account API key; spends no credits and generates nothing.",
+        "Plan where Kira, Mochi or Atlas belongs on a customer's site as its mascot. Send what you already have from the codebase (routes, page purposes, section outline and copy), or a short brief for a new site, or up to 5 public URLs to read. AnUIme's own agent reads what you send, works out the business and picks the spots. Send `business` too if you know it: AnUIme works out a work outfit, props, setting and a fitting activity per slot for that business (a plumbing site gets the character in plumber's workwear fixing pipes), while face, hair, eyes and signature marks stay locked. Returns a mascot plan with the theme and one slot per useful spot (pose, mood, activity, size, aspect ratio, reason), the slot count and a price quote. Needs an AnUIme account API key; spends no credits and generates nothing.",
       inputSchema: {
         apiKey: ApiKey,
         character: CharacterIdSchema,
@@ -216,12 +216,16 @@ export function registerMascotTools(server: McpServer): void {
     {
       title: "Make Mascot: generate images",
       description:
-        "Start generating an approved plan (send planId) or poll a running job (send jobId). Starting returns a job id at once. Each image is made from the character's locked reference pack and checked against it; off-model results are retried free, and one credit is spent per delivered image. Returns per slot: image URLs (WebP and PNG), alt text, target component and placement. Send jobId with regenerateSlotId to redo one delivered image for 1 credit.",
+        "Start generating an approved plan (send planId) or poll a running job (send jobId, or the planId again). Starting returns a job id at once. AnUIme's own pipeline finishes every image: it is drawn from the character's locked reference pack, repaired pixel by pixel (real transparency for cut-outs, no painted checkerboard, no stray specks, no halo), then inspected by AnUIme's agent for identity, outfit, activity and defects. Anything that fails is retried free; one credit is spent per delivered image. Delivered images need no further treatment. Returns per slot: WebP and PNG URLs, alt text written from the finished image, target component and placement. Send jobId with retryFailed: true to retry failed images free, or with regenerateSlotId to redo one delivered image for 1 credit.",
       inputSchema: {
         apiKey: ApiKey,
         planId: z.string().uuid().optional().describe("Approved plan to start."),
         jobId: z.string().uuid().optional().describe("Job to poll."),
         regenerateSlotId: z.string().max(20).optional(),
+        retryFailed: z
+          .boolean()
+          .optional()
+          .describe("With jobId: try every failed or flagged image again, free."),
       },
       annotations: { readOnlyHint: false, idempotentHint: false, openWorldHint: true },
     },

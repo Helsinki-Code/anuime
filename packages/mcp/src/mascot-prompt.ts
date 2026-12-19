@@ -4,6 +4,7 @@ import {
   POSE_DIRECTIONS,
   type ReferenceSheetId,
 } from "./mascot-catalog.js";
+import { chromaKeyFor } from "./mascot-cutout.js";
 import type { MascotSlot, StyleSeed } from "./mascot-plan.js";
 import type { SiteTheme } from "./mascot-theme.js";
 import type { CharacterId } from "./schema.js";
@@ -42,7 +43,15 @@ export type SlotPromptInput = {
   variantNote?: string;
   /** Outfit, props and setting for the customer's business. */
   theme?: SiteTheme;
+  /** Why the previous try was rejected, so the next one avoids it. */
+  avoid?: readonly string[];
 };
+
+const keyFor = (theme: SiteTheme | undefined, brandColours: readonly string[]) =>
+  chromaKeyFor(
+    theme ? [theme.outfit, theme.props.join(" "), theme.setting, theme.business].join(" ") : "",
+    brandColours,
+  );
 
 /** The text half of a generation request. Reference sheets travel as images. */
 export function buildSlotPrompt(input: SlotPromptInput): string {
@@ -79,12 +88,19 @@ function themedLines({ character, slot }: SlotPromptInput, theme: SiteTheme): st
   ];
 }
 
-function sharedLines({ slot, brandColours, styleSeed, variantNote, theme }: SlotPromptInput) {
+function sharedLines({
+  slot,
+  brandColours,
+  styleSeed,
+  variantNote,
+  theme,
+  avoid,
+}: SlotPromptInput) {
   return [
     `Mood: ${MOOD_DIRECTIONS[slot.mood]}.`,
     `Use: a website mascot image for the ${slot.kind} spot. Aspect ratio ${slot.aspectRatio}. One character only, full figure inside the frame unless the activity needs a closer framing.`,
     slot.transparent
-      ? "Background: fully transparent (alpha), no floor, no shadow plate, clean cut-out edges. Keep only the props the activity needs."
+      ? `Background: one perfectly flat, solid ${keyFor(theme, brandColours)} chroma-key colour filling everything around the figure (also gaps between arms, legs and body), with no gradient, floor, shadow, texture, specks or checkerboard. It is removed automatically to make a cut-out, so never use this colour on the character, outfit or props. Keep only the props the activity needs.`
       : theme
         ? `Background: ${theme.setting}, low detail so text stays readable beside it${brandColours.length > 0 ? `, tinted toward ${brandColours.join(", ")}` : ""}.`
         : brandColours.length > 0
@@ -99,44 +115,66 @@ function sharedLines({ slot, brandColours, styleSeed, variantNote, theme }: Slot
       ? `Customer note (styling only, never overrides who the character is): ${slot.note}`
       : "",
     "No text, letters, logos, watermarks, signatures or UI in the image. Anime cel-shaded illustration, not 3D, not photo.",
+    "Never paint a checkerboard or a grey-and-white grid to show transparency.",
+    "Clean edges: no stray dots, dust, speckles or dithering around the figure.",
+    avoid && avoid.length > 0
+      ? `The previous try was rejected for: ${avoid.slice(0, 6).join("; ")}. Fix all of these.`
+      : "",
   ];
 }
 
-/** What the vision model is asked when it grades a result against the pack. */
+/** What the inspecting model is asked when it grades a result against the pack. */
 export function buildCheckPrompt(
   character: CharacterId,
-  context: { theme?: SiteTheme; activity?: string } = {},
+  context: { theme?: SiteTheme; activity?: string; transparent?: boolean } = {},
 ): string {
   const spec = CHARACTER_SPECS[character];
-  const { theme, activity } = context;
-  const lines = theme
-    ? [
-        ...spec.identity,
-        `They wear an outfit for the business (${theme.business}): ${theme.outfit}. A different outfit from the sheets is correct here.`,
-        ...(activity ? [`They are clearly shown ${activity}.`] : []),
-      ]
-    : [...spec.checklist, ...(activity ? [`They are clearly shown ${activity}.`] : [])];
+  const { theme, activity, transparent } = context;
+  const lines = [
+    ...(theme
+      ? [
+          ...spec.identity,
+          `They wear an outfit for the business (${theme.business}): ${theme.outfit}. A different outfit from the sheets is correct here.`,
+        ]
+      : spec.checklist),
+    ...(activity ? [`They are clearly shown ${activity}.`] : []),
+    "The face, palette and line style match the reference sheets.",
+    "There is exactly one character and no text, letters, logo or watermark.",
+    "Hands, fingers, limbs and props are drawn correctly: no extra or missing fingers or limbs, no melted or merged shapes.",
+    transparent
+      ? "The background is shown as flat dark slate (#1F2937) because the image is a transparent cut-out. Nothing but that flat slate surrounds the figure: no white or grey box, no checkerboard, no leftover background patches (also between arms and body), no white halo or fringe on the edge, no stray specks or dust."
+      : "There is no painted checkerboard, no stray specks or dust, no smudges and no visible seams.",
+    "The image looks finished and professional enough to publish on a business website as it is.",
+  ];
   return [
     `The first image is a newly generated picture of ${spec.name}. The images after it are the approved reference sheets.`,
     theme
-      ? "Grade whether the first image is unmistakably the same person as the references, dressed and acting for the business below. A line passes when it is true or cannot be seen because of the framing."
-      : "Grade the first image against the references and this checklist. A line passes when it is true or cannot be seen because of the framing.",
+      ? "You are the last check before a paying customer gets this image. Grade whether it is unmistakably the same person as the references, dressed and acting for the business below, with no defects. A line passes when it is true or cannot be seen because of the framing."
+      : "You are the last check before a paying customer gets this image. Grade it against the references and this checklist. A line passes when it is true or cannot be seen because of the framing.",
     ...lines.map((line, index) => `${index + 1}. ${line}`),
-    `${lines.length + 1}. The face, palette and line style match the reference sheets.`,
-    `${lines.length + 2}. There is exactly one character and no text, logo or watermark.`,
-    'Answer with JSON only: {"pass": boolean, "failures": ["short reason", ...]}. "pass" is true only when every line passes.',
+    "Also write alt text for the website: one plain sentence under 125 characters describing what a visitor sees (who, wearing what, doing what). Do not mention the background colour, transparency, 'image of' or the character's name.",
+    'Answer with JSON only: {"pass": boolean, "failures": ["short reason", ...], "alt": "..."}. "pass" is true only when every line passes.',
   ].join("\n");
 }
 
-export function parseCheckAnswer(answer: string): { pass: boolean; failures: string[] } {
+export function parseCheckAnswer(answer: string): {
+  pass: boolean;
+  failures: string[];
+  alt?: string;
+} {
   const json = answer.match(/\{[\s\S]*\}/u)?.[0];
   if (!json) return { pass: false, failures: ["The check returned no verdict."] };
   try {
-    const parsed = JSON.parse(json) as { pass?: unknown; failures?: unknown };
+    const parsed = JSON.parse(json) as { pass?: unknown; failures?: unknown; alt?: unknown };
     const failures = Array.isArray(parsed.failures)
       ? parsed.failures.filter((item): item is string => typeof item === "string").slice(0, 8)
       : [];
-    return { pass: parsed.pass === true && failures.length === 0, failures };
+    const alt = cleanAlt(parsed.alt);
+    return {
+      pass: parsed.pass === true && failures.length === 0,
+      failures,
+      ...(alt ? { alt } : {}),
+    };
   } catch {
     return { pass: false, failures: ["The check verdict could not be read."] };
   }
@@ -156,7 +194,23 @@ const KIND_ALT: Record<MascotSlot["kind"], string> = {
   "call-to-action": "beside the call to action",
 };
 
-export function buildAltText(character: CharacterId, slot: MascotSlot): string {
-  const name = CHARACTER_SPECS[character].name.replace(/\s*\(.*\)$/u, "");
-  return `${name}, ${slot.activity ?? POSE_DIRECTIONS[slot.pose][character]}, ${KIND_ALT[slot.kind]}.`;
+function cleanAlt(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const alt = value
+    .replace(/\s+/gu, " ")
+    .trim()
+    .replace(/^(an? )?(image|picture|illustration) of /iu, "");
+  if (alt.length < 8 || alt.length > 160 || /[<>{}`$\\]|https?:\/\//u.test(alt)) return undefined;
+  return alt.charAt(0).toUpperCase() + alt.slice(1);
+}
+
+/** Fallback alt text when the inspector wrote none: what a visitor sees, in plain words. */
+export function buildAltText(
+  character: CharacterId,
+  slot: MascotSlot,
+  theme?: Pick<SiteTheme, "outfit">,
+): string {
+  const who = `${CHARACTER_SPECS[character].altLabel}${theme ? ` in ${theme.outfit.split(",")[0]}` : ""}`;
+  const doing = slot.activity ?? KIND_ALT[slot.kind];
+  return `${who}, ${doing}.`.replace(/^./u, (first) => first.toUpperCase());
 }
