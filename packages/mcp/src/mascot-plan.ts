@@ -13,6 +13,7 @@ import {
   SLOT_TEMPLATES,
   type SlotKind,
 } from "./mascot-catalog.js";
+import { filterThemeText, type SiteTheme } from "./mascot-theme.js";
 import type { CharacterId } from "./schema.js";
 
 export type ScanSection = { name: string; copy?: string };
@@ -33,6 +34,8 @@ export type MascotSlot = {
   reason: string;
   /** A filtered custom note from the customer, if any. */
   note?: string;
+  /** What the character is doing in this image, from the site theme or the agent. */
+  activity?: string;
 };
 
 export type MascotPlan = {
@@ -45,6 +48,8 @@ export type MascotPlan = {
   status: "draft" | "quoted" | "generating" | "done";
   exclusiveVariant: boolean;
   createdAt: string;
+  /** Outfit, props, setting and activities for the customer's business. */
+  theme?: SiteTheme;
 };
 
 export type SlotAddition = {
@@ -54,6 +59,7 @@ export type SlotAddition = {
   pose?: Pose;
   mood?: Mood;
   note?: string;
+  activity?: string;
 };
 
 export class MascotError extends Error {
@@ -226,6 +232,8 @@ export function editSlots(
     if (addition.mood) slot.mood = addition.mood;
     const note = filterNote(addition.note);
     if (note) slot.note = note;
+    const activity = filterThemeText(addition.activity, "activity");
+    if (activity) slot.activity = activity;
     return slot;
   });
   const result = [...kept, ...added];
@@ -331,4 +339,15 @@ export function quoteFor(
     exclusiveVariantUsd,
     totalDueUsd: imagePriceUsd + exclusiveVariantUsd,
   };
+}
+
+/** Give every slot without its own activity the theme's activity for its kind. */
+export function applyTheme(
+  slots: readonly MascotSlot[],
+  theme: SiteTheme | undefined,
+): MascotSlot[] {
+  if (!theme) return [...slots];
+  return slots.map((slot) =>
+    slot.activity ? slot : { ...slot, activity: theme.activities[slot.kind] },
+  );
 }
