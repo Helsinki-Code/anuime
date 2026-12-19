@@ -347,13 +347,13 @@ export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
     altLabel: "An anime-style woman with black chin-length hair",
     anchors: [
       "her cybernetic right forearm with the thin silver seam at the elbow, left uncovered or visible at the cuff",
-      "two thin violet ribbons tied in her hair at the back of the head",
+      "two short thin violet ribbons tied into her loose back hair; the hair stays loose and is never gathered into a ponytail",
       "a thin violet light-seam line along the collar or cuff of whatever she wears",
     ],
     identity: [
       "Hair is black and chin-length in front, longer at the back; there is no long ponytail.",
       "Eyes are violet-grey.",
-      "Her right forearm is cybernetic, with a thin silver seam at the elbow, wherever the arm is visible.",
+      "Her right forearm is cybernetic, with a thin silver seam at the elbow, wherever the arm is visible (when she faces the viewer it is the arm on the viewer's left).",
       "Face, build and line style match the reference sheets.",
     ],
   },
