@@ -4,8 +4,10 @@ import { isIP } from "node:net";
 import { createClient } from "@supabase/supabase-js";
 
 import { REFERENCE_SHEETS } from "../../../../packages/mcp/src/mascot-catalog";
+import { finishCutout, inspectScene } from "../../../../packages/mcp/src/mascot-cutout";
 import type { MascotPlan, ScanPage } from "../../../../packages/mcp/src/mascot-plan";
 import type {
+  FinishedImage,
   JobSlot,
   MascotBackend,
   MascotJob,
@@ -69,7 +71,16 @@ const toJob = (row: {
 // The Neon AI Gateway speaks the OpenAI chat-completions shape. The token is
 // read here and nowhere else: it never appears in a tool result or a log line.
 
-type Provider = { baseUrl: string; token: string; imageModel: string; checkModel: string };
+type Provider = {
+  baseUrl: string;
+  token: string;
+  imageModel: string;
+  /** AnUIme's agent: plans sites and inspects every image. */
+  agentModel: string;
+  checkModel: string;
+};
+
+const AGENT_MODEL = "claude-sonnet-5-5";
 
 function providers(): Provider[] {
   const primaryModel = env.MASCOT_IMAGE_MODEL || "gemini-nano-banana-2-1";
@@ -78,7 +89,8 @@ function providers(): Provider[] {
       baseUrl: need("NEON_AI_GATEWAY_BASE_URL"),
       token: need("NEON_AI_GATEWAY_TOKEN"),
       imageModel: primaryModel,
-      checkModel: env.MASCOT_CHECK_MODEL || primaryModel,
+      agentModel: env.MASCOT_AGENT_MODEL || AGENT_MODEL,
+      checkModel: env.MASCOT_CHECK_MODEL || env.MASCOT_AGENT_MODEL || AGENT_MODEL,
     },
   ];
   // Same request shape, another OpenAI-compatible host (OpenRouter, Vercel AI Gateway).
@@ -91,7 +103,8 @@ function providers(): Provider[] {
       baseUrl: env.MASCOT_FALLBACK_BASE_URL,
       token: env.MASCOT_FALLBACK_TOKEN,
       imageModel: env.MASCOT_FALLBACK_IMAGE_MODEL,
-      checkModel: env.MASCOT_FALLBACK_CHECK_MODEL || env.MASCOT_FALLBACK_IMAGE_MODEL,
+      agentModel: env.MASCOT_FALLBACK_AGENT_MODEL || AGENT_MODEL,
+      checkModel: env.MASCOT_FALLBACK_CHECK_MODEL || env.MASCOT_FALLBACK_AGENT_MODEL || AGENT_MODEL,
     });
   }
   return list;
@@ -292,31 +305,68 @@ async function storeImage(path: string, png: Uint8Array) {
   // Loaded on first use: @vercel/blob pulls in CommonJS-only helpers that break the Vite dev
   // server's SSR runner when imported at the top of every server route.
   const { put } = await import("@vercel/blob");
+  const { default: sharp } = await import("sharp");
   const body = Buffer.from(png);
-  const stored = await put(`${path}.png`, body, {
-    access: "public",
-    addRandomSuffix: true,
-    contentType: "image/png",
-    token,
-  });
-  let webpUrl: string | undefined;
-  try {
-    // sharp is optional at runtime: when it cannot load, the PNG is still delivered.
-    const { default: sharp } = await import("sharp");
-    const webp = await sharp(body).webp({ quality: 88, alphaQuality: 100 }).toBuffer();
-    webpUrl = (
-      await put(`${path}.webp`, webp, {
-        access: "public",
-        addRandomSuffix: true,
-        contentType: "image/webp",
-        token,
-      })
-    ).url;
-  } catch {
-    webpUrl = undefined;
-  }
-  return { pngUrl: stored.url, ...(webpUrl ? { webpUrl } : {}) };
+  // Both formats are always delivered. A WebP failure is a server problem: the slot is
+  // retried, never delivered as PNG only.
+  const webp = await sharp(body).webp({ quality: 88, alphaQuality: 100, effort: 5 }).toBuffer();
+  const [stored, storedWebp] = await Promise.all([
+    put(`${path}.png`, body, {
+      access: "public",
+      addRandomSuffix: true,
+      contentType: "image/png",
+      token,
+    }),
+    put(`${path}.webp`, webp, {
+      access: "public",
+      addRandomSuffix: true,
+      contentType: "image/webp",
+      token,
+    }),
+  ]);
+  return { pngUrl: stored.url, webpUrl: storedWebp.url };
 }
+
+// ---- Pixel repair --------------------------------------------------------
+
+const INSPECT_BACKDROP = "#1F2937";
+
+async function finishImage(image: Uint8Array, { transparent }: { transparent: boolean }) {
+  const { default: sharp } = await import("sharp");
+  const { data, info } = await sharp(Buffer.from(image))
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const pixels = { data: new Uint8Array(data), width: info.width, height: info.height };
+  const report = transparent ? finishCutout(pixels) : inspectScene(pixels);
+  const raw = { raw: { width: info.width, height: info.height, channels: 4 as const } };
+  const png = transparent
+    ? await sharp(Buffer.from(pixels.data), raw).png({ compressionLevel: 9 }).toBuffer()
+    : await sharp(Buffer.from(pixels.data), raw)
+        .removeAlpha()
+        .png({ compressionLevel: 9 })
+        .toBuffer();
+  // The inspector sees the cut-out on flat dark slate, where a white box, halo or speck shows.
+  const preview = await sharp(png)
+    .flatten({ background: INSPECT_BACKDROP })
+    .resize({ width: 1024, height: 1024, fit: "inside", withoutEnlargement: true })
+    .png()
+    .toBuffer();
+  return {
+    png: new Uint8Array(png),
+    preview: new Uint8Array(preview),
+    issues: report.issues,
+    repairs: report.repairs,
+  } satisfies FinishedImage;
+}
+
+const REQUIRED_SETTINGS = [
+  "NEON_AI_GATEWAY_BASE_URL",
+  "NEON_AI_GATEWAY_TOKEN",
+  "BLOB_READ_WRITE_TOKEN",
+  "VITE_SUPABASE_URL",
+  "SUPABASE_SERVICE_ROLE_KEY",
+] as const;
 
 type VercelContext = { get?: () => { waitUntil?: (work: Promise<unknown>) => void } | undefined };
 
@@ -514,6 +564,14 @@ export function createMascotBackend(): MascotBackend {
         ),
       ),
     storeImage,
+    finishImage,
+    askAgent: (prompt) =>
+      withProviders(async (provider) =>
+        messageText(
+          firstMessage(await chat(provider, provider.agentModel, [{ type: "text", text: prompt }])),
+        ),
+      ),
+    missingSettings: () => REQUIRED_SETTINGS.filter((name) => !env[name]),
     fetchPage,
     dailyImageCap: Number(env.MASCOT_DAILY_IMAGE_CAP) || 300,
     alert(message) {

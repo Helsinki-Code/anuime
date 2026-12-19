@@ -323,6 +323,8 @@ export type CharacterSpec = {
    * props, but these lines always hold and are always graded.
    */
   identity: readonly string[];
+  /** How alt text names the character: what a visitor sees, never a name they do not know. */
+  altLabel: string;
 };
 
 export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
@@ -337,6 +339,7 @@ export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
       "Eyes are violet-grey.",
       "The coat is midnight black with a high collar and violet light seams.",
     ],
+    altLabel: "An anime-style woman with black chin-length hair",
     identity: [
       "Hair is black and chin-length in front, longer at the back; there is no long ponytail.",
       "Eyes are violet-grey.",
@@ -355,6 +358,7 @@ export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
       "The robe is layered cream and sakura with oversized sleeves and a lavender bow.",
       "Pearls float near her as a halo or trail.",
     ],
+    altLabel: "An anime-style girl with pink and lavender hair in buns",
     identity: [
       "Hair is a pink-to-lavender gradient in two loose buns with ribbon tails.",
       "Eyes are large and amber.",
@@ -373,6 +377,7 @@ export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
       "Rivet, a palm-sized repair drone, is present when the framing allows.",
       "Clothing is heavy modular workwear, not armour and not a suit.",
     ],
+    altLabel: "An anime-style man with a short beard",
     identity: [
       "Skin is dark brown; he has a short beard and close-cropped hair with a grey streak.",
       "Eyes are steel-blue.",
@@ -409,7 +414,9 @@ export const LIMITS = {
   imagesPerHour: 30,
   imagesPerDay: 200,
   /** The first try plus 2 free retries, then the slot is flagged for review. */
-  maxAttemptsPerSlot: 3,
+  maxAttemptsPerSlot: 4,
+  /** Server-side problems (gateway down, storage error) a slot rides out before it is marked failed. */
+  maxTemporaryStrikes: 6,
   /** A claimed slot that has not finished after this long can be claimed again. */
   staleClaimMs: 5 * 60_000,
 } as const;
