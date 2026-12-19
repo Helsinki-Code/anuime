@@ -360,6 +360,37 @@ async function finishImage(image: Uint8Array, { transparent }: { transparent: bo
   } satisfies FinishedImage;
 }
 
+/** A free preview: 384 px, on a light backdrop, watermarked, WebP. Never deliverable. */
+async function storePreview(path: string, png: Uint8Array) {
+  const token = need("BLOB_READ_WRITE_TOKEN");
+  const { put } = await import("@vercel/blob");
+  const { default: sharp } = await import("sharp");
+  const small = await sharp(Buffer.from(png))
+    .flatten({ background: "#F3F4F6" })
+    .resize({ width: 384, height: 384, fit: "inside" })
+    .toBuffer({ resolveWithObject: true });
+  const { width, height } = small.info;
+  const mark = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+      `<g fill="#111827" fill-opacity="0.22" font-family="sans-serif" font-weight="700" font-size="30" text-anchor="middle">` +
+      `<text x="${width / 2}" y="${height / 2}" transform="rotate(-28 ${width / 2} ${height / 2})">PREVIEW · ANUIME</text>` +
+      `<text x="${width / 2}" y="${height / 2 - 110}" transform="rotate(-28 ${width / 2} ${height / 2 - 110})">PREVIEW</text>` +
+      `<text x="${width / 2}" y="${height / 2 + 110}" transform="rotate(-28 ${width / 2} ${height / 2 + 110})">PREVIEW</text>` +
+      `</g></svg>`,
+  );
+  const webp = await sharp(small.data)
+    .composite([{ input: mark }])
+    .webp({ quality: 60 })
+    .toBuffer();
+  const stored = await put(`${path}.webp`, webp, {
+    access: "public",
+    addRandomSuffix: true,
+    contentType: "image/webp",
+    token,
+  });
+  return { url: stored.url };
+}
+
 const REQUIRED_SETTINGS = [
   "NEON_AI_GATEWAY_BASE_URL",
   "NEON_AI_GATEWAY_TOKEN",
@@ -565,6 +596,7 @@ export function createMascotBackend(): MascotBackend {
       ),
     storeImage,
     finishImage,
+    storePreview,
     askAgent: (prompt) =>
       withProviders(async (provider) =>
         messageText(

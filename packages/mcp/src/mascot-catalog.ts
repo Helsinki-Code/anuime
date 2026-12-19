@@ -325,6 +325,11 @@ export type CharacterSpec = {
   identity: readonly string[];
   /** How alt text names the character: what a visitor sees, never a name they do not know. */
   altLabel: string;
+  /**
+   * Signature anchors: two or three small, fixed items that appear in every
+   * image whatever the outfit, so the character is recognisable in any job.
+   */
+  anchors: readonly string[];
 };
 
 export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
@@ -340,6 +345,11 @@ export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
       "The coat is midnight black with a high collar and violet light seams.",
     ],
     altLabel: "An anime-style woman with black chin-length hair",
+    anchors: [
+      "her cybernetic right forearm with the thin silver seam at the elbow, left uncovered or visible at the cuff",
+      "two thin violet ribbons tied in her hair at the back of the head",
+      "a thin violet light-seam line along the collar or cuff of whatever she wears",
+    ],
     identity: [
       "Hair is black and chin-length in front, longer at the back; there is no long ponytail.",
       "Eyes are violet-grey.",
@@ -359,6 +369,11 @@ export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
       "Pearls float near her as a halo or trail.",
     ],
     altLabel: "An anime-style girl with pink and lavender hair in buns",
+    anchors: [
+      "silver crescent-moon hairpins in her buns",
+      "lavender ribbon tails hanging from her buns",
+      "one small glowing pearl charm on a cord or pinned to her clothing",
+    ],
     identity: [
       "Hair is a pink-to-lavender gradient in two loose buns with ribbon tails.",
       "Eyes are large and amber.",
@@ -378,6 +393,11 @@ export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
       "Clothing is heavy modular workwear, not armour and not a suit.",
     ],
     altLabel: "An anime-style man with a short beard",
+    anchors: [
+      "a cobalt-blue survey-diamond pin on the chest or collar",
+      "squared panel-bracket shapes at the corners of his collar",
+      "a cobalt band around the left sleeve",
+    ],
     identity: [
       "Skin is dark brown; he has a short beard and close-cropped hair with a grey streak.",
       "Eyes are steel-blue.",
@@ -415,6 +435,9 @@ export const LIMITS = {
   imagesPerDay: 200,
   /** The first try plus 2 free retries, then the slot is flagged for review. */
   maxAttemptsPerSlot: 4,
+  /** Free low-resolution previews per plan and per account each day. */
+  previewsPerPlan: 3,
+  previewsPerDay: 10,
   /** Server-side problems (gateway down, storage error) a slot rides out before it is marked failed. */
   maxTemporaryStrikes: 6,
   /** A claimed slot that has not finished after this long can be claimed again. */

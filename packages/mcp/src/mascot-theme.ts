@@ -1,5 +1,6 @@
 import type { SlotKind } from "./mascot-catalog.js";
 import { MascotError } from "./mascot-plan.js";
+import type { CharacterId } from "./schema.js";
 
 // Make Mascot: the site theme. The character keeps who they are (face, hair,
 // eyes, body marks) but is dressed and equipped for the customer's business,
@@ -18,6 +19,20 @@ export type SiteTheme = {
   activities: Record<SlotKind, string>;
   /** "derived" when AnUIme chose it, "agent" when the agent supplied any field. */
   source: "derived" | "agent";
+  /** The industry preset's look: how polished the character should appear. */
+  look?: ThemeLook;
+};
+
+export type ThemeLook = "professional" | "practical" | "friendly";
+
+/** How each preset look is written into the image prompt. */
+export const LOOK_DIRECTIONS: Record<ThemeLook, string> = {
+  professional:
+    "Polished professional look: neat, pressed, well-fitted clothes, tidy hair, calm and confident posture. No battle damage, no glowing effects on the clothes, no armour, no weapons.",
+  practical:
+    "Practical working look: sturdy, clean work clothes worn properly, with real safety gear where the job needs it (gloves, goggles, boots). No armour, no weapons, no glowing effects on the clothes.",
+  friendly:
+    "Friendly, approachable look: tidy smart-casual clothes and a warm, open posture. No armour, no weapons.",
 };
 
 export type ThemeOverride = {
@@ -30,6 +45,10 @@ export type ThemeOverride = {
 type Industry = {
   id: string;
   match: RegExp;
+  /** The preset look for this trade. */
+  look?: ThemeLook;
+  /** Alcohol, gambling or nightlife: never for a character under 21. */
+  adultsOnly?: boolean;
   outfit: string;
   props: string[];
   setting: string;
@@ -47,7 +66,22 @@ type Industry = {
 
 const INDUSTRIES: readonly Industry[] = [
   {
+    id: "bar",
+    adultsOnly: true,
+    match:
+      /\b(cocktail bar|wine bar|sports bar|bar and grill|pub|brewer\w*|winer\w*|cocktail\w*|nightclub|night club|liquor|taproom|distiller\w*|wine shop|casino|bartend\w*)\b/iu,
+    outfit: "a neat bartender's waistcoat over a crisp shirt with rolled sleeves",
+    props: ["a cocktail shaker", "a polished glass", "a bar towel"],
+    setting: "a warm, softly lit bar counter",
+    work: "shaking a cocktail behind the bar",
+    inspect: "holding a glass up to the light to check it is spotless",
+    done: "setting a finished drink on the counter with a smile",
+    explain: "pointing at a chalkboard menu",
+    mishap: "catching a slipping glass just in time",
+  },
+  {
     id: "plumbing",
+    look: "practical",
     match:
       /\b(plumb\w*|pipe\w*|drain\w*|leak\w*|water heater|boiler|faucet|tap repair|sewer|septic)\b/iu,
     outfit: "navy work coveralls with rolled sleeves, a utility tool belt and sturdy work boots",
@@ -61,6 +95,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "electrical",
+    look: "practical",
     match:
       /\b(electric\w*|wiring|rewir\w*|circuit|fuse box|breaker|lighting install\w*|ev charger)\b/iu,
     outfit: "a high-visibility work vest over a work shirt, insulated gloves and a tool belt",
@@ -74,6 +109,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "hvac",
+    look: "practical",
     match: /\b(hvac|air ?con\w*|heating|cooling|furnace|heat pump|ventilation|duct\w*)\b/iu,
     outfit:
       "grey work coveralls with a company-style chest patch left blank, gloves and work boots",
@@ -87,6 +123,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "construction",
+    look: "practical",
     match:
       /\b(construct\w*|builder|building contractor|renovat\w*|remodel\w*|handyman|carpent\w*|roof\w*|contractor|home repair)\b/iu,
     outfit: "a hard hat, a high-visibility vest over work clothes and steel-toe boots",
@@ -100,6 +137,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "cleaning",
+    look: "practical",
     match: /\b(clean\w*|janitor\w*|maid|housekeep\w*|laundry|pressure wash\w*|carpet care)\b/iu,
     outfit: "a fresh work polo, an apron with pockets and rubber gloves",
     props: ["a spray bottle", "a microfiber cloth", "a mop"],
@@ -112,6 +150,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "landscaping",
+    look: "practical",
     match:
       /\b(landscap\w*|garden\w*|lawn\w*|tree (?:care|service)|nursery|horticult\w*|florist|flower\w*)\b/iu,
     outfit: "a canvas work apron over a work shirt, gardening gloves and boots",
@@ -125,6 +164,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "auto",
+    look: "practical",
     match:
       /\b(auto ?repair|mechanic|car (?:repair|service|wash|detailing)|garage|tyre|tire|vehicle|automotive|body shop)\b/iu,
     outfit: "work coveralls with rolled sleeves and a shop rag in the back pocket",
@@ -151,6 +191,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "dental",
+    look: "professional",
     match: /\b(dental|dentist\w*|orthodont\w*|teeth|tooth|smile clinic)\b/iu,
     outfit: "clean scrubs with a white clinic coat",
     props: ["a tooth model", "a dental mirror", "a toothbrush"],
@@ -163,6 +204,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "health",
+    look: "professional",
     match:
       /\b(clinic|medical|doctor|health ?care|hospital|physio\w*|therap\w*|nurs\w*|pharmac\w*|wellness|chiro\w*)\b/iu,
     outfit: "clean scrubs with a white clinic coat and a stethoscope",
@@ -215,6 +257,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "legal",
+    look: "professional",
     match: /\b(law ?firm|lawyer\w*|attorney\w*|legal|solicitor\w*|notary|paralegal)\b/iu,
     outfit: "a sharp tailored suit jacket over a smart shirt",
     props: ["a leather folder", "a fountain pen", "a stack of documents"],
@@ -227,6 +270,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "finance",
+    look: "professional",
     match:
       /\b(account\w*|bookkeep\w*|tax\w*|financ\w*|insur\w*|invest\w*|bank\w*|mortgage|payroll|wealth)\b/iu,
     outfit: "smart business-casual clothes with a blazer",
@@ -240,6 +284,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "realestate",
+    look: "professional",
     match:
       /\b(real estate|realtor\w*|property|properties|estate agent|homes? for sale|rental\w*|letting\w*|apartment\w*)\b/iu,
     outfit: "smart business clothes with a light blazer",
@@ -253,6 +298,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "education",
+    look: "professional",
     match:
       /\b(school|tutor\w*|teach\w*|course\w*|academy|education\w*|learn\w*|university|college|training)\b/iu,
     outfit: "a smart cardigan over a collared shirt, with a lanyard",
@@ -292,6 +338,7 @@ const INDUSTRIES: readonly Industry[] = [
   },
   {
     id: "logistics",
+    look: "practical",
     match:
       /\b(moving|movers|removal\w*|deliver\w*|courier|logistic\w*|shipping|freight|storage)\b/iu,
     outfit: "a work polo, cargo trousers, work gloves and sturdy boots",
@@ -449,7 +496,70 @@ export function deriveTheme(input: {
     setting: filterThemeText(override.setting, "setting") ?? trade.setting,
     activities,
     source: hasOverride ? "agent" : "derived",
+    look: industry?.look ?? "friendly",
   };
+}
+
+// ---- Character fit ------------------------------------------------------
+// Industry presets keep the professional look; these rules keep a costume from
+// clashing with who the character is. They run on the final theme.
+
+const NOT_A_WORK_OUTFIT: readonly [RegExp, string][] = [
+  [
+    /\b(mascot suit|animal costume|fursuit|onesie|clown|jester)\b/iu,
+    "a novelty costume, not a work outfit",
+  ],
+  [
+    /\b(police|sheriff|military|army|soldier|navy seal|marine corps)\b/iu,
+    "a uniform that impersonates an authority",
+  ],
+  [/\b(priest|nun|clergy|vestments?)\b/iu, "religious dress"],
+  [
+    /\b(witch|zombie|vampire|devil|demon|skeleton costume|halloween)\b/iu,
+    "a horror or party costume",
+  ],
+];
+
+const CHARACTER_CLASHES: Record<CharacterId, readonly [RegExp, string][]> = {
+  kira: [
+    [
+      /\b(tutu|frilly|frills|princess|bunny ears|maid outfit|french maid)\b/iu,
+      "Kira is direct and composed; a cutesy costume breaks her",
+    ],
+  ],
+  mochi: [
+    [
+      /\b(alcohol|beer|wine|cocktail|liquor|bartend\w*|nightclub|casino|bodycon|crop top|revealing|maid outfit|french maid)\b/iu,
+      "Mochi is 17 in canon, so nothing about alcohol, nightlife or revealing clothes",
+    ],
+  ],
+  atlas: [
+    [
+      /\b(tutu|frilly|frills|princess|ballgown|bunny ears|maid outfit|french maid)\b/iu,
+      "Atlas is steady and practical; a frilly costume breaks him",
+    ],
+  ],
+};
+
+/** Why this character cannot wear this theme, or undefined when it fits. */
+export function characterFitProblem(character: CharacterId, theme: SiteTheme): string | undefined {
+  if (
+    character === "mochi" &&
+    INDUSTRIES.find((entry) => entry.id === theme.industry)?.adultsOnly
+  ) {
+    return "Mochi is 17 in canon, so she cannot be the mascot of a business built around alcohol, gambling or nightlife. Choose Kira or Atlas for this site.";
+  }
+  const text = [
+    theme.outfit,
+    ...theme.props,
+    theme.setting,
+    ...Object.values(theme.activities),
+  ].join(" ");
+  for (const [pattern, reason] of [...NOT_A_WORK_OUTFIT, ...CHARACTER_CLASHES[character]]) {
+    if (pattern.test(text))
+      return `This theme does not fit: ${reason}. Use a real work outfit for the business.`;
+  }
+  return undefined;
 }
 
 export const THEMED_INDUSTRIES = INDUSTRIES.map((industry) => industry.id);

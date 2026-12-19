@@ -37,7 +37,7 @@ describe("AnUIme MCP protocol", () => {
     );
   });
 
-  it("advertises the complete fourteen-tool contract", async () => {
+  it("advertises the complete fifteen-tool contract", async () => {
     const { client } = await connectInMemory();
     const tools = await client.listTools();
 
@@ -45,6 +45,7 @@ describe("AnUIme MCP protocol", () => {
       [
         "anuime_generate_mascot",
         "anuime_motion_plan",
+        "anuime_preview_hero",
         "anuime_quote",
         "anuime_review",
         "anuime_scan_site",
@@ -60,7 +61,7 @@ describe("AnUIme MCP protocol", () => {
       ].toSorted(),
     );
     // Make Mascot results vary by step (plan, quote, job, motion), so they return JSON text.
-    const mascotTools = /^anuime_(?:scan_site|quote|generate_mascot|motion_plan)$/u;
+    const mascotTools = /^anuime_(?:scan_site|quote|preview_hero|generate_mascot|motion_plan)$/u;
     expect(
       tools.tools.filter((tool) => !mascotTools.test(tool.name)).every((tool) => tool.outputSchema),
     ).toBe(true);

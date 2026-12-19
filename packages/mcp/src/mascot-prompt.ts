@@ -6,7 +6,7 @@ import {
 } from "./mascot-catalog.js";
 import { chromaKeyFor } from "./mascot-cutout.js";
 import type { MascotSlot, StyleSeed } from "./mascot-plan.js";
-import type { SiteTheme } from "./mascot-theme.js";
+import { LOOK_DIRECTIONS, type SiteTheme } from "./mascot-theme.js";
 import type { CharacterId } from "./schema.js";
 
 /**
@@ -82,6 +82,9 @@ function themedLines({ character, slot }: SlotPromptInput, theme: SiteTheme): st
     "Keep from the sheets everything that makes them who they are: face, hair, eyes, skin, build, body marks, palette and line style. These must hold:",
     ...spec.identity.map((line) => `- ${line}`),
     `Outfit for this business (replaces the usual outfit in the sheets): ${theme.outfit}. Draw it in the character's own palette and line style so it still reads as them.`,
+    LOOK_DIRECTIONS[theme.look ?? "friendly"],
+    "Signature anchors, always visible whatever the outfit (they make the character recognisable):",
+    ...spec.anchors.map((anchor) => `- ${anchor}`),
     `Props they may use: ${theme.props.join(", ")}. Leave out their usual signature weapon and gear unless the activity needs it.`,
     `Activity: ${activity}.`,
     "The activity must be clear at a glance and true to how the job is really done, safe and friendly.",
@@ -135,6 +138,8 @@ export function buildCheckPrompt(
       ? [
           ...spec.identity,
           `They wear an outfit for the business (${theme.business}): ${theme.outfit}. A different outfit from the sheets is correct here.`,
+          `The signature anchors are visible where the framing allows: ${spec.anchors.join("; ")}.`,
+          `The look matches: ${LOOK_DIRECTIONS[theme.look ?? "friendly"]}`,
         ]
       : spec.checklist),
     ...(activity ? [`They are clearly shown ${activity}.`] : []),

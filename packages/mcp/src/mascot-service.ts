@@ -38,7 +38,13 @@ import {
   chooseSheets,
   parseCheckAnswer,
 } from "./mascot-prompt.js";
-import { deriveTheme, filterThemeText, type ThemeOverride } from "./mascot-theme.js";
+import {
+  characterFitProblem,
+  deriveTheme,
+  filterThemeText,
+  type SiteTheme,
+  type ThemeOverride,
+} from "./mascot-theme.js";
 import type { CharacterId } from "./schema.js";
 
 export type SlotStatus = "pending" | "working" | "delivered" | "flagged" | "failed";
@@ -140,6 +146,8 @@ export type MascotBackend = {
   finishImage?(image: Uint8Array, options: { transparent: boolean }): Promise<FinishedImage>;
   /** Server settings that are missing. Generation does not start while any are. */
   missingSettings?(): string[];
+  /** Shrink, watermark and store a free preview. Without it, previews are unavailable. */
+  storePreview?(path: string, png: Uint8Array): Promise<{ url: string }>;
   /** Fetch a public page the agent listed. Optional: without it, URL scans are refused. */
   fetchPage?(url: string): Promise<ScanPage>;
   /** Daily AnUIme-wide cap on images started, with an alert at 80%. */
@@ -299,21 +307,32 @@ export async function scanSite(
     );
   }
   const agent = await planWithAgent(backend, { ...input, pages });
-  const theme = deriveTheme({
+  const hints = [
+    input.siteName,
+    input.brief?.slice(0, 2000),
+    ...pages.flatMap((page) => [
+      page.purpose,
+      ...(page.sections ?? []).map((section) => `${section.name} ${section.copy ?? ""}`),
+    ]),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .slice(0, 6000);
+  let theme = deriveTheme({
     business: input.business ?? agent.business,
-    hints: [
-      input.siteName,
-      input.brief?.slice(0, 2000),
-      ...pages.flatMap((page) => [
-        page.purpose,
-        ...(page.sections ?? []).map((section) => `${section.name} ${section.copy ?? ""}`),
-      ]),
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .slice(0, 6000),
+    hints,
     override: mergeOverrides(agent.theme, input.theme),
   });
+  // The agent's suggestions never make a theme clash with the character: drop them first.
+  if (theme && agent.theme && characterFitProblem(input.character, theme)) {
+    theme = deriveTheme({
+      business: input.business ?? agent.business,
+      hints,
+      override: input.theme,
+    });
+  }
+  const problem = theme && characterFitProblem(input.character, theme);
+  if (problem) throw new MascotError("invalid", problem);
   const slots = applyTheme(
     agent.slots ?? buildSlots({ pages, brief: input.brief?.slice(0, 2000) }),
     theme,
@@ -349,7 +368,28 @@ export async function scanSite(
           themeHint:
             "No business was recognised, so the character will wear their own outfit. Send business (what the site does) or theme to dress them for the site.",
         }),
-    next: "Review the slots with the customer. Call anuime_quote with the planId (and any slots to remove or add) to approve the plan and get the final price.",
+    next: "Review the slots and the theme (outfit, props, setting) with the customer. Call anuime_quote with the planId to edit slots or the theme and get the final price, and anuime_preview_hero for a free low-resolution hero preview.",
+  };
+}
+
+/** Apply the customer's edits to the theme. Each field is filtered like any theme text. */
+function editTheme(current: SiteTheme | undefined, edit: ThemeOverride): SiteTheme | undefined {
+  if (!current) return deriveTheme({ override: edit });
+  const props = (edit.props ?? [])
+    .slice(0, 4)
+    .flatMap((prop, index) => filterThemeText(prop, `prop ${index + 1}`, 80) ?? []);
+  const activities = { ...current.activities };
+  for (const [kind, activity] of Object.entries(edit.activities ?? {})) {
+    const clean = filterThemeText(activity, `activity for ${kind}`);
+    if (clean) activities[kind as keyof typeof activities] = clean;
+  }
+  return {
+    ...current,
+    outfit: filterThemeText(edit.outfit, "outfit") ?? current.outfit,
+    props: props.length > 0 ? props : current.props,
+    setting: filterThemeText(edit.setting, "setting") ?? current.setting,
+    activities,
+    source: "agent",
   };
 }
 
@@ -363,6 +403,8 @@ export async function quotePlan(
     exclusiveVariant?: boolean;
     /** Replace the activity of existing slots. */
     slotActivities?: { slotId: string; activity: string }[];
+    /** Edit the business theme: outfit, props, setting or activities. */
+    theme?: ThemeOverride;
   },
 ) {
   await limitScansAndQuotes(backend, owner, "mascot.quote");
@@ -382,19 +424,28 @@ export async function quotePlan(
     const clean = filterThemeText(activity, `activity for ${slotId}`);
     if (clean) changed.set(slotId, clean);
   }
+  const theme = input.theme ? editTheme(plan.theme, input.theme) : plan.theme;
+  const problem = theme && characterFitProblem(plan.character, theme);
+  if (problem) throw new MascotError("invalid", problem);
   const slots = applyTheme(
     editSlots(
-      plan.slots.map((slot) =>
-        changed.has(slot.id) ? { ...slot, activity: changed.get(slot.id) } : slot,
-      ),
+      plan.slots.map((slot) => {
+        if (changed.has(slot.id)) return { ...slot, activity: changed.get(slot.id) };
+        // A slot still doing what the old theme said follows the edited theme.
+        if (theme !== plan.theme && slot.activity === plan.theme?.activities[slot.kind]) {
+          return { ...slot, activity: theme?.activities[slot.kind] };
+        }
+        return slot;
+      }),
       input.removeSlotIds,
       input.addSlots,
     ),
-    plan.theme,
+    theme,
   );
   if (slots.length === 0) throw new MascotError("invalid", "A plan needs at least one slot.");
   const next: MascotPlan = {
     ...plan,
+    ...(theme ? { theme } : {}),
     slots,
     status: "quoted",
     exclusiveVariant: input.exclusiveVariant ?? plan.exclusiveVariant,
@@ -423,6 +474,11 @@ export async function quotePlan(
     checkout,
     readyToGenerate: quote.shortfall === 0 && quote.exclusiveVariantUsd === 0,
     licence: LICENCE_SUMMARY,
+    editable: {
+      theme:
+        "Show the customer the theme's outfit, props and setting. They can change any of them by calling anuime_quote again with theme { outfit, props, setting, activities }.",
+      preview: `Call anuime_preview_hero with the planId for a free low-resolution preview of the hero image before any credits are spent (${LIMITS.previewsPerPlan} per plan).`,
+    },
     next:
       checkout.length > 0
         ? "Ask the customer to pay through the checkout link, then call anuime_generate_mascot with the planId."
@@ -843,6 +899,83 @@ export async function generateMascot(
   // The job id is returned at once; images are made after the response and on each poll.
   backend.background?.(drain(backend, job, generating, 240_000).catch(() => undefined));
   return jobView(backend, job, generating);
+}
+
+/**
+ * A free, low-resolution, watermarked preview of one image (the hero by
+ * default) so the customer can judge the theme before paying. Not inspected
+ * and not deliverable; limited per plan and per day.
+ */
+export async function previewHero(
+  backend: MascotBackend,
+  owner: string,
+  input: { planId: string; slotId?: string },
+) {
+  const plan = await backend.getPlan(owner, input.planId);
+  if (!plan) throw new MascotError("not_found", "No plan with this id belongs to this account.");
+  if (plan.status !== "draft" && plan.status !== "quoted") {
+    throw new MascotError("conflict", "This plan is already generated; its images are in the job.");
+  }
+  const slot = input.slotId
+    ? plan.slots.find((candidate) => candidate.id === input.slotId)
+    : (plan.slots.find((candidate) => candidate.kind === "hero") ?? plan.slots[0]);
+  if (!slot) throw new MascotError("invalid", "No slot with this id is in the plan.");
+  if (!backend.storePreview) {
+    throw new MascotError("unavailable", "Previews are not available on this server.");
+  }
+  if ((plan.previews ?? 0) >= LIMITS.previewsPerPlan) {
+    throw new MascotError(
+      "rate_limited",
+      `This plan has used its ${LIMITS.previewsPerPlan} free previews. Approve it with anuime_quote and generate the full images.`,
+    );
+  }
+  const since = iso(now(backend) - 24 * HOUR);
+  if ((await backend.countEvents(owner, ["mascot.preview"], since)) >= LIMITS.previewsPerDay) {
+    throw new MascotError(
+      "rate_limited",
+      `Free previews are limited to ${LIMITS.previewsPerDay} a day per account.`,
+    );
+  }
+  missingSettingsGuard(backend);
+  const pack = await backend.referencePack(plan.character);
+  if (!pack) {
+    throw new MascotError("unavailable", `The ${plan.character} reference pack is not ready yet.`);
+  }
+  const sheets = chooseSheets(slot).flatMap((id) => pack.find((sheet) => sheet.id === id) ?? []);
+  await backend.recordEvent(owner, "mascot.preview", plan.id);
+  await backend.savePlan({ ...plan, previews: (plan.previews ?? 0) + 1 });
+  const styleSeed = styleSeedFor(owner);
+  const raw = await backend.generateImage({
+    prompt: buildSlotPrompt({
+      character: plan.character,
+      slot,
+      brandColours: plan.brandColours,
+      styleSeed,
+      theme: plan.theme,
+    }),
+    sheets,
+    aspectRatio: slot.aspectRatio,
+    seed: styleSeed.seed,
+  });
+  const finished = backend.finishImage
+    ? await backend.finishImage(raw, { transparent: slot.transparent })
+    : { png: raw, preview: raw, issues: [], repairs: [] };
+  const stored = await backend.storePreview(
+    `mascot-preview/${owner}/${plan.id}/${slot.id}-${(plan.previews ?? 0) + 1}`,
+    finished.png,
+  );
+  return {
+    planId: plan.id,
+    slotId: slot.id,
+    kind: slot.kind,
+    previewUrl: stored.url,
+    theme: plan.theme,
+    activity: slot.activity,
+    previewsLeft: LIMITS.previewsPerPlan - (plan.previews ?? 0) - 1,
+    creditsSpent: 0,
+    note: "Low-resolution and watermarked, for judging the outfit, props, setting and activity only. The paid image is generated fresh at full size, repaired and inspected.",
+    next: "If the customer wants changes, call anuime_quote with theme { outfit, props, setting, activities } and preview again. When it looks right, approve the plan and call anuime_generate_mascot.",
+  };
 }
 
 export async function motionPlan(
