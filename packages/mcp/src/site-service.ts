@@ -68,6 +68,24 @@ function cleanBusiness(business: SiteBusiness | undefined): SiteBusiness | undef
   };
 }
 
+function briefFrom(business: SiteBusiness) {
+  const { pagesWanted: _pages, ...brief } = business;
+  return Object.fromEntries(Object.entries(brief).filter(([, value]) => value !== undefined));
+}
+
+/** Up to 2,000 characters of copy per page and 12,000 in all. */
+function sourceFrom(pages: readonly ScanPage[]) {
+  let budget = 12_000;
+  return pages.slice(0, SITE_LIMITS.maxPages).flatMap((page) => {
+    const copy = (page.sections ?? [])
+      .map((found) => `${found.name}: ${found.copy ?? ""}`.trim())
+      .join("\n")
+      .slice(0, Math.min(2_000, budget));
+    budget -= copy.length;
+    return [{ route: normaliseRoute(page.route), purpose: page.purpose?.slice(0, 300), copy }];
+  });
+}
+
 function pagesWanted(
   base: SitePage[],
   wanted: readonly string[] | undefined,
@@ -136,7 +154,7 @@ function planView(plan: SitePlan, balance: number) {
       ...(shortfall > 0 ? { shortfall, packsToBuy: packs } : {}),
     },
     pricing: SITE_PRICING_SUMMARY,
-    next: "Show the customer the pages, sections and estimate. Send changes back with this planId and edits. Building starts with the next AnUIme release: nothing is charged for a plan.",
+    next: "Show the customer the pages, sections and estimate. Send changes back with this planId and edits. When the customer approves, send this planId with approve: true to start the build. Nothing is charged for a plan.",
   };
 }
 
@@ -260,6 +278,8 @@ export async function planSite(
     planner: agent.pages ? "agent" : "rules",
     status: "draft",
     createdAt: iso(now(backend)),
+    ...(business ? { brief: briefFrom(business) } : {}),
+    ...(input.mode === "existing" ? { source: sourceFrom(pages) } : {}),
   };
   await plans.save(plan);
   return {

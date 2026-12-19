@@ -241,7 +241,8 @@ describe("anuime_build_site", () => {
     expect(plan.data.estimate.maxCharge).toBe(plan.data.estimate.credits.high);
     expect(plan.data.estimate.shortfall).toBe(plan.data.estimate.maxCharge - 5);
     expect(plan.data.estimate.packsToBuy.length).toBeGreaterThan(0);
-    expect(plan.data.next).toMatch(/nothing is charged/u);
+    expect(plan.data.next).toMatch(/nothing is charged/iu);
+    expect(plan.data.next).toMatch(/approve: true/u);
     expect(ledger.size).toBe(1);
   });
 

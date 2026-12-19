@@ -16,6 +16,7 @@ import type {
 import type { SitePlan } from "../../../../packages/mcp/src/site-plan";
 import { resolveCredential } from "../../../account/store.server";
 import { mascotCheckoutUrl } from "../../../shop/shop.server";
+import { agentTurnWith, siteHost } from "./site-host.server";
 
 const env = process.env;
 const origin = env.SHOP_ORIGIN || "https://anuime.com";
@@ -649,6 +650,11 @@ export function createMascotBackend(): MascotBackend {
       return missing;
     },
     fetchPage,
+    siteBuilds: siteHost(
+      db,
+      (messages, tools) => withProviders((provider) => agentTurnWith(provider, messages, tools)),
+      () => ["NEON_AI_GATEWAY_BASE_URL", "NEON_AI_GATEWAY_TOKEN"].filter((name) => !env[name]),
+    ),
     dailyImageCap: Number(env.MASCOT_DAILY_IMAGE_CAP) || 300,
     alert(message) {
       console.warn("Make Mascot:", message);
