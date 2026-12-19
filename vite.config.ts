@@ -252,7 +252,16 @@ const config = defineConfig({
             // sharp's `import`/`require` exports, so sharp would be bundled and fail on
             // Vercel with 'Could not load the "sharp" module'.
             rolldownConfig: { external: ["sharp"] },
-            hooks: { compiled: traceSharp },
+            // A module, not `hooks: { compiled }`: a config hook replaces the deploy
+            // preset's own `compiled` hook (Vercel's writes .vercel/output/config.json).
+            modules: [
+              {
+                name: "trace-sharp",
+                setup: (instance) => {
+                  instance.hooks.hook("compiled", traceSharp);
+                },
+              },
+            ],
           }),
         ]),
   ],
