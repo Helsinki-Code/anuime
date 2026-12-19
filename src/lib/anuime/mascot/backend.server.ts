@@ -13,6 +13,7 @@ import type {
   MascotJob,
   ReferenceSheet,
 } from "../../../../packages/mcp/src/mascot-service";
+import type { SitePlan } from "../../../../packages/mcp/src/site-plan";
 import { resolveCredential } from "../../../account/store.server";
 import { mascotCheckoutUrl } from "../../../shop/shop.server";
 
@@ -448,6 +449,22 @@ export function createMascotBackend(): MascotBackend {
         .from("mascot_plans")
         .upsert({ id: plan.id, owner: plan.owner, status: plan.status, plan })
         .throwOnError();
+    },
+    async saveSitePlan(plan) {
+      await db()
+        .from("site_plans")
+        .upsert({ id: plan.id, owner: plan.owner, status: plan.status, plan })
+        .throwOnError();
+    },
+    async getSitePlan(owner, planId) {
+      const { data } = await db()
+        .from("site_plans")
+        .select("plan")
+        .eq("id", planId)
+        .eq("owner", owner)
+        .maybeSingle()
+        .throwOnError();
+      return data?.plan as SitePlan | undefined;
     },
     async getPlan(owner, planId) {
       const { data } = await db()
