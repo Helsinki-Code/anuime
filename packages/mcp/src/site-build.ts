@@ -108,9 +108,36 @@ export type SiteBuild = {
   error?: string;
   /** A slice holds the build until this time, so overlapping polls never run it twice. */
   leaseUntil?: string;
+  /** After a temporary problem, the build continues at this time. */
+  retryAt?: string;
+  /** Temporary problems in a row, for the back-off. */
+  waits?: number;
+  /** How many times a stopped build was resumed; ledger entries of each round carry it. */
+  resumes?: number;
   createdAt: string;
   updatedAt: string;
 };
+
+/** A slice stopped by an error, carrying the build as far as the slice got. */
+export class BuildSliceError extends Error {
+  constructor(
+    readonly reason: unknown,
+    readonly build: SiteBuild,
+  ) {
+    super(reason instanceof Error ? reason.message : String(reason));
+  }
+}
+
+/**
+ * A problem that goes away by waiting: the AI provider's rate limit (429), an
+ * overloaded or briefly unavailable gateway (5xx), a dropped connection or a
+ * timeout. The build waits and continues by itself; it never fails for these.
+ */
+export function isTemporaryBuildProblem(message: string): boolean {
+  return /\b(429|5\d\d)\b|rate.?limit|too many requests|overloaded|ECONN|ETIMEDOUT|fetch failed|socket|timed? ?out|aborted/iu.test(
+    message,
+  );
+}
 
 export type SiteBuildHost = {
   saveBuild(build: SiteBuild): Promise<void>;
@@ -152,6 +179,13 @@ export const BUILD_LIMITS = {
   toolOutputChars: 6_000,
   /** Conversation kept for the agent: the brief plus the most recent messages. */
   keepMessages: 60,
+  /** The latest messages kept word for word; older ones are compacted. */
+  fullRecentMessages: 12,
+  /** Back-off after a temporary problem, doubling up to the max. */
+  retryBaseMs: 20_000,
+  retryMaxMs: 300_000,
+  /** Temporary problems in a row before AnUIme is alerted (the build still waits). */
+  waitsBeforeAlert: 8,
 };
 
 export function creditsUsed(usage: SiteBuild["usage"]): number {
@@ -490,9 +524,55 @@ function note(build: SiteBuild, line: string): SiteBuild {
   return { ...build, activity: [...build.activity, line].slice(-12) };
 }
 
+/**
+ * Shrink everything but the recent steps: file contents the agent already wrote
+ * and long tool output it already read. The files stay in the sandbox, so the
+ * agent can read them again. This keeps each turn small, which keeps the build
+ * fast, cheap and under the AI provider's rate limit.
+ */
+export function compactMessages(messages: readonly AgentMessage[]): AgentMessage[] {
+  const keepFrom = messages.length - BUILD_LIMITS.fullRecentMessages;
+  return messages.map((message, index) => {
+    if (index < 2 || index >= keepFrom) return message;
+    if (message.role === "tool" && message.content.length > 1_200) {
+      return {
+        ...message,
+        content: `${message.content.slice(0, 600)}\n… (older output shortened; run or read again if needed)`,
+      };
+    }
+    if (message.role === "assistant" && message.tool_calls?.length) {
+      return {
+        ...message,
+        tool_calls: message.tool_calls.map((call) => {
+          if (call.function.name !== "write_file" || call.function.arguments.length < 1_200)
+            return call;
+          let path = "a file";
+          try {
+            path = String((JSON.parse(call.function.arguments) as { path?: unknown }).path);
+          } catch {
+            // keep the generic label
+          }
+          return {
+            ...call,
+            function: {
+              ...call.function,
+              arguments: JSON.stringify({
+                path,
+                content: "(written earlier; read the file to see it)",
+              }),
+            },
+          };
+        }),
+      };
+    }
+    return message;
+  });
+}
+
 /** Keep the brief and the latest messages, never splitting a tool call from its result. */
-export function trimMessages(messages: readonly AgentMessage[]): AgentMessage[] {
-  if (messages.length <= BUILD_LIMITS.keepMessages) return [...messages];
+export function trimMessages(all: readonly AgentMessage[]): AgentMessage[] {
+  const messages = compactMessages(all);
+  if (messages.length <= BUILD_LIMITS.keepMessages) return messages;
   const head = messages.slice(0, 2);
   let tail = messages.slice(-(BUILD_LIMITS.keepMessages - 2));
   while (tail[0]?.role === "tool") tail = tail.slice(1);
@@ -512,215 +592,223 @@ export async function advanceBuild(context: SliceContext, start: SiteBuild): Pro
   const { host, plan } = context;
   const began = context.now();
   let build = start;
-  const elapsed = () => context.now() - began;
-  const timed = async <T>(work: () => Promise<T>): Promise<T> => {
-    const at = context.now();
-    try {
-      return await work();
-    } finally {
-      build = {
-        ...build,
-        usage: { ...build.usage, sandboxMs: build.usage.sandboxMs + (context.now() - at) },
-      };
-    }
-  };
-
-  const workspace = await host.workspace(build.sandbox, {
-    create: build.phase === "setup" && build.setupStep === 0,
-  });
-
-  if (build.phase === "setup") {
-    if (build.setupStep === 0) {
-      await timed(() => workspace.writeFiles(context.starter));
-      build = note(build, "Set up the starter project in an isolated sandbox.");
-    }
-    while (build.setupStep < context.setup.length && elapsed() < BUILD_LIMITS.sliceMs) {
-      const step = context.setup[build.setupStep]!;
-      const result = await timed(() => workspace.run(step.cmd, step.args, { cwd: STARTER_DIR }));
-      if (result.exitCode !== 0) {
-        throw new Error(
-          `Setup step "${step.cmd} ${step.args.slice(0, 4).join(" ")}" failed: ${clip(result.output, 600)}`,
-        );
-      }
-      build = { ...build, setupStep: build.setupStep + 1 };
-    }
-    if (build.setupStep < context.setup.length) return stamp(build, context.now());
-    build = note(
-      {
-        ...build,
-        phase: "coding",
-        messages: [
-          {
-            role: "system",
-            content:
-              "You build websites inside AnUIme. Work only through the tools. Be thorough and finish the whole site.",
-          },
-          { role: "user", content: buildBrief(plan, build.images) },
-        ],
-      },
-      `Installed ${characterName(plan.character)}'s theme and the section blocks. The agent is writing the pages.`,
-    );
-  }
-
-  if (build.phase === "coding") {
-    let turns = 0;
-    while (turns < BUILD_LIMITS.turnsPerSlice && elapsed() < BUILD_LIMITS.sliceMs) {
-      if (build.turns >= BUILD_LIMITS.maxTurns) {
-        build = note(
-          { ...build, phase: "checking" },
-          "The agent reached its step limit; AnUIme is checking what it built.",
-        );
-        break;
-      }
-      if (creditsUsed(build.usage) >= build.cap) {
-        return stamp(
-          note(
-            { ...build, status: "needs_approval" },
-            `The build used the approved ${build.cap} credits before finishing. It stopped and needs your approval to continue.`,
-          ),
-          context.now(),
-        );
-      }
-      const reply = await host.agentTurn(trimMessages(build.messages), AGENT_TOOLS);
-      turns += 1;
-      build = {
-        ...build,
-        turns: build.turns + 1,
-        usage: {
-          ...build.usage,
-          inputTokens: build.usage.inputTokens + reply.usage.inputTokens,
-          cachedInputTokens: build.usage.cachedInputTokens + reply.usage.cachedInputTokens,
-          outputTokens: build.usage.outputTokens + reply.usage.outputTokens,
-        },
-        messages: [...build.messages, reply.message],
-      };
-      const calls = reply.message.tool_calls ?? [];
-      if (calls.length === 0) {
+  try {
+    const elapsed = () => context.now() - began;
+    const timed = async <T>(work: () => Promise<T>): Promise<T> => {
+      const at = context.now();
+      try {
+        return await work();
+      } finally {
         build = {
           ...build,
-          messages: [
-            ...build.messages,
-            {
-              role: "user",
-              content: "Keep going with the tools. Call finish when npm run build passes.",
-            },
-          ],
+          usage: { ...build.usage, sandboxMs: build.usage.sandboxMs + (context.now() - at) },
         };
-        continue;
       }
-      let finished: string | undefined;
-      for (const call of calls) {
-        const result = await timed(() => runTool(workspace, call));
-        build = {
-          ...build,
-          messages: [
-            ...build.messages,
-            { role: "tool", tool_call_id: call.id, content: result.output },
-          ],
-        };
-        if (call.function.name === "write_file") {
-          build = note(
-            build,
-            `Wrote ${safePath(JSON.parse(call.function.arguments || "{}").path) ?? "a file"}.`,
+    };
+
+    const workspace = await host.workspace(build.sandbox, {
+      create: build.phase === "setup" && build.setupStep === 0,
+    });
+
+    if (build.phase === "setup") {
+      if (build.setupStep === 0) {
+        await timed(() => workspace.writeFiles(context.starter));
+        build = note(build, "Set up the starter project in an isolated sandbox.");
+      }
+      while (build.setupStep < context.setup.length && elapsed() < BUILD_LIMITS.sliceMs) {
+        const step = context.setup[build.setupStep]!;
+        const result = await timed(() => workspace.run(step.cmd, step.args, { cwd: STARTER_DIR }));
+        if (result.exitCode !== 0) {
+          throw new Error(
+            `Setup step "${step.cmd} ${step.args.slice(0, 4).join(" ")}" failed: ${clip(result.output, 600)}`,
           );
         }
-        finished ??= result.finished;
+        build = { ...build, setupStep: build.setupStep + 1 };
       }
-      if (finished) {
-        build = note({ ...build, phase: "checking" }, `The agent finished: ${finished}`);
-        break;
-      }
-    }
-  }
-
-  if (build.phase === "checking" && elapsed() < BUILD_LIMITS.sliceMs) {
-    const findings = await timed(() => checkSite(workspace, plan, context.reviewFile));
-    if (findings.length === 0) {
-      build = note(
-        { ...build, phase: "images" },
-        "AnUIme's checks passed: the build works and every page is there.",
-      );
-    } else if (build.fixRounds >= BUILD_LIMITS.maxFixRounds) {
-      throw new Error(
-        `The site still fails AnUIme's checks after ${build.fixRounds} fixes: ${findings
-          .map((finding) => finding.problem)
-          .join(" ")
-          .slice(0, 400)}`,
-      );
-    } else {
+      if (build.setupStep < context.setup.length) return stamp(build, context.now());
       build = note(
         {
           ...build,
           phase: "coding",
-          fixRounds: build.fixRounds + 1,
           messages: [
-            ...build.messages,
             {
-              role: "user",
-              content: `AnUIme's checks found problems. Fix all of them, run npm run build, then call finish again:\n${findings
-                .map((finding) => `- ${finding.file ? `${finding.file}: ` : ""}${finding.problem}`)
-                .join("\n")}`,
+              role: "system",
+              content:
+                "You build websites inside AnUIme. Work only through the tools. Be thorough and finish the whole site.",
             },
+            { role: "user", content: buildBrief(plan, build.images) },
           ],
         },
-        `AnUIme's checks sent ${findings.length} problem${findings.length === 1 ? "" : "s"} back to the agent.`,
+        `Installed ${characterName(plan.character)}'s theme and the section blocks. The agent is writing the pages.`,
       );
     }
-  }
 
-  if (build.phase === "images") {
-    const settled = build.images.every((image) => image.status !== "pending");
-    if (!settled) {
-      return stamp(build, context.now());
+    if (build.phase === "coding") {
+      let turns = 0;
+      while (turns < BUILD_LIMITS.turnsPerSlice && elapsed() < BUILD_LIMITS.sliceMs) {
+        if (build.turns >= BUILD_LIMITS.maxTurns) {
+          build = note(
+            { ...build, phase: "checking" },
+            "The agent reached its step limit; AnUIme is checking what it built.",
+          );
+          break;
+        }
+        if (creditsUsed(build.usage) >= build.cap) {
+          return stamp(
+            note(
+              { ...build, status: "needs_approval" },
+              `The build used the approved ${build.cap} credits before finishing. It stopped and needs your approval to continue.`,
+            ),
+            context.now(),
+          );
+        }
+        const reply = await host.agentTurn(trimMessages(build.messages), AGENT_TOOLS);
+        turns += 1;
+        build = {
+          ...build,
+          turns: build.turns + 1,
+          usage: {
+            ...build.usage,
+            inputTokens: build.usage.inputTokens + reply.usage.inputTokens,
+            cachedInputTokens: build.usage.cachedInputTokens + reply.usage.cachedInputTokens,
+            outputTokens: build.usage.outputTokens + reply.usage.outputTokens,
+          },
+          messages: [...build.messages, reply.message],
+        };
+        const calls = reply.message.tool_calls ?? [];
+        if (calls.length === 0) {
+          build = {
+            ...build,
+            messages: [
+              ...build.messages,
+              {
+                role: "user",
+                content: "Keep going with the tools. Call finish when npm run build passes.",
+              },
+            ],
+          };
+          continue;
+        }
+        let finished: string | undefined;
+        for (const call of calls) {
+          const result = await timed(() => runTool(workspace, call));
+          build = {
+            ...build,
+            messages: [
+              ...build.messages,
+              { role: "tool", tool_call_id: call.id, content: result.output },
+            ],
+          };
+          if (call.function.name === "write_file") {
+            build = note(
+              build,
+              `Wrote ${safePath(JSON.parse(call.function.arguments || "{}").path) ?? "a file"}.`,
+            );
+          }
+          finished ??= result.finished;
+        }
+        if (finished) {
+          build = note({ ...build, phase: "checking" }, `The agent finished: ${finished}`);
+          break;
+        }
+      }
     }
-    const written = JSON.stringify(
-      build.images.map((image) => [image.slotId, image.webpUrl ?? ""]),
-    );
-    if (build.imagesWritten !== written) {
-      await timed(() =>
-        workspace.writeFiles([
-          { path: project("src/site/mascot-images.ts"), content: mascotImagesFile(build.images) },
-        ]),
-      );
-      const rebuilt = await timed(() =>
-        workspace.run("npm", ["run", "build"], { cwd: STARTER_DIR }),
-      );
-      if (rebuilt.exitCode !== 0)
-        throw new Error(`The build failed after adding the images: ${clip(rebuilt.output, 400)}`);
-      const delivered = build.images.filter((image) => image.status === "delivered").length;
-      build = note(
-        { ...build, imagesWritten: written },
-        `Placed ${delivered} mascot image${delivered === 1 ? "" : "s"} in the site.`,
-      );
-    }
-    build = { ...build, phase: "deploying" };
-  }
 
-  if (build.phase === "deploying" && elapsed() < BUILD_LIMITS.sliceMs) {
-    if (!build.deploymentUrl) {
-      const files = await timed(() => workspace.readTree(project("dist")));
-      const vercelJson = await workspace.readFile(project("vercel.json"));
-      const deployed = await host.deploy({
-        slug: build.slug,
-        buildId: build.id,
-        files: [
-          ...files,
-          ...(vercelJson
-            ? [{ path: "vercel.json", data: new TextEncoder().encode(vercelJson) }]
-            : []),
-        ],
-      });
-      build = note(
-        { ...build, url: deployed.url, deploymentUrl: deployed.deploymentUrl },
-        `Deploying to ${deployed.url}.`,
-      );
-      if (!deployed.ready) return stamp(build, context.now());
-    } else if (host.deploymentReady && !(await host.deploymentReady(build.deploymentUrl))) {
-      return stamp(build, context.now());
+    if (build.phase === "checking" && elapsed() < BUILD_LIMITS.sliceMs) {
+      const findings = await timed(() => checkSite(workspace, plan, context.reviewFile));
+      if (findings.length === 0) {
+        build = note(
+          { ...build, phase: "images" },
+          "AnUIme's checks passed: the build works and every page is there.",
+        );
+      } else if (build.fixRounds >= BUILD_LIMITS.maxFixRounds) {
+        throw new Error(
+          `The site still fails AnUIme's checks after ${build.fixRounds} fixes: ${findings
+            .map((finding) => finding.problem)
+            .join(" ")
+            .slice(0, 400)}`,
+        );
+      } else {
+        build = note(
+          {
+            ...build,
+            phase: "coding",
+            fixRounds: build.fixRounds + 1,
+            messages: [
+              ...build.messages,
+              {
+                role: "user",
+                content: `AnUIme's checks found problems. Fix all of them, run npm run build, then call finish again:\n${findings
+                  .map(
+                    (finding) => `- ${finding.file ? `${finding.file}: ` : ""}${finding.problem}`,
+                  )
+                  .join("\n")}`,
+              },
+            ],
+          },
+          `AnUIme's checks sent ${findings.length} problem${findings.length === 1 ? "" : "s"} back to the agent.`,
+        );
+      }
     }
-    await workspace.stop();
-    build = note({ ...build, phase: "done", status: "delivered" }, `Live at ${build.url}.`);
-  }
 
-  return stamp(build, context.now());
+    if (build.phase === "images") {
+      const settled = build.images.every((image) => image.status !== "pending");
+      if (!settled) {
+        return stamp(build, context.now());
+      }
+      const written = JSON.stringify(
+        build.images.map((image) => [image.slotId, image.webpUrl ?? ""]),
+      );
+      if (build.imagesWritten !== written) {
+        await timed(() =>
+          workspace.writeFiles([
+            { path: project("src/site/mascot-images.ts"), content: mascotImagesFile(build.images) },
+          ]),
+        );
+        const rebuilt = await timed(() =>
+          workspace.run("npm", ["run", "build"], { cwd: STARTER_DIR }),
+        );
+        if (rebuilt.exitCode !== 0)
+          throw new Error(`The build failed after adding the images: ${clip(rebuilt.output, 400)}`);
+        const delivered = build.images.filter((image) => image.status === "delivered").length;
+        build = note(
+          { ...build, imagesWritten: written },
+          `Placed ${delivered} mascot image${delivered === 1 ? "" : "s"} in the site.`,
+        );
+      }
+      build = { ...build, phase: "deploying" };
+    }
+
+    if (build.phase === "deploying" && elapsed() < BUILD_LIMITS.sliceMs) {
+      if (!build.deploymentUrl) {
+        const files = await timed(() => workspace.readTree(project("dist")));
+        const vercelJson = await workspace.readFile(project("vercel.json"));
+        const deployed = await host.deploy({
+          slug: build.slug,
+          buildId: build.id,
+          files: [
+            ...files,
+            ...(vercelJson
+              ? [{ path: "vercel.json", data: new TextEncoder().encode(vercelJson) }]
+              : []),
+          ],
+        });
+        build = note(
+          { ...build, url: deployed.url, deploymentUrl: deployed.deploymentUrl },
+          `Deploying to ${deployed.url}.`,
+        );
+        if (!deployed.ready) return stamp(build, context.now());
+      } else if (host.deploymentReady && !(await host.deploymentReady(build.deploymentUrl))) {
+        return stamp(build, context.now());
+      }
+      await workspace.stop();
+      build = note({ ...build, phase: "done", status: "delivered" }, `Live at ${build.url}.`);
+    }
+
+    return stamp(build, context.now());
+  } catch (error) {
+    // Keep what this slice already did (files written, tokens used, messages) so a
+    // temporary problem never loses work or under-counts usage.
+    throw new BuildSliceError(error, build);
+  }
 }

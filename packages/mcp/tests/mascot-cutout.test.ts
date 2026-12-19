@@ -174,3 +174,22 @@ describe("framing a cut-out", () => {
     expect(parseAspect("16/9")).toBeCloseTo(16 / 9);
   });
 });
+
+describe("one figure per image", () => {
+  it("counts separate figures and ignores small sparkles", async () => {
+    const { countFigures } = await import("../src/mascot-cutout.js");
+    const width = 300;
+    const height = 200;
+    const image = { data: new Uint8Array(width * height * 4), width, height };
+    const fill = (x0: number, y0: number, x1: number, y1: number) => {
+      for (let y = y0; y < y1; y += 1)
+        for (let x = x0; x < x1; x += 1) image.data[(y * width + x) * 4 + 3] = 255;
+    };
+    fill(20, 20, 80, 180);
+    fill(140, 100, 143, 103); // a sparkle
+    expect(countFigures(image)).toBe(1);
+    fill(120, 20, 180, 180);
+    fill(220, 20, 280, 180);
+    expect(countFigures(image)).toBe(3);
+  });
+});

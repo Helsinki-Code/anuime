@@ -340,7 +340,11 @@ const INSPECT_BACKDROP = "#1F2937";
 
 async function finishImage(
   image: Uint8Array,
-  { transparent, aspectRatio }: { transparent: boolean; aspectRatio?: string },
+  {
+    transparent,
+    aspectRatio,
+    sizePx,
+  }: { transparent: boolean; aspectRatio?: string; sizePx?: number },
 ) {
   const { default: sharp } = await import("sharp");
   const { data, info } = await sharp(Buffer.from(image))
@@ -353,12 +357,16 @@ async function finishImage(
   if (transparent && aspectRatio && report.issues.length === 0)
     pixels = frameCutout(pixels, aspectRatio);
   const raw = { raw: { width: pixels.width, height: pixels.height, channels: 4 as const } };
+  // Deliver at least the width the slot asked for (the model often draws smaller).
+  const widen =
+    sizePx && pixels.width < sizePx
+      ? { width: Math.min(sizePx, pixels.width * 2), kernel: "lanczos3" as const }
+      : undefined;
+  const encoded = sharp(Buffer.from(pixels.data), raw);
+  const sized = widen ? encoded.resize(widen) : encoded;
   const png = transparent
-    ? await sharp(Buffer.from(pixels.data), raw).png({ compressionLevel: 9 }).toBuffer()
-    : await sharp(Buffer.from(pixels.data), raw)
-        .removeAlpha()
-        .png({ compressionLevel: 9 })
-        .toBuffer();
+    ? await sized.png({ compressionLevel: 9 }).toBuffer()
+    : await sized.removeAlpha().png({ compressionLevel: 9 }).toBuffer();
   // The inspector sees the cut-out on flat dark slate, where a white box, halo or speck shows.
   const preview = await sharp(png)
     .flatten({ background: INSPECT_BACKDROP })

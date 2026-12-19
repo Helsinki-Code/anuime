@@ -124,12 +124,12 @@ type ChatReply = {
   };
 };
 
-export async function agentTurnWith(
+function agentRequest(
   provider: ChatProvider,
   messages: readonly AgentMessage[],
   tools: readonly AgentTool[],
-): Promise<{ message: Extract<AgentMessage, { role: "assistant" }>; usage: AgentUsage }> {
-  const response = await fetch(`${provider.baseUrl.replace(/\/+$/u, "")}/v1/chat/completions`, {
+): Promise<Response> {
+  return fetch(`${provider.baseUrl.replace(/\/+$/u, "")}/v1/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${provider.token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -145,7 +145,27 @@ export async function agentTurnWith(
     }),
     signal: AbortSignal.timeout(170_000),
   });
-  if (!response.ok) throw new Error(`Agent gateway answered ${response.status}.`);
+}
+
+export async function agentTurnWith(
+  provider: ChatProvider,
+  messages: readonly AgentMessage[],
+  tools: readonly AgentTool[],
+): Promise<{ message: Extract<AgentMessage, { role: "assistant" }>; usage: AgentUsage }> {
+  // A rate limit or a busy gateway is retried here a couple of times first
+  // (honouring Retry-After, at most 20 s each); if it persists, the build
+  // waits between polls instead of failing.
+  let response: Response | undefined;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    response = await agentRequest(provider, messages, tools);
+    if (response.status !== 429 && response.status < 500) break;
+    if (attempt === 2) break;
+    const header = Number(response.headers.get("retry-after"));
+    const waitMs = Number.isFinite(header) && header > 0 ? header * 1000 : 5_000 * (attempt + 1);
+    if (waitMs > 20_000) break;
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
+  }
+  if (!response?.ok) throw new Error(`Agent gateway answered ${response?.status ?? "nothing"}.`);
   const payload = (await response.json()) as ChatReply;
   const message = payload.choices?.[0]?.message;
   if (!message) throw new Error("Agent gateway answered without a message.");
