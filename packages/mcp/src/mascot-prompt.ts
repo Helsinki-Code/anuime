@@ -101,7 +101,9 @@ function sharedLines({
 }: SlotPromptInput) {
   return [
     `Mood: ${MOOD_DIRECTIONS[slot.mood]}.`,
-    `Use: a website mascot image for the ${slot.kind} spot. Aspect ratio ${slot.aspectRatio}. One character only, full figure inside the frame unless the activity needs a closer framing.`,
+    slot.transparent
+      ? `Use: a website mascot cut-out for the ${slot.kind} spot. Draw on a wide canvas (landscape or square, never portrait) with the character small enough to fit with room to spare: the figure stays in the middle three fifths of the width, with empty backdrop on both sides; AnUIme crops it to ${slot.aspectRatio} itself. One character only, full figure unless the activity needs a closer framing. No furniture, counters, panels or screens reaching the edges.`
+      : `Use: a website mascot image for the ${slot.kind} spot. Aspect ratio ${slot.aspectRatio}. One character only, full figure inside the frame unless the activity needs a closer framing.`,
     slot.transparent
       ? `Background: one perfectly flat, solid ${keyFor(theme, brandColours)} chroma-key colour filling everything around the figure (also gaps between arms, legs and body), with no gradient, floor, shadow, texture, specks or checkerboard. It is removed automatically to make a cut-out, so never use this colour on the character, outfit or props. Leave a clear band of this colour on the top, left and right edges: nothing touches those edges (a waist-up or knee-up crop may run off the bottom edge only). Keep only the props the activity needs.`
       : theme

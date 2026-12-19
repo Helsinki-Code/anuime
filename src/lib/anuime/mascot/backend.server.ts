@@ -4,7 +4,12 @@ import { isIP } from "node:net";
 import { createClient } from "@supabase/supabase-js";
 
 import { REFERENCE_SHEETS } from "../../../../packages/mcp/src/mascot-catalog";
-import { finishCutout, inspectScene } from "../../../../packages/mcp/src/mascot-cutout";
+import {
+  finishCutout,
+  frameCutout,
+  inspectScene,
+  type RgbaImage,
+} from "../../../../packages/mcp/src/mascot-cutout";
 import type { MascotPlan, ScanPage } from "../../../../packages/mcp/src/mascot-plan";
 import type {
   FinishedImage,
@@ -333,15 +338,21 @@ async function storeImage(path: string, png: Uint8Array) {
 
 const INSPECT_BACKDROP = "#1F2937";
 
-async function finishImage(image: Uint8Array, { transparent }: { transparent: boolean }) {
+async function finishImage(
+  image: Uint8Array,
+  { transparent, aspectRatio }: { transparent: boolean; aspectRatio?: string },
+) {
   const { default: sharp } = await import("sharp");
   const { data, info } = await sharp(Buffer.from(image))
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  const pixels = { data: new Uint8Array(data), width: info.width, height: info.height };
+  let pixels: RgbaImage = { data: new Uint8Array(data), width: info.width, height: info.height };
   const report = transparent ? finishCutout(pixels) : inspectScene(pixels);
-  const raw = { raw: { width: info.width, height: info.height, channels: 4 as const } };
+  // A clean cut-out is framed by AnUIme (trim, then pad to the slot's ratio), not by the model.
+  if (transparent && aspectRatio && report.issues.length === 0)
+    pixels = frameCutout(pixels, aspectRatio);
+  const raw = { raw: { width: pixels.width, height: pixels.height, channels: 4 as const } };
   const png = transparent
     ? await sharp(Buffer.from(pixels.data), raw).png({ compressionLevel: 9 }).toBuffer()
     : await sharp(Buffer.from(pixels.data), raw)

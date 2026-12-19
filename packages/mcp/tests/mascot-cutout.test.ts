@@ -119,3 +119,58 @@ describe("chroma-key cut-out", () => {
     expect(finishCutout(sideCut).issues.join(" ")).toMatch(/right edge/u);
   });
 });
+
+describe("framing a cut-out", () => {
+  const blank = (width: number, height: number) => ({
+    data: new Uint8Array(width * height * 4),
+    width,
+    height,
+  });
+  const fill = (
+    image: { data: Uint8Array; width: number },
+    x0: number,
+    y0: number,
+    x1: number,
+    y1: number,
+  ) => {
+    for (let y = y0; y < y1; y += 1)
+      for (let x = x0; x < x1; x += 1) image.data[(y * image.width + x) * 4 + 3] = 255;
+  };
+
+  it("trims a figure from a wide canvas and pads it to the slot ratio", async () => {
+    const { frameCutout } = await import("../src/mascot-cutout.js");
+    const canvas = blank(400, 300);
+    fill(canvas, 150, 40, 250, 240); // 100 x 200 figure floating in the middle
+    const framed = frameCutout(canvas, "3:4");
+    expect(framed.width / framed.height).toBeCloseTo(0.75, 1);
+    // The figure is centred with clear space on every side.
+    const alphaAt = (x: number, y: number) => framed.data[(y * framed.width + x) * 4 + 3];
+    expect(alphaAt(0, Math.floor(framed.height / 2))).toBe(0);
+    expect(alphaAt(framed.width - 1, Math.floor(framed.height / 2))).toBe(0);
+    expect(alphaAt(Math.floor(framed.width / 2), 0)).toBe(0);
+    expect(alphaAt(Math.floor(framed.width / 2), framed.height - 1)).toBe(0);
+    expect(alphaAt(Math.floor(framed.width / 2), Math.floor(framed.height / 2))).toBe(255);
+  });
+
+  it("keeps a waist-up crop flush with the bottom edge", async () => {
+    const { frameCutout } = await import("../src/mascot-cutout.js");
+    const canvas = blank(400, 300);
+    fill(canvas, 120, 60, 280, 300);
+    const framed = frameCutout(canvas, "1:1");
+    expect(framed.width).toBe(framed.height);
+    const bottomRow = framed.height - 1;
+    expect(framed.data[(bottomRow * framed.width + Math.floor(framed.width / 2)) * 4 + 3]).toBe(
+      255,
+    );
+    expect(framed.data[Math.floor(framed.width / 2) * 4 + 3]).toBe(0);
+  });
+
+  it("leaves an image alone when the ratio cannot be read", async () => {
+    const { frameCutout, parseAspect } = await import("../src/mascot-cutout.js");
+    const canvas = blank(10, 10);
+    fill(canvas, 2, 2, 8, 8);
+    expect(frameCutout(canvas, "wide")).toBe(canvas);
+    expect(parseAspect("4:5")).toBeCloseTo(0.8);
+    expect(parseAspect("16/9")).toBeCloseTo(16 / 9);
+  });
+});

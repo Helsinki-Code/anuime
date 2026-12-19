@@ -145,7 +145,10 @@ export type MascotBackend = {
    */
   askAgent?(prompt: string): Promise<string>;
   /** Pixel repair: real transparency, no checkerboard, no specks. */
-  finishImage?(image: Uint8Array, options: { transparent: boolean }): Promise<FinishedImage>;
+  finishImage?(
+    image: Uint8Array,
+    options: { transparent: boolean; aspectRatio?: string },
+  ): Promise<FinishedImage>;
   /**
    * Server settings or parts (like the image library) that are missing or broken.
    * Generation does not start while any are.
@@ -727,7 +730,10 @@ async function advance(
     // Repair pixels first (real transparency, no checkerboard, no specks), then inspect
     // the repaired image. Nothing reaches the customer that still needs hand repair.
     const finished: FinishedImage = backend.finishImage
-      ? await backend.finishImage(raw, { transparent: planned.transparent })
+      ? await backend.finishImage(raw, {
+          transparent: planned.transparent,
+          aspectRatio: planned.aspectRatio,
+        })
       : { png: raw, preview: raw, issues: [], repairs: [] };
     const verdict =
       finished.issues.length > 0
@@ -1083,7 +1089,10 @@ export async function previewHero(
     seed: styleSeed.seed,
   });
   const finished = backend.finishImage
-    ? await backend.finishImage(raw, { transparent: slot.transparent })
+    ? await backend.finishImage(raw, {
+        transparent: slot.transparent,
+        aspectRatio: slot.aspectRatio,
+      })
     : { png: raw, preview: raw, issues: [], repairs: [] };
   const stored = await backend.storePreview(
     `mascot-preview/${owner}/${plan.id}/${slot.id}-${(plan.previews ?? 0) + 1}`,

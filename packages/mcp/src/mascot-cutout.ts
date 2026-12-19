@@ -531,3 +531,55 @@ export function inspectScene(image: RgbaImage): FinishReport {
   }
   return { issues, repairs: [], coverage: coverageOf(image) };
 }
+
+/** Parse "3:4" (or "4/5") into width / height; undefined when it is not a ratio. */
+export function parseAspect(aspectRatio: string): number | undefined {
+  const match = aspectRatio.match(/^\s*(\d+(?:\.\d+)?)\s*[:/x]\s*(\d+(?:\.\d+)?)\s*$/u);
+  if (!match) return undefined;
+  const ratio = Number(match[1]) / Number(match[2]);
+  return Number.isFinite(ratio) && ratio > 0 ? ratio : undefined;
+}
+
+/**
+ * Frame a finished cut-out ourselves instead of trusting the model's framing:
+ * trim to the figure, then pad with transparent space to the slot's aspect
+ * ratio with an even margin. A figure that runs off the bottom edge (a waist-up
+ * crop) stays flush with the bottom. The model is asked to draw on a wider
+ * canvas than the slot, so a portrait slot no longer crops the figure's sides.
+ */
+export function frameCutout(image: RgbaImage, aspectRatio: string, margin = 0.06): RgbaImage {
+  const ratio = parseAspect(aspectRatio);
+  const { data, width, height } = image;
+  let left = width;
+  let right = -1;
+  let top = height;
+  let bottom = -1;
+  for (let y = 0; y < height; y += 1)
+    for (let x = 0; x < width; x += 1)
+      if (data[(y * width + x) * 4 + 3]! > CLEAR) {
+        if (x < left) left = x;
+        if (x > right) right = x;
+        if (y < top) top = y;
+        if (y > bottom) bottom = y;
+      }
+  if (!ratio || right < 0) return image;
+  const figureWidth = right - left + 1;
+  const figureHeight = bottom - top + 1;
+  const flushBottom = bottom >= height - 2;
+  // Space around the figure: margin on every side, except the bottom when it is cropped there.
+  const pad = Math.round(Math.max(figureWidth, figureHeight) * margin);
+  let outWidth = figureWidth + pad * 2;
+  let outHeight = figureHeight + pad + (flushBottom ? 0 : pad);
+  if (outWidth / outHeight < ratio) outWidth = Math.round(outHeight * ratio);
+  else outHeight = Math.round(outWidth / ratio);
+  const offsetX = Math.round((outWidth - figureWidth) / 2);
+  const offsetY = flushBottom
+    ? outHeight - figureHeight
+    : Math.round((outHeight - figureHeight) / 2);
+  const out = new Uint8Array(outWidth * outHeight * 4);
+  for (let y = 0; y < figureHeight; y += 1) {
+    const from = ((top + y) * width + left) * 4;
+    out.set(data.subarray(from, from + figureWidth * 4), ((offsetY + y) * outWidth + offsetX) * 4);
+  }
+  return { data: out, width: outWidth, height: outHeight };
+}
