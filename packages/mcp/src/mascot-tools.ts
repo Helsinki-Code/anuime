@@ -7,6 +7,7 @@ import { MascotError } from "./mascot-plan.js";
 import {
   authenticate,
   generateMascot,
+  previewHero,
   type MascotBackend,
   motionPlan,
   quotePlan,
@@ -98,6 +99,20 @@ async function guarded<T extends object>(work: () => Promise<T>) {
   }
 }
 
+const ThemeSchema = z.object({
+  outfit: z.string().max(200).optional(),
+  props: z.array(z.string().max(80)).max(4).optional(),
+  setting: z.string().max(200).optional(),
+  activities: z
+    .object(
+      Object.fromEntries(
+        SLOT_KINDS.map((kind) => [kind, z.string().max(200).optional()]),
+      ) as Record<SlotKind, z.ZodOptional<z.ZodString>>,
+    )
+    .partial()
+    .optional(),
+});
+
 export function registerMascotTools(server: McpServer): void {
   server.registerTool(
     "anuime_scan_site",
@@ -130,24 +145,9 @@ export function registerMascotTools(server: McpServer): void {
           .describe(
             "What the business does, in one line, for example 'Emergency plumbing and drain repair in Austin'. The character is dressed for it and every image shows them doing that work. Always send it.",
           ),
-        theme: z
-          .object({
-            outfit: z.string().max(200).optional(),
-            props: z.array(z.string().max(80)).max(4).optional(),
-            setting: z.string().max(200).optional(),
-            activities: z
-              .object(
-                Object.fromEntries(
-                  SLOT_KINDS.map((kind) => [kind, z.string().max(200).optional()]),
-                ) as Record<SlotKind, z.ZodOptional<z.ZodString>>,
-              )
-              .partial()
-              .optional(),
-          })
-          .optional()
-          .describe(
-            "Optional. Replace any part of the theme AnUIme derives from the business: the work outfit, up to 4 props, the setting, or the activity per slot kind. Use it when you know the business better than one line says.",
-          ),
+        theme: ThemeSchema.optional().describe(
+          "Optional. Replace any part of the theme AnUIme derives from the business: the work outfit, up to 4 props, the setting, or the activity per slot kind. Use it when you know the business better than one line says.",
+        ),
       },
       annotations: { readOnlyHint: false, idempotentHint: false, openWorldHint: true },
     },
@@ -197,6 +197,9 @@ export function registerMascotTools(server: McpServer): void {
           .describe(
             "Change what the character is doing in planned slots, for example a plumber fixing a leak under a sink. Filtered; cannot change the character.",
           ),
+        theme: ThemeSchema.optional().describe(
+          "Edit the business theme the customer sees: work outfit, up to 4 props, setting, or the activity per slot kind. Slots that followed the old theme follow the new one. Filtered; must suit the character.",
+        ),
         exclusiveVariant: z
           .boolean()
           .optional()
@@ -208,6 +211,26 @@ export function registerMascotTools(server: McpServer): void {
       guarded(async () => {
         const { backend, owner } = await authenticate(configuredBackend, apiKey ?? bearer(extra));
         return quotePlan(backend, owner, input);
+      }),
+  );
+
+  server.registerTool(
+    "anuime_preview_hero",
+    {
+      title: "Make Mascot: free hero preview",
+      description:
+        "Make a free, low-resolution, watermarked preview of the hero image (or another slot) so the customer can judge the outfit, props, setting and activity before any credits are spent. Takes up to a minute. Not for delivery. 3 per plan, 10 a day per account. Needs an API key; spends no credits.",
+      inputSchema: {
+        apiKey: ApiKey,
+        planId: z.string().uuid(),
+        slotId: z.string().max(20).optional().describe("Defaults to the hero slot."),
+      },
+      annotations: { readOnlyHint: false, idempotentHint: false, openWorldHint: true },
+    },
+    async ({ apiKey, ...input }, extra) =>
+      guarded(async () => {
+        const { backend, owner } = await authenticate(configuredBackend, apiKey ?? bearer(extra));
+        return previewHero(backend, owner, input);
       }),
   );
 

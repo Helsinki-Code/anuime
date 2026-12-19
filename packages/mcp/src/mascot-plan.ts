@@ -56,6 +56,8 @@ export type MascotPlan = {
   planner?: "agent" | "rules";
   /** The generation job, once started, so the plan never gets stuck. */
   jobId?: string;
+  /** Free previews made for this plan. */
+  previews?: number;
 };
 
 export type SlotAddition = {

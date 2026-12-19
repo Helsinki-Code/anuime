@@ -19,7 +19,8 @@ Make Mascot charges your AnUIme account, so the server needs to know who you are
 ## The flow
 
 1. `anuime_scan_site` — send routes, page purposes, section names and copy from the codebase, or a short brief for a new site, or up to 5 public URLs, plus `business`: what the site does in one line. Returns the business theme and a plan with one slot per useful spot (hero, 404, empty state, onboarding, pricing, success, loading and more), each with pose, mood, activity, size, aspect ratio and reason. No credits.
-2. `anuime_quote` — approve the plan. Remove slots, add slots, change what the character is doing in a slot (`slotActivities`), or ask for an exclusive variant. Returns credits needed, your balance, and a Stripe checkout link when the balance is short. No credits.
+2. `anuime_quote` — approve the plan. Remove slots, add slots, edit the theme (`theme`: outfit, props, setting, activities), change what the character is doing in one slot (`slotActivities`), or ask for an exclusive variant. Returns credits needed, your balance, and a Stripe checkout link when the balance is short. No credits.
+   - `anuime_preview_hero` — a free, low-resolution, watermarked preview of the hero image, so the customer can judge the theme before paying. 3 per plan and 10 a day per account. No credits.
 3. `anuime_generate_mascot` — send the `planId` to start. It returns a `jobId` at once; call it again with the `jobId` about every 20 seconds until the job is done. Each slot comes back with WebP and PNG URLs, alt text, the target component and its placement.
 4. `anuime_motion_plan` — motion code per section in CSS, Motion or GSAP, each with a `prefers-reduced-motion` fallback. The character's preset moves are free; a plan scoped to every section of your site costs a flat 5 credits.
 
@@ -31,7 +32,25 @@ The character works for the customer's business in every image. From `business` 
 
 The agent can replace any part with `theme` on the scan (outfit, up to 4 props, setting, activity per slot kind) or `slotActivities` on the quote. Theme text is filtered: no links or code, nothing sexual, violent, political, hateful or brand-infringing, and nothing that changes who the character is.
 
-Only the outfit, props, setting and activity change. Face, hair, eyes, skin, build and signature marks always come from the reference pack, and the vision check grades identity, outfit and activity. If no business is sent or recognised, the scan says so in `themeHint` and the character wears their own outfit.
+Only the outfit, props, setting and activity change. Face, hair, eyes, skin, build and signature marks always come from the reference pack, and the vision check grades identity, outfit and activity.
+
+**Signature anchors.** Each character keeps two or three small items in every image, whatever the outfit, so they stay recognisable:
+
+- Kira: her cybernetic right forearm with its silver seam, violet hair ribbons, and a thin violet light-seam on the collar or cuff.
+- Mochi: crescent-moon hairpins, lavender ribbon tails, and a small glowing pearl charm.
+- Atlas: a cobalt survey-diamond pin, panel-bracket shapes on his collar corners, and a cobalt sleeve band.
+
+**Industry presets.** Every known trade has a preset look. Clinics, law, finance, real estate and education get a polished professional look. Trades get practical workwear with real safety gear. Everything else gets a friendly smart-casual look. No preset includes armour, weapons or glowing effects.
+
+**Character fit.** Some themes are refused because they clash with the character or are not work outfits:
+
+- novelty costumes and mascot suits
+- police or military uniforms
+- religious dress
+- horror and party costumes
+- frilly or cutesy costumes on Kira and Atlas
+
+Mochi is 17 in canon, so she is never the mascot for alcohol, gambling or nightlife, and the scan suggests Kira or Atlas instead. If no business is sent or recognised, the scan says so in `themeHint` and the character wears their own outfit.
 
 ## AnUIme's own agent
 

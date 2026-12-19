@@ -21,7 +21,7 @@ import {
   parseCheckAnswer,
 } from "../src/mascot-prompt.js";
 import type { JobSlot, MascotBackend, MascotJob } from "../src/mascot-service.js";
-import { deriveTheme } from "../src/mascot-theme.js";
+import { characterFitProblem, deriveTheme } from "../src/mascot-theme.js";
 import { configureMascotBackend } from "../src/mascot-tools.js";
 import { reviewCode } from "../src/review.js";
 import { CharacterIdSchema } from "../src/schema.js";
@@ -764,6 +764,111 @@ describe("Make Mascot MCP tools", () => {
       retryFailed: true,
     });
     expect(nothing.data.error).toBe("invalid");
+  });
+
+  it("keeps signature anchors and the preset's professional look in every themed prompt", () => {
+    const theme = deriveTheme({ business: "Family dental clinic" })!;
+    expect(theme.look).toBe("professional");
+    const [slot] = buildSlots({ pages: PAGES });
+    const prompt = buildSlotPrompt({
+      character: "atlas",
+      slot: slot!,
+      brandColours: [],
+      styleSeed: styleSeedFor("a"),
+      theme,
+    });
+    expect(prompt).toMatch(/survey-diamond pin/u);
+    expect(prompt).toMatch(/Polished professional look/u);
+    expect(buildCheckPrompt("atlas", { theme })).toMatch(/signature anchors/u);
+    expect(deriveTheme({ business: "Emergency plumbing" })!.look).toBe("practical");
+  });
+
+  it("blocks costumes and businesses that clash with the character", () => {
+    const bar = deriveTheme({ business: "Craft brewery and taproom" })!;
+    expect(characterFitProblem("mochi", bar)).toMatch(/17/u);
+    expect(characterFitProblem("atlas", bar)).toBeUndefined();
+    const frilly = deriveTheme({
+      business: "Bakery",
+      override: { outfit: "a frilly princess dress" },
+    })!;
+    expect(characterFitProblem("atlas", frilly)).toMatch(/frilly/u);
+    const police = deriveTheme({ business: "Security", override: { outfit: "a police uniform" } })!;
+    expect(characterFitProblem("kira", police)).toMatch(/authority/u);
+  });
+
+  it("refuses a clashing scan and drops clashing agent suggestions", async () => {
+    const { backend } = memoryBackend({ credits: 20 });
+    configureMascotBackend(backend);
+    const refused = await session.call("anuime_scan_site", {
+      apiKey: KEY,
+      character: "mochi",
+      brief: "A site for a cocktail bar downtown",
+      business: "Cocktail bar",
+    });
+    expect(refused.data.error).toBe("invalid");
+    expect(refused.data.message).toMatch(/Kira or Atlas/u);
+
+    backend.askAgent = () =>
+      Promise.resolve('{"business": "Bakery", "theme": {"outfit": "a frilly princess dress"}}');
+    const scan = await session.call("anuime_scan_site", {
+      apiKey: KEY,
+      character: "atlas",
+      pages: PAGES,
+    });
+    expect(scan.data.theme.outfit).not.toMatch(/princess/u);
+  });
+
+  it("lets the customer edit the theme at the quote step", async () => {
+    const { backend } = memoryBackend({ credits: 20 });
+    const scan = await approvedPlan(backend, { business: "Emergency plumbing" });
+    const hero = scan.data.slots.find((slot: { kind: string }) => slot.kind === "hero");
+    const quote = await session.call("anuime_quote", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+      theme: {
+        outfit: "a red work shirt with the sleeves rolled up",
+        activities: { hero: "fixing a leaking pipe under a kitchen sink" },
+      },
+    });
+    expect(quote.data.theme.outfit).toBe("a red work shirt with the sleeves rolled up");
+    expect(quote.data.theme.look).toBe("practical");
+    expect(quote.data.editable.preview).toMatch(/anuime_preview_hero/u);
+    const edited = quote.data.slots.find((slot: { id: string }) => slot.id === hero.id);
+    expect(edited.activity).toBe("fixing a leaking pipe under a kitchen sink");
+
+    const clash = await session.call("anuime_quote", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+      theme: { outfit: "a clown costume" },
+    });
+    expect(clash.data.error).toBe("invalid");
+  });
+
+  it("makes free, limited hero previews before any credits are spent", async () => {
+    const { backend, calls, ledger } = memoryBackend({ credits: 20 });
+    const stored: string[] = [];
+    backend.storePreview = (path) => {
+      stored.push(path);
+      return Promise.resolve({ url: `https://blob.test/${path}.webp` });
+    };
+    const scan = await approvedPlan(backend, { business: "Emergency plumbing" });
+    for (let index = 0; index < LIMITS.previewsPerPlan; index += 1) {
+      const preview = await session.call("anuime_preview_hero", {
+        apiKey: KEY,
+        planId: scan.data.planId,
+      });
+      expect(preview.data).toMatchObject({ kind: "hero", creditsSpent: 0 });
+      expect(preview.data.previewUrl).toMatch(/^https:\/\/blob\.test\/mascot-preview\//u);
+    }
+    const over = await session.call("anuime_preview_hero", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+    });
+    expect(over.data.error).toBe("rate_limited");
+    expect(calls.generate).toBe(LIMITS.previewsPerPlan);
+    expect(calls.prompts[0]).toMatch(/coveralls/u);
+    expect([...ledger.values()].reduce((sum, value) => sum + value, 0)).toBe(20);
+    expect(stored).toHaveLength(LIMITS.previewsPerPlan);
   });
 
   it("limits scans and quotes to 20 an hour", async () => {
