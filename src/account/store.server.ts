@@ -25,13 +25,23 @@ export function database() {
   return (cached ??= connect());
 }
 
-/** The public origin used in OAuth metadata and redirects. */
+const SITE_HOSTS = new Set(["anuime.com", "www.anuime.com", "localhost", "127.0.0.1"]);
+
+/**
+ * The public origin used in OAuth metadata. It follows the host the client actually called, so a
+ * connector added as anuime.com and one added as www.anuime.com each see their own address as the
+ * resource (clients reject metadata whose resource differs from the URL they were given).
+ */
 export function siteOrigin(request?: Request) {
-  if (env.SHOP_ORIGIN) return env.SHOP_ORIGIN.replace(/\/$/u, "");
   if (request) {
     const url = new URL(request.url);
-    if (url.hostname === "localhost" || url.hostname === "127.0.0.1") return url.origin;
+    const forwarded = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+    const host = (forwarded || url.host).toLowerCase();
+    const name = host.replace(/:\d+$/u, "");
+    if (SITE_HOSTS.has(name))
+      return (name === "localhost" || name === "127.0.0.1" ? "http://" : "https://") + host;
   }
+  if (env.SHOP_ORIGIN) return env.SHOP_ORIGIN.replace(/\/$/u, "");
   return "https://anuime.com";
 }
 

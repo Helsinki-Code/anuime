@@ -2,6 +2,7 @@ import { IconBrandGithub, IconMenu2, IconSparkles } from "@tabler/icons-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import * as React from "react";
 
+import { HeaderAccount } from "@/components/account/header-account";
 import { DocsSidebar } from "@/components/docs/docs-sidebar";
 import { SearchDialog } from "@/components/docs/search-dialog";
 import { SiteLogo } from "@/components/docs/site-logo";
@@ -35,6 +36,7 @@ export function SiteHeader() {
               <a href="/templates">Templates</a>
               <a href="/pricing">Pricing</a>
               <a href="/pro">Get Pro</a>
+              <a href="/login">Sign in</a>
               <a href="/account">Account</a>
             </div>
             <DocsSidebar
@@ -113,6 +115,7 @@ export function SiteHeader() {
             <span className="sr-only">View {siteConfig.repository} on GitHub</span>
           </Button>
           <ThemeToggle />
+          <HeaderAccount />
           <a
             href="/pro"
             className="hidden rounded bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground sm:block"
