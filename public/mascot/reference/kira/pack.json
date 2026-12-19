@@ -1,0 +1,18 @@
+{
+  "character": "kira",
+  "approved": true,
+  "approvedBy": "vikky",
+  "createdAt": "2026-12-19T00:36:51Z",
+  "source": "Built from the approved concept sheets (no new images drawn). Never regenerate.",
+  "sheets": {
+    "front": "01-front-outfits.webp",
+    "side-back": "02-silhouette.webp",
+    "face": "03-face-colour.webp",
+    "expressions": "04-expressions.webp",
+    "outfit": "05-detail-callouts.webp",
+    "props": "06-signature-props.webp",
+    "style": "07-line-style-habits.webp",
+    "actions": "08-signature-actions.webp"
+  },
+  "approvedAt": "2026-12-19T00:38:14Z"
+}
