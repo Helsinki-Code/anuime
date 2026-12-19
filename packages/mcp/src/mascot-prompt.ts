@@ -103,7 +103,7 @@ function sharedLines({
     `Mood: ${MOOD_DIRECTIONS[slot.mood]}.`,
     `Use: a website mascot image for the ${slot.kind} spot. Aspect ratio ${slot.aspectRatio}. One character only, full figure inside the frame unless the activity needs a closer framing.`,
     slot.transparent
-      ? `Background: one perfectly flat, solid ${keyFor(theme, brandColours)} chroma-key colour filling everything around the figure (also gaps between arms, legs and body), with no gradient, floor, shadow, texture, specks or checkerboard. It is removed automatically to make a cut-out, so never use this colour on the character, outfit or props. Keep only the props the activity needs.`
+      ? `Background: one perfectly flat, solid ${keyFor(theme, brandColours)} chroma-key colour filling everything around the figure (also gaps between arms, legs and body), with no gradient, floor, shadow, texture, specks or checkerboard. It is removed automatically to make a cut-out, so never use this colour on the character, outfit or props. Leave a clear band of this colour on the top, left and right edges: nothing touches those edges (a waist-up or knee-up crop may run off the bottom edge only). Keep only the props the activity needs.`
       : theme
         ? `Background: ${theme.setting}, low detail so text stays readable beside it${brandColours.length > 0 ? `, tinted toward ${brandColours.join(", ")}` : ""}.`
         : brandColours.length > 0

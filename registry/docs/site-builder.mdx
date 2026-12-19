@@ -1,0 +1,38 @@
+---
+title: Site builder
+description: Hand a whole website to AnUIme's own agent. Free plan and estimate first, then pay as you go in credits, hosted by AnUIme or pushed to your repo.
+order: 6
+group: Agents
+---
+
+The site builder is the `anuime_build_site` tool on the AnUIme MCP server at `https://anuime.com/mcp`. Your coding agent sends your existing site or your business details and picks Kira, Mochi or Atlas. AnUIme's own agent, the AnUIme Studio agent, plans the whole site in that character's world, built from AnUIme's tested section blocks with business-themed mascot images.
+
+Planning is free and builds nothing. Building starts with the next AnUIme release.
+
+## Plan a site
+
+- **Existing site:** `mode: "existing"` with `url` and up to 11 more public pages in `urls`. Only those pages are read; nothing is crawled. The plan keeps your routes and your real content.
+- **New site:** `mode: "new"` with `business`: name, what you do, services, audience, location, contact details and any pages you want.
+
+The answer lists every page, its sections, the AnUIme block that builds each section, and where a mascot image goes. Send the `planId` back with `edits` to add or remove pages and sections, or with nothing to see the plan again. The home page always stays.
+
+The character has to fit the business, as in [Make Mascot](/docs/make-mascot): Mochi is 17, so no bars or nightlife.
+
+## Delivery
+
+Every site is hosted by AnUIme. Add `repo` (`owner/name`) to also receive the full source as a pull request in your GitHub repository. AnUIme never pushes to your default branch.
+
+## Pricing
+
+Pay as you go, in the same credits as Make Mascot ($9 for 20 credits, less per credit in larger packs).
+
+| What                                       | Credits                                              |
+| ------------------------------------------ | ---------------------------------------------------- |
+| Plan and estimate                          | Free, 5 plans a day                                  |
+| Agent work (planning, code, checks, fixes) | 1 per 200,000 tokens; cached input counts at a tenth |
+| Sandbox time                               | 1 per 10 minutes                                     |
+| Mascot images                              | 1 per delivered image; failed tries are free         |
+| Hosting on AnUIme                          | 10 a month per site, first month included            |
+| Pull request to your repo                  | Free                                                 |
+
+Every plan comes with an estimate: a low and high range in credits and the most the build can charge. On approval AnUIme holds that maximum, then charges only what was used and releases the rest. A build never runs past the approved maximum; if more work is needed, the agent stops and asks for a new estimate.

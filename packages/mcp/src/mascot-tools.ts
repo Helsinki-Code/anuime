@@ -22,7 +22,12 @@ export function configureMascotBackend(backend: MascotBackend | undefined): void
   configuredBackend = backend;
 }
 
-const ApiKey = z
+/** The backend the site builder shares with Make Mascot (accounts, credits, agent). */
+export function configuredMascotBackend(): MascotBackend | undefined {
+  return configuredBackend;
+}
+
+export const ApiKey = z
   .string()
   .min(1)
   .max(200)
@@ -35,15 +40,15 @@ const SectionSchema = z.object({
   name: z.string().min(1).max(120).describe("Section name, for example hero, pricing, empty list."),
   copy: z.string().max(2000).optional().describe("The section's visible text."),
 });
-const PageSchema = z.object({
+export const PageSchema = z.object({
   route: z.string().min(1).max(200).describe("Route, for example / or /pricing."),
   purpose: z.string().max(300).optional().describe("What the page is for."),
   sections: z.array(SectionSchema).max(30).optional(),
 });
 
-type Extra = { requestInfo?: { headers?: Record<string, string | string[] | undefined> } };
+export type Extra = { requestInfo?: { headers?: Record<string, string | string[] | undefined> } };
 
-function bearer(extra: Extra): string | undefined {
+export function bearer(extra: Extra): string | undefined {
   const header = extra.requestInfo?.headers?.authorization;
   const value = Array.isArray(header) ? header[0] : header;
   return value?.match(/^Bearer\s+(.+)$/iu)?.[1];
@@ -58,7 +63,7 @@ function result<T extends object>(value: T) {
 
 // Expected failures (no key, no credits, rate limits) are answers the agent
 // should read and act on, so they come back as tool errors with their detail.
-async function guarded<T extends object>(work: () => Promise<T>) {
+export async function guarded<T extends object>(work: () => Promise<T>) {
   try {
     return result(await work());
   } catch (error) {

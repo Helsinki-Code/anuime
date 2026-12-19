@@ -93,4 +93,29 @@ describe("chroma-key cut-out", () => {
     expect(chromaKeyFor("a green polo shirt, a lawn mower")).toBe("#FF00FF");
     expect(chromaKeyFor("", ["#16a34a"])).toBe("#FF00FF");
   });
+
+  it("removes a shaded, graded key backdrop with a floor shadow", () => {
+    // The model darkened the key toward the bottom and painted a shadow under the figure.
+    const image = canvas((x, y) => {
+      if (inDisc(x, y, 70)) return [200, 40, 60, 255];
+      const g = 255 - Math.round(y * 0.4);
+      const shadow = y > 200 && Math.abs(x - 128) < 60 ? 60 : 0;
+      return [20 + (x % 7), g - shadow, 30, 255];
+    });
+    const report = finishCutout(image);
+    expect(report.issues).toEqual([]);
+    expect(alphaAt(image, 0, 255)).toBe(0);
+    expect(alphaAt(image, 128, 220)).toBe(0);
+    expect(alphaAt(image, 128, 128)).toBe(255);
+  });
+
+  it("accepts a figure cropped by the bottom edge but flags one cut off at the side", () => {
+    const body = (x: number, y: number) => Math.abs(x - 128) < 50 && y > 60;
+    const waistUp = canvas((x, y) => (body(x, y) ? [40, 60, 160, 255] : [0, 255, 0, 255]));
+    expect(finishCutout(waistUp).issues).toEqual([]);
+    const sideCut = canvas((x, y) =>
+      x > 150 && y > 20 && y < 236 ? [40, 60, 160, 255] : [0, 255, 0, 255],
+    );
+    expect(finishCutout(sideCut).issues.join(" ")).toMatch(/right edge/u);
+  });
 });

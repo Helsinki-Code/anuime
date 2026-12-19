@@ -46,6 +46,7 @@ import {
   type ThemeOverride,
 } from "./mascot-theme.js";
 import type { CharacterId } from "./schema.js";
+import type { SitePlan } from "./site-plan.js";
 
 export type SlotStatus = "pending" | "working" | "delivered" | "flagged" | "failed";
 
@@ -153,6 +154,9 @@ export type MascotBackend = {
   storePreview?(path: string, png: Uint8Array): Promise<{ url: string }>;
   /** Fetch a public page the agent listed. Optional: without it, URL scans are refused. */
   fetchPage?(url: string): Promise<ScanPage>;
+  /** Site builder plans. Optional: without them the site builder is unavailable. */
+  saveSitePlan?(plan: SitePlan): Promise<void>;
+  getSitePlan?(owner: string, planId: string): Promise<SitePlan | undefined>;
   /** Daily AnUIme-wide cap on images started, with an alert at 80%. */
   dailyImageCap: number;
   alert?(message: string): void;

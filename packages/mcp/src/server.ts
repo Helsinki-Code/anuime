@@ -17,6 +17,7 @@ import {
   PersonaPackSchema,
   ReviewResultSchema,
 } from "./schema.js";
+import { registerSiteTools } from "./site-tools.js";
 
 const REGISTRY_TYPE_FILTERS = {
   all: undefined,
@@ -272,6 +273,7 @@ export function createAnuimeMcpServer(): McpServer {
   );
 
   registerMascotTools(server);
+  registerSiteTools(server);
 
   return server;
 }

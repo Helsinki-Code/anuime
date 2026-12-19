@@ -60,6 +60,35 @@ const distance = (data: RgbaImage["data"], offset: number, colour: Colour) => {
   return Math.sqrt(dr * dr + dg * dg + db * db);
 };
 
+/**
+ * A pixel that is clearly a shade of the chroma key (also where the model shaded
+ * or graded the backdrop): the key channel dominates the other two by a wide margin.
+ */
+function keyish(data: RgbaImage["data"], offset: number, key: Colour | undefined) {
+  if (!key) return false;
+  const r = data[offset]!;
+  const g = data[offset + 1]!;
+  const b = data[offset + 2]!;
+  return key[1] > key[0]
+    ? g >= 80 && g - Math.max(r, b) >= 60
+    : Math.min(r, b) >= 80 && Math.min(r, b) - g >= 60;
+}
+
+/** The chroma-key colour in a backdrop palette, also when the model painted it darker or graded. */
+function keyOf(palette: readonly Colour[]): Colour | undefined {
+  return palette.find((colour) => {
+    const [r, g, b] = colour;
+    return (
+      isKeyColour(colour) ||
+      (g >= 80 && g - Math.max(r, b) >= 60) ||
+      (Math.min(r, b) >= 80 && Math.min(r, b) - g >= 60)
+    );
+  });
+}
+
+const GREEN_KEY: Colour = [0, 255, 0];
+const MAGENTA_KEY: Colour = [255, 0, 255];
+
 function borderOffsets({ width, height }: RgbaImage): number[] {
   const offsets: number[] = [];
   for (let x = 0; x < width; x += 1) {
@@ -80,6 +109,15 @@ export function backdropPalette(image: RgbaImage): Colour[] | undefined {
   const { data } = image;
   const border = borderOffsets(image).filter((offset) => data[offset + 3]! > SOLID);
   if (border.length === 0) return [];
+  // A shaded or graded chroma key still counts as one key backdrop.
+  for (const key of [GREEN_KEY, MAGENTA_KEY]) {
+    const keyed = border.filter((offset) => keyish(data, offset, key));
+    if (keyed.length / border.length >= 0.6) {
+      const mean: Colour = [0, 0, 0];
+      for (const offset of keyed) for (let c = 0; c < 3; c += 1) mean[c]! += data[offset + c]!;
+      return [mean.map((value) => value / keyed.length) as Colour];
+    }
+  }
   const buckets = new Map<number, { count: number; sum: Colour }>();
   for (const offset of border) {
     const key =
@@ -128,12 +166,17 @@ function floodBackdrop(image: RgbaImage, palette: Colour[]): Uint8Array {
   const { data, width, height } = image;
   const mask = new Uint8Array(width * height);
   const queue = new Int32Array(width * height);
+  const key = keyOf(palette);
   let head = 0;
   let tail = 0;
   const visit = (index: number) => {
     if (mask[index]) return;
     const offset = index * 4;
-    if (data[offset + 3]! <= CLEAR || matchesPalette(data, offset, palette, BACKDROP_TOLERANCE)) {
+    if (
+      data[offset + 3]! <= CLEAR ||
+      matchesPalette(data, offset, palette, BACKDROP_TOLERANCE) ||
+      keyish(data, offset, key)
+    ) {
       mask[index] = 1;
       queue[tail++] = index;
     }
@@ -216,12 +259,15 @@ export const isKeyColour = ([r, g, b]: Colour) =>
 
 /** With a chroma-key backdrop every trapped patch of the key is backdrop, whatever its size. */
 function clearTrappedKey(image: RgbaImage, palette: Colour[], backdrop: Uint8Array): number {
-  const key = palette.find(isKeyColour);
+  const key = keyOf(palette);
   if (!key) return 0;
   const { data } = image;
   let cleared = 0;
   for (let index = 0; index < backdrop.length; index += 1) {
-    if (!backdrop[index] && distance(data, index * 4, key) <= BACKDROP_TOLERANCE * 1.6) {
+    if (
+      !backdrop[index] &&
+      (distance(data, index * 4, key) <= BACKDROP_TOLERANCE * 1.6 || keyish(data, index * 4, key))
+    ) {
       backdrop[index] = 1;
       cleared += 1;
     }
@@ -231,7 +277,7 @@ function clearTrappedKey(image: RgbaImage, palette: Colour[], backdrop: Uint8Arr
 
 /** Take the key colour's spill off pixels near the cut edge (green or magenta light on hair and skin). */
 function despill(image: RgbaImage, palette: Colour[]) {
-  const key = palette.find(isKeyColour);
+  const key = keyOf(palette);
   if (!key) return;
   const { data, width, height } = image;
   const green = key[1] > key[0];
@@ -420,7 +466,7 @@ export function finishCutout(image: RgbaImage): FinishReport {
       if (backdrop[index]) data[index * 4 + 3] = 0;
     despill(image, palette);
     repairs.push(
-      palette.some(isKeyColour)
+      keyOf(palette)
         ? "Removed the chroma-key backdrop and made it truly transparent."
         : palette.length > 1
           ? "Removed a painted checkerboard backdrop and made it truly transparent."
@@ -431,9 +477,8 @@ export function finishCutout(image: RgbaImage): FinishReport {
   const specks = clearSpecks(image);
   if (specks > 0) repairs.push(`Removed ${specks} stray speck${specks === 1 ? "" : "s"}.`);
 
-  const clearBorder = border.filter((offset) => data[offset + 3]! <= CLEAR).length / border.length;
   const coverage = coverageOf(image);
-  if (clearBorder < 0.98) issues.push("The edges of the image are still not transparent.");
+  issues.push(...edgeIssues(image, palette));
   if (coverage < 0.03)
     issues.push("Almost nothing is left after the cut-out; the figure is missing or too small.");
   if (coverage > 0.92)
@@ -441,6 +486,41 @@ export function finishCutout(image: RgbaImage): FinishReport {
   if (findCheckerboard(image) > 0)
     issues.push("A checkerboard pattern is still painted inside the image.");
   return { issues, repairs, coverage };
+}
+
+/**
+ * What is still solid along the frame after the repair. Backdrop left on the
+ * edge is a real defect. The figure itself touching the edge is fine at the
+ * bottom (a waist-up or knee-up framing) and only a problem when it is cut off
+ * at the top or the sides.
+ */
+function edgeIssues(image: RgbaImage, palette: Colour[]): string[] {
+  const { data, width, height } = image;
+  const key = keyOf(palette);
+  const isBackdrop = (offset: number) =>
+    matchesPalette(data, offset, palette, BACKDROP_TOLERANCE) || keyish(data, offset, key);
+  const edges = {
+    top: Array.from({ length: width }, (_, x) => x * 4),
+    bottom: Array.from({ length: width }, (_, x) => ((height - 1) * width + x) * 4),
+    left: Array.from({ length: height }, (_, y) => y * width * 4),
+    right: Array.from({ length: height }, (_, y) => (y * width + width - 1) * 4),
+  };
+  const all = Object.values(edges).flat();
+  const solid = (offset: number) => data[offset + 3]! > CLEAR;
+  const leftover = all.filter((offset) => solid(offset) && isBackdrop(offset)).length / all.length;
+  const issues: string[] = [];
+  if (leftover > 0.02) issues.push("The edges of the image are still not transparent.");
+  const cut = (["top", "left", "right"] as const).filter(
+    (side) =>
+      edges[side].filter((offset) => solid(offset) && !isBackdrop(offset)).length /
+        edges[side].length >
+      0.25,
+  );
+  if (cut.length > 0)
+    issues.push(
+      `The figure is cut off by the ${cut.join(" and ")} edge of the frame; leave space around it.`,
+    );
+  return issues;
 }
 
 /** Checks for an image that keeps its background (scene images). */
