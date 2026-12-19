@@ -399,6 +399,28 @@ const REQUIRED_SETTINGS = [
   "SUPABASE_SERVICE_ROLE_KEY",
 ] as const;
 
+let imageLibraryOk = false;
+
+/**
+ * Whether sharp (and its native binary) loads in this function. Checked before a job
+ * starts and on each poll, so a broken deployment pauses a job instead of using up its
+ * tries. A success is remembered for the life of the instance.
+ */
+async function imageLibraryProblem(): Promise<string | undefined> {
+  if (imageLibraryOk) return undefined;
+  try {
+    const { default: sharp } = await import("sharp");
+    await sharp({ create: { width: 1, height: 1, channels: 4, background: "#0000" } })
+      .png()
+      .toBuffer();
+    imageLibraryOk = true;
+    return undefined;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return message.split("\n")[0]?.slice(0, 160) ?? "failed to load";
+  }
+}
+
 type VercelContext = { get?: () => { waitUntil?: (work: Promise<unknown>) => void } | undefined };
 
 export function createMascotBackend(): MascotBackend {
@@ -603,7 +625,12 @@ export function createMascotBackend(): MascotBackend {
           firstMessage(await chat(provider, provider.agentModel, [{ type: "text", text: prompt }])),
         ),
       ),
-    missingSettings: () => REQUIRED_SETTINGS.filter((name) => !env[name]),
+    missingSettings: async () => {
+      const missing: string[] = REQUIRED_SETTINGS.filter((name) => !env[name]);
+      const imageLibrary = await imageLibraryProblem();
+      if (imageLibrary) missing.push(`the sharp image library (${imageLibrary})`);
+      return missing;
+    },
     fetchPage,
     dailyImageCap: Number(env.MASCOT_DAILY_IMAGE_CAP) || 300,
     alert(message) {

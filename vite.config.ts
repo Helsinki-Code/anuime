@@ -15,7 +15,29 @@ import { getPrerenderPages } from "./src/lib/prerender-pages.ts";
 import { shouldExcludeFromSitemap } from "./src/lib/seo.ts";
 import { siteConfig } from "./src/lib/site-config.ts";
 
+/** Copy sharp and its linux-x64 binary (and libvips) into the server output. */
+async function traceSharp(nitro: { options: { rootDir: string; output: { serverDir: string } } }) {
+  const { traceNodeModules } = await import("nf3");
+  const { resolveModulePath } = await import("exsolve");
+  const from = nitro.options.rootDir;
+  const conditions = ["node", "import", "default"];
+  const entry = resolveModulePath("sharp", { from, conditions });
+  const native = ["@img/sharp-linux-x64", "@img/sharp-libvips-linux-x64"].flatMap(
+    (name) => resolveModulePath(`${name}/package`, { from, try: true }) ?? [],
+  );
+  await traceNodeModules([entry, ...native], {
+    rootDir: from,
+    outDir: nitro.options.output.serverDir,
+    conditions,
+    fullTraceInclude: ["sharp", "@img/sharp-linux-x64", "@img/sharp-libvips-linux-x64"],
+  });
+}
+
 const config = defineConfig({
+  // sharp loads a native binary (@img/sharp-<platform>) at runtime, so it must stay an
+  // external import in the server bundle. Bundled, it fails on Vercel with
+  // 'Could not load the "sharp" module using the linux-x64 runtime'.
+  ssr: { external: ["sharp"] },
   run: {
     tasks: {
       "registry:new": {
@@ -220,7 +242,28 @@ const config = defineConfig({
     babel({
       presets: [reactCompilerPreset()],
     }),
-    ...(process.env.VITEST === "true" ? [] : [nitro()]),
+    ...(process.env.VITEST === "true"
+      ? []
+      : [
+          nitro({
+            // sharp loads a native binary from @img/sharp-<platform> at runtime, so it
+            // stays an external import and is copied into the server output with its
+            // binary. Nitro's own tracing skips it: its export conditions do not match
+            // sharp's `import`/`require` exports, so sharp would be bundled and fail on
+            // Vercel with 'Could not load the "sharp" module'.
+            rolldownConfig: { external: ["sharp"] },
+            // A module, not `hooks: { compiled }`: a config hook replaces the deploy
+            // preset's own `compiled` hook (Vercel's writes .vercel/output/config.json).
+            modules: [
+              {
+                name: "trace-sharp",
+                setup: (instance) => {
+                  instance.hooks.hook("compiled", traceSharp);
+                },
+              },
+            ],
+          }),
+        ]),
   ],
 });
 

@@ -709,6 +709,79 @@ describe("Make Mascot MCP tools", () => {
     expect([...ledger.values()].reduce((sum, value) => sum + value, 0)).toBe(15);
   });
 
+  it("pauses on a broken server part, alerts once, and resumes without using tries", async () => {
+    const { backend, calls, ledger } = memoryBackend({ credits: 20 });
+    const alerts: string[] = [];
+    backend.alert = (message) => alerts.push(message);
+    const store = backend.storeImage.bind(backend);
+    let broken = true;
+    backend.storeImage = (path, png) =>
+      broken
+        ? Promise.reject(
+            new Error('Could not load the "sharp" module using the linux-x64 runtime\nmore'),
+          )
+        : store(path, png);
+    const scan = await approvedPlan(backend);
+    const started = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+    });
+    let poll = started;
+    for (let index = 0; index < 8; index += 1) {
+      poll = await session.call("anuime_generate_mascot", {
+        apiKey: KEY,
+        jobId: started.data.jobId,
+      });
+    }
+    expect(poll.data.status).toBe("running");
+    expect(poll.data.progress.failed).toBe(0);
+    expect(poll.data.waiting).toMatch(/server problem that AnUIme must fix/u);
+    expect(poll.data.agent.state).toBe("paused");
+    expect(alerts.filter((alert) => alert.includes("sharp"))).toHaveLength(1);
+    // Charged and refunded while broken: the balance is whole.
+    expect([...ledger.values()].reduce((sum, value) => sum + value, 0)).toBe(20);
+
+    broken = false;
+    const job = await pollToEnd(started.data.jobId);
+    expect(job.data.progress).toMatchObject({ delivered: 5, failed: 0 });
+    expect(job.data.agent.state).toBe("finished");
+    expect(calls.prompts.some((prompt: string) => /previous try was rejected/u.test(prompt))).toBe(
+      false,
+    );
+  });
+
+  it("does not claim work while the server reports a broken part", async () => {
+    const { backend, calls } = memoryBackend({ credits: 20 });
+    const scan = await approvedPlan(backend);
+    const started = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+    });
+    const before = calls.generate;
+    backend.missingSettings = () => Promise.resolve(["the sharp image library (no binary)"]);
+    const poll = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      jobId: started.data.jobId,
+    });
+    expect(poll.data.waiting).toMatch(/sharp image library/u);
+    expect(calls.generate).toBe(before);
+  });
+
+  it("tells the calling agent that AnUIme's own agent is doing the work", async () => {
+    const { backend } = memoryBackend({ credits: 20 });
+    const scan = await approvedPlan(backend);
+    const started = await session.call("anuime_generate_mascot", {
+      apiKey: KEY,
+      planId: scan.data.planId,
+    });
+    expect(started.data.agent.name).toBe("AnUIme Studio agent");
+    expect(started.data.agent.role).toMatch(/separate agent inside AnUIme/u);
+    expect(started.data.agent.activity).toHaveLength(5);
+    expect(started.data.agent.etaSeconds).toBeGreaterThan(0);
+    const job = await pollToEnd(started.data.jobId);
+    expect(job.data.agent.activity.every((line: string) => /delivered/u.test(line))).toBe(true);
+  });
+
   it("refuses to start while a server setting is missing and leaves the plan usable", async () => {
     const { backend, calls, ledger } = memoryBackend({ credits: 20 });
     let missing = ["BLOB_READ_WRITE_TOKEN"];

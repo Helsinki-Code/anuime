@@ -144,8 +144,11 @@ export type MascotBackend = {
   askAgent?(prompt: string): Promise<string>;
   /** Pixel repair: real transparency, no checkerboard, no specks. */
   finishImage?(image: Uint8Array, options: { transparent: boolean }): Promise<FinishedImage>;
-  /** Server settings that are missing. Generation does not start while any are. */
-  missingSettings?(): string[];
+  /**
+   * Server settings or parts (like the image library) that are missing or broken.
+   * Generation does not start while any are.
+   */
+  missingSettings?(): string[] | Promise<string[]>;
   /** Shrink, watermark and store a free preview. Without it, previews are unavailable. */
   storePreview?(path: string, png: Uint8Array): Promise<{ url: string }>;
   /** Fetch a public page the agent listed. Optional: without it, URL scans are refused. */
@@ -502,6 +505,7 @@ async function jobView(backend: MascotBackend, job: MascotJob, plan: MascotPlan,
       remaining: count("pending") + count("working"),
     },
     ...(waiting ? { waiting } : {}),
+    agent: agentStatus(job, plan, slots, waiting, now(backend)),
     images: slots
       .toSorted((left, right) => left.slotId.localeCompare(right.slotId, "en", { numeric: true }))
       .map((slot) => {
@@ -543,6 +547,87 @@ async function jobView(backend: MascotBackend, job: MascotJob, plan: MascotPlan,
         : job.status === "done"
           ? "Wire the images in with get_component and get_install_command, then call anuime_motion_plan with this planId for the motion code."
           : "Call anuime_generate_mascot again with this jobId to check progress. Poll about every 20 seconds.",
+  };
+}
+
+/** Seconds one generation try usually takes: generate, repair, inspect. */
+const SECONDS_PER_TRY = 45;
+
+const slotLabel = (slot: JobSlot, plan: MascotPlan) => {
+  const planned = plan.slots.find((candidate) => candidate.id === slot.slotId);
+  return planned ? `${slot.slotId} (${planned.kind} on ${planned.route})` : slot.slotId;
+};
+
+function slotActivity(slot: JobSlot, plan: MascotPlan, time: number): string {
+  const label = slotLabel(slot, plan);
+  const first = slot.failures?.[0]?.split("\n")[0];
+  const tries = LIMITS.maxAttemptsPerSlot;
+  switch (slot.status) {
+    case "delivered":
+      return slot.result?.repairs?.length
+        ? `${label}: delivered. It passed inspection after AnUIme repaired: ${slot.result.repairs.join(", ")}.`
+        : `${label}: delivered. It passed inspection.`;
+    case "flagged":
+      return `${label}: did not pass inspection in ${tries} tries (last problem: ${first ?? "off-model"}). Sent to AnUIme's review; no credit spent.`;
+    case "failed":
+      return `${label}: stopped (${first ?? "unknown problem"}). No credit spent; retry free with retryFailed.`;
+    case "working": {
+      const since = slot.claimedAt
+        ? Math.max(0, Math.round((time - Date.parse(slot.claimedAt)) / 1000))
+        : 0;
+      return `${label}: generating, repairing and inspecting now (try ${slot.attempts + 1} of ${tries}, started ${since}s ago).`;
+    }
+    default:
+      if (isSetupPause(slot.failures))
+        return `${label}: paused until AnUIme fixes a server problem.`;
+      if (isTemporary(slot.failures))
+        return `${label}: hit a temporary problem (${first}); it tries again on the next poll.`;
+      if (slot.attempts > 0 && first)
+        return `${label}: try ${slot.attempts} of ${tries} was rejected by the inspector (${first}); a new try is queued.`;
+      return `${label}: waiting in line.`;
+  }
+}
+
+/**
+ * What AnUIme's own agent is doing, in words the calling agent can pass on. The
+ * calling agent is told plainly that another agent does this work, so it waits and
+ * reports instead of generating or repairing images itself.
+ */
+function agentStatus(
+  job: MascotJob,
+  plan: MascotPlan,
+  slots: readonly JobSlot[],
+  waiting: string | undefined,
+  time: number,
+) {
+  const paused = slots.some((slot) => slot.status === "pending" && isSetupPause(slot.failures));
+  const open = slots.filter((slot) => slot.status === "pending" || slot.status === "working");
+  const working = slots.find((slot) => slot.status === "working");
+  const state =
+    job.status === "done" ? "finished" : paused ? "paused" : working ? "working" : "queued";
+  const triesLeft = open.reduce(
+    (sum, slot) => sum + Math.max(1, LIMITS.maxAttemptsPerSlot - slot.attempts - 2),
+    0,
+  );
+  return {
+    name: "AnUIme Studio agent",
+    role: `A separate agent inside AnUIme is making these images for you. It ${plan.planner === "agent" ? "planned the slots from the site, and now " : ""}generates each image from ${plan.character}'s locked reference pack, repairs the pixels (real cut-out, no checkerboard, no specks) and inspects every image before delivery. Do not generate, edit or re-check the images yourself; tell the user what it is doing from \`activity\` and poll again.`,
+    state,
+    now:
+      state === "finished"
+        ? "Finished. Every image is delivered, flagged for review, or stopped (see activity)."
+        : state === "paused"
+          ? (waiting ?? "Paused for a server fix. AnUIme has been alerted; nothing was charged.")
+          : working
+            ? slotActivity(working, plan, time)
+            : (waiting ??
+              `Starting the next image: ${open[0] ? slotLabel(open[0], plan) : "none"}.`),
+    activity: slots
+      .toSorted((left, right) => left.slotId.localeCompare(right.slotId, "en", { numeric: true }))
+      .map((slot) => slotActivity(slot, plan, time)),
+    ...(state === "working" || state === "queued"
+      ? { etaSeconds: Math.round(triesLeft * SECONDS_PER_TRY) }
+      : {}),
   };
 }
 
@@ -623,7 +708,10 @@ async function advance(
         variantNote: variant?.status === "approved" ? variant.note : undefined,
         theme: plan.theme,
         // A retry is told exactly what was wrong with the last try.
-        avoid: slot.attempts > 0 && !isTemporary(slot.failures) ? slot.failures : undefined,
+        avoid:
+          slot.attempts > 0 && !isTemporary(slot.failures) && !isSetupPause(slot.failures)
+            ? slot.failures
+            : undefined,
       }),
       sheets,
       aspectRatio: planned.aspectRatio,
@@ -704,6 +792,19 @@ async function advance(
     // poll. Only a problem that persists marks the slot failed, and failed slots can
     // be retried free with retryFailed.
     const message = error instanceof Error ? error.message.slice(0, 200) : "Generation failed.";
+    if (isSetupProblem(message)) {
+      // A broken server (missing setting, image library that does not load) is AnUIme's
+      // to fix. It never uses up the slot: the slot waits, untouched, and AnUIme is alerted.
+      if (!isSetupPause(slot.failures)) {
+        backend.alert?.(`Make Mascot is paused by a server problem: ${message}`);
+      }
+      await backend.saveSlot({
+        ...slot,
+        status: "pending",
+        failures: [`${SETUP_PAUSE}${message}`],
+      });
+      return `${SETUP_WAITING} (${message.split("\n")[0]})`;
+    }
     const strikes = temporaryStrikes(slot.failures) + 1;
     const failures = [`Temporary problem (${strikes}/${LIMITS.maxTemporaryStrikes}): ${message}`];
     if (strikes >= LIMITS.maxTemporaryStrikes) await giveUp("failed", failures, slot.attempts);
@@ -713,12 +814,25 @@ async function advance(
   return undefined;
 }
 
+const SETUP_PAUSE = "Paused for a server fix: ";
+const SETUP_WAITING =
+  "Paused: AnUIme's image service hit a server problem that AnUIme must fix. AnUIme has been alerted. Nothing was charged and no tries were used; the job resumes by itself once it is fixed";
+
+/** Errors that no retry can fix: the server itself needs a change. */
+export function isSetupProblem(message: string): boolean {
+  return /Could not load the "sharp" module|Cannot find module|Cannot find package|Missing [A-Z][A-Z0-9_]+|ERR_DLOPEN_FAILED/u.test(
+    message,
+  );
+}
+
 function temporaryStrikes(failures: readonly string[] | undefined): number {
   const match = failures?.[0]?.match(/^Temporary problem \((\d+)\//u);
   return match ? Number(match[1]) : 0;
 }
 
 const isTemporary = (failures: readonly string[] | undefined) => temporaryStrikes(failures) > 0;
+const isSetupPause = (failures: readonly string[] | undefined) =>
+  failures?.[0]?.startsWith(SETUP_PAUSE) ?? false;
 
 async function settle(backend: MascotBackend, job: MascotJob, plan: MascotPlan) {
   const slots = await backend.listSlots(job.id);
@@ -738,8 +852,8 @@ async function drain(backend: MascotBackend, job: MascotJob, plan: MascotPlan, b
 }
 
 /** Refuse to start, and touch nothing, while the server is missing a setting. */
-function missingSettingsGuard(backend: MascotBackend) {
-  const missing = backend.missingSettings?.() ?? [];
+async function missingSettingsGuard(backend: MascotBackend) {
+  const missing = (await backend.missingSettings?.()) ?? [];
   if (missing.length === 0) return;
   backend.alert?.(`Make Mascot cannot generate: missing ${missing.join(", ")}.`);
   throw new MascotError(
@@ -807,7 +921,7 @@ export async function generateMascot(
       if (running && running.id !== job.id) {
         throw new MascotError("conflict", "Another job is running. Wait for it to finish first.");
       }
-      missingSettingsGuard(backend);
+      await missingSettingsGuard(backend);
       // Free: failed and flagged images were never charged.
       for (const slot of stuck) {
         await backend.saveSlot({ ...slot, status: "pending", attempts: 0, failures: [] });
@@ -819,7 +933,11 @@ export async function generateMascot(
 
     let waiting: string | undefined;
     if (job.status === "running") {
-      waiting = await advance(backend, job, plan);
+      const broken = (await backend.missingSettings?.()) ?? [];
+      waiting =
+        broken.length > 0
+          ? `${SETUP_WAITING} (${broken.join(", ")})`
+          : await advance(backend, job, plan);
       job = await settle(backend, job, plan);
     }
     return jobView(backend, job, plan, job.status === "running" ? waiting : undefined);
@@ -838,7 +956,7 @@ export async function generateMascot(
   if (plan.status !== "quoted") {
     throw new MascotError("conflict", "This plan was already generated. Poll its job instead.");
   }
-  missingSettingsGuard(backend);
+  await missingSettingsGuard(backend);
   if (await backend.runningJob(owner)) {
     throw new MascotError(
       "rate_limited",
@@ -936,7 +1054,7 @@ export async function previewHero(
       `Free previews are limited to ${LIMITS.previewsPerDay} a day per account.`,
     );
   }
-  missingSettingsGuard(backend);
+  await missingSettingsGuard(backend);
   const pack = await backend.referencePack(plan.character);
   if (!pack) {
     throw new MascotError("unavailable", `The ${plan.character} reference pack is not ready yet.`);
