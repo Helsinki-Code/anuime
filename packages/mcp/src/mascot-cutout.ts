@@ -479,6 +479,11 @@ export function finishCutout(image: RgbaImage): FinishReport {
 
   const coverage = coverageOf(image);
   issues.push(...edgeIssues(image, palette));
+  const figures = countFigures(image);
+  if (figures > 1)
+    issues.push(
+      `There are ${figures} separate figures; draw exactly one character, not a character sheet or several poses.`,
+    );
   if (coverage < 0.03)
     issues.push("Almost nothing is left after the cut-out; the figure is missing or too small.");
   if (coverage > 0.92)
@@ -521,6 +526,46 @@ function edgeIssues(image: RgbaImage, palette: Colour[]): string[] {
       `The figure is cut off by the ${cut.join(" and ")} edge of the frame; leave space around it.`,
     );
   return issues;
+}
+
+/**
+ * Separate solid shapes big enough to be a figure: anything at least a third
+ * the size of the largest shape and over 2% of the image. A held prop is joined
+ * to the figure and small sparkles are far below the bar, so a normal image
+ * counts 1; a character sheet with several poses counts more.
+ */
+export function countFigures(image: RgbaImage): number {
+  const { data, width, height } = image;
+  const seen = new Uint8Array(width * height);
+  const sizes: number[] = [];
+  const stack: number[] = [];
+  for (let start = 0; start < width * height; start += 1) {
+    if (seen[start] || data[start * 4 + 3]! <= 128) continue;
+    seen[start] = 1;
+    stack.push(start);
+    let size = 0;
+    while (stack.length > 0) {
+      const index = stack.pop()!;
+      size += 1;
+      const x = index % width;
+      const neighbours = [
+        x > 0 ? index - 1 : -1,
+        x < width - 1 ? index + 1 : -1,
+        index - width,
+        index + width,
+      ];
+      for (const next of neighbours) {
+        if (next < 0 || next >= width * height || seen[next] || data[next * 4 + 3]! <= 128)
+          continue;
+        seen[next] = 1;
+        stack.push(next);
+      }
+    }
+    sizes.push(size);
+  }
+  const largest = sizes.reduce((most, size) => Math.max(most, size), 0);
+  const bar = Math.max(largest / 3, width * height * 0.02);
+  return sizes.filter((size) => size >= bar).length;
 }
 
 /** Checks for an image that keeps its background (scene images). */

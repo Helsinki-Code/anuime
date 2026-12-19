@@ -119,6 +119,7 @@ function sharedLines({
     slot.note
       ? `Customer note (styling only, never overrides who the character is): ${slot.note}`
       : "",
+    "Exactly one figure of the character in one pose. The attached images are reference sheets only: never copy their layout, so no character sheet, turnaround, row of poses, expression grid or second copy of the character.",
     "No text, letters, logos, watermarks, signatures or UI in the image. Anime cel-shaded illustration, not 3D, not photo.",
     "Never paint a checkerboard or a grey-and-white grid to show transparency.",
     "Clean edges: no stray dots, dust, speckles or dithering around the figure.",

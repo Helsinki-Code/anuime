@@ -6,7 +6,10 @@ import {
   advanceBuild,
   allowedCommand,
   buildBrief,
+  BuildSliceError,
+  compactMessages,
   creditsUsed,
+  isTemporaryBuildProblem,
   mascotImagesFile,
   safePath,
   trimMessages,
@@ -480,5 +483,144 @@ describe("site build service", () => {
     expect(-charge).toBeGreaterThan(0);
     expect(-charge).toBeLessThanOrEqual(-held);
     expect(view.credits.charged).toBe(-charge);
+  });
+
+  /** An agent that answers once, then hits the provider's rate limit `limited` times, then writes the site. */
+  function rateLimitedAgent(limited: number): SiteBuildHost["agentTurn"] {
+    let calls = 0;
+    const script = scriptedAgent([
+      [call("w", "write_file", { path: "src/pages/Home.tsx", content: "x" })],
+      writePages,
+    ]);
+    return (messages, tools) => {
+      calls += 1;
+      if (calls >= 2 && calls < 2 + limited) {
+        return Promise.reject(new Error("Agent gateway answered 429."));
+      }
+      return script(messages, tools);
+    };
+  }
+
+  it("waits on a rate limit and continues by itself, keeping the work done", async () => {
+    const { host, builds } = memoryHost(memoryWorkspace().workspace, rateLimitedAgent(2));
+    const { backend, ledger } = backendWith(200, host);
+    let clock = Date.parse("2026-12-19T04:00:00.000Z");
+    (backend as { now?: () => number }).now = () => clock;
+    const started = await startSiteBuild(backend, OWNER, { planId: plan.id });
+
+    let view = await pollSiteBuild(backend, OWNER, { buildId: started.buildId });
+    expect(view.status).toBe("running");
+    const waiting = builds.get(started.buildId)!;
+    expect(waiting.retryAt).toBeDefined();
+    // The turn before the 429 is kept: its tokens are counted and its message saved.
+    expect(waiting.turns).toBe(1);
+    expect(waiting.usage.inputTokens).toBeGreaterThan(0);
+    expect(view.agent.activity.join(" ")).toContain("asked to slow down");
+
+    for (let poll = 0; poll < 8 && view.status === "running"; poll += 1) {
+      clock += 10 * 60_000;
+      view = await pollSiteBuild(backend, OWNER, { buildId: started.buildId });
+    }
+    expect(view.status).toBe("delivered");
+    expect(ledger.get(`site:charge:${started.buildId}`)).toBeLessThan(0);
+  });
+
+  it("charges nothing for a failed build and can resume it", async () => {
+    const broken = { value: true };
+    const space = memoryWorkspace({ breakBuild: () => broken.value });
+    const { host, builds } = memoryHost(space.workspace, scriptedAgent([writePages]));
+    const { backend, ledger } = backendWith(200, host);
+    const started = await startSiteBuild(backend, OWNER, { planId: plan.id });
+
+    let view = started;
+    for (let poll = 0; poll < 20 && view.status === "running"; poll += 1) {
+      view = await pollSiteBuild(backend, OWNER, { buildId: started.buildId });
+    }
+    expect(view.status).toBe("failed");
+    expect(view.credits.charged).toBe(0);
+    expect(ledger.has(`site:charge:${started.buildId}`)).toBe(false);
+    expect(ledger.get(`site:release:${started.buildId}`)).toBe(
+      -ledger.get(`site:hold:${started.buildId}`)!,
+    );
+    expect(view.next).toContain("resume: true");
+
+    broken.value = false;
+    view = await pollSiteBuild(backend, OWNER, { buildId: started.buildId, resume: true });
+    expect(ledger.get(`site:hold:${started.buildId}:resume1`)).toBeLessThan(0);
+    for (let poll = 0; poll < 10 && view.status === "running"; poll += 1) {
+      view = await pollSiteBuild(backend, OWNER, { buildId: started.buildId });
+    }
+    expect(view.status).toBe("delivered");
+    expect(builds.get(started.buildId)!.resumes).toBe(1);
+    expect(ledger.get(`site:release:${started.buildId}:resume1`)).toBe(
+      -ledger.get(`site:hold:${started.buildId}:resume1`)!,
+    );
+    expect(ledger.get(`site:charge:${started.buildId}:resume1`)).toBeLessThan(0);
+  });
+
+  it("answers a status check at once and works after the answer", async () => {
+    const { host } = memoryHost(memoryWorkspace().workspace, scriptedAgent([writePages]));
+    const { backend } = backendWith(200, host);
+    const queued: Promise<unknown>[] = [];
+    const started = await startSiteBuild(backend, OWNER, { planId: plan.id });
+    (backend as { background?: (work: Promise<unknown>) => void }).background = (work) => {
+      queued.push(work);
+    };
+    const view = await pollSiteBuild(backend, OWNER, { buildId: started.buildId });
+    expect(view.phase).toBe("setup");
+    expect(queued).toHaveLength(1);
+    await Promise.all(queued);
+  });
+});
+
+describe("site build resilience", () => {
+  it("knows which problems go away by waiting", () => {
+    expect(isTemporaryBuildProblem("Agent gateway answered 429.")).toBe(true);
+    expect(isTemporaryBuildProblem("Agent gateway answered 503.")).toBe(true);
+    expect(isTemporaryBuildProblem("The operation was aborted due to timeout")).toBe(true);
+    expect(isTemporaryBuildProblem("Agent gateway answered 400.")).toBe(false);
+    expect(isTemporaryBuildProblem("The site still fails AnUIme's checks")).toBe(false);
+  });
+
+  it("keeps a slice's progress when the agent call fails", async () => {
+    const space = memoryWorkspace();
+    let calls = 0;
+    const agent: SiteBuildHost["agentTurn"] = (messages, tools) => {
+      calls += 1;
+      if (calls === 2) return Promise.reject(new Error("Agent gateway answered 429."));
+      return scriptedAgent([
+        [call("w", "write_file", { path: "src/pages/Home.tsx", content: "x" })],
+      ])(messages, tools);
+    };
+    const { host } = memoryHost(space.workspace, agent);
+    const error = await advanceBuild(context(host), freshBuild()).catch((thrown) => thrown);
+    expect(error).toBeInstanceOf(BuildSliceError);
+    expect((error as BuildSliceError).build.turns).toBe(1);
+    expect((error as BuildSliceError).build.phase).toBe("coding");
+  });
+
+  it("shortens old file writes and long output, keeping recent steps whole", () => {
+    const big = "y".repeat(5_000);
+    const messages: AgentMessage[] = [
+      { role: "system", content: "s" },
+      { role: "user", content: "brief" },
+    ];
+    for (let index = 0; index < 20; index += 1) {
+      messages.push({
+        role: "assistant",
+        content: "",
+        tool_calls: [call(`c${index}`, "write_file", { path: `src/p${index}.tsx`, content: big })],
+      });
+      messages.push({ role: "tool", tool_call_id: `c${index}`, content: big });
+    }
+    const compact = compactMessages(messages);
+    expect(compact).toHaveLength(messages.length);
+    const first = compact[2] as Extract<AgentMessage, { role: "assistant" }>;
+    expect(first.tool_calls![0]!.function.arguments).toContain("written earlier");
+    expect(first.tool_calls![0]!.function.arguments).toContain("src/p0.tsx");
+    expect((compact[3] as { content: string }).content.length).toBeLessThan(1_000);
+    const last = compact.at(-2) as Extract<AgentMessage, { role: "assistant" }>;
+    expect(last.tool_calls![0]!.function.arguments.length).toBeGreaterThan(5_000);
+    expect(JSON.stringify(compact).length).toBeLessThan(JSON.stringify(messages).length / 2);
   });
 });

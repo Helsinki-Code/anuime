@@ -72,7 +72,7 @@ export function registerSiteTools(server: McpServer): void {
     {
       title: "Site builder: plan a whole website",
       description:
-        "Hand a whole website to AnUIme's own agent (the AnUIme Studio agent), styled as Kira's, Mochi's or Atlas's world and built from AnUIme's tested section blocks with business-themed mascot images. Send mode 'existing' with the site's public URLs (only those pages are read, nothing is crawled), or mode 'new' with business details. Returns the site plan (pages, sections, the block that builds each, mascot image spots) and a price estimate in credits: a low and high range and the most it will ever charge, plus the balance and packs to buy if short. Delivery is always a site hosted by AnUIme; add repo (owner/name) to also get the code as a pull request. Send planId with edits to change pages or sections, or planId alone to see a plan again. Planning is free: needs an AnUIme account and spends no credits. When the customer approves, send planId with approve: true: AnUIme holds the estimate's top, its own agent builds the site in an isolated sandbox, Make Mascot makes the images, AnUIme checks everything and hosts it on <name>.sites.anuime.com. Then poll with buildId; each result has an `agent` block saying what AnUIme's agent is doing. Only what was used is charged.",
+        "Hand a whole website to AnUIme's own agent (the AnUIme Studio agent), styled as Kira's, Mochi's or Atlas's world and built from AnUIme's tested section blocks with business-themed mascot images. Send mode 'existing' with the site's public URLs (only those pages are read, nothing is crawled), or mode 'new' with business details. Returns the site plan (pages, sections, the block that builds each, mascot image spots) and a price estimate in credits: a low and high range and the most it will ever charge, plus the balance and packs to buy if short. Delivery is always a site hosted by AnUIme; add repo (owner/name) to also get the code as a pull request. Send planId with edits to change pages or sections, or planId alone to see a plan again. Planning is free: needs an AnUIme account and spends no credits. When the customer approves, send planId with approve: true: AnUIme holds the estimate's top, its own agent builds the site in an isolated sandbox, Make Mascot makes the images, AnUIme checks everything and hosts it on <name>.sites.anuime.com. Then poll with buildId (each poll answers at once); each result has an `agent` block saying what AnUIme's agent is doing. Rate limits and other temporary problems make the build wait and continue by itself. Only a delivered site is charged, for what was used; a failed build costs nothing and can be resumed with buildId and resume: true.",
       inputSchema: {
         apiKey: ApiKey,
         planId: z.string().uuid().optional().describe("A plan to show again, edit or approve."),
@@ -86,6 +86,12 @@ export function registerSiteTools(server: McpServer): void {
           .optional()
           .describe(
             "With buildId: the customer approved more credits for a build that hit its limit.",
+          ),
+        resume: z
+          .boolean()
+          .optional()
+          .describe(
+            "With buildId: continue a failed build from where it stopped. A failed build is never charged; resuming takes a new hold.",
           ),
         edits: EditsSchema.optional(),
         mode: z.enum(["existing", "new"]).optional().describe("Required for a new plan."),
@@ -112,7 +118,7 @@ export function registerSiteTools(server: McpServer): void {
       annotations: { readOnlyHint: false, idempotentHint: false, openWorldHint: true },
     },
     async (
-      { apiKey, planId, edits, mode, character, approve, buildId, approveMore, ...input },
+      { apiKey, planId, edits, mode, character, approve, buildId, approveMore, resume, ...input },
       extra,
     ) =>
       guarded(async () => {
@@ -120,7 +126,7 @@ export function registerSiteTools(server: McpServer): void {
           configuredMascotBackend(),
           apiKey ?? bearer(extra),
         );
-        if (buildId) return pollSiteBuild(backend, owner, { buildId, approveMore });
+        if (buildId) return pollSiteBuild(backend, owner, { buildId, approveMore, resume });
         if (planId && approve) {
           if (edits) {
             throw new MascotError(

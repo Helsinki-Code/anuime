@@ -18,7 +18,9 @@ import type { CharacterId } from "./schema.js";
 import {
   advanceBuild,
   BUILD_LIMITS,
+  BuildSliceError,
   creditsUsed,
+  isTemporaryBuildProblem,
   type SiteBuild,
   type SiteBuildHost,
   type SiteImage,
@@ -181,7 +183,9 @@ function buildView(build: SiteBuild, plan: SitePlan) {
             : build.status,
       now:
         build.status === "running"
-          ? PHASE_NOW[build.phase]
+          ? build.retryAt && Date.parse(build.retryAt) > Date.now()
+            ? `Waiting for AnUIme's AI provider (it asked to slow down); continuing by itself at ${build.retryAt}. Nothing is lost and the wait is not charged.`
+            : PHASE_NOW[build.phase]
           : build.status === "paused"
             ? (build.error ?? "Paused.")
             : build.status === "needs_approval"
@@ -215,7 +219,9 @@ function buildView(build: SiteBuild, plan: SitePlan) {
           ? "Ask the user to approve more credits; then send buildId with approveMore: true."
           : build.status === "paused"
             ? "AnUIme has been alerted. Poll again later; nothing is charged while paused."
-            : "Nothing more will happen with this build.",
+            : build.status === "failed"
+              ? "Nothing was charged for this failed build. Send buildId with resume: true to continue it from where it stopped (a new hold is taken)."
+              : "Nothing more will happen with this build.",
   };
 }
 
@@ -321,7 +327,7 @@ export async function startSiteBuild(
 export async function pollSiteBuild(
   backend: MascotBackend,
   owner: string,
-  input: { buildId: string; approveMore?: boolean },
+  input: { buildId: string; approveMore?: boolean; resume?: boolean },
 ) {
   const host = hostOf(backend);
   let build = await host.getBuild(owner, input.buildId);
@@ -341,7 +347,7 @@ export async function pollSiteBuild(
     }
     await backend.addLedgerEntry(
       owner,
-      `site:hold:${build.id}:${build.cap}`,
+      `site:hold:${build.id}:${build.resumes ? `resume${build.resumes}:` : ""}${build.cap}`,
       -extra,
       "Site build extra hold",
     );
@@ -354,10 +360,71 @@ export async function pollSiteBuild(
     await host.saveBuild(build);
   }
 
+  if (input.resume) build = await resumeBuild(backend, host, build, plan);
+
   if (build.status === "running" || build.status === "paused") {
-    build = await advance(backend, host, build.id, owner);
+    // A status check answers at once. The work runs after the answer (up to one
+    // slice), so a poll never waits minutes for the agent or the sandbox.
+    if (backend.background) {
+      backend.background(advance(backend, host, build.id, owner).catch(() => undefined));
+    } else {
+      build = await advance(backend, host, build.id, owner);
+    }
   }
   return buildView(build, plan);
+}
+
+/** Continue a failed build from where it stopped, with a fresh hold. */
+async function resumeBuild(
+  backend: MascotBackend,
+  host: SiteBuildHost,
+  build: SiteBuild,
+  plan: SitePlan,
+): Promise<SiteBuild> {
+  if (build.status !== "failed") {
+    throw new MascotError("invalid", "Only a failed build can be resumed.");
+  }
+  const running = await host.runningBuild(build.owner);
+  if (running && running.id !== build.id) {
+    throw new MascotError(
+      "conflict",
+      `Another site build is running (buildId ${running.id}). Wait for it to finish first.`,
+    );
+  }
+  const used = Math.ceil(creditsUsed(build.usage) - 1e-9);
+  const cap = used + agentCap(plan).agent;
+  if ((await backend.balance(build.owner)) < cap) {
+    throw new MascotError(
+      "payment_required",
+      `Resuming holds up to ${cap} credits (the ${used} already used plus a new allowance); the balance is too low.`,
+      { checkoutUrl: await backend.checkoutUrl(build.owner, "credits20") },
+    );
+  }
+  const resumes = (build.resumes ?? 0) + 1;
+  await backend.addLedgerEntry(
+    build.owner,
+    `site:hold:${build.id}:resume${resumes}`,
+    -cap,
+    "Site build hold (resumed)",
+  );
+  // A fix round that ran out is given room again; everything else continues as it was.
+  const resumed: SiteBuild = {
+    ...build,
+    status: "running",
+    resumes,
+    cap,
+    charged: undefined,
+    error: undefined,
+    retryAt: undefined,
+    waits: 0,
+    fixRounds: build.phase === "checking" ? 0 : build.fixRounds,
+    activity: [
+      ...build.activity,
+      `Resumed from the ${build.phase} step: up to ${cap} credits held.`,
+    ].slice(-12),
+  };
+  await host.saveBuild(resumed);
+  return resumed;
 }
 
 async function refreshImages(
@@ -385,15 +452,25 @@ async function refreshImages(
 
 /** Release every hold and charge what was used, never more than the held total. */
 async function settle(backend: MascotBackend, build: SiteBuild): Promise<number> {
-  const used = Math.min(build.cap, Math.ceil(creditsUsed(build.usage) - 1e-9));
+  const round = build.resumes ? `:resume${build.resumes}` : "";
+  // Only a delivered site is charged. A build that fails is on AnUIme.
+  const used =
+    build.status === "delivered"
+      ? Math.min(build.cap, Math.ceil(creditsUsed(build.usage) - 1e-9))
+      : 0;
   await backend.addLedgerEntry(
     build.owner,
-    `site:release:${build.id}`,
+    `site:release:${build.id}${round}`,
     build.cap,
     "Site build hold released",
   );
   if (used > 0) {
-    await backend.addLedgerEntry(build.owner, `site:charge:${build.id}`, -used, "Site build");
+    await backend.addLedgerEntry(
+      build.owner,
+      `site:charge:${build.id}${round}`,
+      -used,
+      "Site build",
+    );
   }
   return Math.max(0, used);
 }
@@ -408,6 +485,7 @@ async function advance(
   const current = await host.getBuild(owner, buildId);
   if (!current) throw new MascotError("not_found", "The build disappeared.");
   if (current.status !== "running" && current.status !== "paused") return current;
+  if (current.retryAt && Date.parse(current.retryAt) > at) return current;
   if (!(await host.claimBuild(buildId, iso(at), iso(at + BUILD_LIMITS.leaseMs)))) return current;
 
   const plan = await planFor(backend, owner, current.planId);
@@ -446,12 +524,33 @@ async function advance(
       },
       build,
     );
+    build = { ...build, retryAt: undefined, waits: 0 };
   } catch (error) {
+    // Keep what the slice did before it stopped.
+    if (error instanceof BuildSliceError) build = { ...error.build, status: "running" };
     const message = error instanceof Error ? error.message : String(error);
-    if (
-      isSetupProblem(message) ||
-      /sandbox|VERCEL_|gateway answered 5|ECONN|timed? ?out/iu.test(message)
-    ) {
+    if (isTemporaryBuildProblem(message)) {
+      const waits = (build.waits ?? 0) + 1;
+      const delay = Math.min(
+        BUILD_LIMITS.retryMaxMs,
+        BUILD_LIMITS.retryBaseMs * 2 ** Math.min(waits - 1, 6),
+      );
+      if (waits === BUILD_LIMITS.waitsBeforeAlert) {
+        backend.alert?.(`Site build ${build.id} keeps waiting: ${message}`);
+      }
+      build = {
+        ...build,
+        waits,
+        retryAt: iso(now(backend) + delay),
+        activity:
+          waits === 1
+            ? [
+                ...build.activity,
+                `AnUIme's AI provider asked to slow down (${message.replace(/\.$/u, "")}). The build waits and continues by itself; nothing is lost.`,
+              ].slice(-12)
+            : build.activity,
+      };
+    } else if (isSetupProblem(message) || /sandbox|VERCEL_/iu.test(message)) {
       if (current.status !== "paused") backend.alert?.(`Site build ${build.id} paused: ${message}`);
       build = { ...build, status: "paused", error: `${PAUSE}${message.slice(0, 300)}` };
     } else {

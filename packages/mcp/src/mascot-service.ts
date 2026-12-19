@@ -147,7 +147,7 @@ export type MascotBackend = {
   /** Pixel repair: real transparency, no checkerboard, no specks. */
   finishImage?(
     image: Uint8Array,
-    options: { transparent: boolean; aspectRatio?: string },
+    options: { transparent: boolean; aspectRatio?: string; sizePx?: number },
   ): Promise<FinishedImage>;
   /**
    * Server settings or parts (like the image library) that are missing or broken.
@@ -733,6 +733,7 @@ async function advance(
       ? await backend.finishImage(raw, {
           transparent: planned.transparent,
           aspectRatio: planned.aspectRatio,
+          sizePx: planned.sizePx,
         })
       : { png: raw, preview: raw, issues: [], repairs: [] };
     const verdict =
