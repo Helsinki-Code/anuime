@@ -18,6 +18,7 @@ import {
   siteMotionPlan,
 } from "./mascot-motion.js";
 import {
+  applyTheme,
   buildSlots,
   editSlots,
   MascotError,
@@ -36,6 +37,7 @@ import {
   chooseSheets,
   parseCheckAnswer,
 } from "./mascot-prompt.js";
+import { deriveTheme, filterThemeText, type ThemeOverride } from "./mascot-theme.js";
 import type { CharacterId } from "./schema.js";
 
 export type SlotStatus = "pending" | "working" | "delivered" | "flagged" | "failed";
@@ -174,6 +176,7 @@ function planView(plan: MascotPlan) {
     planId: plan.id,
     character: plan.character,
     siteName: plan.siteName,
+    theme: plan.theme,
     brandColours: plan.brandColours,
     status: plan.status,
     slotCount: plan.slots.length,
@@ -215,6 +218,8 @@ export async function scanSite(
     urls?: string[];
     brief?: string;
     brandColours?: string[];
+    business?: string;
+    theme?: ThemeOverride;
   },
 ) {
   await limitScansAndQuotes(backend, owner, "mascot.scan");
@@ -241,7 +246,22 @@ export async function scanSite(
       "Send the site's pages (routes, purposes, sections and copy), public URLs, or a short brief for a new site.",
     );
   }
-  const slots = buildSlots({ pages, brief: input.brief?.slice(0, 2000) });
+  const theme = deriveTheme({
+    business: input.business,
+    hints: [
+      input.siteName,
+      input.brief?.slice(0, 2000),
+      ...pages.flatMap((page) => [
+        page.purpose,
+        ...(page.sections ?? []).map((section) => `${section.name} ${section.copy ?? ""}`),
+      ]),
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .slice(0, 6000),
+    override: input.theme,
+  });
+  const slots = applyTheme(buildSlots({ pages, brief: input.brief?.slice(0, 2000) }), theme);
   if (slots.length === 0) {
     throw new MascotError(
       "invalid",
@@ -258,12 +278,19 @@ export async function scanSite(
     status: "draft",
     exclusiveVariant: false,
     createdAt: iso(now(backend)),
+    ...(theme ? { theme } : {}),
   };
   await backend.savePlan(plan);
   return {
     ...planView(plan),
     quote: await quoteView(backend, owner, plan),
     ...(skippedUrls.length > 0 ? { skippedUrls } : {}),
+    ...(theme
+      ? {}
+      : {
+          themeHint:
+            "No business was recognised, so the character will wear their own outfit. Send business (what the site does) or theme to dress them for the site.",
+        }),
     next: "Review the slots with the customer. Call anuime_quote with the planId (and any slots to remove or add) to approve the plan and get the final price.",
   };
 }
@@ -276,6 +303,8 @@ export async function quotePlan(
     removeSlotIds?: string[];
     addSlots?: SlotAddition[];
     exclusiveVariant?: boolean;
+    /** Replace the activity of existing slots. */
+    slotActivities?: { slotId: string; activity: string }[];
   },
 ) {
   await limitScansAndQuotes(backend, owner, "mascot.quote");
@@ -287,7 +316,24 @@ export async function quotePlan(
       "This plan has already been generated. Run a new scan to plan more images.",
     );
   }
-  const slots = editSlots(plan.slots, input.removeSlotIds, input.addSlots);
+  const changed = new Map<string, string>();
+  for (const { slotId, activity } of input.slotActivities ?? []) {
+    if (!plan.slots.some((slot) => slot.id === slotId)) {
+      throw new MascotError("invalid", `Unknown slot id: ${slotId}.`);
+    }
+    const clean = filterThemeText(activity, `activity for ${slotId}`);
+    if (clean) changed.set(slotId, clean);
+  }
+  const slots = applyTheme(
+    editSlots(
+      plan.slots.map((slot) =>
+        changed.has(slot.id) ? { ...slot, activity: changed.get(slot.id) } : slot,
+      ),
+      input.removeSlotIds,
+      input.addSlots,
+    ),
+    plan.theme,
+  );
   if (slots.length === 0) throw new MascotError("invalid", "A plan needs at least one slot.");
   const next: MascotPlan = {
     ...plan,
@@ -452,13 +498,21 @@ async function advance(
         brandColours: plan.brandColours,
         styleSeed,
         variantNote: variant?.status === "approved" ? variant.note : undefined,
+        theme: plan.theme,
       }),
       sheets,
       aspectRatio: planned.aspectRatio,
       seed: styleSeed.seed,
     });
     const verdict = parseCheckAnswer(
-      await backend.checkImage({ prompt: buildCheckPrompt(plan.character), image, sheets }),
+      await backend.checkImage({
+        prompt: buildCheckPrompt(plan.character, {
+          theme: plan.theme,
+          activity: planned.activity,
+        }),
+        image,
+        sheets,
+      }),
     );
     if (!verdict.pass) {
       // Retried at AnUIme's cost; after the last try it goes to review, not to the customer.

@@ -318,6 +318,11 @@ export type CharacterSpec = {
   description: string;
   /** The details models get wrong. The on-model check grades each line. */
   checklist: readonly string[];
+  /**
+   * Who the character is, whatever they wear. A site theme swaps the outfit and
+   * props, but these lines always hold and are always graded.
+   */
+  identity: readonly string[];
 };
 
 export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
@@ -332,6 +337,12 @@ export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
       "Eyes are violet-grey.",
       "The coat is midnight black with a high collar and violet light seams.",
     ],
+    identity: [
+      "Hair is black and chin-length in front, longer at the back; there is no long ponytail.",
+      "Eyes are violet-grey.",
+      "Her right forearm is cybernetic, with a thin silver seam at the elbow, wherever the arm is visible.",
+      "Face, build and line style match the reference sheets.",
+    ],
   },
   mochi: {
     name: "Yume Mochizuki (Mochi)",
@@ -344,6 +355,12 @@ export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
       "The robe is layered cream and sakura with oversized sleeves and a lavender bow.",
       "Pearls float near her as a halo or trail.",
     ],
+    identity: [
+      "Hair is a pink-to-lavender gradient in two loose buns with ribbon tails.",
+      "Eyes are large and amber.",
+      "Crescent hairpins sit in her hair.",
+      "Face, petite build and line style match the reference sheets.",
+    ],
   },
   atlas: {
     name: "Atlas Rennick",
@@ -355,6 +372,12 @@ export const CHARACTER_SPECS: Record<CharacterId, CharacterSpec> = {
       "He has the Gridforge gauntlet or its hammer form, and only one hammer.",
       "Rivet, a palm-sized repair drone, is present when the framing allows.",
       "Clothing is heavy modular workwear, not armour and not a suit.",
+    ],
+    identity: [
+      "Skin is dark brown; he has a short beard and close-cropped hair with a grey streak.",
+      "Eyes are steel-blue.",
+      "He is tall and broad-shouldered.",
+      "Face, build and line style match the reference sheets.",
     ],
   },
 };

@@ -1,7 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod/v3";
 
-import { MOODS, POSES, SLOT_KINDS } from "./mascot-catalog.js";
+import { MOODS, POSES, SLOT_KINDS, type SlotKind } from "./mascot-catalog.js";
 import { MOTION_FORMATS } from "./mascot-motion.js";
 import { MascotError } from "./mascot-plan.js";
 import {
@@ -104,7 +104,7 @@ export function registerMascotTools(server: McpServer): void {
     {
       title: "Make Mascot: scan a site",
       description:
-        "Plan where Kira, Mochi or Atlas belongs on a customer's site as its mascot. Send what you already have from the codebase (routes, page purposes, section outline and copy), or a short brief for a new site, or up to 5 public URLs to read. Returns a mascot plan with one slot per useful spot (pose, mood, size, aspect ratio, reason), the slot count and a price quote. Needs an AnUIme account API key; spends no credits and generates nothing.",
+        "Plan where Kira, Mochi or Atlas belongs on a customer's site as its mascot. Send what you already have from the codebase (routes, page purposes, section outline and copy), or a short brief for a new site, or up to 5 public URLs to read. Send `business` too: AnUIme works out a work outfit, props, setting and a fitting activity per slot for that business (a plumbing site gets the character in plumber's workwear fixing pipes), while face, hair, eyes and signature marks stay locked. Returns a mascot plan with the theme and one slot per useful spot (pose, mood, activity, size, aspect ratio, reason), the slot count and a price quote. Needs an AnUIme account API key; spends no credits and generates nothing.",
       inputSchema: {
         apiKey: ApiKey,
         character: CharacterIdSchema,
@@ -123,6 +123,31 @@ export function registerMascotTools(server: McpServer): void {
           .max(5)
           .optional()
           .describe("Brand colours as hex, for example #0ea5e9."),
+        business: z
+          .string()
+          .max(300)
+          .optional()
+          .describe(
+            "What the business does, in one line, for example 'Emergency plumbing and drain repair in Austin'. The character is dressed for it and every image shows them doing that work. Always send it.",
+          ),
+        theme: z
+          .object({
+            outfit: z.string().max(200).optional(),
+            props: z.array(z.string().max(80)).max(4).optional(),
+            setting: z.string().max(200).optional(),
+            activities: z
+              .object(
+                Object.fromEntries(
+                  SLOT_KINDS.map((kind) => [kind, z.string().max(200).optional()]),
+                ) as Record<SlotKind, z.ZodOptional<z.ZodString>>,
+              )
+              .partial()
+              .optional(),
+          })
+          .optional()
+          .describe(
+            "Optional. Replace any part of the theme AnUIme derives from the business: the work outfit, up to 4 props, the setting, or the activity per slot kind. Use it when you know the business better than one line says.",
+          ),
       },
       annotations: { readOnlyHint: false, idempotentHint: false, openWorldHint: true },
     },
@@ -156,10 +181,22 @@ export function registerMascotTools(server: McpServer): void {
                 .max(160)
                 .optional()
                 .describe("Optional styling note. Filtered; cannot change the character."),
+              activity: z
+                .string()
+                .max(200)
+                .optional()
+                .describe("What the character is doing in this image, for this business."),
             }),
           )
           .max(40)
           .optional(),
+        slotActivities: z
+          .array(z.object({ slotId: z.string().max(20), activity: z.string().max(200) }))
+          .max(40)
+          .optional()
+          .describe(
+            "Change what the character is doing in planned slots, for example a plumber fixing a leak under a sink. Filtered; cannot change the character.",
+          ),
         exclusiveVariant: z
           .boolean()
           .optional()
