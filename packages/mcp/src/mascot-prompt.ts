@@ -138,7 +138,7 @@ export function buildCheckPrompt(
       ? [
           ...spec.identity,
           `They wear an outfit for the business (${theme.business}): ${theme.outfit}. A different outfit from the sheets is correct here.`,
-          `The signature anchors are visible where the framing allows: ${spec.anchors.join("; ")}.`,
+          `The signature anchors are visible where the framing allows: ${spec.anchors.join("; ")}. Small differences in an anchor's exact number, length or placement are fine; fail this line only when an anchor is missing or plainly wrong.`,
           `The look matches: ${LOOK_DIRECTIONS[theme.look ?? "friendly"]}`,
         ]
       : spec.checklist),

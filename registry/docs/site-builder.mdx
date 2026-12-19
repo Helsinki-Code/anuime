@@ -7,7 +7,7 @@ group: Agents
 
 The site builder is the `anuime_build_site` tool on the AnUIme MCP server at `https://anuime.com/mcp`. Your coding agent sends your existing site or your business details and picks Kira, Mochi or Atlas. AnUIme's own agent, the AnUIme Studio agent, plans the whole site in that character's world, built from AnUIme's tested section blocks with business-themed mascot images.
 
-Planning is free and builds nothing. Building starts with the next AnUIme release.
+Planning is free. When you approve a plan, AnUIme builds the site, checks it and hosts it on `<name>.sites.anuime.com`.
 
 ## Plan a site
 
@@ -17,6 +17,18 @@ Planning is free and builds nothing. Building starts with the next AnUIme releas
 The answer lists every page, its sections, the AnUIme block that builds each section, and where a mascot image goes. Send the `planId` back with `edits` to add or remove pages and sections, or with nothing to see the plan again. The home page always stays.
 
 The character has to fit the business, as in [Make Mascot](/docs/make-mascot): Mochi is 17, so no bars or nightlife.
+
+## Build it
+
+Send the `planId` with `approve: true` once you have seen the estimate. AnUIme holds the estimate's top and starts the build. Then poll with the `buildId` about every 30 seconds; each poll moves the build on.
+
+1. **Setup.** An isolated Vercel Sandbox gets a Vite + React project with the character's theme and the plan's section blocks, added by the `anuime` CLI. The sandbox can reach npm and AnUIme's registry and nothing else.
+2. **Writing.** The AnUIme Studio agent writes every page from its blocks with your real copy, a header, a footer and contact details. It runs on AnUIme's servers and works in the sandbox through a few tools: list, read and write project files, and a short list of allowed commands (`npm run build`, `npx anuime add`). No keys ever enter the sandbox.
+3. **Images.** At the same time, [Make Mascot](/docs/make-mascot) makes the site's mascot images in the business's outfit and setting. They are placed once they pass inspection.
+4. **Checks.** The build must pass, every planned page must exist and be routed, no demo copy may remain, and every page must pass `anuime_review`. Problems go back to the agent to fix.
+5. **Hosting.** The site goes live on `<name>.sites.anuime.com`.
+
+Each poll returns an `agent` block, as in Make Mascot: what AnUIme's agent is doing now, recent activity and an estimate of the time left. If a build reaches its approved credits before finishing, it stops with `needs_approval`; send `buildId` with `approveMore: true` to continue. A server fault pauses the build and charges nothing. One build runs at a time per account, and 3 a day.
 
 ## Delivery
 

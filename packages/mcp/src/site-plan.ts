@@ -115,6 +115,20 @@ export type SiteEstimate = {
   hostingPerMonth: number;
 };
 
+/** The customer's own words, kept so the build agent can write real copy. */
+export type SiteBrief = {
+  name?: string;
+  description?: string;
+  audience?: string;
+  services?: string[];
+  location?: string;
+  contact?: string;
+  tone?: string;
+};
+
+/** An existing site's page copy (trimmed), so the rebuild keeps its words. */
+export type SiteSourcePage = { route: string; purpose?: string; copy: string };
+
 export type SitePlan = {
   id: string;
   owner: string;
@@ -129,6 +143,8 @@ export type SitePlan = {
   brandColour?: string;
   planner: "agent" | "rules";
   status: "draft";
+  brief?: SiteBrief;
+  source?: SiteSourcePage[];
   createdAt: string;
 };
 
