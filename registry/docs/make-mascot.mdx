@@ -66,10 +66,20 @@ Images are delivered ready to publish, with nothing left to fix by hand. Every i
 
 An image that fails any step is retried with the reasons it failed, at AnUIme's cost. Every delivered image comes as WebP and PNG, and `repairs` lists what was fixed automatically.
 
+## Watching the work
+
+All of this runs in a separate agent inside AnUIme, the AnUIme Studio agent. Your coding agent does not generate, edit or check images. Each job result carries an `agent` block your agent can relay while it polls:
+
+- `state`: `queued`, `working`, `paused` or `finished`.
+- `now`: what the Studio agent is doing this moment, for example "slot-2 (hero on /): generating, repairing and inspecting now (try 2 of 4, started 18s ago)."
+- `activity`: one line per image, including why a try was rejected and what was repaired.
+- `etaSeconds`: a rough estimate while work remains.
+
 ## When something goes wrong
 
 - If AnUIme is missing a server setting, generation does not start. Nothing is charged and the plan is unchanged.
 - A temporary server problem pauses the job until the next poll. It does not use up an image's tries or credits.
+- A server fault that only AnUIme can fix (a missing setting or a broken image library) pauses the job with `state: "paused"`. AnUIme is alerted, nothing is charged, no tries are used, and the job resumes by itself once it is fixed.
 - Sending the `planId` again returns the plan's job, so a plan is never stuck.
 - Failed or flagged images were never charged. Retry them free with `jobId` and `retryFailed: true`.
 
