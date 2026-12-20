@@ -74,6 +74,9 @@ export function SiteFooter() {
           <Link to="/characters" className={footerLinkClass}>
             Characters
           </Link>
+          <Link to="/creators" className={footerLinkClass}>
+            Become a creator
+          </Link>
         </FooterGroup>
 
         <FooterGroup title="Learn">

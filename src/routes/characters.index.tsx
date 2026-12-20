@@ -59,6 +59,13 @@ function CharactersPage() {
               );
             })}
           </div>
+          <p className="cast-index-lede">
+            Have your own character in mind?{" "}
+            <Link to="/creators" className="underline underline-offset-4">
+              We build it with you and you sell it here
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
