@@ -259,7 +259,8 @@ export function StoreEnd() {
       </details>
       <details>
         <summary>Can you design a new character?</summary>
-        <a href="/custom">Request a custom system from $1,500.</a>
+        <a href="/creators">Create and sell your own character from $999.</a> For a custom system
+        for your company, <a href="/custom">request one from $1,500</a>.
       </details>
     </div>
   );

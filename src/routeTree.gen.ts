@@ -47,6 +47,8 @@ import { Route as DotwellKnownOauthProtectedResourceRouteImport } from './routes
 import { Route as AccountIndexRouteImport } from './routes/account.index'
 import { Route as AccountBillingRouteImport } from './routes/account.billing'
 import { Route as AccountConnectRouteImport } from './routes/account.connect'
+import { Route as AccountCreatorRouteImport } from './routes/account.creator'
+import { Route as AccountCreatorReviewRouteImport } from './routes/account.creator-review'
 import { Route as AccountKeysRouteImport } from './routes/account.keys'
 import { Route as AccountLibraryRouteImport } from './routes/account.library'
 import { Route as AccountMascotsRouteImport } from './routes/account.mascots'
@@ -58,6 +60,7 @@ import { Route as AlternativesSlugRouteImport } from './routes/alternatives.$slu
 import { Route as AlternativesChar123slugChar125DotmdRouteImport } from './routes/alternatives.{$slug}[.]md'
 import { Route as ApiAccountRouteImport } from './routes/api.account'
 import { Route as ApiAnalyticsRouteImport } from './routes/api.analytics'
+import { Route as ApiCreatorsRouteImport } from './routes/api.creators'
 import { Route as ApiShopRouteImport } from './routes/api.shop'
 import { Route as ApiStripeRouteImport } from './routes/api.stripe'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
@@ -66,6 +69,8 @@ import { Route as CharactersCharacterRouteImport } from './routes/characters.$ch
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
 import { Route as CompareSlugRouteImport } from './routes/compare.$slug'
 import { Route as CompareChar123slugChar125DotmdRouteImport } from './routes/compare.{$slug}[.]md'
+import { Route as CreatorsIndexRouteImport } from './routes/creators.index'
+import { Route as CreatorsSlugRouteImport } from './routes/creators.$slug'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
 import { Route as DocsSlugRouteImport } from './routes/docs.$slug'
 import { Route as DocsChar123slugChar125DotmdRouteImport } from './routes/docs.{$slug}[.]md'
@@ -291,6 +296,16 @@ const AccountConnectRoute = AccountConnectRouteImport.update({
   path: '/connect',
   getParentRoute: () => AccountRoute,
 } as any)
+const AccountCreatorRoute = AccountCreatorRouteImport.update({
+  id: '/creator',
+  path: '/creator',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountCreatorReviewRoute = AccountCreatorReviewRouteImport.update({
+  id: '/creator-review',
+  path: '/creator-review',
+  getParentRoute: () => AccountRoute,
+} as any)
 const AccountKeysRoute = AccountKeysRouteImport.update({
   id: '/keys',
   path: '/keys',
@@ -347,6 +362,11 @@ const ApiAnalyticsRoute = ApiAnalyticsRouteImport.update({
   path: '/api/analytics',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCreatorsRoute = ApiCreatorsRouteImport.update({
+  id: '/api/creators',
+  path: '/api/creators',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiShopRoute = ApiShopRouteImport.update({
   id: '/api/shop',
   path: '/api/shop',
@@ -388,6 +408,16 @@ const CompareChar123slugChar125DotmdRoute =
     path: '/compare/{$slug}.md',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CreatorsIndexRoute = CreatorsIndexRouteImport.update({
+  id: '/creators/',
+  path: '/creators/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreatorsSlugRoute = CreatorsSlugRouteImport.update({
+  id: '/creators/$slug',
+  path: '/creators/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsIndexRoute = DocsIndexRouteImport.update({
   id: '/docs/',
   path: '/docs/',
@@ -586,6 +616,8 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/account/billing': typeof AccountBillingRoute
   '/account/connect': typeof AccountConnectRoute
+  '/account/creator': typeof AccountCreatorRoute
+  '/account/creator-review': typeof AccountCreatorReviewRoute
   '/account/keys': typeof AccountKeysRoute
   '/account/library': typeof AccountLibraryRoute
   '/account/mascots': typeof AccountMascotsRoute
@@ -596,12 +628,14 @@ export interface FileRoutesByFullPath {
   '/alternatives/{$slug}.md': typeof AlternativesChar123slugChar125DotmdRoute
   '/api/account': typeof ApiAccountRoute
   '/api/analytics': typeof ApiAnalyticsRoute
+  '/api/creators': typeof ApiCreatorsRoute
   '/api/shop': typeof ApiShopRoute
   '/api/stripe': typeof ApiStripeRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/characters/$character': typeof CharactersCharacterRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/compare/{$slug}.md': typeof CompareChar123slugChar125DotmdRoute
+  '/creators/$slug': typeof CreatorsSlugRoute
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/{$slug}.md': typeof DocsChar123slugChar125DotmdRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -623,6 +657,7 @@ export interface FileRoutesByFullPath {
   '/alternatives/': typeof AlternativesIndexRoute
   '/characters/': typeof CharactersIndexRoute
   '/compare/': typeof CompareIndexRoute
+  '/creators/': typeof CreatorsIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/pro/': typeof ProIndexRoute
@@ -675,6 +710,8 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/account/billing': typeof AccountBillingRoute
   '/account/connect': typeof AccountConnectRoute
+  '/account/creator': typeof AccountCreatorRoute
+  '/account/creator-review': typeof AccountCreatorReviewRoute
   '/account/keys': typeof AccountKeysRoute
   '/account/library': typeof AccountLibraryRoute
   '/account/mascots': typeof AccountMascotsRoute
@@ -685,12 +722,14 @@ export interface FileRoutesByTo {
   '/alternatives/{$slug}.md': typeof AlternativesChar123slugChar125DotmdRoute
   '/api/account': typeof ApiAccountRoute
   '/api/analytics': typeof ApiAnalyticsRoute
+  '/api/creators': typeof ApiCreatorsRoute
   '/api/shop': typeof ApiShopRoute
   '/api/stripe': typeof ApiStripeRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/characters/$character': typeof CharactersCharacterRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/compare/{$slug}.md': typeof CompareChar123slugChar125DotmdRoute
+  '/creators/$slug': typeof CreatorsSlugRoute
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/{$slug}.md': typeof DocsChar123slugChar125DotmdRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -712,6 +751,7 @@ export interface FileRoutesByTo {
   '/alternatives': typeof AlternativesIndexRoute
   '/characters': typeof CharactersIndexRoute
   '/compare': typeof CompareIndexRoute
+  '/creators': typeof CreatorsIndexRoute
   '/docs': typeof DocsIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/pro': typeof ProIndexRoute
@@ -766,6 +806,8 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/account/billing': typeof AccountBillingRoute
   '/account/connect': typeof AccountConnectRoute
+  '/account/creator': typeof AccountCreatorRoute
+  '/account/creator-review': typeof AccountCreatorReviewRoute
   '/account/keys': typeof AccountKeysRoute
   '/account/library': typeof AccountLibraryRoute
   '/account/mascots': typeof AccountMascotsRoute
@@ -776,12 +818,14 @@ export interface FileRoutesById {
   '/alternatives/{$slug}.md': typeof AlternativesChar123slugChar125DotmdRoute
   '/api/account': typeof ApiAccountRoute
   '/api/analytics': typeof ApiAnalyticsRoute
+  '/api/creators': typeof ApiCreatorsRoute
   '/api/shop': typeof ApiShopRoute
   '/api/stripe': typeof ApiStripeRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/characters/$character': typeof CharactersCharacterRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/compare/{$slug}.md': typeof CompareChar123slugChar125DotmdRoute
+  '/creators/$slug': typeof CreatorsSlugRoute
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/{$slug}.md': typeof DocsChar123slugChar125DotmdRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -803,6 +847,7 @@ export interface FileRoutesById {
   '/alternatives/': typeof AlternativesIndexRoute
   '/characters/': typeof CharactersIndexRoute
   '/compare/': typeof CompareIndexRoute
+  '/creators/': typeof CreatorsIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/pro/': typeof ProIndexRoute
@@ -858,6 +903,8 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/account/billing'
     | '/account/connect'
+    | '/account/creator'
+    | '/account/creator-review'
     | '/account/keys'
     | '/account/library'
     | '/account/mascots'
@@ -868,12 +915,14 @@ export interface FileRouteTypes {
     | '/alternatives/{$slug}.md'
     | '/api/account'
     | '/api/analytics'
+    | '/api/creators'
     | '/api/shop'
     | '/api/stripe'
     | '/auth/callback'
     | '/characters/$character'
     | '/compare/$slug'
     | '/compare/{$slug}.md'
+    | '/creators/$slug'
     | '/docs/$slug'
     | '/docs/{$slug}.md'
     | '/guides/$slug'
@@ -895,6 +944,7 @@ export interface FileRouteTypes {
     | '/alternatives/'
     | '/characters/'
     | '/compare/'
+    | '/creators/'
     | '/docs/'
     | '/guides/'
     | '/pro/'
@@ -947,6 +997,8 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/account/billing'
     | '/account/connect'
+    | '/account/creator'
+    | '/account/creator-review'
     | '/account/keys'
     | '/account/library'
     | '/account/mascots'
@@ -957,12 +1009,14 @@ export interface FileRouteTypes {
     | '/alternatives/{$slug}.md'
     | '/api/account'
     | '/api/analytics'
+    | '/api/creators'
     | '/api/shop'
     | '/api/stripe'
     | '/auth/callback'
     | '/characters/$character'
     | '/compare/$slug'
     | '/compare/{$slug}.md'
+    | '/creators/$slug'
     | '/docs/$slug'
     | '/docs/{$slug}.md'
     | '/guides/$slug'
@@ -984,6 +1038,7 @@ export interface FileRouteTypes {
     | '/alternatives'
     | '/characters'
     | '/compare'
+    | '/creators'
     | '/docs'
     | '/guides'
     | '/pro'
@@ -1037,6 +1092,8 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/account/billing'
     | '/account/connect'
+    | '/account/creator'
+    | '/account/creator-review'
     | '/account/keys'
     | '/account/library'
     | '/account/mascots'
@@ -1047,12 +1104,14 @@ export interface FileRouteTypes {
     | '/alternatives/{$slug}.md'
     | '/api/account'
     | '/api/analytics'
+    | '/api/creators'
     | '/api/shop'
     | '/api/stripe'
     | '/auth/callback'
     | '/characters/$character'
     | '/compare/$slug'
     | '/compare/{$slug}.md'
+    | '/creators/$slug'
     | '/docs/$slug'
     | '/docs/{$slug}.md'
     | '/guides/$slug'
@@ -1074,6 +1133,7 @@ export interface FileRouteTypes {
     | '/alternatives/'
     | '/characters/'
     | '/compare/'
+    | '/creators/'
     | '/docs/'
     | '/guides/'
     | '/pro/'
@@ -1130,12 +1190,14 @@ export interface RootRouteChildren {
   AlternativesChar123slugChar125DotmdRoute: typeof AlternativesChar123slugChar125DotmdRoute
   ApiAccountRoute: typeof ApiAccountRoute
   ApiAnalyticsRoute: typeof ApiAnalyticsRoute
+  ApiCreatorsRoute: typeof ApiCreatorsRoute
   ApiShopRoute: typeof ApiShopRoute
   ApiStripeRoute: typeof ApiStripeRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   CharactersCharacterRoute: typeof CharactersCharacterRoute
   CompareSlugRoute: typeof CompareSlugRoute
   CompareChar123slugChar125DotmdRoute: typeof CompareChar123slugChar125DotmdRoute
+  CreatorsSlugRoute: typeof CreatorsSlugRoute
   DocsSlugRoute: typeof DocsSlugRoute
   DocsChar123slugChar125DotmdRoute: typeof DocsChar123slugChar125DotmdRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
@@ -1156,6 +1218,7 @@ export interface RootRouteChildren {
   AlternativesIndexRoute: typeof AlternativesIndexRoute
   CharactersIndexRoute: typeof CharactersIndexRoute
   CompareIndexRoute: typeof CompareIndexRoute
+  CreatorsIndexRoute: typeof CreatorsIndexRoute
   DocsIndexRoute: typeof DocsIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   ProIndexRoute: typeof ProIndexRoute
@@ -1440,6 +1503,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountConnectRouteImport
       parentRoute: typeof AccountRoute
     }
+    '/account/creator': {
+      id: '/account/creator'
+      path: '/creator'
+      fullPath: '/account/creator'
+      preLoaderRoute: typeof AccountCreatorRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/creator-review': {
+      id: '/account/creator-review'
+      path: '/creator-review'
+      fullPath: '/account/creator-review'
+      preLoaderRoute: typeof AccountCreatorReviewRouteImport
+      parentRoute: typeof AccountRoute
+    }
     '/account/keys': {
       id: '/account/keys'
       path: '/keys'
@@ -1517,6 +1594,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/creators': {
+      id: '/api/creators'
+      path: '/api/creators'
+      fullPath: '/api/creators'
+      preLoaderRoute: typeof ApiCreatorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/shop': {
       id: '/api/shop'
       path: '/api/shop'
@@ -1571,6 +1655,20 @@ declare module '@tanstack/react-router' {
       path: '/compare/{$slug}.md'
       fullPath: '/compare/{$slug}.md'
       preLoaderRoute: typeof CompareChar123slugChar125DotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creators/': {
+      id: '/creators/'
+      path: '/creators'
+      fullPath: '/creators/'
+      preLoaderRoute: typeof CreatorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creators/$slug': {
+      id: '/creators/$slug'
+      path: '/creators/$slug'
+      fullPath: '/creators/$slug'
+      preLoaderRoute: typeof CreatorsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/': {
@@ -1796,6 +1894,8 @@ declare module '@tanstack/react-router' {
 interface AccountRouteChildren {
   AccountBillingRoute: typeof AccountBillingRoute
   AccountConnectRoute: typeof AccountConnectRoute
+  AccountCreatorRoute: typeof AccountCreatorRoute
+  AccountCreatorReviewRoute: typeof AccountCreatorReviewRoute
   AccountKeysRoute: typeof AccountKeysRoute
   AccountLibraryRoute: typeof AccountLibraryRoute
   AccountMascotsRoute: typeof AccountMascotsRoute
@@ -1808,6 +1908,8 @@ interface AccountRouteChildren {
 const AccountRouteChildren: AccountRouteChildren = {
   AccountBillingRoute: AccountBillingRoute,
   AccountConnectRoute: AccountConnectRoute,
+  AccountCreatorRoute: AccountCreatorRoute,
+  AccountCreatorReviewRoute: AccountCreatorReviewRoute,
   AccountKeysRoute: AccountKeysRoute,
   AccountLibraryRoute: AccountLibraryRoute,
   AccountMascotsRoute: AccountMascotsRoute,
@@ -1877,12 +1979,14 @@ const rootRouteChildren: RootRouteChildren = {
     AlternativesChar123slugChar125DotmdRoute,
   ApiAccountRoute: ApiAccountRoute,
   ApiAnalyticsRoute: ApiAnalyticsRoute,
+  ApiCreatorsRoute: ApiCreatorsRoute,
   ApiShopRoute: ApiShopRoute,
   ApiStripeRoute: ApiStripeRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   CharactersCharacterRoute: CharactersCharacterRoute,
   CompareSlugRoute: CompareSlugRoute,
   CompareChar123slugChar125DotmdRoute: CompareChar123slugChar125DotmdRoute,
+  CreatorsSlugRoute: CreatorsSlugRoute,
   DocsSlugRoute: DocsSlugRoute,
   DocsChar123slugChar125DotmdRoute: DocsChar123slugChar125DotmdRoute,
   GuidesSlugRoute: GuidesSlugRoute,
@@ -1903,6 +2007,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlternativesIndexRoute: AlternativesIndexRoute,
   CharactersIndexRoute: CharactersIndexRoute,
   CompareIndexRoute: CompareIndexRoute,
+  CreatorsIndexRoute: CreatorsIndexRoute,
   DocsIndexRoute: DocsIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   ProIndexRoute: ProIndexRoute,

@@ -3,6 +3,7 @@ import {
   IconKey,
   IconLayoutDashboard,
   IconLogout,
+  IconPalette,
   IconPhoto,
   IconPlugConnected,
   IconReceipt,
@@ -24,6 +25,7 @@ const NAV: { to: string; label: string; icon: ComponentType<{ "aria-hidden"?: bo
   { to: "/account/keys", label: "API keys", icon: IconKey },
   { to: "/account/connect", label: "Connect MCP", icon: IconPlugConnected },
   { to: "/account/mascots", label: "Mascots", icon: IconPhoto },
+  { to: "/account/creator", label: "Creator", icon: IconPalette },
   { to: "/account/team", label: "Team", icon: IconUsers },
   { to: "/account/settings", label: "Settings", icon: IconSettings },
 ];

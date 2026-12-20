@@ -3,6 +3,7 @@ import Stripe from "stripe";
 
 import { CREDIT_PACKS, EXCLUSIVE_VARIANT } from "../../packages/mcp/src/mascot-catalog";
 import { resolveCredential } from "../account/store.server";
+import { creatorCheckout, creatorRefund } from "../creators/creators.server";
 import { annual, permits, products, type SKU } from "./catalog";
 const env = process.env;
 const origin = env.SHOP_ORIGIN || "https://anuime.com";
@@ -233,6 +234,11 @@ async function webhook(request: Request) {
     const session = await api.checkout.sessions.retrieve(obj.id, {
       expand: ["line_items", "payment_intent.latest_charge"],
     });
+    if (session.metadata?.kind?.startsWith("creator_")) {
+      if (!(await creatorCheckout(session, owner))) return json({ ignored: true });
+      await db.from("shop_events").upsert({ id: event.id }).throwOnError();
+      return json({ received: true });
+    }
     const sku = session.metadata?.sku;
     if (sku && Object.hasOwn(mascotPrices, sku)) {
       if (!(await mascotPurchase(db, session, owner))) return json({ ignored: true });
@@ -266,6 +272,7 @@ async function webhook(request: Request) {
   if (event.type === "charge.refunded" && obj.payment_intent) {
     const charge = await api.charges.retrieve(obj.id);
     if (charge.refunded) {
+      await creatorRefund(obj.payment_intent);
       // A refunded credit pack takes its credits back; the ledger id keeps it to once.
       const { data: granted } = await db
         .from("mascot_ledger")
