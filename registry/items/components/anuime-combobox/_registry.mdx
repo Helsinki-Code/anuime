@@ -2,10 +2,18 @@
 name: anuime-combobox
 type: registry:ui
 title: "AnUIme Combobox"
-description: "A dependency-free native autocomplete field styled by an AnUIme recipe."
+description: "A text field that suggests matching options as you type."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
+
+A text field that suggests matching options. The arrow keys move through the list, Enter chooses, and
+Escape closes it. People can also type something that is not in the list.
+
+Choosing puts the option's `label` in the field and runs `onChange` as typing would. Use
+`onOptionSelect` when you need the option's `value`.
 
 ```tsx
 import { AnuimeCombobox } from "@/components/ui/anuime-combobox";

@@ -2,12 +2,18 @@
 name: anuime-calendar
 type: registry:ui
 title: "AnUIme Calendar"
-description: "A recipe-aware calendar and date picker."
+description: "A month of days for picking one date or a range."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-A recipe-aware calendar and date picker.
+A month of days. Set `mode="range"` for a first and last day. The arrow keys move by day and week, Page
+Up and Page Down by month, and Home and End to the ends of the week.
+
+Dates are written as `2027-01-13`. Pass `name` to send them with a form. Mochi's calendar also shows
+the moon for the day you chose, worked out from the real lunar cycle.
 
 ```tsx
 import { AnuimeCalendar } from "@/components/ui/anuime-calendar";

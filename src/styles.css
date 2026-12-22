@@ -928,13 +928,6 @@ html[data-boot-character="atlas"] :is([data-theme-canvas], .home-stage) {
   font-size: 10px;
   letter-spacing: 0.04em;
 }
-.world-theme-button {
-  font-size: 12px;
-  padding: 12px;
-  border: 1px solid var(--world-structure);
-  background: var(--world-surface);
-  border-radius: var(--world-radius);
-}
 .world-showcase-body {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1539,9 +1532,6 @@ html[data-boot-character="atlas"] :is([data-theme-canvas], .home-stage) {
   letter-spacing: 0.12em;
 }
 .home-stage .world-location button {
-  background: var(--world-surface);
-  color: var(--world-text);
-  border-color: var(--world-structure);
   text-shadow: none;
   min-height: 44px;
 }

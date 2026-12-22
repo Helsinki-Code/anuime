@@ -2,12 +2,16 @@
 name: anuime-select
 type: registry:ui
 title: "AnUIme Select"
-description: "A character-driven select control for accessible option picking."
+description: "One choice from a list, built on the browser's own select."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-A character-driven select control for accessible option picking.
+One choice from a list. It is the browser's own `select`, so it works with forms, keyboards and phones
+as people expect. Browsers that can style the open list show each character's sheet. The others show
+their system list.
 
 ```tsx
 import { AnuimeSelect } from "@/components/ui/anuime-select";

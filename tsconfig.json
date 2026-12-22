@@ -8,6 +8,7 @@
     "paths": {
       "@/lib/anuime-recipe": ["./registry/items/lib/anuime-recipe/anuime-recipe.ts"],
       "@/lib/anuime-parts": ["./registry/items/lib/anuime-parts/anuime-parts.tsx"],
+      "@/lib/anuime-form-parts": ["./registry/items/lib/anuime-form-parts/anuime-form-parts.tsx"],
       "@/components/ui/anuime-accordion": [
         "./registry/items/components/anuime-accordion/anuime-accordion.tsx"
       ],
@@ -72,6 +73,9 @@
       ],
       "@/components/ui/anuime-chart-callout": [
         "./registry/items/lib/advanced/anuime-chart-callout/anuime-chart-callout.tsx"
+      ],
+      "@/components/ui/anuime-calendar": [
+        "./registry/items/components/anuime-calendar/anuime-calendar.tsx"
       ],
       "@/components/ui/anuime-checkbox": [
         "./registry/items/components/anuime-checkbox/anuime-checkbox.tsx"

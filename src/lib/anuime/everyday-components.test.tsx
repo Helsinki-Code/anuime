@@ -21,13 +21,26 @@ const characters = ["kira", "mochi", "atlas"] as const;
 type Character = (typeof characters)[number];
 const items = join(import.meta.dirname, "../../../registry/items");
 
-/** Every rebuilt component's file. Add to this list as each family is ported. */
+/** Every rebuilt file that writes its own styles. Add to this list as each family is ported. */
 const files = [
   "lib/anuime-parts/anuime-parts.tsx",
   "components/anuime-button/anuime-button.tsx",
   "components/anuime-icon-button/anuime-icon-button.tsx",
   "components/anuime-button-group/anuime-button-group.tsx",
   "components/anuime-dropdown-menu/anuime-dropdown-menu.tsx",
+  "lib/anuime-form-parts/anuime-form-parts.tsx",
+  "components/anuime-textarea/anuime-textarea.tsx",
+  "components/anuime-select/anuime-select.tsx",
+  "components/anuime-checkbox/anuime-checkbox.tsx",
+  "components/anuime-radio-group/anuime-radio-group.tsx",
+  "components/anuime-slider/anuime-slider.tsx",
+  "components/anuime-input-otp/anuime-input-otp.tsx",
+  "components/anuime-calendar/anuime-calendar.tsx",
+  "components/anuime-date-control/anuime-date-control.tsx",
+  "components/anuime-number-stepper/anuime-number-stepper.tsx",
+  "components/anuime-file-drop/anuime-file-drop.tsx",
+  "components/anuime-tag-input/anuime-tag-input.tsx",
+  "components/anuime-rating/anuime-rating.tsx",
   "lib/advanced/anuime-copy-button/anuime-copy-button.tsx",
 ];
 

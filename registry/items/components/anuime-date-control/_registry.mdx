@@ -1,11 +1,17 @@
 ---
 name: anuime-date-control
 type: registry:ui
-title: "AnUIme Date Control"
-description: "A native, locale-aware date field styled by the canonical recipe."
+title: "AnUIme Date Field"
+description: "A date you can type, or pick from a calendar."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
+  - anuime-calendar
 ---
+
+The browser's own date field, so people type a date in the order they are used to, with a button that
+opens the AnUIme calendar.
 
 ```tsx
 import { AnuimeDateControl } from "@/components/ui/anuime-date-control";

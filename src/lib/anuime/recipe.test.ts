@@ -50,7 +50,7 @@ describe("AnUIme recipe v2", () => {
   });
 
   it("maps every v2 catalog component to an explicit motif carrier", () => {
-    expect(Object.keys(anuimeComponentConstructionMap)).toHaveLength(52);
+    expect(Object.keys(anuimeComponentConstructionMap)).toHaveLength(56);
     for (const construction of Object.values(anuimeComponentConstructionMap)) {
       expect(["specified", "derived"]).toContain(construction.specification);
       expect(construction.carrier.length).toBeGreaterThan(2);

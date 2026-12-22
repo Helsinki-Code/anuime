@@ -8,12 +8,12 @@ export function Preview({ character = "kira" }: { character?: AnuimeCharacter })
   return (
     <AnuimeRadioGroup
       character={character}
-      legend="Choose a construction system"
-      defaultValue="blade"
+      legend="Delivery"
+      defaultValue="standard"
       options={[
-        { value: "blade", label: "Blade trace" },
-        { value: "pearl", label: "Pearl clasp" },
-        { value: "strap", label: "Docked strap" },
+        { value: "standard", label: "Standard", description: "Three to five days." },
+        { value: "express", label: "Express", description: "Tomorrow, before noon." },
+        { value: "collect", label: "Collect it", description: "Closed this week.", disabled: true },
       ]}
     />
   );
