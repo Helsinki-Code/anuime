@@ -1,0 +1,20 @@
+---
+name: anuime-failsafe-move
+type: registry:ui
+title: "AnUIme Failsafe Move"
+description: "Auto-repair. Rivet fixes it before you've read the error."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-power
+  - anuime-power-pen
+---
+
+For something that went wrong and put itself right.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeFailsafeMove } from "@/components/ui/anuime-failsafe-move";
+
+<AnuimeFailsafeMove words={{ file: "report.pdf" }} />
+```

@@ -1,0 +1,20 @@
+---
+name: anuime-power-pen
+type: registry:lib
+title: "AnUIme Power Pen"
+description: "The canvas drawing kit the powers share: easing, the 17 degree split, sparks, pearls, plates and the three characters."
+localRegistryDependencies:
+  - anuime-recipe
+files:
+  - path: anuime-power-pen.ts
+    type: registry:lib
+---
+
+A move is a picture that is a function of time. This kit draws the pieces every move is made from,
+on a stage that is always 400 units tall.
+
+You do not need to import it yourself. Installing a power installs it too.
+
+```tsx
+import { createAnuimePen } from "@/lib/anuime-power-pen";
+```

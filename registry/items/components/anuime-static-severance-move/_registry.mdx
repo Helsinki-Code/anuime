@@ -1,0 +1,20 @@
+---
+name: anuime-static-severance-move
+type: registry:ui
+title: "AnUIme Static Severance Move"
+description: "Reconnecting. Your content is cut free of the noise."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-power
+  - anuime-power-pen
+---
+
+For coming back online. Say how much was kept, because that is the question.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeStaticSeveranceMove } from "@/components/ui/anuime-static-severance-move";
+
+<AnuimeStaticSeveranceMove words={{ line: "Three edits, none lost." }} />
+```

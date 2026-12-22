@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 
+import { AnuimeSoundContext, type AnuimeSoundDesk } from "@/lib/anuime-power-sound";
 import {
   audioPreferencesKey,
   createPerformer,
@@ -163,7 +164,7 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
       } catch {
         // Ignore.
       }
-      if (audio.enabled) engine.current?.playSfx(sfxRecipe(next, "switch"));
+      if (audio.enabled) engine.current?.playScore(sfxRecipe(next, "switch").score);
     },
     [audio.enabled],
   );
@@ -185,7 +186,7 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
     (id: SfxId) => {
       if (!audio.enabled || !engine.current?.started) return;
       const recipe = sfxRecipe(character, id);
-      engine.current.playSfx(recipe);
+      engine.current.playScore(recipe.score);
       if (audio.effectCaptions && ["success", "error", "signature", "notify"].includes(id)) {
         captionId.current += 1;
         const entry = { id: captionId.current, text: recipe.caption };
@@ -216,6 +217,19 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
     void engine.current?.stop();
     setAudio((previous) => ({ ...previous, enabled: false }));
   }, []);
+
+  // The powers play through the same switch and the same effects volume as everything else.
+  const desk = useMemo<AnuimeSoundDesk>(
+    () => ({
+      on: audio.enabled,
+      play: (score, rate) => engine.current?.playScore(score, rate) ?? (() => undefined),
+      setOn: (on) => (on ? void enableSound() : disableSound()),
+      volume: audio.volume.effects,
+      setVolume: (effects) => updateAudio({ volume: { ...audio.volume, effects } }),
+      levels: () => engine.current?.levels() ?? null,
+    }),
+    [audio.enabled, audio.volume, disableSound, enableSound, updateAudio],
+  );
 
   const value = useMemo(
     () => ({
@@ -251,7 +265,11 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
       speaking,
     ],
   );
-  return <UniverseContext.Provider value={value}>{children}</UniverseContext.Provider>;
+  return (
+    <UniverseContext.Provider value={value}>
+      <AnuimeSoundContext value={desk}>{children}</AnuimeSoundContext>
+    </UniverseContext.Provider>
+  );
 }
 
 export function useUniverse() {

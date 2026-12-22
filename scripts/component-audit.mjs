@@ -34,7 +34,7 @@ export const criteria = [
 
 /**
  * Human review verdicts. A status here wins over the computed one; notes explain why.
- * The specials and signature components stay Experimental until a design review signs it off.
+ * The specials, signature components and powers stay Experimental until a design review signs it off.
  */
 const own = JSON.parse(readFileSync("design-spec/character-items.json", "utf8"));
 const owners = new Map(
@@ -93,7 +93,7 @@ function assess(folder, name) {
     // The shared anuime-parts styles stop every movement for the parts built on them.
     reducedMotion:
       !animated ||
-      /prefers-reduced-motion|lib\/anuime-(?:form-|overlay-|special-)?parts|motion-safe|motion-reduce|useReducedMotion|reducedMotion/.test(
+      /prefers-reduced-motion|lib\/anuime-(?:(?:form-|overlay-|special-)?parts|power)"|motion-safe|motion-reduce|useReducedMotion|reducedMotion/.test(
         source,
       ),
     install: Boolean(mdx) && deps.every((d) => allItems.has(d)),

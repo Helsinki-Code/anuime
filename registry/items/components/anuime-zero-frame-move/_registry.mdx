@@ -1,0 +1,20 @@
+---
+name: anuime-zero-frame-move
+type: registry:ui
+title: "AnUIme Zero Frame Move"
+description: "The big moment. Launch, purchase, level up. Time stops first."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-power
+  - anuime-power-pen
+---
+
+For a launch, a purchase or a finished level. Use it once, because it takes over the whole stage. Calm motion leaves out the white flash.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeZeroFrameMove } from "@/components/ui/anuime-zero-frame-move";
+
+<AnuimeZeroFrameMove words={{ waiting: "Publishing", done: "Published." }} />
+```

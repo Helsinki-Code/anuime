@@ -7,6 +7,9 @@
     "module": "ESNext",
     "paths": {
       "@/lib/anuime-recipe": ["./registry/items/lib/anuime-recipe/anuime-recipe.ts"],
+      "@/lib/anuime-power": ["./registry/items/lib/anuime-power/anuime-power.tsx"],
+      "@/lib/anuime-power-pen": ["./registry/items/lib/anuime-power-pen/anuime-power-pen.ts"],
+      "@/lib/anuime-power-sound": ["./registry/items/lib/anuime-power-sound/anuime-power-sound.ts"],
       "@/lib/anuime-parts": ["./registry/items/lib/anuime-parts/anuime-parts.tsx"],
       "@/lib/anuime-overlay-parts": [
         "./registry/items/lib/anuime-overlay-parts/anuime-overlay-parts.tsx"

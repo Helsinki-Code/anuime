@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
-  pausedPageRules,
+  movedPages,
   retiredItemPaths,
   retiredItems,
   retiredPathRules,
@@ -38,17 +38,17 @@ describe("retired picture addresses", () => {
   it("redirects every address permanently", () => {
     expect(Object.keys(retiredPathRules)).toEqual([
       ...Object.keys(retiredPaths),
+      ...Object.keys(movedPages),
       ...Object.keys(retiredItemPaths),
     ]);
     for (const [from, to] of [...entries, ...Object.entries(retiredItemPaths)])
       expect(retiredPathRules[from]).toEqual({ redirect: { to, status: 308 } });
   });
 
-  it("sends /motion to the characters for now, not for good", () => {
+  it("sends /motion to the powers page for good", () => {
     expect(existsSync("src/routes/motion.tsx")).toBe(false);
-    expect(pausedPageRules).toEqual({
-      "/motion": { redirect: { to: "/characters", status: 307 } },
-    });
+    expect(existsSync("src/routes/powers.tsx")).toBe(true);
+    expect(retiredPathRules["/motion"]).toEqual({ redirect: { to: "/powers", status: 308 } });
   });
 });
 

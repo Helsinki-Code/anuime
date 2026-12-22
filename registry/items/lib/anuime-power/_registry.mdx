@@ -1,0 +1,23 @@
+---
+name: anuime-power
+type: registry:lib
+title: "AnUIme Power"
+description: "The stage the powers play on: play, drag, day and night, sound with captions, and a finished frame for reduced motion."
+localRegistryDependencies:
+  - anuime-recipe
+  - anuime-parts
+  - anuime-power-pen
+  - anuime-power-sound
+files:
+  - path: anuime-power.tsx
+    type: registry:lib
+---
+
+Runs one move on a canvas that fits any width. It plays, stops, drags to any moment, follows the
+page's day and night, and shows the finished frame when the visitor asks for less motion.
+
+You do not need to import it yourself. Installing a power installs it too.
+
+```tsx
+import { AnuimePower } from "@/lib/anuime-power";
+```

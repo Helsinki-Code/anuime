@@ -1,0 +1,20 @@
+---
+name: anuime-bulwark-move
+type: registry:ui
+title: "AnUIme Bulwark Move"
+description: "Security. The wall is up before the second try."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-power
+  - anuime-power-pen
+---
+
+For something that kept people out. Give the real number of attempts.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeBulwarkMove } from "@/components/ui/anuime-bulwark-move";
+
+<AnuimeBulwarkMove words={{ title: "Billing" }} />
+```

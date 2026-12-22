@@ -58,6 +58,7 @@ export function createPrerenderPages({
 
   addPath("/");
   addPath("/characters");
+  addPath("/powers");
   addPath("/characters/kira");
   addPath("/characters/mochi");
   addPath("/characters/atlas");

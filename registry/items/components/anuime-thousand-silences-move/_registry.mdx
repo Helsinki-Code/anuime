@@ -1,0 +1,20 @@
+---
+name: anuime-thousand-silences-move
+type: registry:ui
+title: "AnUIme Thousand Silences Move"
+description: "Bulk delete. Twelve files, twelve cuts, one tone."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-power
+  - anuime-power-pen
+---
+
+For deleting many things at once. Tell people how to undo it on the same screen.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeThousandSilencesMove } from "@/components/ui/anuime-thousand-silences-move";
+
+<AnuimeThousandSilencesMove words={{ line: "12 files deleted. Undo in Trash." }} />
+```

@@ -1,0 +1,20 @@
+---
+name: anuime-mischief-mirror-move
+type: registry:ui
+title: "AnUIme Mischief Mirror Move"
+description: "Duplicate. The copies are quite pleased about it."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-power
+  - anuime-power-pen
+---
+
+For making copies.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeMischiefMirrorMove } from "@/components/ui/anuime-mischief-mirror-move";
+
+<AnuimeMischiefMirrorMove words={{ title: "Invoice" }} />
+```

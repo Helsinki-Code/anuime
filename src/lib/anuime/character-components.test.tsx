@@ -14,13 +14,18 @@ const sources = import.meta.glob<string>("../../../registry/items/components/*/a
   import: "default",
 });
 const folder = (name: string) => `../../../registry/items/components/${name}`;
-const names = [...characterItemNames("specials"), ...characterItemNames("signature")];
+const names = [
+  ...characterItemNames("specials"),
+  ...characterItemNames("signature"),
+  ...characterItemNames("powers"),
+];
 
-describe("the specials and signature components", () => {
-  it("lists 24 specials and 27 signature components, each once", () => {
+describe("the specials, signature components and powers", () => {
+  it("lists 24 specials, 27 signature components and 21 powers, each once", () => {
     expect(characterItemNames("specials")).toHaveLength(24);
     expect(characterItemNames("signature")).toHaveLength(27);
-    expect(new Set(names).size).toBe(51);
+    expect(characterItemNames("powers")).toHaveLength(21);
+    expect(new Set(names).size).toBe(72);
   });
 
   it.each(names)("%s draws its preview in its owner's style, with every control named", (name) => {

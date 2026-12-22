@@ -1,0 +1,20 @@
+---
+name: anuime-overheat-move
+type: registry:ui
+title: "AnUIme Overheat Move"
+description: "Limit reached. It glows, vents and locks itself shut."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-power
+  - anuime-power-pen
+---
+
+For a limit that has been reached. Always say when it opens again.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeOverheatMove } from "@/components/ui/anuime-overheat-move";
+
+<AnuimeOverheatMove words={{ locked: "Locked. Back at noon." }} />
+```

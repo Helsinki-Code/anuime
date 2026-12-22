@@ -1,0 +1,21 @@
+---
+name: anuime-lattice-reforge-move
+type: registry:ui
+title: "AnUIme Lattice Reforge Move"
+description: "Reconnecting two systems. I cut, Mochi remembers, Atlas rebuilds."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-power
+  - anuime-power-pen
+  - anuime-power-sound
+---
+
+For two services finding each other again. All three characters take a turn, so it runs longer than the others.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeLatticeReforgeMove } from "@/components/ui/anuime-lattice-reforge-move";
+
+<AnuimeLatticeReforgeMove words={{ from: "Your shop", to: "Your bank" }} />
+```

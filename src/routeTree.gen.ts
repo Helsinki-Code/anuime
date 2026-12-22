@@ -28,6 +28,7 @@ import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PowersRouteImport } from './routes/powers'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as QualityRouteImport } from './routes/quality'
 import { Route as RegistryDotjsonRouteImport } from './routes/registry[.]json'
@@ -195,6 +196,11 @@ const LoginRoute = LoginRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PowersRoute = PowersRouteImport.update({
+  id: '/powers',
+  path: '/powers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -593,6 +599,7 @@ export interface FileRoutesByFullPath {
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/powers': typeof PowersRoute
   '/pricing': typeof PricingRoute
   '/quality': typeof QualityRoute
   '/registry.json': typeof RegistryDotjsonRoute
@@ -686,6 +693,7 @@ export interface FileRoutesByTo {
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/powers': typeof PowersRoute
   '/pricing': typeof PricingRoute
   '/quality': typeof QualityRoute
   '/registry.json': typeof RegistryDotjsonRoute
@@ -781,6 +789,7 @@ export interface FileRoutesById {
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
+  '/powers': typeof PowersRoute
   '/pricing': typeof PricingRoute
   '/quality': typeof QualityRoute
   '/registry.json': typeof RegistryDotjsonRoute
@@ -877,6 +886,7 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/login'
     | '/mcp'
+    | '/powers'
     | '/pricing'
     | '/quality'
     | '/registry.json'
@@ -970,6 +980,7 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/login'
     | '/mcp'
+    | '/powers'
     | '/pricing'
     | '/quality'
     | '/registry.json'
@@ -1064,6 +1075,7 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/login'
     | '/mcp'
+    | '/powers'
     | '/pricing'
     | '/quality'
     | '/registry.json'
@@ -1159,6 +1171,7 @@ export interface RootRouteChildren {
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
+  PowersRoute: typeof PowersRoute
   PricingRoute: typeof PricingRoute
   QualityRoute: typeof QualityRoute
   RegistryDotjsonRoute: typeof RegistryDotjsonRoute
@@ -1355,6 +1368,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/powers': {
+      id: '/powers'
+      path: '/powers'
+      fullPath: '/powers'
+      preLoaderRoute: typeof PowersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -1937,6 +1957,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsDottxtRoute: LlmsDottxtRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
+  PowersRoute: PowersRoute,
   PricingRoute: PricingRoute,
   QualityRoute: QualityRoute,
   RegistryDotjsonRoute: RegistryDotjsonRoute,

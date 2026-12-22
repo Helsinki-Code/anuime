@@ -129,6 +129,7 @@ export function getMarketingPageSeo(path: string): MarketingPageSeo {
 /** Pages that render their own heads but were missing from the sitemap. */
 export const additionalSitemapPaths = [
   "/story",
+  "/powers",
   "/themes",
   "/quality",
   "/design-philosophy",

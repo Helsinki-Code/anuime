@@ -71,6 +71,9 @@ export function SiteFooter() {
           <Link to="/$section" params={{ section: "components" }} className={footerLinkClass}>
             Components
           </Link>
+          <Link to="/powers" className={footerLinkClass}>
+            Powers
+          </Link>
           <Link to="/characters" className={footerLinkClass}>
             Characters
           </Link>

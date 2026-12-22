@@ -7,7 +7,7 @@ import type { CharacterId } from "../src/schema.js";
 // The items made for one character, by their names in design-spec/character-items.json, plus the
 // blocks and helpers that carry a character's name.
 const own =
-  readDesignSpec<Record<"specials" | "signature", Record<string, string[]>>>(
+  readDesignSpec<Record<"specials" | "signature" | "powers", Record<string, string[]>>>(
     "character-items.json",
   );
 const owners = new Map(
@@ -25,8 +25,8 @@ const characterItems = listRegistryItems().flatMap((item) => {
 });
 
 describe("AnUIme's own character components pass anuime_review", () => {
-  it("finds the 48 made for one character, and more", () => {
-    expect(characterItems.length).toBeGreaterThanOrEqual(57);
+  it("finds the 66 made for one character, and more", () => {
+    expect(characterItems.length).toBeGreaterThanOrEqual(75);
   });
 
   it.each(characterItems.map(({ item, character }) => [item.name, item, character] as const))(

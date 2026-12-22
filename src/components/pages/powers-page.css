@@ -1,0 +1,146 @@
+/* The powers page: one wide stage, every power on a rail under it, and the sound board last. */
+.powers {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) clamp(12px, 2.5vw, 32px) clamp(56px, 8vw, 104px);
+}
+.powers-head {
+  display: grid;
+  gap: 12px 48px;
+  align-items: end;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+.powers-head h1 {
+  font-family: var(--character-display-font);
+  font-size: clamp(48px, 8vw, 112px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.powers-head p {
+  max-width: 34em;
+  color: var(--muted-foreground);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.powers-stage {
+  scroll-margin-top: 72px;
+  min-width: 0;
+  background: none;
+}
+.powers-tool,
+.powers-speed select {
+  min-height: 44px;
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.powers-speed option {
+  background: var(--popover);
+  color: var(--popover-foreground);
+}
+.powers-tool[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.powers-tool:focus-visible,
+.powers-speed select:focus-visible,
+.powers-rail :is(button, a):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.powers-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 14px;
+}
+.powers-install {
+  display: grid;
+  gap: 8px 24px;
+  align-items: center;
+  margin-top: 14px;
+}
+.powers-install > a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-self: start;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.powers-rail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: clamp(32px, 5vw, 64px);
+}
+.powers-shelf {
+  min-width: 0;
+  padding: 20px 12px 24px;
+  background: var(--card);
+  color: var(--foreground);
+}
+.powers-shelf h2 {
+  padding: 0 12px;
+  font-family: var(--character-display-font);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.powers-shelf ul {
+  display: grid;
+  gap: 2px;
+  margin-top: 10px;
+}
+.powers-shelf li :is(button, a) {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+.powers-shelf.anuime-system-mochi li button {
+  border-radius: 22px;
+}
+.powers-shelf.anuime-system-atlas li button {
+  border-radius: 0;
+}
+.powers-shelf li :is(button, a):hover {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+.powers-shelf li button[aria-current="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.powers-board {
+  scroll-margin-top: 72px;
+  margin-top: clamp(32px, 5vw, 64px);
+}
+@media (min-width: 900px) {
+  .powers-head {
+    grid-template-columns: 1fr 1fr;
+  }
+  .powers-install {
+    grid-template-columns: minmax(0, 560px) auto;
+  }
+  .powers-rail {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -15,6 +15,7 @@ describe("AnUIme persona packs", () => {
       expect(pack.componentCli.workhorseItems).toHaveLength(60);
       expect(pack.componentCli.expressiveItems).toHaveLength(8);
       expect(pack.componentCli.signatureItems).toHaveLength(11);
+      expect(pack.componentCli.powerItems).toHaveLength(9);
       expect(pack.tokenLadders.light["--background"]).toMatch(/^#/u);
       expect(pack.tokenLadders.dark["--background"]).toMatch(/^#/u);
       expect(pack.goldenDirective).toBe(

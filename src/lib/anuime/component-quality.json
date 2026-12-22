@@ -45,7 +45,7 @@
     "Ready": 154,
     "Needs polish": 18,
     "Rebuild": 0,
-    "Experimental": 51
+    "Experimental": 72
   },
   "items": [
     {
@@ -87,6 +87,27 @@
         "export": true
       },
       "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-afterimage-step-move",
+      "id": "afterimage-step-move",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
       "status": "Experimental",
       "note": "New; awaiting design review."
     },
@@ -238,6 +259,27 @@
       "note": "New; awaiting design review."
     },
     {
+      "name": "anuime-blueprint-scan-move",
+      "id": "blueprint-scan-move",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-blueprint-slider",
       "id": "blueprint-slider",
       "kind": "Component",
@@ -324,6 +366,27 @@
     {
       "name": "anuime-build-button",
       "id": "build-button",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-bulwark-move",
+      "id": "bulwark-move",
       "kind": "Component",
       "characters": ["atlas"],
       "checks": {
@@ -763,6 +826,27 @@
       "note": ""
     },
     {
+      "name": "anuime-dream-cache-move",
+      "id": "dream-cache-move",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-dream-jar",
       "id": "dream-jar",
       "kind": "Component",
@@ -847,6 +931,48 @@
       "note": ""
     },
     {
+      "name": "anuime-everyones-dream-move",
+      "id": "everyones-dream-move",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-failsafe-move",
+      "id": "failsafe-move",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-failsafe-switch",
       "id": "failsafe-switch",
       "kind": "Component",
@@ -927,6 +1053,27 @@
         "export": true
       },
       "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-gridforge-assembly-move",
+      "id": "gridforge-assembly-move",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
       "status": "Experimental",
       "note": "New; awaiting design review."
     },
@@ -1162,6 +1309,27 @@
       "note": ""
     },
     {
+      "name": "anuime-lattice-reforge-move",
+      "id": "lattice-reforge-move",
+      "kind": "Component",
+      "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-load-stack",
       "id": "load-stack",
       "kind": "Component",
@@ -1187,6 +1355,48 @@
       "id": "load-transfer",
       "kind": "Component",
       "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-load-transfer-move",
+      "id": "load-transfer-move",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-lullaby-move",
+      "id": "lullaby-move",
+      "kind": "Component",
+      "characters": ["mochi"],
       "checks": {
         "functional": true,
         "character": true,
@@ -1244,6 +1454,27 @@
       "failing": ["states"],
       "status": "Needs polish",
       "note": "Automated checks flag: states."
+    },
+    {
+      "name": "anuime-mischief-mirror-move",
+      "id": "mischief-mirror-move",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-moon-toggle",
@@ -1351,6 +1582,27 @@
       "note": "New; awaiting design review."
     },
     {
+      "name": "anuime-overheat-move",
+      "id": "overheat-move",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-pagination",
       "id": "pagination",
       "kind": "Component",
@@ -1370,6 +1622,27 @@
       "failing": [],
       "status": "Ready",
       "note": ""
+    },
+    {
+      "name": "anuime-pearl-orbit-move",
+      "id": "pearl-orbit-move",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-pearl-palette",
@@ -1771,6 +2044,27 @@
       "note": ""
     },
     {
+      "name": "anuime-signal-cut-move",
+      "id": "signal-cut-move",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-silence-dial",
       "id": "silence-dial",
       "kind": "Component",
@@ -1855,6 +2149,27 @@
       "note": "New; awaiting design review."
     },
     {
+      "name": "anuime-sound-board",
+      "id": "sound-board",
+      "kind": "Component",
+      "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-spinner",
       "id": "spinner",
       "kind": "Component",
@@ -1880,6 +2195,27 @@
       "id": "squish-scale",
       "kind": "Component",
       "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-static-severance-move",
+      "id": "static-severance-move",
+      "kind": "Component",
+      "characters": ["kira"],
       "checks": {
         "functional": true,
         "character": true,
@@ -1956,6 +2292,27 @@
         "export": true
       },
       "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-still-water-move",
+      "id": "still-water-move",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
       "status": "Experimental",
       "note": "New; awaiting design review."
     },
@@ -2090,6 +2447,27 @@
       "id": "the-relay",
       "kind": "Component",
       "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-thousand-silences-move",
+      "id": "thousand-silences-move",
+      "kind": "Component",
+      "characters": ["kira"],
       "checks": {
         "functional": true,
         "character": true,
@@ -2296,6 +2674,27 @@
       "note": "New; awaiting design review."
     },
     {
+      "name": "anuime-weapon-select",
+      "id": "weapon-select",
+      "kind": "Component",
+      "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": false,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states", "themes"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-what-leans-on-this",
       "id": "what-leans-on-this",
       "kind": "Component",
@@ -2363,6 +2762,48 @@
       "id": "wish-button",
       "kind": "Component",
       "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-wishbloom-move",
+      "id": "wishbloom-move",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-zero-frame-move",
+      "id": "zero-frame-move",
+      "kind": "Component",
+      "characters": ["kira"],
       "checks": {
         "functional": true,
         "character": true,
@@ -4732,5 +5173,5 @@
       "note": ""
     }
   ],
-  "implementations": 555
+  "implementations": 582
 }

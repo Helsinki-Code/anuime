@@ -1,0 +1,20 @@
+---
+name: anuime-still-water-move
+type: registry:ui
+title: "AnUIme Still Water Move"
+description: "Blocked action. The wrong password is turned aside."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-power
+  - anuime-power-pen
+---
+
+For an action that was refused, such as a wrong password. The component called Still Water is something else: that one holds a message still.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeStillWaterMove } from "@/components/ui/anuime-still-water-move";
+
+<AnuimeStillWaterMove words={{ refused: "Turned aside. 1 left." }} />
+```

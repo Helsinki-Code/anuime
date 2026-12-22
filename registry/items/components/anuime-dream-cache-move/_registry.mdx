@@ -1,0 +1,21 @@
+---
+name: anuime-dream-cache-move
+type: registry:ui
+title: "AnUIme Dream Cache Move"
+description: "App loading. Pearls bloom into the page, piece by piece."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-power
+  - anuime-power-pen
+  - anuime-power-sound
+---
+
+For the first load of an app.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeDreamCacheMove } from "@/components/ui/anuime-dream-cache-move";
+
+<AnuimeDreamCacheMove words={{ hello: "Welcome back" }} />
+```

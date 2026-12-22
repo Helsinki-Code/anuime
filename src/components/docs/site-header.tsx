@@ -16,6 +16,7 @@ import { cn } from "../../lib/utils";
 
 const componentLinks = [
   { href: "/components", label: "All components" },
+  { href: "/powers", label: "Powers" },
   { href: "/blocks", label: "Application blocks" },
   { href: "/characters", label: "Characters" },
   { href: "/creators", label: "Creator characters" },

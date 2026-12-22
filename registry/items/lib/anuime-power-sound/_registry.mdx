@@ -1,0 +1,20 @@
+---
+name: anuime-power-sound
+type: registry:lib
+title: "AnUIme Power Sound"
+description: "Every sound the powers make, built in the browser from oscillators and noise, with no audio files."
+files:
+  - path: anuime-power-sound.ts
+    type: registry:lib
+---
+
+Hikari's clean tone, Luminelle's music box and Gridforge's plates, all made in code. Nothing plays
+until a person asks for it.
+
+Wrap your app in `AnuimeSoundContext` to put every power behind your own sound switch and volume.
+
+```tsx
+import { AnuimeSoundContext, anuimeSoundPlayer } from "@/lib/anuime-power-sound";
+
+<AnuimeSoundContext value={{ on: soundOn, play: anuimeSoundPlayer.play }}>{children}</AnuimeSoundContext>
+```

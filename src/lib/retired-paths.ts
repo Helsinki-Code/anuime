@@ -41,7 +41,7 @@ export const retiredPaths = {
 export const retiredItems = {
   components: {
     "kira-blade-button": "cut-button",
-    "kira-blade-reveal": null,
+    "kira-blade-reveal": "signal-cut-move",
     "kira-combat-hud": "cuts-meter",
     "kira-empty-state": "empty-state",
     "kira-energy-loader": "cut-loader",
@@ -49,23 +49,23 @@ export const retiredItems = {
     "kira-loader": "cut-loader",
     "kira-signal-input": "closed-eye-field",
     "kira-signal-toast": "toast",
-    "kira-slash-navigation": null,
-    "kira-success": null,
+    "kira-slash-navigation": "afterimage-step-move",
+    "kira-success": "zero-frame-move",
     "kira-text-reveal": null,
     "mochi-bloom-input": "whisper-field",
     "mochi-dream-journal": "pearl-shelf",
     "mochi-dream-loader": "orbit-loader",
     "mochi-empty-state": "empty-state",
     "mochi-loader": "orbit-loader",
-    "mochi-magical-reveal": null,
+    "mochi-magical-reveal": "dream-cache-move",
     "mochi-orbit-navigation": "sidebar",
     "mochi-pearl-button": "wish-button",
     "mochi-petal-divider": null,
-    "mochi-success": null,
+    "mochi-success": "wishbloom-move",
     "mochi-text-reveal": null,
     "mochi-wish-toast": "toast",
     "atlas-assembly-button": "build-button",
-    "atlas-assembly-reveal": null,
+    "atlas-assembly-reveal": "gridforge-assembly-move",
     "atlas-diagnostic-input": "bolted-field",
     "atlas-dock-navigation": "sidebar",
     "atlas-empty-state": "empty-state",
@@ -106,16 +106,16 @@ export const retiredItemPaths: Record<string, string> = Object.fromEntries(
   ),
 );
 
-/** Both lists in the shape Nitro's `routeRules` expects. */
+/** Pages that moved for good. */
+export const movedPages = {
+  "/motion": "/powers",
+} as const satisfies Record<`/${string}`, `/${string}`>;
+
+/** All three lists in the shape Nitro's `routeRules` expects. */
 export const retiredPathRules: Record<string, { redirect: { to: string; status: 308 } }> =
   Object.fromEntries(
-    Object.entries({ ...retiredPaths, ...retiredItemPaths }).map(([from, to]) => [
+    Object.entries({ ...retiredPaths, ...movedPages, ...retiredItemPaths }).map(([from, to]) => [
       from,
       { redirect: { to, status: 308 } },
     ]),
   );
-
-/** Pages that are away for now. The redirect is temporary (307), because they come back. */
-export const pausedPageRules: Record<string, { redirect: { to: string; status: 307 } }> = {
-  "/motion": { redirect: { to: "/characters", status: 307 } },
-};

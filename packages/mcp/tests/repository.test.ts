@@ -8,19 +8,21 @@ import {
 } from "../src/repository.js";
 
 describe("AnUIme MCP registry access", () => {
-  it("exposes 60 workhorses, 24 specials and 27 signature components", () => {
+  it("exposes 60 workhorses, 24 specials, 27 signature components and 21 powers", () => {
     const names = new Set(listComponentItems().map((item) => item.name));
     const own =
-      readDesignSpec<Record<"specials" | "signature", Record<string, string[]>>>(
+      readDesignSpec<Record<"specials" | "signature" | "powers", Record<string, string[]>>>(
         "character-items.json",
       );
     const specials = Object.values(own.specials).flat();
     const signature = Object.values(own.signature).flat();
+    const powers = Object.values(own.powers).flat();
 
     expect(specials).toHaveLength(24);
     expect(signature).toHaveLength(27);
-    expect([...specials, ...signature].filter((name) => !names.has(name))).toEqual([]);
-    expect(names.size).toBe(60 + 24 + 27);
+    expect(powers).toHaveLength(21);
+    expect([...specials, ...signature, ...powers].filter((name) => !names.has(name))).toEqual([]);
+    expect(names.size).toBe(60 + 24 + 27 + 21);
   });
 
   it("returns exact authored source for a registry component", () => {
