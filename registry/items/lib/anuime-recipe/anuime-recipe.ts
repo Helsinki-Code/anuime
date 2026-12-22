@@ -57,6 +57,7 @@ export const anuimeComponentConstructionMap = {
   breadcrumb: { specification: "specified", carrier: "path-marker" },
   button: { specification: "specified", carrier: "focus-control" },
   "button-group": { specification: "specified", carrier: "segmented-strap" },
+  "icon-button": { specification: "specified", carrier: "focus-control" },
   calendar: { specification: "specified", carrier: "grid-node" },
   card: { specification: "specified", carrier: "frame" },
   checkbox: { specification: "specified", carrier: "selection-mark" },

@@ -42,8 +42,8 @@
     }
   ],
   "summary": {
-    "Ready": 138,
-    "Needs polish": 37,
+    "Ready": 137,
+    "Needs polish": 39,
     "Rebuild": 0,
     "Experimental": 24
   },
@@ -478,16 +478,16 @@
         "character": true,
         "accessibility": true,
         "responsive": true,
-        "states": false,
+        "states": true,
         "themes": true,
-        "reducedMotion": true,
+        "reducedMotion": false,
         "install": true,
         "studio": true,
         "export": true
       },
-      "failing": ["states"],
+      "failing": ["reducedMotion"],
       "status": "Needs polish",
-      "note": "Automated checks flag: states."
+      "note": "Automated checks flag: reducedMotion."
     },
     {
       "name": "anuime-calendar",
@@ -732,14 +732,14 @@
         "responsive": true,
         "states": true,
         "themes": true,
-        "reducedMotion": true,
+        "reducedMotion": false,
         "install": true,
         "studio": true,
         "export": true
       },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
+      "failing": ["reducedMotion"],
+      "status": "Needs polish",
+      "note": "Automated checks flag: reducedMotion."
     },
     {
       "name": "anuime-empty-state",
@@ -803,6 +803,27 @@
       "failing": ["states"],
       "status": "Needs polish",
       "note": "Automated checks flag: states."
+    },
+    {
+      "name": "anuime-icon-button",
+      "id": "icon-button",
+      "kind": "Component",
+      "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": false,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["reducedMotion"],
+      "status": "Needs polish",
+      "note": "Automated checks flag: reducedMotion."
     },
     {
       "name": "anuime-input",
@@ -4228,5 +4249,5 @@
       "note": ""
     }
   ],
-  "implementations": 507
+  "implementations": 510
 }

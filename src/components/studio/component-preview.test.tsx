@@ -44,7 +44,9 @@ describe("Component Lab registry previews", () => {
         }}
       />,
     );
-    expect(markup).toContain("rounded-[10px]");
-    expect(markup).toContain("min-h-12");
+    expect(markup).toContain('data-character="atlas"');
+    expect(markup).toContain('data-shape="mochi"');
+    expect(markup).toContain('data-motion="kira"');
+    expect(markup).toContain('data-density="spacious"');
   });
 });

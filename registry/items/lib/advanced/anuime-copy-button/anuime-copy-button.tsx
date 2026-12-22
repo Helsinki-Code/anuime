@@ -4,114 +4,107 @@ import { useEffect, useState } from "react";
 
 import type { AnuimeButtonProps } from "@/components/ui/anuime-button";
 import { AnuimeButton } from "@/components/ui/anuime-button";
+import { AnuimeIcon, AnuimeStyle, anuimePart } from "@/lib/anuime-parts";
 import { anuimeCharacter, resolveAnuimeRecipe } from "@/lib/anuime-recipe";
 
-export type AnuimeCopyButtonProps = Omit<AnuimeButtonProps, "onClick"> & {
+export type AnuimeCopyButtonProps = Omit<AnuimeButtonProps, "onClick" | "onError"> & {
   value: string;
   label?: string;
   copiedLabel?: string;
+  /** Shown when the browser refuses the copy. */
+  blockedLabel?: string;
+  /** Print the value beside the button, so there is still something to select if copying fails. */
+  showValue?: boolean;
   onCopied?: () => void;
+  onBlocked?: () => void;
 };
+
+const css = `
+.anuime-copy{display:inline-flex;max-width:100%;min-height:calc(var(--part-h) + 6px);align-items:center;border-radius:var(--part-r);color:var(--foreground)}
+.anuime-copy__value{min-width:0;flex:1;overflow-x:auto;padding:0 18px;font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:nowrap}
+.anuime-copy[data-character="kira"]{border:1.5px solid transparent;background:var(--part-face) padding-box,var(--part-pipe) border-box}
+.anuime-copy[data-character="kira"] .anuime-button{border-radius:0;background:none;color:var(--part-ink)}
+.anuime-copy[data-character="mochi"]{gap:4px;padding-right:6px;background:var(--part-face);box-shadow:var(--part-soft)}
+.anuime-copy[data-character="mochi"] .anuime-button{min-height:42px;padding-inline:16px;background:var(--anuime-subtle,var(--secondary));box-shadow:none;color:var(--foreground)}
+.anuime-copy[data-character="atlas"]{align-items:stretch;background:var(--card)}
+.anuime-copy[data-character="atlas"] .anuime-copy__value{align-content:center}
+.anuime-copy[data-character="atlas"] .anuime-button{min-width:118px}
+`;
+
+const words = {
+  kira: { copied: "Taken.", blocked: "Blocked." },
+  mochi: { copied: "Got it!", blocked: "Aw, blocked" },
+  atlas: { copied: "Copy that", blocked: "Not yet" },
+} as const;
 
 export function AnuimeCopyButton({
   character = anuimeCharacter("kira"),
   recipe,
   value,
   label = "Copy",
-  copiedLabel = "Copied",
+  copiedLabel,
+  blockedLabel,
+  showValue = false,
   onCopied,
+  onBlocked,
   className = "",
+  variant,
   ...props
 }: AnuimeCopyButtonProps) {
-  const styles = resolveAnuimeRecipe(recipe, character, "button");
-  const system = styles.recipe.structureSystem;
-  const [copied, setCopied] = useState(false);
+  const { recipe: resolved } = resolveAnuimeRecipe(recipe, character, "button");
+  const system = resolved.structureSystem;
+  const [result, setResult] = useState<"copied" | "blocked" | undefined>();
+  const said = {
+    copied: copiedLabel ?? words[system].copied,
+    blocked: blockedLabel ?? words[system].blocked,
+  };
+  const text = result ? said[result] : label;
 
   useEffect(() => {
-    if (!copied) return undefined;
-    const timer = globalThis.setTimeout(() => setCopied(false), 1200);
+    if (!result) return undefined;
+    const timer = globalThis.setTimeout(() => setResult(undefined), 1500);
     return () => globalThis.clearTimeout(timer);
-  }, [copied]);
+  }, [result]);
 
   const copy = async () => {
-    await globalThis.navigator?.clipboard?.writeText(value);
-    setCopied(true);
-    onCopied?.();
+    try {
+      await navigator.clipboard.writeText(value);
+      setResult("copied");
+      onCopied?.();
+    } catch {
+      setResult("blocked");
+      onBlocked?.();
+    }
   };
 
-  return (
+  const button = (
     <AnuimeButton
       character={character}
       recipe={recipe}
+      variant={variant ?? (showValue ? "secondary" : "primary")}
       data-anuime-component="copy-button"
-      aria-label={copied ? copiedLabel : label}
-      className={className}
+      data-result={result}
+      className={showValue ? "" : className}
       onClick={() => {
         void copy();
       }}
       {...props}
     >
-      <CopyMark character={system} copied={copied} />
-      <span>{copied ? copiedLabel : label}</span>
+      <span>{text}</span>
+      <AnuimeIcon name={result === "copied" ? "check" : result === "blocked" ? "close" : "copy"} />
       <span className="sr-only" aria-live="polite">
-        {copied ? copiedLabel : ""}
+        {result ? said[result] : ""}
       </span>
     </AnuimeButton>
   );
-}
-
-function CopyMark({
-  character,
-  copied,
-}: {
-  character: "kira" | "mochi" | "atlas";
-  copied: boolean;
-}) {
-  if (character === "kira") {
-    return copied ? (
-      <svg aria-hidden="true" viewBox="0 0 18 14" className="h-3.5 w-[18px]">
-        <polyline
-          points="2,7 7,12 16,2"
-          fill="none"
-          stroke="var(--anuime-accent,var(--accent))"
-          strokeWidth="2"
-        />
-      </svg>
-    ) : (
-      <span
-        aria-hidden="true"
-        className="relative size-3 border border-[var(--anuime-accent,var(--accent))]"
-      >
-        <span className="absolute -top-1 -right-1 size-1 rounded-full bg-[var(--anuime-accent,var(--accent))]" />
+  if (!showValue) return button;
+  return (
+    <>
+      <AnuimeStyle name="copy-button" css={css} />
+      <span {...anuimePart(resolved)} className={`anuime-part anuime-copy ${className}`}>
+        <code className="anuime-copy__value">{value}</code>
+        {button}
       </span>
-    );
-  }
-
-  if (character === "mochi") {
-    return copied ? (
-      <span aria-hidden="true" className="relative size-3">
-        <span className="absolute top-0 left-1/2 h-full w-px bg-[var(--anuime-accent,var(--accent))]" />
-        <span className="absolute top-1/2 left-0 h-px w-full bg-[var(--anuime-accent,var(--accent))]" />
-      </span>
-    ) : (
-      <span
-        aria-hidden="true"
-        className="size-3 rounded-full border border-[var(--anuime-accent,var(--accent))] [clip-path:inset(0_0_0_42%)]"
-      />
-    );
-  }
-
-  return copied ? (
-    <span
-      aria-hidden="true"
-      className="relative size-3 rounded-full border-2 border-[var(--anuime-accent,var(--accent))]"
-    >
-      <span className="absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 bg-[var(--anuime-accent,var(--accent))]" />
-    </span>
-  ) : (
-    <span
-      aria-hidden="true"
-      className="size-3 rotate-45 border border-[var(--anuime-accent,var(--accent))]"
-    />
+    </>
   );
 }

@@ -1,0 +1,22 @@
+---
+name: anuime-icon-button
+type: registry:ui
+title: "AnUIme Icon Button"
+description: "A button that holds one icon, for a single action or an on and off switch."
+localRegistryDependencies:
+  - anuime-recipe
+  - anuime-parts
+---
+
+A button that holds one icon. Every icon button needs a `label`, because the icon alone says nothing
+to a screen reader. Pass `pressed` when the button stays on or off.
+
+- Kira: a lacquer disc whose rim turns violet.
+- Mochi: a round puff that hops, then swells pink.
+- Atlas: a hexagonal bolt head that turns a sixth of the way round and lights up.
+
+```tsx
+import { AnuimeIconButton } from "@/components/ui/anuime-icon-button";
+
+<AnuimeIconButton icon="bell" label="Notify me" pressed={on} onClick={() => setOn(!on)} />;
+```

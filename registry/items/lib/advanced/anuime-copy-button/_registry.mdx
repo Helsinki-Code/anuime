@@ -2,16 +2,18 @@
 name: anuime-copy-button
 type: registry:ui
 title: "AnUIme Copy Button"
-description: "An accessible copy action with one-shot character-authored confirmation."
+description: "Copies a value, then says whether the browser allowed it."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
   - anuime-button
 files:
   - path: anuime-copy-button.tsx
     type: registry:ui
 ---
 
-The state swap cites `kira.hairpin`/`kira.circuit`, `mochi.crescent`/`mochi.star`, or `atlas.grid`/`atlas.core`.
+Copies `value` and says so in the character's own words. If the browser blocks the copy, it says that
+instead of pretending. `showValue` prints the value beside the button so it can still be selected.
 
 ```tsx
 import { AnuimeCopyButton } from "@/components/ui/anuime-copy-button";

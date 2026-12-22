@@ -191,6 +191,26 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "icon-button": {
+    "name": "anuime-icon-button",
+    "category": "ui",
+    "fixed": "",
+    "body": "const tools = [\n  { icon: \"edit\", label: \"Edit\" },\n  { icon: \"copy\", label: \"Duplicate\" },\n  { icon: \"bell\", label: \"Notify\" },\n  { icon: \"trash\", label: \"Delete\" },\n] as const;\nconst character=recipe.structureSystem;\n\n  const [on, setOn] = useState(\"edit\");\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      {tools.map((tool) => (\n        <AnuimeIconButton\n          key={tool.icon}\n          character={character}\n          icon={tool.icon}\n          label={tool.label}\n          pressed={on === tool.icon}\n          onClick={() => setOn(on === tool.icon ? \"\" : tool.icon)}\n        />\n      ))}\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-icon-button",
+        "names": ["AnuimeIconButton"]
+      }
+    ],
+    "registry": ["anuime-icon-button"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
   "kira-blade-button": {
     "name": "anuime-kira-blade-button",
     "category": "ui",
@@ -743,7 +763,7 @@
     "name": "anuime-copy-button",
     "category": "ui",
     "fixed": "",
-    "body": "const character=recipe.structureSystem;\n\n  return <AnuimeCopyButton character={character} value=\"npx anuime add card\" />;",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <div className=\"flex max-w-full flex-wrap items-center justify-center gap-4\">\n      <AnuimeCopyButton character={character} value=\"npx anuime add card\" showValue />\n      <AnuimeCopyButton character={character} value=\"npx anuime add card\" />\n    </div>\n  );",
     "imports": [
       {
         "module": "@/components/ui/anuime-copy-button",

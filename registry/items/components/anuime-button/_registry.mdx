@@ -5,10 +5,20 @@ title: "AnUIme Button"
 description: "A character-driven button with Kira, Mochi, and Atlas visual systems."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-A character-driven button with Kira, Mochi, and Atlas visual systems.
+A button in six variants: `primary`, `secondary`, `accent`, `outline`, `ghost` and `danger`. Set
+`busy` while work runs, and it keeps focus, ignores clicks and says so.
+
+- Kira: a lacquer plate. A violet seam crosses it at 17° when you point at it.
+- Mochi: a round puff that lifts, then squashes when pressed.
+- Atlas: a bolted plate with one clipped corner that presses down two pixels.
 
 ```tsx
 import { AnuimeButton } from "@/components/ui/anuime-button";
+
+<AnuimeButton variant="danger" busy={removing} busyLabel="Removing" onClick={remove}>
+  Remove project
+</AnuimeButton>;
 ```

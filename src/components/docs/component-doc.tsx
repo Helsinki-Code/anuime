@@ -58,7 +58,11 @@ export function RegistryItemDoc({ item }: RegistryItemDocProps) {
         registryItemName={item.name}
       />
 
-      <ComponentTriptych itemName={item.name} title={item.title} />
+      <ComponentTriptych
+        itemName={item.name}
+        title={item.title}
+        wide={item.type === "registry:block"}
+      />
 
       {item.hasPreview ? (
         <Tabs key={`${item.name}:preview`} defaultValue="preview" className="gap-4">

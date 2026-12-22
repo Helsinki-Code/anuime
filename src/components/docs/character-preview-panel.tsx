@@ -35,6 +35,7 @@ import { Preview as DropdownMenuPreview } from "../../../registry/items/componen
 import { Preview as EmptyStatePreview } from "../../../registry/items/components/anuime-empty-state/_preview";
 import { Preview as FieldPreview } from "../../../registry/items/components/anuime-field/_preview";
 import { Preview as HoverCardPreview } from "../../../registry/items/components/anuime-hover-card/_preview";
+import { Preview as IconButtonPreview } from "../../../registry/items/components/anuime-icon-button/_preview";
 import { Preview as InputGroupPreview } from "../../../registry/items/components/anuime-input-group/_preview";
 import { Preview as InputOtpPreview } from "../../../registry/items/components/anuime-input-otp/_preview";
 import { Preview as InputPreview } from "../../../registry/items/components/anuime-input/_preview";
@@ -246,6 +247,7 @@ function CharacterSpecimen({
   if (itemName === "anuime-input-otp") {
     return <InputOtpPreview character={character} />;
   }
+  if (itemName === "anuime-icon-button") return <IconButtonPreview character={character} />;
   if (itemName === "anuime-input") return <InputPreview character={character} />;
   if (itemName === "anuime-kbd") return <KbdPreview character={character} />;
   if (itemName === "anuime-menubar") return <MenubarPreview character={character} />;

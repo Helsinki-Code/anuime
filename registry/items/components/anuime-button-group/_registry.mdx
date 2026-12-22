@@ -2,13 +2,24 @@
 name: anuime-button-group
 type: registry:ui
 title: "AnUIme Button Group"
-description: "Grouped actions and split-button controls."
+description: "A segmented control, grouped actions and a split button."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-Grouped actions and split-button controls.
+`AnuimeSegmentedControl` picks one of a few choices, and arrow keys move the choice.
+`AnuimeButtonGroup` joins related actions, and `AnuimeSplitButton` adds a second button for more.
 
 ```tsx
-import { AnuimeButtonGroup } from "@/components/ui/anuime-button-group";
+import { AnuimeSegmentedControl } from "@/components/ui/anuime-button-group";
+
+<AnuimeSegmentedControl
+  label="Range"
+  segments={[
+    { id: "day", label: "Day" },
+    { id: "week", label: "Week" },
+  ]}
+  onValueChange={setRange}
+/>;
 ```
