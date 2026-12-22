@@ -47,8 +47,8 @@ const css = `
 .anuime-toast[data-character="kira"]{border-radius:8px;padding:12px 6px 12px 18px;background:var(--part-face)}
 .anuime-toast[data-character="mochi"]{border-radius:30px;padding:10px 10px 10px 14px;background:var(--part-face)}
 .anuime-toast[data-character="atlas"]{padding:10px 6px 10px 14px;background:var(--part-face);border-bottom:4px solid var(--part-live)}
-.anuime-toasts{position:fixed;z-index:60;right:16px;bottom:16px;display:grid;width:min(23rem,calc(100% - 32px));gap:10px;pointer-events:none}
-.anuime-toasts[data-character="mochi"]{top:16px;bottom:auto}
+.anuime-toasts{position:fixed;z-index:60;inset:auto 16px 16px auto;display:grid;width:min(23rem,calc(100% - 32px));gap:10px;overflow:visible;margin:0;border:0;padding:0;background:none;color:inherit;pointer-events:none}
+.anuime-toasts[data-character="mochi"]{inset:16px 16px auto auto}
 .anuime-toasts[data-character="atlas"]{gap:4px}
 .anuime-toasts .anuime-toast{pointer-events:auto}
 @starting-style{.anuime-toasts .anuime-toast{opacity:0;transform:translateY(14px)}}
@@ -143,6 +143,14 @@ export function AnuimeToaster({
 }) {
   const [held, setHeld] = useState(false);
   const { recipe: resolved } = resolveAnuimeRecipe(recipe, character, "toast");
+  const regionRef = useRef<HTMLElement>(null);
+
+  // The browser's top layer keeps notices above sticky headers and stacked panels.
+  useEffect(() => {
+    const region = regionRef.current;
+    if (region && !region.matches(":popover-open")) region.showPopover();
+  }, []);
+
   const leaving = toasts.find((toast) => toast.status !== "error")?.id;
 
   useEffect(() => {
@@ -155,6 +163,8 @@ export function AnuimeToaster({
     <>
       <AnuimeStyle name="toast" css={css} />
       <section
+        ref={regionRef}
+        popover="manual"
         aria-label="Notifications"
         aria-live="polite"
         {...anuimePart(resolved)}
