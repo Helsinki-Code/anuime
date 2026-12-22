@@ -322,6 +322,27 @@
       "purpose": "Night-time scene",
       "sha256": "4ff4d69c290fdc9689da8b8d8b0d6ca07b7dfb966db2036f474532de626e66b4",
       "group": "cast"
+    },
+    {
+      "character": "atlas",
+      "file": "cast/rivet.webp",
+      "purpose": "Rivet, ordinary",
+      "sha256": "8576923ea336192a43c48b93bb0a4bc3989b25f5a22fd692694beffe3ed40f47",
+      "group": "cast"
+    },
+    {
+      "character": "atlas",
+      "file": "cast/rivet-ok.webp",
+      "purpose": "Rivet, job done",
+      "sha256": "ee1ad5d0cf237fdc8cdbc6d9246a03fa6a562565f9dc1c5e7fe891b249aafc66",
+      "group": "cast"
+    },
+    {
+      "character": "atlas",
+      "file": "cast/rivet-warn.webp",
+      "purpose": "Rivet, warning",
+      "sha256": "283c90c9cc0e09c6dc1ef431bafff9d3003fda9171c081b8fd0fa4a561bd4bfe",
+      "group": "cast"
     }
   ],
   "composites": {
