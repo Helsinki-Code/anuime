@@ -83,7 +83,7 @@ test("a Studio link saved with clip and camera settings still opens", async ({ p
   expect(download.suggestedFilename()).toMatch(/\.(png|svg)$/u);
 });
 
-test("/motion leads to the characters", async ({ page }) => {
+test("/motion leads to the powers", async ({ page }) => {
   await page.goto("/motion");
-  await expect(page).toHaveURL(/\/characters$/u);
+  await expect(page).toHaveURL(/\/powers$/u);
 });

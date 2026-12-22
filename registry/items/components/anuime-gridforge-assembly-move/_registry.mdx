@@ -1,0 +1,20 @@
+---
+name: anuime-gridforge-assembly-move
+type: registry:ui
+title: "AnUIme Gridforge Assembly Move"
+description: "Build or deploy. Drawing, strike, and it's standing."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-power
+  - anuime-power-pen
+---
+
+For a build or a deploy that has finished.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeGridforgeAssemblyMove } from "@/components/ui/anuime-gridforge-assembly-move";
+
+<AnuimeGridforgeAssemblyMove words={{ done: "Deployed" }} />
+```

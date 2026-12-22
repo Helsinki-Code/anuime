@@ -1,0 +1,20 @@
+---
+name: anuime-signal-cut-move
+type: registry:ui
+title: "AnUIme Signal Cut Move"
+description: "Page transition. The old screen parts, and the new one is already there."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-power
+  - anuime-power-pen
+---
+
+Play it over a page change, once the new page is ready.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeSignalCutMove } from "@/components/ui/anuime-signal-cut-move";
+
+<AnuimeSignalCutMove words={{ before: "Drafts", after: "All sent." }} />
+```

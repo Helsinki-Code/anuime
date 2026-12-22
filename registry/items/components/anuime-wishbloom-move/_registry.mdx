@@ -1,0 +1,21 @@
+---
+name: anuime-wishbloom-move
+type: registry:ui
+title: "AnUIme Wishbloom Move"
+description: "Repair. It heals along the cracks, then flowers."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-power
+  - anuime-power-pen
+  - anuime-power-sound
+---
+
+For something that was broken and is whole again, such as a restored file.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeWishbloomMove } from "@/components/ui/anuime-wishbloom-move";
+
+<AnuimeWishbloomMove />
+```

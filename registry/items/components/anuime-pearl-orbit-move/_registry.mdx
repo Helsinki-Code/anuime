@@ -1,0 +1,20 @@
+---
+name: anuime-pearl-orbit-move
+type: registry:ui
+title: "AnUIme Pearl Orbit Move"
+description: "Protection on. Trouble bounces off."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-power
+  - anuime-power-pen
+---
+
+For switching protection on, such as a private link or two-step sign-in.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimePearlOrbitMove } from "@/components/ui/anuime-pearl-orbit-move";
+
+<AnuimePearlOrbitMove words={{ title: "Your notes" }} />
+```

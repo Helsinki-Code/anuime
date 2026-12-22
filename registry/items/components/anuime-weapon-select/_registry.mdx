@@ -1,0 +1,23 @@
+---
+name: anuime-weapon-select
+type: registry:ui
+title: "AnUIme Weapon Select"
+description: "Pick Hikari, Luminelle or Gridforge. The weapon is drawn on the stage, and your theme follows."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-theme-mochi
+  - anuime-theme-atlas
+  - anuime-parts
+  - anuime-power
+  - anuime-power-pen
+  - anuime-power-sound
+  - anuime-recipe
+---
+
+A picker for the whole look of a page. `onValueChange` gives you the character, so set your theme from it. The arrow keys move between the three, and picking the same one again draws it again.
+
+```tsx
+import { AnuimeWeaponSelect } from "@/components/ui/anuime-weapon-select";
+
+<AnuimeWeaponSelect value={character} onValueChange={setCharacter} />
+```

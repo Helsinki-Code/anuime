@@ -1,0 +1,20 @@
+---
+name: anuime-load-transfer-move
+type: registry:ui
+title: "AnUIme Load Transfer Move"
+description: "Heavy traffic. The weight goes into the ground, not the page."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-power
+  - anuime-power-pen
+---
+
+For a rush the app has carried. The component called Load Transfer is a control for moving things. This one only plays.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeLoadTransferMove } from "@/components/ui/anuime-load-transfer-move";
+
+<AnuimeLoadTransferMove words={{ number: "9,200" }} />
+```

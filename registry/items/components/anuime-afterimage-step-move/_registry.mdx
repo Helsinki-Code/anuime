@@ -1,0 +1,20 @@
+---
+name: anuime-afterimage-step-move
+type: registry:ui
+title: "AnUIme Afterimage Step Move"
+description: "Fast navigation. You arrive before the menu notices."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-power
+  - anuime-power-pen
+---
+
+For moving between tabs. It lands before the menu catches up.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeAfterimageStepMove } from "@/components/ui/anuime-afterimage-step-move";
+
+<AnuimeAfterimageStepMove words={{ from: "Inbox", to: "Settings" }} />
+```

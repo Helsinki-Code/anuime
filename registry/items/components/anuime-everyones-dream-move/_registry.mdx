@@ -1,0 +1,20 @@
+---
+name: anuime-everyones-dream-move
+type: registry:ui
+title: "AnUIme Everyone's Dream Move"
+description: "Restoring something deleted. She pulls it back out of the static."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-power
+  - anuime-power-pen
+---
+
+For bringing back something people thought was gone. It is one of the three long ones.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeEveryonesDreamMove } from "@/components/ui/anuime-everyones-dream-move";
+
+<AnuimeEveryonesDreamMove words={{ done: "It's all here." }} />
+```

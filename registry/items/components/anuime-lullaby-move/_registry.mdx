@@ -1,0 +1,21 @@
+---
+name: anuime-lullaby-move
+type: registry:ui
+title: "AnUIme Lullaby Move"
+description: "Calming an error. The panic slows down, and so do you."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-power
+  - anuime-power-pen
+  - anuime-power-sound
+---
+
+For an error people can recover from. Only say nothing was lost when that is true.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeLullabyMove } from "@/components/ui/anuime-lullaby-move";
+
+<AnuimeLullabyMove words={{ line: "Your draft is saved." }} />
+```

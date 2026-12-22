@@ -15,6 +15,22 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "afterimage-step-move": {
+    "name": "anuime-afterimage-step-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeAfterimageStepMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-afterimage-step-move",
+        "names": ["AnuimeAfterimageStepMove"]
+      }
+    ],
+    "registry": ["anuime-afterimage-step-move"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "bar-chart": {
     "name": "anuime-bar-chart",
     "category": "ui",
@@ -43,6 +59,22 @@
       }
     ],
     "registry": ["anuime-best-of-seven"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "blueprint-scan-move": {
+    "name": "anuime-blueprint-scan-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeBlueprintScanMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-blueprint-scan-move",
+        "names": ["AnuimeBlueprintScanMove"]
+      }
+    ],
+    "registry": ["anuime-blueprint-scan-move"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -119,6 +151,22 @@
       }
     ],
     "registry": ["anuime-build-button"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "bulwark-move": {
+    "name": "anuime-bulwark-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeBulwarkMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-bulwark-move",
+        "names": ["AnuimeBulwarkMove"]
+      }
+    ],
+    "registry": ["anuime-bulwark-move"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -255,6 +303,22 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "dream-cache-move": {
+    "name": "anuime-dream-cache-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeDreamCacheMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-dream-cache-move",
+        "names": ["AnuimeDreamCacheMove"]
+      }
+    ],
+    "registry": ["anuime-dream-cache-move"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "dream-jar": {
     "name": "anuime-dream-jar",
     "category": "ui",
@@ -283,6 +347,38 @@
       }
     ],
     "registry": ["anuime-edge-compare"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "everyones-dream-move": {
+    "name": "anuime-everyones-dream-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeEveryonesDreamMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-everyones-dream-move",
+        "names": ["AnuimeEveryonesDreamMove"]
+      }
+    ],
+    "registry": ["anuime-everyones-dream-move"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "failsafe-move": {
+    "name": "anuime-failsafe-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeFailsafeMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-failsafe-move",
+        "names": ["AnuimeFailsafeMove"]
+      }
+    ],
+    "registry": ["anuime-failsafe-move"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -331,6 +427,22 @@
       }
     ],
     "registry": ["anuime-give"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "gridforge-assembly-move": {
+    "name": "anuime-gridforge-assembly-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeGridforgeAssemblyMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-gridforge-assembly-move",
+        "names": ["AnuimeGridforgeAssemblyMove"]
+      }
+    ],
+    "registry": ["anuime-gridforge-assembly-move"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -451,6 +563,22 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "lattice-reforge-move": {
+    "name": "anuime-lattice-reforge-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeLatticeReforgeMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-lattice-reforge-move",
+        "names": ["AnuimeLatticeReforgeMove"]
+      }
+    ],
+    "registry": ["anuime-lattice-reforge-move"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "load-stack": {
     "name": "anuime-load-stack",
     "category": "ui",
@@ -491,6 +619,38 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "load-transfer-move": {
+    "name": "anuime-load-transfer-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeLoadTransferMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-load-transfer-move",
+        "names": ["AnuimeLoadTransferMove"]
+      }
+    ],
+    "registry": ["anuime-load-transfer-move"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "lullaby-move": {
+    "name": "anuime-lullaby-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeLullabyMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-lullaby-move",
+        "names": ["AnuimeLullabyMove"]
+      }
+    ],
+    "registry": ["anuime-lullaby-move"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "memory-moon": {
     "name": "anuime-memory-moon",
     "category": "ui",
@@ -511,6 +671,22 @@
       }
     ],
     "registry": ["anuime-memory-moon"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "mischief-mirror-move": {
+    "name": "anuime-mischief-mirror-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeMischiefMirrorMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-mischief-mirror-move",
+        "names": ["AnuimeMischiefMirrorMove"]
+      }
+    ],
+    "registry": ["anuime-mischief-mirror-move"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -583,6 +759,38 @@
       }
     ],
     "registry": ["anuime-orbit-loader"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "overheat-move": {
+    "name": "anuime-overheat-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeOverheatMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-overheat-move",
+        "names": ["AnuimeOverheatMove"]
+      }
+    ],
+    "registry": ["anuime-overheat-move"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "pearl-orbit-move": {
+    "name": "anuime-pearl-orbit-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimePearlOrbitMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-pearl-orbit-move",
+        "names": ["AnuimePearlOrbitMove"]
+      }
+    ],
+    "registry": ["anuime-pearl-orbit-move"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -779,6 +987,22 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "signal-cut-move": {
+    "name": "anuime-signal-cut-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeSignalCutMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-signal-cut-move",
+        "names": ["AnuimeSignalCutMove"]
+      }
+    ],
+    "registry": ["anuime-signal-cut-move"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "silence-dial": {
     "name": "anuime-silence-dial",
     "category": "ui",
@@ -811,6 +1035,22 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "sound-board": {
+    "name": "anuime-sound-board",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeSoundBoard />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-sound-board",
+        "names": ["AnuimeSoundBoard"]
+      }
+    ],
+    "registry": ["anuime-sound-board"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "squish-scale": {
     "name": "anuime-squish-scale",
     "category": "ui",
@@ -823,6 +1063,22 @@
       }
     ],
     "registry": ["anuime-squish-scale"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "static-severance-move": {
+    "name": "anuime-static-severance-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeStaticSeveranceMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-static-severance-move",
+        "names": ["AnuimeStaticSeveranceMove"]
+      }
+    ],
+    "registry": ["anuime-static-severance-move"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -875,6 +1131,22 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "still-water-move": {
+    "name": "anuime-still-water-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeStillWaterMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-still-water-move",
+        "names": ["AnuimeStillWaterMove"]
+      }
+    ],
+    "registry": ["anuime-still-water-move"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "tag-input": {
     "name": "anuime-tag-input",
     "category": "ui",
@@ -923,6 +1195,22 @@
       }
     ],
     "registry": ["anuime-the-relay"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "thousand-silences-move": {
+    "name": "anuime-thousand-silences-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeThousandSilencesMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-thousand-silences-move",
+        "names": ["AnuimeThousandSilencesMove"]
+      }
+    ],
+    "registry": ["anuime-thousand-silences-move"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -995,6 +1283,22 @@
       }
     ],
     "registry": ["anuime-weak-joint"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "weapon-select": {
+    "name": "anuime-weapon-select",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeWeaponSelect art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-weapon-select",
+        "names": ["AnuimeWeaponSelect"]
+      }
+    ],
+    "registry": ["anuime-weapon-select"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -1075,6 +1379,38 @@
       }
     ],
     "registry": ["anuime-wish-button"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "wishbloom-move": {
+    "name": "anuime-wishbloom-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeWishbloomMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-wishbloom-move",
+        "names": ["AnuimeWishbloomMove"]
+      }
+    ],
+    "registry": ["anuime-wishbloom-move"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "zero-frame-move": {
+    "name": "anuime-zero-frame-move",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeZeroFrameMove art=\"/characters\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-zero-frame-move",
+        "names": ["AnuimeZeroFrameMove"]
+      }
+    ],
+    "registry": ["anuime-zero-frame-move"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false

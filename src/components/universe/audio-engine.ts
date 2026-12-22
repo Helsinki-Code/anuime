@@ -1,4 +1,10 @@
-import type { CharacterId, SfxRecipe, ToneStep } from "@/lib/anuime/universe";
+import {
+  createAnuimeSoundKit,
+  createAnuimeVoice,
+  type AnuimeScore,
+  type AnuimeSoundKit,
+} from "@/lib/anuime-power-sound";
+import type { CharacterId } from "@/lib/anuime/universe";
 
 /**
  * Web Audio engine with separate music, dialogue and effects buses.
@@ -18,7 +24,8 @@ export class AudioEngine {
   private context: AudioContext | null = null;
   private buses: { music: GainNode; dialogue: GainNode; effects: GainNode } | null = null;
   private music: { stop: (at: number) => void; character: CharacterId } | null = null;
-  private noise: AudioBuffer | null = null;
+  private kit: AnuimeSoundKit | null = null;
+  private analyser: AnalyserNode | null = null;
   private voice: AudioBufferSourceNode | null = null;
 
   get started() {
@@ -39,7 +46,17 @@ export class AudioEngine {
         return gain;
       };
       this.context = context;
-      this.buses = { music: make(), dialogue: make(), effects: make() };
+      this.buses = { music: make(), dialogue: make(), effects: context.createGain() };
+      // The effects can stack up, so a limiter keeps them from ever getting loud.
+      const limiter = context.createDynamicsCompressor();
+      limiter.threshold.value = -9;
+      limiter.ratio.value = 12;
+      this.analyser = context.createAnalyser();
+      this.analyser.fftSize = 512;
+      this.buses.effects.connect(limiter);
+      limiter.connect(this.analyser);
+      this.analyser.connect(context.destination);
+      this.kit = createAnuimeSoundKit(context, this.buses.effects);
     }
     if (this.context.state === "suspended") await this.context.resume();
     return true;
@@ -59,53 +76,20 @@ export class AudioEngine {
     this.buses.effects.gain.setTargetAtTime(volume.effects, now, 0.05);
   }
 
-  private noiseBuffer(context: AudioContext) {
-    if (this.noise) return this.noise;
-    const buffer = context.createBuffer(1, context.sampleRate, context.sampleRate);
-    const data = buffer.getChannelData(0);
-    let seed = 1;
-    for (let i = 0; i < data.length; i++) {
-      seed = (seed * 16807) % 2147483647;
-      data[i] = (seed / 2147483647) * 2 - 1;
-    }
-    this.noise = buffer;
-    return buffer;
+  /** Plays a score on the effects bus. `rate` 2 plays it twice as fast. Returns a way to stop it. */
+  playScore(score: AnuimeScore, rate = 1): () => void {
+    if (!this.context || !this.kit || this.context.state !== "running") return () => undefined;
+    const voice = createAnuimeVoice(this.kit, rate);
+    score(voice);
+    return voice.stop;
   }
 
-  private step(context: AudioContext, output: AudioNode, step: ToneStep, start: number) {
-    const at = start + step.at;
-    const end = at + step.duration;
-    const gain = context.createGain();
-    gain.gain.setValueAtTime(0.0001, at);
-    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, step.gain), at + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.0001, end);
-    gain.connect(output);
-    if (step.wave === "noise") {
-      const source = context.createBufferSource();
-      source.buffer = this.noiseBuffer(context);
-      const filter = context.createBiquadFilter();
-      filter.type = step.filter?.type ?? "bandpass";
-      filter.frequency.setValueAtTime(step.filter?.frequency ?? step.from, at);
-      if (step.to) filter.frequency.exponentialRampToValueAtTime(step.to, end);
-      filter.Q.value = step.filter?.q ?? 1;
-      source.connect(filter).connect(gain);
-      source.start(at);
-      source.stop(end + 0.02);
-      return;
-    }
-    const oscillator = context.createOscillator();
-    oscillator.type = step.wave;
-    oscillator.frequency.setValueAtTime(step.from, at);
-    if (step.to) oscillator.frequency.exponentialRampToValueAtTime(step.to, end);
-    oscillator.connect(gain);
-    oscillator.start(at);
-    oscillator.stop(end + 0.02);
-  }
-
-  playSfx(recipe: SfxRecipe) {
-    if (!this.context || !this.buses || this.context.state !== "running") return;
-    const start = this.context.currentTime + 0.005;
-    for (const step of recipe.steps) this.step(this.context, this.buses.effects, step, start);
+  /** How loud the effects are right now, from low notes to high. */
+  levels() {
+    if (!this.analyser) return null;
+    const bins = new Uint8Array(this.analyser.frequencyBinCount);
+    this.analyser.getByteFrequencyData(bins);
+    return bins;
   }
 
   startMusic(character: CharacterId) {

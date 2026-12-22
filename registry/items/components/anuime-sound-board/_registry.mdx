@@ -1,0 +1,19 @@
+---
+name: anuime-sound-board
+type: registry:ui
+title: "AnUIme Sound Board"
+description: "Every sound the powers use on one board, with a volume, a mute button and a caption for each."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-parts
+  - anuime-power-sound
+  - anuime-recipe
+---
+
+Nineteen keys, six for Hikari, six for Luminelle and seven for Gridforge. Each one shows a caption, so the board makes sense with the sound off too. Inside an `AnuimeSoundContext` it uses your page's own volume and switch.
+
+```tsx
+import { AnuimeSoundBoard } from "@/components/ui/anuime-sound-board";
+
+<AnuimeSoundBoard />
+```

@@ -25,7 +25,7 @@ import {
 import { ComponentPreview } from "./component-preview";
 
 const previews = import.meta.glob<{ Preview: ComponentType<{ character: CharacterId }> }>([
-  "../../../registry/items/components/anuime-{kira,mochi,atlas}-*/_preview.tsx",
+  "../../../registry/items/components/anuime-*/_preview.tsx",
   "../../../registry/items/lib/advanced/*/_preview.tsx",
   "../../../registry/items/blocks/*/_preview.tsx",
 ]);

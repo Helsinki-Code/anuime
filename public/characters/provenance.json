@@ -343,6 +343,48 @@
       "purpose": "Rivet, warning",
       "sha256": "283c90c9cc0e09c6dc1ef431bafff9d3003fda9171c081b8fd0fa4a561bd4bfe",
       "group": "cast"
+    },
+    {
+      "character": "kira",
+      "file": "cast/hikari.webp",
+      "purpose": "Hikari, drawn",
+      "sha256": "21781989f35d9876d18adfd93926ed4561dbbf57c71423843c9de1944066e02e",
+      "group": "cast"
+    },
+    {
+      "character": "kira",
+      "file": "cast/saya.webp",
+      "purpose": "Saya, the scabbard",
+      "sha256": "4ace51e8d91e3e1e6f52d9e85c8079fa9ba406d50fb507111869fd49da143565",
+      "group": "cast"
+    },
+    {
+      "character": "mochi",
+      "file": "cast/lumi.webp",
+      "purpose": "Luminelle, the dream staff",
+      "sha256": "5bfae2d81095e5fbe6574e4fcb6a280fdd38cd3eb6c73a7ee4265a56d864063e",
+      "group": "cast"
+    },
+    {
+      "character": "atlas",
+      "file": "cast/forge.webp",
+      "purpose": "Gridforge, gauntlet and hammer",
+      "sha256": "b67df968ddc390bfc2390ec0e6b2c302d7956c4efae58969aa3a817cee2a89c2",
+      "group": "cast"
+    },
+    {
+      "character": "atlas",
+      "file": "cast/fist.webp",
+      "purpose": "Gridforge gauntlet",
+      "sha256": "309b78b12c369ba81095311ef34e12f41623d27cc473611a216b0e7d6dc2fc11",
+      "group": "cast"
+    },
+    {
+      "character": "mochi",
+      "file": "cast/grin.webp",
+      "purpose": "Mochi peeking, for Mischief Mirror",
+      "sha256": "1cb8f8b94680ffc45b0ea2848e30a3b0af935ef90328a11911404e5fb56b7960",
+      "group": "cast"
     }
   ],
   "composites": {

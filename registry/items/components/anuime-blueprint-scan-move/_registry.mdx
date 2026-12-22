@@ -1,0 +1,20 @@
+---
+name: anuime-blueprint-scan-move
+type: registry:ui
+title: "AnUIme Blueprint Scan Move"
+description: "Checking. It finds the one joint that will fail."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-power
+  - anuime-power-pen
+---
+
+For checking a form or a file. It points at one thing, so name that thing.
+
+It plays once, without sound, when it comes into view. Set `controls={false}` to use it on its own, and `sound` to let it be heard. The pictures come from anuime.com unless you point `art` at your own copies.
+
+```tsx
+import { AnuimeBlueprintScanMove } from "@/components/ui/anuime-blueprint-scan-move";
+
+<AnuimeBlueprintScanMove words={{ found: "Too short.", line: "Weak joint: Password." }} />
+```

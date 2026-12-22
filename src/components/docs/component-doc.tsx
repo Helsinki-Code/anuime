@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 
 import { accessibilityNotes } from "../../lib/registry/accessibility-notes";
 import { registryNavigationItems } from "../../lib/registry/catalog-navigation";
+import { characterItem } from "../../lib/registry/character-items";
 import type { RegistryItemDetail } from "../../lib/registry/detail.server";
 import { relatedItems } from "../../lib/registry/related-items";
 import { getRegistryItemRoutePath, getRegistrySectionForType } from "../../lib/registry/sections";
@@ -58,11 +59,14 @@ export function RegistryItemDoc({ item }: RegistryItemDocProps) {
         registryItemName={item.name}
       />
 
-      <ComponentTriptych
-        itemName={item.name}
-        title={item.title}
-        wide={item.type === "registry:block"}
-      />
+      {/* A component made for one character has nothing to compare side by side. */}
+      {characterItem(item.name) ? null : (
+        <ComponentTriptych
+          itemName={item.name}
+          title={item.title}
+          wide={item.type === "registry:block"}
+        />
+      )}
 
       {item.hasPreview ? (
         <Tabs key={`${item.name}:preview`} defaultValue="preview" className="gap-4">
@@ -92,7 +96,7 @@ export function RegistryItemDoc({ item }: RegistryItemDocProps) {
         </Tabs>
       ) : null}
 
-      <ComponentPlayground itemName={item.name} />
+      {characterItem(item.name) ? null : <ComponentPlayground itemName={item.name} />}
 
       <section className="flex flex-col gap-4">
         <h2 className="font-heading text-xl font-semibold tracking-tight">Installation</h2>

@@ -63,11 +63,11 @@ const characterFocus: Record<CharacterId, string> = {
 };
 
 type CharacterItemsSpec = Record<
-  "specials" | "signature",
+  "specials" | "signature" | "powers",
   Record<CharacterId, string[]> & { all?: string[] }
 >;
 
-/** The component to install for each moment. Text reveals come with the character's powers. */
+/** The component to install for each moment. */
 const momentItems: Record<CharacterId, Record<"loader" | "success" | "empty", string>> = {
   kira: { loader: "cut-loader", success: "cut-button", empty: "empty-state" },
   mochi: { loader: "orbit-loader", success: "wish-button", empty: "empty-state" },
@@ -105,7 +105,7 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
   const characterLaws = laws.characters[character];
   const own = readDesignSpec<CharacterItemsSpec>("character-items.json");
   const owned = new Set(
-    [own.specials, own.signature].flatMap((group) => Object.values(group).flat()),
+    [own.specials, own.signature, own.powers].flatMap((group) => Object.values(group).flat()),
   );
   const workhorseItems = listComponentItems()
     .map((item) => item.name)
@@ -114,6 +114,8 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
   // Eight specials and eight signature components belong to this character, and three to all.
   const expressiveItems = own.specials[character].map(shortName);
   const signatureItems = [...own.signature[character], ...(own.signature.all ?? [])].map(shortName);
+  // Six powers belong to this character, and three to all of them.
+  const powerItems = [...own.powers[character], ...(own.powers.all ?? [])].map(shortName);
   const moments = motion.characters[character].expressiveMoments;
   const preliminary = {
     schemaVersion: "anuime.persona.v2" as const,
@@ -144,6 +146,7 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
       workhorseItems,
       expressiveItems,
       signatureItems,
+      powerItems,
     },
     expressiveMoments: {
       allowedOnlyFor: ["waiting", "transition", "success", "empty/waiting ambient"],

@@ -63,5 +63,32 @@
       "anuime-scaffold"
     ],
     "all": ["anuime-the-relay", "anuime-three-verdicts", "anuime-the-lattice"]
+  },
+  "powers": {
+    "kira": [
+      "anuime-signal-cut-move",
+      "anuime-still-water-move",
+      "anuime-afterimage-step-move",
+      "anuime-static-severance-move",
+      "anuime-thousand-silences-move",
+      "anuime-zero-frame-move"
+    ],
+    "mochi": [
+      "anuime-dream-cache-move",
+      "anuime-pearl-orbit-move",
+      "anuime-lullaby-move",
+      "anuime-mischief-mirror-move",
+      "anuime-wishbloom-move",
+      "anuime-everyones-dream-move"
+    ],
+    "atlas": [
+      "anuime-gridforge-assembly-move",
+      "anuime-blueprint-scan-move",
+      "anuime-bulwark-move",
+      "anuime-load-transfer-move",
+      "anuime-failsafe-move",
+      "anuime-overheat-move"
+    ],
+    "all": ["anuime-lattice-reforge-move", "anuime-weapon-select", "anuime-sound-board"]
   }
 }
