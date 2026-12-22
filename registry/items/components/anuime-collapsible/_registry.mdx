@@ -2,12 +2,13 @@
 name: anuime-collapsible
 type: registry:ui
 title: "AnUIme Collapsible"
-description: "A compact disclosure primitive."
+description: "One heading that shows or hides what is under it."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-A compact disclosure primitive.
+One heading that shows or hides what is under it. It is a real `details` element, so it works before any script loads and find in page can open it. For a set, use the accordion.
 
 ```tsx
 import { AnuimeCollapsible } from "@/components/ui/anuime-collapsible";

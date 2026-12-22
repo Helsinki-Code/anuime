@@ -14,7 +14,7 @@ import {
   AnuimeTableRow,
 } from "@/components/ui/anuime-table";
 import { AnuimeTimelineFlow } from "@/components/ui/anuime-timeline-flow";
-import { AnuimeToolbar } from "@/components/ui/anuime-toolbar";
+import { AnuimeToolbar, AnuimeToolbarButton } from "@/components/ui/anuime-toolbar";
 import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
 
 const columns = ["Service", "State", "Last event"];
@@ -41,7 +41,13 @@ export function AnuimeDashboardOperationsSection({
       className={`w-full bg-background text-foreground ${className}`}
     >
       <div className="mx-auto grid max-w-[90rem] gap-8 p-6 md:p-10">
-        <AnuimeToolbar character={character} />
+        <AnuimeToolbar character={character} label="View">
+          <AnuimeToolbarButton character={character} aria-pressed>
+            All services
+          </AnuimeToolbarButton>
+          <AnuimeToolbarButton character={character}>Incidents</AnuimeToolbarButton>
+          <AnuimeToolbarButton character={character}>History</AnuimeToolbarButton>
+        </AnuimeToolbar>
         <header className="grid max-w-3xl gap-4">
           <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
             dashboard

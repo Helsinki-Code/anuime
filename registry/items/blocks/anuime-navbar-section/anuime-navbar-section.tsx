@@ -58,7 +58,7 @@ export function AnuimeNavbarSection({
             <AnuimeAvatar character={character} fallback="AN" alt="AnUIme team" status="online" />
           </div>
           <div className="min-w-0" data-composes="anuime-border-trace-button">
-            <AnuimeBorderTraceButton character={character}>Open Studio</AnuimeBorderTraceButton>
+            <AnuimeBorderTraceButton character={character}>Sign in</AnuimeBorderTraceButton>
           </div>
         </div>
       </div>

@@ -458,4 +458,96 @@ for (const character of characters) {
       await expect(stage.getByText("1 of 5")).toBeVisible();
     });
   });
+
+  test.describe(`${character} redraws`, () => {
+    test("a switch flips and says so, and a disabled one stays put", async ({ page }) => {
+      const stage = await open(page, "anuime-switch", character);
+      const summary = stage.getByRole("switch", { name: "Weekly summary" });
+      await summary.click();
+      await expect(summary).toBeChecked();
+      await page.keyboard.press("Space");
+      await expect(summary).not.toBeChecked();
+      await expect(stage.getByRole("switch", { name: "Beta features" })).toBeDisabled();
+    });
+
+    test("a toggle stays down until pressed again", async ({ page }) => {
+      const stage = await open(page, "anuime-toggle", character);
+      const muted = stage.getByRole("button", { name: "Muted" });
+      await muted.click();
+      await expect(muted).toHaveAttribute("aria-pressed", "true");
+      await muted.click();
+      await expect(muted).toHaveAttribute("aria-pressed", "false");
+    });
+
+    test("a popover opens, takes focus and gives it back", async ({ page }) => {
+      const stage = await open(page, "anuime-popover", character);
+      const trigger = stage.getByRole("button", { name: "Open contextual note" });
+      await trigger.click();
+      const panel = stage.getByRole("region", { name: "Construction note" });
+      await expect(panel).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(panel).toHaveCount(0);
+      await expect(trigger).toBeFocused();
+    });
+
+    test("a hover card shows on focus and leaves on Escape", async ({ page }) => {
+      const stage = await open(page, "anuime-hover-card", character);
+      await stage.getByRole("button").focus();
+      await expect(stage.getByRole("tooltip")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(stage.getByRole("tooltip")).toBeHidden();
+    });
+
+    test("a context menu opens at the pointer and from the keys", async ({ page }) => {
+      const stage = await open(page, "anuime-context-menu", character);
+      const zone = stage.getByRole("button", { name: /Right-click here/u });
+      await zone.click({ button: "right", position: { x: 40, y: 30 } });
+      const menu = stage.getByRole("menu", { name: "Context actions" });
+      await expect(menu.getByRole("menuitem", { name: "Inspect signal" })).toBeFocused();
+      await page.keyboard.press("ArrowDown");
+      await expect(menu.getByRole("menuitem", { name: "Duplicate" })).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(menu).toHaveCount(0);
+      await expect(zone).toBeFocused();
+      await page.keyboard.press("Shift+F10");
+      await expect(menu).toBeVisible();
+    });
+
+    test("a menubar moves sideways and takes its open menu along", async ({ page }) => {
+      const stage = await open(page, "anuime-menubar", character);
+      const bar = stage.getByRole("menubar");
+      await bar.getByRole("menuitem", { name: "File" }).click();
+      await expect(stage.getByRole("menu", { name: "File" })).toBeVisible();
+      await page.keyboard.press("ArrowRight");
+      await expect(stage.getByRole("menu", { name: "Edit" })).toBeVisible();
+      await expect(stage.getByRole("menu", { name: "File" })).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      await expect(bar.getByRole("menuitem", { name: "Edit" })).toBeFocused();
+    });
+
+    test("a toolbar moves with the arrow keys", async ({ page }) => {
+      const stage = await open(page, "anuime-toolbar", character);
+      await stage.getByRole("button", { name: "Edit" }).focus();
+      await page.keyboard.press("ArrowRight");
+      await expect(stage.getByRole("button", { name: "Copy" })).toBeFocused();
+      await page.keyboard.press("End");
+      await expect(stage.getByRole("button", { name: "Delete" })).toBeFocused();
+    });
+
+    test("a field ties its label and note to the control", async ({ page }) => {
+      const stage = await open(page, "anuime-field", character);
+      const box = stage.getByRole("textbox", { name: "Workspace name" });
+      await expect(box).toHaveAccessibleDescription("Your team sees this in the sidebar.");
+    });
+
+    test("site navigation folds behind a button on a phone", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 800 });
+      const stage = await open(page, "anuime-navigation-menu", character);
+      const docs = stage.getByRole("link", { name: "Docs" });
+      await expect(docs).toBeHidden();
+      await stage.getByRole("button", { name: "Menu" }).click();
+      await expect(docs).toBeVisible();
+      expect((await docs.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    });
+  });
 }

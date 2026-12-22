@@ -56,7 +56,7 @@ export function AnuimeCtaSuccessSection({
           </div>
           <div className="min-w-0" data-composes="anuime-loading-button">
             <AnuimeLoadingButton character={character} loading={false}>
-              Open the result
+              Share the result
             </AnuimeLoadingButton>
           </div>
         </div>

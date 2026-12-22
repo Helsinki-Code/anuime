@@ -66,7 +66,10 @@ export function AnuimeDocsShellSection({
             </AnuimeScrollArea>
           </div>
           <div className="min-w-0" data-composes="anuime-typography">
-            <AnuimeTypography character={character} />
+            <AnuimeTypography character={character} heading="Start with the smallest example">
+              Copy it, run it, and change one value. Everything after this page builds on that one
+              working piece.
+            </AnuimeTypography>
           </div>
           <div className="min-w-0" data-composes="anuime-sticky-rail">
             <AnuimeStickyRail

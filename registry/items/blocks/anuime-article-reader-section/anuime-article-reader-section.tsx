@@ -44,7 +44,10 @@ export function AnuimeArticleReaderSection({
           className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] items-start gap-5"
         >
           <div className="min-w-0" data-composes="anuime-typography">
-            <AnuimeTypography character={character} />
+            <AnuimeTypography character={character} heading="Why the page stays quiet">
+              A reader who loses their place rarely comes back to it. Keep the title, the progress
+              and the way home in view, and let the rest step aside.
+            </AnuimeTypography>
           </div>
           <div className="min-w-0 lg:col-span-2" data-composes="anuime-scroll-area">
             <AnuimeScrollArea character={character} className="h-48">

@@ -2,12 +2,14 @@
 name: anuime-menubar
 type: registry:ui
 title: "AnUIme Menubar"
-description: "A semantic application menubar."
+description: "Menus in a row, for an app with many actions."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-dropdown-menu
 ---
 
-A semantic application menubar.
+Menus in a row, for an app with many actions. Left and right move along the bar, down opens a menu, and an open menu follows you. Items take the same options as the dropdown menu, including `shortcut`.
 
 ```tsx
 import { AnuimeMenubar } from "@/components/ui/anuime-menubar";

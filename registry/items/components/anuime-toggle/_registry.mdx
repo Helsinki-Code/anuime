@@ -2,12 +2,14 @@
 name: anuime-toggle
 type: registry:ui
 title: "AnUIme Toggle"
-description: "Toggle and toggle-group controls."
+description: "A button that stays down until you press it again."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-Toggle and toggle-group controls.
+A button that stays down until you press it again. `AnuimeToggleGroup` keeps exactly one of several down.
 
 ```tsx
 import { AnuimeToggle } from "@/components/ui/anuime-toggle";

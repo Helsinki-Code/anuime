@@ -2,10 +2,13 @@
 name: anuime-popover
 type: registry:ui
 title: "AnUIme Popover"
-description: "A compact, character-aware disclosure surface for contextual tools and guidance."
+description: "A small panel beside its button."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
+
+A small panel beside its button. The page behind stays usable. Escape or a press outside closes it and goes back to the button.
 
 ```tsx
 import { AnuimePopover } from "@/components/ui/anuime-popover";

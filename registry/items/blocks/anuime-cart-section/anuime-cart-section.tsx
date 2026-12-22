@@ -102,7 +102,7 @@ export function AnuimeCartSection({
           </div>
           <div className="min-w-0" data-composes="anuime-loading-button">
             <AnuimeLoadingButton character={character} loading={false}>
-              Continue to checkout
+              Keep shopping
             </AnuimeLoadingButton>
           </div>
         </div>

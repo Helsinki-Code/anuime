@@ -52,11 +52,13 @@ export function AnuimeHeroSignalSection({
               <AnuimeButtonGroup character={character} />
             </div>
             <div className="min-w-0" data-composes="anuime-typography">
-              <AnuimeTypography character={character} />
+              <AnuimeTypography character={character} heading="Proof before the pitch">
+                Show the thing working first. Then ask for the next step.
+              </AnuimeTypography>
             </div>
             <div className="min-w-0" data-composes="anuime-border-trace-button">
               <AnuimeBorderTraceButton character={character}>
-                Build with character
+                See how it works
               </AnuimeBorderTraceButton>
             </div>
           </div>

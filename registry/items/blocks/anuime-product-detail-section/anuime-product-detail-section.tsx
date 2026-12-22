@@ -96,7 +96,7 @@ export function AnuimeProductDetailSection({
             />
           </div>
           <div className="min-w-0" data-composes="anuime-border-trace-button">
-            <AnuimeBorderTraceButton character={character}>Add to cart</AnuimeBorderTraceButton>
+            <AnuimeBorderTraceButton character={character}>Save for later</AnuimeBorderTraceButton>
           </div>
         </div>
       </div>

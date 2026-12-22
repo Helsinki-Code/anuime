@@ -1,6 +1,5 @@
 /**
- * What each rebuilt component looks like and how it moves, one line per character. These replace the
- * older notes in registry-preview-pilot.ts, which describe the shapes from before the rebuild.
+ * What each rebuilt component looks like and how it moves, one line per character.
  */
 type Note = { headline: string; build: string };
 
@@ -608,8 +607,230 @@ export const rebuiltNotes = {
       build: "A 6px rail with a bolt for each step.",
     },
   },
+  "anuime-aspect-ratio": {
+    kira: {
+      headline: "A thin silver frame around the picture.",
+      build: "A 1.5px drawn rim, 8px corners, and the picture filling it.",
+    },
+    mochi: {
+      headline: "A soft mount, like a photo in an album.",
+      build: "A 10px mount with 28px corners outside and 20px inside.",
+    },
+    atlas: {
+      headline: "The picture sits in a plate, held at two corners.",
+      build: "An 8px plate edge and two 26px brackets, 3px thick.",
+    },
+  },
+  "anuime-card": {
+    kira: {
+      headline: "A lacquer plate with a silver rim. One violet cut marks the small line on top.",
+      build: "8px corners, a 1.5px rim, and a 3px cut leaning 17°.",
+    },
+    mochi: {
+      headline: "A soft pillow with a pearl beside the small line on top.",
+      build: "28px corners, a soft shadow, and a 14px pearl.",
+    },
+    atlas: {
+      headline: "A bolted plate with one clipped corner and a cyan tab.",
+      build: "A 14px clip, three bolts, and a 12 by 4px tab.",
+    },
+  },
+  "anuime-collapsible": {
+    kira: {
+      headline: "A short violet line tips into a cut as it opens.",
+      build: "A 14 by 2px line that leans 17° in 240ms.",
+    },
+    mochi: {
+      headline: "A pearl swells as it opens.",
+      build: "A 16px pearl that grows by 40% on her spring.",
+    },
+    atlas: {
+      headline: "A blue pointer drops and locks as it opens.",
+      build: "A 7px pointer that turns 90° in 320ms.",
+    },
+  },
+  "anuime-context-menu": {
+    kira: {
+      headline: "A sharp sheet drops where you right-click.",
+      build: "It opens at the pointer in 240ms, with rows 44px tall.",
+    },
+    mochi: {
+      headline: "A soft sheet springs open where you press.",
+      build: "28px corners and rows 50px tall.",
+    },
+    atlas: {
+      headline: "Steel rows stack up where you right-click.",
+      build: "Rows 46px tall with a 2px seam between them.",
+    },
+  },
+  "anuime-field": {
+    kira: {
+      headline: "A quiet label over the control, with the note under it.",
+      build: "A 15px label, an 8px gap, and a note at 14px.",
+    },
+    mochi: {
+      headline: "The label and note tuck in a little, in line with her round boxes.",
+      build: "Both move in by 6px.",
+    },
+    atlas: { headline: "A strong label over a bolted well.", build: "A 15px label at weight 600." },
+  },
+  "anuime-hover-card": {
+    kira: {
+      headline: "A sharp sheet with a violet cut on its top edge.",
+      build: "272px wide, 8px corners, opening in 240ms.",
+    },
+    mochi: {
+      headline: "A soft cloud with one pearl under it, pointing at the button.",
+      build: "A 12px pearl and 28px corners.",
+    },
+    atlas: {
+      headline: "A steel sheet with a cyan rail down one side.",
+      build: "Square corners and a 4px rail.",
+    },
+  },
+  "anuime-input-group": {
+    kira: {
+      headline: "The icon sits inside her thin silver box.",
+      build: "A 1.5px rim that turns violet while you type.",
+    },
+    mochi: {
+      headline: "The icon floats in her round box.",
+      build: "A 28px round box with 20px of space before the icon.",
+    },
+    atlas: {
+      headline: "The icon or unit has its own steel block, welded to the box.",
+      build: "The block runs the full height of the box.",
+    },
+  },
+  "anuime-kbd": {
+    kira: {
+      headline: "A small lacquer key with a heavier lower edge.",
+      build: "28px tall, 5px corners, and a 3px lower rim.",
+    },
+    mochi: {
+      headline: "A round key with lavender under it.",
+      build: "30px tall, fully round, on a 3px lavender step.",
+    },
+    atlas: { headline: "A square steel key.", build: "30px tall with a 3px lower edge." },
+  },
+  "anuime-menubar": {
+    kira: {
+      headline: "A lacquer bar. The menu you point at takes a violet tint.",
+      build: "52px tall, with names 44px tall.",
+    },
+    mochi: {
+      headline: "A soft pill of a bar with pink under the open menu.",
+      build: "28px corners outside and 22px inside.",
+    },
+    atlas: {
+      headline: "A steel bar. The open menu turns blue.",
+      build: "Square, with 3px between the bar and its keys.",
+    },
+  },
+  "anuime-navigation-menu": {
+    kira: {
+      headline: "A violet cut draws itself under the link.",
+      build: "A 3px line leaning 17° that draws in 200ms.",
+    },
+    mochi: {
+      headline: "A pink cushion sits under the link.",
+      build: "24px corners, filling in 250ms.",
+    },
+    atlas: {
+      headline: "The page you are on is a solid blue plate.",
+      build: "Square plates 46px tall.",
+    },
+  },
+  "anuime-popover": {
+    kira: {
+      headline: "A sharp sheet opens under its button.",
+      build: "304px wide, 8px corners, opening in 240ms.",
+    },
+    mochi: {
+      headline: "A soft sheet springs open under its button.",
+      build: "28px corners and 24px of space inside.",
+    },
+    atlas: {
+      headline: "A steel sheet with a cyan rail along its top.",
+      build: "Square corners and a 4px rail.",
+    },
+  },
+  "anuime-scroll-area": {
+    kira: {
+      headline: "A hairline scroll handle.",
+      build: "A handle 4px wide that turns violet when you point at it.",
+    },
+    mochi: {
+      headline: "A round pink scroll handle.",
+      build: "A handle 12px wide that stops short of the round corners.",
+    },
+    atlas: {
+      headline: "A steel handle in its own channel.",
+      build: "A square handle 8px wide in a 16px channel.",
+    },
+  },
+  "anuime-separator": {
+    kira: {
+      headline: "One line, cut once.",
+      build: "A 1px line and a 3px violet cut leaning 17°.",
+    },
+    mochi: { headline: "A fine line carrying one pearl.", build: "A 1px line and a 12px pearl." },
+    atlas: {
+      headline: "A steel seam held by one bolt.",
+      build: "A 3px seam and a 16px six-sided bolt.",
+    },
+  },
+  "anuime-toggle": {
+    kira: {
+      headline: "The cut beside the word turns violet, and so does the rim.",
+      build: "44px tall with a 3px cut leaning 17°.",
+    },
+    mochi: {
+      headline: "A pearl lights up and a rose ring closes round it.",
+      build: "50px tall, fully round, with a 2.5px ring.",
+    },
+    atlas: {
+      headline: "A bolt turns half way round and a cyan light comes on.",
+      build: "46px tall with a 3px light along the bottom.",
+    },
+  },
+  "anuime-toolbar": {
+    kira: {
+      headline: "A lacquer bar with keys that tint violet.",
+      build: "52px tall, with keys 44px tall.",
+    },
+    mochi: {
+      headline: "A pillow full of soft keys.",
+      build: "28px corners outside and 22px inside.",
+    },
+    atlas: { headline: "Steel keys set in a plate.", build: "Square keys with a 3px gap." },
+  },
+  "anuime-typography": {
+    kira: {
+      headline: "Tight, sharp headings over quiet grey text.",
+      build: "Headings at weight 650, drawn in by 0.025em.",
+    },
+    mochi: {
+      headline: "Round, warm headings with room between the lines.",
+      build: "Headings at weight 700 and text at 1.75 line height.",
+    },
+    atlas: {
+      headline: "Tall, narrow headings, like lettering on a hull.",
+      build: "Barlow Condensed at weight 700, up to 44px.",
+    },
+  },
+  "anuime-switch": {
+    kira: {
+      headline: "Her eye opens as the violet line pulls tight.",
+      build: "An 88 by 44px track. The disc crosses in 240ms.",
+    },
+    mochi: {
+      headline: "Slide the sun across and it becomes a moon.",
+      build: "An 88 by 44px pill. The sky darkens while the sun crosses in 500ms.",
+    },
+    atlas: {
+      headline: "A steel bolt slides home into its socket.",
+      build: "A 92 by 44px housing. The bolt travels 30px in 280ms.",
+    },
+  },
 } as const satisfies Record<string, Record<"kira" | "mochi" | "atlas", Note>>;
-
-export function isRebuilt(item: string): item is keyof typeof rebuiltNotes {
-  return Object.hasOwn(rebuiltNotes, item);
-}

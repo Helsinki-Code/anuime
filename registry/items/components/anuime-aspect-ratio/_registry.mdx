@@ -2,12 +2,13 @@
 name: anuime-aspect-ratio
 type: registry:ui
 title: "AnUIme Aspect Ratio"
-description: "A media aspect-ratio container."
+description: "Holds a picture or video at one shape."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-A media aspect-ratio container.
+Holds a picture, a video or anything else at one shape, whatever its width. Set `ratio` to width divided by height. A picture inside fills the frame.
 
 ```tsx
 import { AnuimeAspectRatio } from "@/components/ui/anuime-aspect-ratio";

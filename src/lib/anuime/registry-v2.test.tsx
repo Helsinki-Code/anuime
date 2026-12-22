@@ -112,7 +112,7 @@ describe("AnUIme registry v2 themes and signatures", () => {
     expect(markup).toContain('data-character="atlas"');
     expect(markup.match(/<i data-set=/g)).toHaveLength(10);
     expect(markup).toContain('class="anuime-checkbox__box" data-character="kira"');
-    expect(markup).toContain("1.5px var(--anuime-secondary-accent");
+    expect(markup).toContain('role="switch" aria-checked="true"');
   });
 });
 

@@ -3,9 +3,7 @@ import { describe, expect, it } from "vitest";
 import components from "../../../design-spec/components.json";
 import laws from "../../../design-spec/laws.json";
 import themes from "../../../design-spec/themes.json";
-import { isRebuilt } from "./rebuilt-notes";
 import {
-  getExtendedComponentTreatment,
   registryPreviewCharacters,
   registryPreviewCheckpointItems,
   registryPreviewConstruction,
@@ -94,27 +92,6 @@ describe("registry preview pilot source discipline", () => {
     expect(registryPreviewExtendedItems).toHaveLength(33);
     expect(registryPreviewItems).toHaveLength(60);
     expect(new Set(registryPreviewItems).size).toBe(60);
-  });
-
-  it("derives every Extended disclosure from the authoritative component mapping", () => {
-    // Rebuilt components describe their new shapes in rebuilt-notes.ts, not the old boards.
-    for (const item of registryPreviewExtendedItems.filter((name) => !isRebuilt(name))) {
-      for (const character of ["kira", "mochi", "atlas"] as const) {
-        const mapping = getExtendedComponentTreatment(item, character);
-        const note = registryPreviewConstruction[item][character];
-
-        expect(note.provenance).toContain(mapping.geometry);
-        expect(note.provenance).toContain(mapping.carrier);
-        for (const motifId of mapping.motifIds) {
-          expect(note.lawIds).toContain(motifId);
-          expect(note.provenance).toContain(motifId);
-        }
-        expect(
-          mapping.motifIds.length > 0 ||
-            note.provenance.includes("No artifact claims this; geometry only."),
-        ).toBe(true);
-      }
-    }
   });
 
   it("keeps Mochi's 2.6s settling duration on skeleton provenance only", () => {

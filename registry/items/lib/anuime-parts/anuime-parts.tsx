@@ -38,6 +38,10 @@ const partsCss = `
 .anuime-part[data-character="atlas"][data-density="comfortable"]{--part-h:46px;--part-x:24px}
 .anuime-part[data-shape]{--part-clip:polygon(0 0,calc(100% - var(--part-notch)) 0,100% var(--part-notch),100% 100%,0 100%)}
 .anuime-part :is(button,input,textarea,select,a):focus-visible,.anuime-part:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+.anuime-panel{border-radius:var(--part-r-sheet);color:var(--foreground)}
+.anuime-panel[data-character="kira"]{border:1.5px solid transparent;background:var(--part-face) padding-box,var(--part-pipe) border-box}
+.anuime-panel[data-character="mochi"]{background:var(--part-face);box-shadow:var(--part-soft)}
+.anuime-panel[data-character="atlas"]{background:var(--part-face)}
 .anuime-part-icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 [data-character="mochi"] .anuime-part-icon{stroke-width:2}
 [data-character="atlas"] .anuime-part-icon{stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}

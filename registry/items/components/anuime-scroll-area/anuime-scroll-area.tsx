@@ -1,5 +1,8 @@
+"use client";
+
 import type { HTMLAttributes, ReactNode } from "react";
 
+import { AnuimeStyle, anuimePart } from "@/lib/anuime-parts";
 import {
   anuimeCharacter,
   resolveAnuimeRecipe,
@@ -15,11 +18,32 @@ export type AnuimeScrollAreaProps = HTMLAttributes<HTMLDivElement> & {
   maxHeight?: string;
 };
 
+const css = `
+.anuime-scroll{width:100%;overflow:hidden}
+.anuime-scroll__view{max-height:inherit;height:100%;padding:16px 20px;overflow:auto;border-radius:inherit;font-size:16px;overscroll-behavior:contain}
+.anuime-part .anuime-scroll__view:focus-visible{outline:2px solid var(--ring);outline-offset:-3px}
+.anuime-scroll__view::-webkit-scrollbar{width:14px;height:14px}
+.anuime-scroll__view::-webkit-scrollbar-corner{background:none}
+.anuime-scroll__view::-webkit-scrollbar-thumb{border:4px solid transparent;background:var(--input) padding-box}
+.anuime-scroll__view::-webkit-scrollbar-thumb:hover{background-color:var(--part-ink)}
+@supports not selector(::-webkit-scrollbar){.anuime-scroll__view{scrollbar-width:thin;scrollbar-color:var(--input) transparent}}
+.anuime-scroll__line{margin:0;border-bottom:1px solid var(--part-line);padding:12px 0}
+.anuime-scroll__line:last-child{border:0}
+.anuime-scroll__view[data-character="kira"]::-webkit-scrollbar-thumb{border-width:5px;border-radius:7px}
+.anuime-scroll__view[data-character="mochi"]{padding:22px 26px}
+.anuime-scroll__view[data-character="mochi"]::-webkit-scrollbar{width:20px}
+.anuime-scroll__view[data-character="mochi"]::-webkit-scrollbar-track{margin:20px 0}
+.anuime-scroll__view[data-character="mochi"]::-webkit-scrollbar-thumb{border-radius:10px;background-color:var(--accent)}
+.anuime-scroll__view[data-character="atlas"]::-webkit-scrollbar{width:16px}
+.anuime-scroll__view[data-character="atlas"]::-webkit-scrollbar-track{background:var(--card)}
+`;
+
+/** Long content in a small space, with the character's own scrollbar. The arrow keys scroll it. */
 export function AnuimeScrollArea({
   character = anuimeCharacter("atlas"),
   recipe,
   children = Array.from({ length: 8 }, (_, index) => (
-    <p key={index} className="border-b py-3 last:border-0">
+    <p key={index} className="anuime-scroll__line">
       Log entry {index + 1}
     </p>
   )),
@@ -30,19 +54,27 @@ export function AnuimeScrollArea({
   tabIndex = 0,
   ...props
 }: AnuimeScrollAreaProps) {
-  const styles = resolveAnuimeRecipe(recipe, character, "scroll-area");
+  const { recipe: resolved } = resolveAnuimeRecipe(recipe, character, "scroll-area");
   return (
-    <div
-      role="region"
-      aria-label={label}
-      tabIndex={tabIndex}
-      data-character={styles.recipe.structureSystem}
-      data-anuime-component="scroll-area"
-      className={`${styles.surface} ${styles.surfacePadding} overflow-auto focus-visible:ring-2 ${className}`}
-      style={{ maxHeight, ...style }}
-      {...props}
-    >
-      {children}
-    </div>
+    <>
+      <AnuimeStyle name="scroll-area" css={css} />
+      <div
+        {...props}
+        {...anuimePart(resolved)}
+        data-anuime-component="scroll-area"
+        className={`anuime-part anuime-panel anuime-scroll ${className}`}
+        style={{ maxHeight, ...style }}
+      >
+        <div
+          role="region"
+          aria-label={label}
+          tabIndex={tabIndex}
+          data-character={resolved.structureSystem}
+          className="anuime-scroll__view"
+        >
+          {children}
+        </div>
+      </div>
+    </>
   );
 }

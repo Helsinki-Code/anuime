@@ -1043,7 +1043,7 @@
     "name": "anuime-metric-card",
     "category": "ui",
     "fixed": "",
-    "body": "const character=recipe.structureSystem;\n\n  return (\n    <div className=\"grid w-full max-w-xl gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))]\">\n      <AnuimeMetricCard\n        character={character}\n        label=\"New sign-ups\"\n        value=\"1,284\"\n        delta=\"18% from last week\"\n        direction=\"up\"\n        tone=\"success\"\n        points={[22, 30, 26, 38, 44, 40, 58, 66, 74]}\n      />\n      <AnuimeMetricCard\n        character={character}\n        label=\"Open tickets\"\n        value=\"12\"\n        delta=\"3 fewer than Monday\"\n        direction=\"down\"\n      />\n    </div>\n  );",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <div className=\"grid w-full max-w-xl grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-4\">\n      <AnuimeMetricCard\n        character={character}\n        label=\"New sign-ups\"\n        value=\"1,284\"\n        delta=\"18% from last week\"\n        direction=\"up\"\n        tone=\"success\"\n        points={[22, 30, 26, 38, 44, 40, 58, 66, 74]}\n      />\n      <AnuimeMetricCard\n        character={character}\n        label=\"Open tickets\"\n        value=\"12\"\n        delta=\"3 fewer than Monday\"\n        direction=\"down\"\n      />\n    </div>\n  );",
     "imports": [
       {
         "module": "@/components/ui/anuime-metric-card",

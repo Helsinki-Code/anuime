@@ -55,8 +55,8 @@ export function AnuimeContactFormSection({
             <div className="min-w-0" data-composes="anuime-field">
               <AnuimeField
                 character={character}
-                label="Work email"
-                description="Used only for this request."
+                label="Your name"
+                description="So we know who we are writing to."
               />
             </div>
             <div className="min-w-0" data-composes="anuime-input">
@@ -96,7 +96,7 @@ export function AnuimeContactFormSection({
             </div>
             <div className="min-w-0" data-composes="anuime-loading-button">
               <AnuimeLoadingButton character={character} loading={false}>
-                Send request
+                Book a call
               </AnuimeLoadingButton>
             </div>
           </div>

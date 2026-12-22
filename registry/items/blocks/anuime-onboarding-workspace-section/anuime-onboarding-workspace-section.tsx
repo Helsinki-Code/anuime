@@ -85,7 +85,7 @@ export function AnuimeOnboardingWorkspaceSection({
           </div>
           <div className="min-w-0" data-composes="anuime-border-trace-button">
             <AnuimeBorderTraceButton character={character}>
-              Create workspace
+              Join a workspace
             </AnuimeBorderTraceButton>
           </div>
         </div>

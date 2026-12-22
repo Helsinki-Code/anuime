@@ -2,13 +2,14 @@
 name: anuime-switch
 type: registry:ui
 title: "AnUIme Switch"
-description: "A recipe-aware switch led by Mochi’s sakura clasp and lavender-rimmed pearl."
+description: "Turns one thing on or off, straight away."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-Mochi’s default treatment is a 40×22 sakura clasp with a 16px pearl thumb and lavender inset
-rim. Controlled and uncontrolled modes retain the existing accessible switch API.
+Turns one thing on or off, straight away. If the change waits for a Save button, use a checkbox. Name it with `label` and explain it with `description`.
 
 ```tsx
 import { AnuimeSwitch } from "@/components/ui/anuime-switch";

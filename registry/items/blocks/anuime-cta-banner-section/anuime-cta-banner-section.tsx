@@ -59,9 +59,7 @@ export function AnuimeCtaBannerSection({
               <AnuimeBadge character={character}>CTA Banner</AnuimeBadge>
             </div>
             <div className="min-w-0" data-composes="anuime-border-trace-button">
-              <AnuimeBorderTraceButton character={character}>
-                Start building
-              </AnuimeBorderTraceButton>
+              <AnuimeBorderTraceButton character={character}>Read the docs</AnuimeBorderTraceButton>
             </div>
           </div>
         </div>
