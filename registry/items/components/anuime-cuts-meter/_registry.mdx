@@ -1,0 +1,17 @@
+---
+name: anuime-cuts-meter
+type: registry:ui
+title: "AnUIme Cuts Meter"
+description: "Usage against a limit, counted in cuts. Steady, then shaking, then locked."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-special-parts
+---
+
+Past `steadyUntil` it warns, and at `limit` it locks. Give it `onRest` to show the reset button.
+
+```tsx
+import { AnuimeCutsMeter } from "@/components/ui/anuime-cuts-meter";
+
+<AnuimeCutsMeter used={7} limit={20} resets="Resets in 4h" />
+```

@@ -1,0 +1,18 @@
+---
+name: anuime-cutaway-price
+type: registry:ui
+title: "AnUIme Cutaway Price"
+description: "A price you can cut open to see every cost inside it."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-button
+  - anuime-special-parts
+---
+
+The total is always the sum of its parts, so the two can't disagree. Use `format` for other currencies.
+
+```tsx
+import { AnuimeCutawayPrice } from "@/components/ui/anuime-cutaway-price";
+
+<AnuimeCutawayPrice parts={[{ name: "Materials", amount: 38 }]} note="One radio, tax included." />
+```

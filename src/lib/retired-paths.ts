@@ -34,10 +34,85 @@ export const retiredPaths = {
   "/characters/concepts/atlas-hero-scene.webp": "/characters/cast/atlas2.webp",
 } as const satisfies Record<`/${string}`, `/${string}`>;
 
-/** The same list in the shape Nitro's `routeRules` expects. */
+/**
+ * Components (without the `anuime-` prefix) and blocks that were retired or renamed, and the one to
+ * use now. `null` means nothing replaces it one for one, so its page leads to the whole list.
+ */
+export const retiredItems = {
+  components: {
+    "kira-blade-button": "cut-button",
+    "kira-blade-reveal": null,
+    "kira-combat-hud": "cuts-meter",
+    "kira-empty-state": "empty-state",
+    "kira-energy-loader": "cut-loader",
+    "kira-katana-divider": null,
+    "kira-loader": "cut-loader",
+    "kira-signal-input": "closed-eye-field",
+    "kira-signal-toast": "toast",
+    "kira-slash-navigation": null,
+    "kira-success": null,
+    "kira-text-reveal": null,
+    "mochi-bloom-input": "whisper-field",
+    "mochi-dream-journal": "pearl-shelf",
+    "mochi-dream-loader": "orbit-loader",
+    "mochi-empty-state": "empty-state",
+    "mochi-loader": "orbit-loader",
+    "mochi-magical-reveal": null,
+    "mochi-orbit-navigation": "sidebar",
+    "mochi-pearl-button": "wish-button",
+    "mochi-petal-divider": null,
+    "mochi-success": null,
+    "mochi-text-reveal": null,
+    "mochi-wish-toast": "toast",
+    "atlas-assembly-button": "build-button",
+    "atlas-assembly-reveal": null,
+    "atlas-diagnostic-input": "bolted-field",
+    "atlas-dock-navigation": "sidebar",
+    "atlas-empty-state": "empty-state",
+    "atlas-engineering-hud": "heat-gauge",
+    "atlas-grid-loader": "bridge-loader",
+    "atlas-loader": "bridge-loader",
+    "atlas-structural-divider": null,
+    "atlas-success": "toast",
+    "atlas-system-toast": "toast",
+    "atlas-text-reveal": null,
+  },
+  blocks: {
+    "mochi-dream-cache": "mochi-onboarding",
+    "atlas-gridforge": "atlas-panel-set",
+  },
+} as const satisfies Record<string, Record<string, string | null>>;
+
+/** Every address a retired item had: its page, its Markdown, its registry page and its JSON. */
+export const retiredItemPaths: Record<string, string> = Object.fromEntries(
+  Object.entries(retiredItems).flatMap(([section, items]) =>
+    Object.entries(items as Record<string, string | null>).flatMap(([from, to]) => {
+      const prefix = section === "components" ? "anuime-" : "";
+      const was = `${prefix}${from}`;
+      if (!to) {
+        return [`/${section}/${was}`, `/${section}/${was}.md`, `/registry/${was}`].map((path) => [
+          path,
+          `/${section}`,
+        ]);
+      }
+      const now = `${prefix}${to}`;
+      return [
+        [`/${section}/${was}`, `/${section}/${now}`],
+        [`/${section}/${was}.md`, `/${section}/${now}.md`],
+        [`/registry/${was}`, `/${section}/${now}`],
+        [`/r/${was}.json`, `/r/${now}.json`],
+      ];
+    }),
+  ),
+);
+
+/** Both lists in the shape Nitro's `routeRules` expects. */
 export const retiredPathRules: Record<string, { redirect: { to: string; status: 308 } }> =
   Object.fromEntries(
-    Object.entries(retiredPaths).map(([from, to]) => [from, { redirect: { to, status: 308 } }]),
+    Object.entries({ ...retiredPaths, ...retiredItemPaths }).map(([from, to]) => [
+      from,
+      { redirect: { to, status: 308 } },
+    ]),
   );
 
 /** Pages that are away for now. The redirect is temporary (307), because they come back. */

@@ -1,92 +1,31 @@
-import type { ComponentType, HTMLAttributes, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import type { CharacterId } from "@/lib/anuime/universe";
 
-import { AnuimeAtlasAssemblyButton } from "../../../registry/items/components/anuime-atlas-assembly-button/anuime-atlas-assembly-button";
-import { AnuimeAtlasAssemblyReveal } from "../../../registry/items/components/anuime-atlas-assembly-reveal/anuime-atlas-assembly-reveal";
-import { AnuimeAtlasDiagnosticInput } from "../../../registry/items/components/anuime-atlas-diagnostic-input/anuime-atlas-diagnostic-input";
-import { AnuimeAtlasDockNavigation } from "../../../registry/items/components/anuime-atlas-dock-navigation/anuime-atlas-dock-navigation";
-import { AnuimeAtlasEngineeringHud } from "../../../registry/items/components/anuime-atlas-engineering-hud/anuime-atlas-engineering-hud";
-import { AnuimeAtlasGridLoader } from "../../../registry/items/components/anuime-atlas-grid-loader/anuime-atlas-grid-loader";
-import { AnuimeAtlasStructuralDivider } from "../../../registry/items/components/anuime-atlas-structural-divider/anuime-atlas-structural-divider";
-import { AnuimeAtlasSystemToast } from "../../../registry/items/components/anuime-atlas-system-toast/anuime-atlas-system-toast";
-import { AnuimeKiraBladeButton } from "../../../registry/items/components/anuime-kira-blade-button/anuime-kira-blade-button";
-import { AnuimeKiraBladeReveal } from "../../../registry/items/components/anuime-kira-blade-reveal/anuime-kira-blade-reveal";
-import { AnuimeKiraCombatHud } from "../../../registry/items/components/anuime-kira-combat-hud/anuime-kira-combat-hud";
-import { AnuimeKiraEnergyLoader } from "../../../registry/items/components/anuime-kira-energy-loader/anuime-kira-energy-loader";
-import { AnuimeKiraKatanaDivider } from "../../../registry/items/components/anuime-kira-katana-divider/anuime-kira-katana-divider";
-import { AnuimeKiraSignalInput } from "../../../registry/items/components/anuime-kira-signal-input/anuime-kira-signal-input";
-import { AnuimeKiraSignalToast } from "../../../registry/items/components/anuime-kira-signal-toast/anuime-kira-signal-toast";
-import { AnuimeKiraSlashNavigation } from "../../../registry/items/components/anuime-kira-slash-navigation/anuime-kira-slash-navigation";
-import { AnuimeMochiBloomInput } from "../../../registry/items/components/anuime-mochi-bloom-input/anuime-mochi-bloom-input";
-import { AnuimeMochiDreamJournal } from "../../../registry/items/components/anuime-mochi-dream-journal/anuime-mochi-dream-journal";
-import { AnuimeMochiDreamLoader } from "../../../registry/items/components/anuime-mochi-dream-loader/anuime-mochi-dream-loader";
-import { AnuimeMochiMagicalReveal } from "../../../registry/items/components/anuime-mochi-magical-reveal/anuime-mochi-magical-reveal";
-import { AnuimeMochiOrbitNavigation } from "../../../registry/items/components/anuime-mochi-orbit-navigation/anuime-mochi-orbit-navigation";
-import { AnuimeMochiPearlButton } from "../../../registry/items/components/anuime-mochi-pearl-button/anuime-mochi-pearl-button";
-import { AnuimeMochiPetalDivider } from "../../../registry/items/components/anuime-mochi-petal-divider/anuime-mochi-petal-divider";
-import { AnuimeMochiWishToast } from "../../../registry/items/components/anuime-mochi-wish-toast/anuime-mochi-wish-toast";
+import { AnuimeBuildButton } from "../../../registry/items/components/anuime-build-button/anuime-build-button";
+import { AnuimeCutButton } from "../../../registry/items/components/anuime-cut-button/anuime-cut-button";
+import { AnuimeWishButton } from "../../../registry/items/components/anuime-wish-button/anuime-wish-button";
 
-type NavProps = {
-  items: { value: string; label: string; href?: string }[];
-  defaultValue?: string;
-  "aria-label"?: string;
-};
-type ToastProps = { title: string; description?: string; tone?: "info" | "success" | "error" };
-type InputProps = { label: string; placeholder?: string; hint?: string; error?: string };
-
-/** The character-native set for each world: one component per design-system element (2.5 §7, §8). */
-export interface DesignSystemKit {
-  Button: ComponentType<{ children?: ReactNode; loading?: boolean }>;
-  Input: ComponentType<InputProps>;
-  Navigation: ComponentType<NavProps>;
-  Loader: ComponentType<{ label?: string }>;
-  Divider: ComponentType<{ label?: string }>;
-  Toast: ComponentType<ToastProps>;
-  Reveal: ComponentType<HTMLAttributes<HTMLDivElement>>;
-  Signature: ComponentType;
+/** The main action of each world: the button only that character has. */
+export function WorldButton({
+  character,
+  children,
+}: {
+  character: CharacterId;
+  children: ReactNode;
+}) {
+  if (character === "kira") return <AnuimeCutButton>{children}</AnuimeCutButton>;
+  if (character === "mochi") return <AnuimeWishButton>{children}</AnuimeWishButton>;
+  return <AnuimeBuildButton>{children}</AnuimeBuildButton>;
 }
-
-export const designSystemKits: Record<CharacterId, DesignSystemKit> = {
-  kira: {
-    Button: AnuimeKiraBladeButton,
-    Input: AnuimeKiraSignalInput,
-    Navigation: AnuimeKiraSlashNavigation,
-    Loader: AnuimeKiraEnergyLoader,
-    Divider: AnuimeKiraKatanaDivider,
-    Toast: AnuimeKiraSignalToast,
-    Reveal: AnuimeKiraBladeReveal,
-    Signature: AnuimeKiraCombatHud,
-  },
-  mochi: {
-    Button: AnuimeMochiPearlButton,
-    Input: AnuimeMochiBloomInput,
-    Navigation: AnuimeMochiOrbitNavigation,
-    Loader: AnuimeMochiDreamLoader,
-    Divider: AnuimeMochiPetalDivider,
-    Toast: AnuimeMochiWishToast,
-    Reveal: AnuimeMochiMagicalReveal,
-    Signature: AnuimeMochiDreamJournal,
-  },
-  atlas: {
-    Button: AnuimeAtlasAssemblyButton,
-    Input: AnuimeAtlasDiagnosticInput,
-    Navigation: AnuimeAtlasDockNavigation,
-    Loader: AnuimeAtlasGridLoader,
-    Divider: AnuimeAtlasStructuralDivider,
-    Toast: AnuimeAtlasSystemToast,
-    Reveal: AnuimeAtlasAssemblyReveal,
-    Signature: AnuimeAtlasEngineeringHud,
-  },
-};
 
 /** The §7 element table, verbatim from the plan, so the /themes page and docs stay in sync. */
 export const designSystemElements = [
   {
     element: "Buttons",
-    kira: "Angled blade edges",
-    mochi: "Soft tactile shapes",
-    atlas: "Mechanical controls",
+    kira: "One cut parts the plate",
+    mochi: "A pearl hops and blooms",
+    atlas: "Six panels lock home",
   },
   {
     element: "Cards",
@@ -102,15 +41,15 @@ export const designSystemElements = [
   },
   {
     element: "Navigation",
-    kira: "Directional underline",
-    mochi: "Floating active marker",
-    atlas: "Docking brackets",
+    kira: "Underlined with a cut",
+    mochi: "A pearl lights up",
+    atlas: "The open plate rises",
   },
   {
     element: "Loading",
-    kira: "Blade energy charge",
-    mochi: "Orbiting pearls",
-    atlas: "Assembly sequence",
+    kira: "A number out of the static",
+    mochi: "Fourteen pearls light up",
+    atlas: "A bridge goes up",
   },
   { element: "Success", kira: "Precision slash", mochi: "Magical bloom", atlas: "System lock" },
   {
@@ -121,9 +60,9 @@ export const designSystemElements = [
   },
   {
     element: "Dialogs",
-    kira: "Split reveal",
-    mochi: "Gentle expansion",
-    atlas: "Mechanical unfolding",
+    kira: "Cut open",
+    mochi: "Tied with a bow",
+    atlas: "Two doors close",
   },
   {
     element: "Typography",

@@ -1,0 +1,18 @@
+---
+name: anuime-load-stack
+type: registry:ui
+title: "AnUIme Load Stack"
+description: "An order that has to hold. The stack leans until the heavy things are at the bottom."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+Drag a beam, or focus it and use the arrow keys. Each name must be different.
+
+```tsx
+import { AnuimeLoadStack } from "@/components/ui/anuime-load-stack";
+
+<AnuimeLoadStack label="Layers" items={[{ name: "Interface", weight: 2 }, { name: "Database", weight: 4 }]} />
+```

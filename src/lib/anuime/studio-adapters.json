@@ -1,192 +1,16 @@
 {
-  "atlas-assembly-button": {
-    "name": "anuime-atlas-assembly-button",
+  "afterimage": {
+    "name": "anuime-afterimage",
     "category": "ui",
-    "fixed": "atlas",
-    "body": "return (\n    <div className=\"flex flex-wrap gap-4\">\n      <AnuimeAtlasAssemblyButton>Engage</AnuimeAtlasAssemblyButton>\n      <AnuimeAtlasAssemblyButton variant=\"outline\">Standby</AnuimeAtlasAssemblyButton>\n      <AnuimeAtlasAssemblyButton loading>Assembling</AnuimeAtlasAssemblyButton>\n    </div>\n  );",
+    "fixed": "",
+    "body": "return (\n    <AnuimeAfterimage\n      label=\"Versions of the page\"\n      versions={[\n        {\n          name: \"Monday\",\n          note: \"First draft.\",\n          parts: {\n            Title: [6, 8, 56, 16],\n            Picture: [6, 30, 88, 36],\n            Price: [6, 72, 26, 16],\n            Button: [66, 72, 28, 16],\n          },\n        },\n        {\n          name: \"Tuesday\",\n          note: \"Priya moved the price beside the title.\",\n          parts: {\n            Title: [6, 8, 56, 16],\n            Picture: [6, 30, 88, 36],\n            Price: [68, 8, 26, 16],\n            Button: [66, 72, 28, 16],\n          },\n        },\n        {\n          name: \"Today\",\n          note: \"You put the picture on the right.\",\n          parts: {\n            Title: [6, 8, 40, 26],\n            Picture: [50, 8, 44, 84],\n            Price: [6, 42, 26, 16],\n            Button: [6, 76, 38, 16],\n          },\n        },\n      ]}\n    />\n  );",
     "imports": [
       {
-        "module": "@/components/ui/anuime-atlas-assembly-button",
-        "names": ["AnuimeAtlasAssemblyButton"]
+        "module": "@/components/ui/anuime-afterimage",
+        "names": ["AnuimeAfterimage"]
       }
     ],
-    "registry": ["anuime-atlas-assembly-button"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-assembly-reveal": {
-    "name": "anuime-atlas-assembly-reveal",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return (\n    <AnuimeAtlasAssemblyReveal>\n      <div className=\"w-72 border bg-background p-5\">\n        <p className=\"font-semibold\">Atlas panel</p>\n        <p className=\"mt-1 text-sm text-muted-foreground\">Revealed with the Atlas entrance.</p>\n      </div>\n    </AnuimeAtlasAssemblyReveal>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-assembly-reveal",
-        "names": ["AnuimeAtlasAssemblyReveal"]
-      }
-    ],
-    "registry": ["anuime-atlas-assembly-reveal"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-diagnostic-input": {
-    "name": "anuime-atlas-diagnostic-input",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return (\n    <div className=\"grid w-72 gap-4\">\n      <AnuimeAtlasDiagnosticInput label=\"Endpoint\" placeholder=\"api.atlas.dev\" hint=\"HTTPS only\" />\n      <AnuimeAtlasDiagnosticInput\n        label=\"Port\"\n        defaultValue=\"99999\"\n        error=\"Port out of range (1–65535).\"\n      />\n    </div>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-diagnostic-input",
-        "names": ["AnuimeAtlasDiagnosticInput"]
-      }
-    ],
-    "registry": ["anuime-atlas-diagnostic-input"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-dock-navigation": {
-    "name": "anuime-atlas-dock-navigation",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return (\n    <AnuimeAtlasDockNavigation\n      aria-label=\"Sections\"\n      defaultValue=\"studio\"\n      items={[\n        { value: \"home\", label: \"Home\" },\n        { value: \"studio\", label: \"Studio\" },\n        { value: \"docs\", label: \"Docs\" },\n      ]}\n    />\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-dock-navigation",
-        "names": ["AnuimeAtlasDockNavigation"]
-      }
-    ],
-    "registry": ["anuime-atlas-dock-navigation"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-empty-state": {
-    "name": "anuime-atlas-empty-state",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return <AnuimeAtlasEmptyState />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-empty-state",
-        "names": ["AnuimeAtlasEmptyState"]
-      }
-    ],
-    "registry": ["anuime-atlas-empty-state"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-engineering-hud": {
-    "name": "anuime-atlas-engineering-hud",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return <AnuimeAtlasEngineeringHud />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-engineering-hud",
-        "names": ["AnuimeAtlasEngineeringHud"]
-      }
-    ],
-    "registry": ["anuime-atlas-engineering-hud"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-grid-loader": {
-    "name": "anuime-atlas-grid-loader",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return <AnuimeAtlasGridLoader />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-grid-loader",
-        "names": ["AnuimeAtlasGridLoader"]
-      }
-    ],
-    "registry": ["anuime-atlas-grid-loader"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-loader": {
-    "name": "anuime-atlas-loader",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return <AnuimeAtlasLoader />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-loader",
-        "names": ["AnuimeAtlasLoader"]
-      }
-    ],
-    "registry": ["anuime-atlas-loader"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-structural-divider": {
-    "name": "anuime-atlas-structural-divider",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return (\n    <div className=\"w-80\">\n      <AnuimeAtlasStructuralDivider label=\"Section B\" />\n    </div>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-structural-divider",
-        "names": ["AnuimeAtlasStructuralDivider"]
-      }
-    ],
-    "registry": ["anuime-atlas-structural-divider"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-success": {
-    "name": "anuime-atlas-success",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return <AnuimeAtlasSuccess />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-success",
-        "names": ["AnuimeAtlasSuccess"]
-      }
-    ],
-    "registry": ["anuime-atlas-success"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-system-toast": {
-    "name": "anuime-atlas-system-toast",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return (\n    <div className=\"grid gap-3\">\n      <AnuimeAtlasSystemToast\n        tone=\"success\"\n        title=\"Configuration locked\"\n        description=\"All 12 checks passed.\"\n      />\n      <AnuimeAtlasSystemToast\n        tone=\"error\"\n        code=\"E-204\"\n        title=\"Disk pressure\"\n        description=\"Volume at 94%. Rotate logs.\"\n      />\n    </div>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-system-toast",
-        "names": ["AnuimeAtlasSystemToast"]
-      }
-    ],
-    "registry": ["anuime-atlas-system-toast"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "atlas-text-reveal": {
-    "name": "anuime-atlas-text-reveal",
-    "category": "ui",
-    "fixed": "atlas",
-    "body": "return <AnuimeAtlasTextReveal />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-atlas-text-reveal",
-        "names": ["AnuimeAtlasTextReveal"]
-      }
-    ],
-    "registry": ["anuime-atlas-text-reveal"],
+    "registry": ["anuime-afterimage"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -207,6 +31,98 @@
     "usesRecipe": true,
     "usesState": false
   },
+  "best-of-seven": {
+    "name": "anuime-best-of-seven",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeBestOfSeven\n      label=\"The best coffee\"\n      items={[\n        \"Black, no sugar\",\n        \"Milk, too sweet\",\n        \"Gold can, barista\",\n        \"Cold brew, tall\",\n        \"Caramel, regrettable\",\n        \"Decaf\",\n        \"Double shot\",\n        \"Oat, surprising\",\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-best-of-seven",
+        "names": ["AnuimeBestOfSeven"]
+      }
+    ],
+    "registry": ["anuime-best-of-seven"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "blueprint-slider": {
+    "name": "anuime-blueprint-slider",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeBlueprintSlider label=\"Build more of the radio\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-blueprint-slider",
+        "names": ["AnuimeBlueprintSlider"]
+      }
+    ],
+    "registry": ["anuime-blueprint-slider"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "bolted-field": {
+    "name": "anuime-bolted-field",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [value, setValue] = useState(\"measuretwice\");\n  return (\n    <AnuimeBoltedField\n      value={value}\n      onValueChange={setValue}\n      autoComplete=\"off\"\n      hint={\n        !value\n          ? \"Nothing to hold yet.\"\n          : value.length < 10\n            ? `${10 - value.length} more. It won't take the weight.`\n            : \"That holds.\"\n      }\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-bolted-field",
+        "names": ["AnuimeBoltedField"]
+      }
+    ],
+    "registry": ["anuime-bolted-field"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "bridge-loader": {
+    "name": "anuime-bridge-loader",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [value, setValue] = useState(64);\n  return (\n    <div className=\"grid w-full justify-items-center gap-6\">\n      <AnuimeBridgeLoader\n        value={value}\n        label=\"Building the bridge\"\n        image=\"/characters/cast/rivet.webp\"\n        doneImage=\"/characters/cast/rivet-ok.webp\"\n      />\n      <AnuimeButton\n        character=\"atlas\"\n        variant=\"secondary\"\n        onClick={() => setValue(value === 100 ? 8 : Math.min(100, value + 12))}\n      >\n        {value === 100 ? \"Start again\" : \"Move it on\"}\n      </AnuimeButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-button",
+        "names": ["AnuimeButton"]
+      },
+      {
+        "module": "@/components/ui/anuime-bridge-loader",
+        "names": ["AnuimeBridgeLoader"]
+      }
+    ],
+    "registry": ["anuime-bridge-loader"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "build-button": {
+    "name": "anuime-build-button",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <div className=\"grid w-full justify-items-center\">\n      <AnuimeBuildButton>Build it</AnuimeBuildButton>\n      <AnuimeBuildButton hot>Build it</AnuimeBuildButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-build-button",
+        "names": ["AnuimeBuildButton"]
+      }
+    ],
+    "registry": ["anuime-build-button"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "carousel": {
     "name": "anuime-carousel",
     "category": "ui",
@@ -223,6 +139,170 @@
     "usesRecipe": true,
     "usesState": false
   },
+  "closed-eye-field": {
+    "name": "anuime-closed-eye-field",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [value, setValue] = useState(\"one-clean-cut\");\n  return (\n    <AnuimeClosedEyeField\n      value={value}\n      onValueChange={setValue}\n      autoComplete=\"off\"\n      hint={!value ? \"Say something.\" : value.length < 12 ? \"Too short.\" : \"Strong.\"}\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-closed-eye-field",
+        "names": ["AnuimeClosedEyeField"]
+      }
+    ],
+    "registry": ["anuime-closed-eye-field"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "cut-button": {
+    "name": "anuime-cut-button",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <div className=\"grid w-full justify-items-center gap-4\">\n      <AnuimeCutButton>Deploy</AnuimeCutButton>\n      <AnuimeCutButton locked>Deploy</AnuimeCutButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-cut-button",
+        "names": ["AnuimeCutButton"]
+      }
+    ],
+    "registry": ["anuime-cut-button"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "cut-list": {
+    "name": "anuime-cut-list",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeCutList\n      label=\"Coffee, best first\"\n      defaultValue={[\"Black\", \"Midnight Roast\", \"Milk\", \"Atlas's Pick\"]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-cut-list",
+        "names": ["AnuimeCutList"]
+      }
+    ],
+    "registry": ["anuime-cut-list"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "cut-loader": {
+    "name": "anuime-cut-loader",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [value, setValue] = useState(64);\n  return (\n    <div className=\"grid w-full justify-items-center gap-6\">\n      <AnuimeCutLoader value={value} label=\"Restoring files\" />\n      <AnuimeButton\n        character=\"kira\"\n        variant=\"secondary\"\n        onClick={() => setValue(value === 100 ? 8 : Math.min(100, value + 12))}\n      >\n        {value === 100 ? \"Start again\" : \"Move it on\"}\n      </AnuimeButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-button",
+        "names": ["AnuimeButton"]
+      },
+      {
+        "module": "@/components/ui/anuime-cut-loader",
+        "names": ["AnuimeCutLoader"]
+      }
+    ],
+    "registry": ["anuime-cut-loader"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "cutaway-price": {
+    "name": "anuime-cutaway-price",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeCutawayPrice\n      note=\"One radio, tax included.\"\n      parts={[\n        { name: \"Rent and light\", amount: 14 },\n        { name: \"Shipping, both ways\", amount: 18 },\n        { name: \"People who make it\", amount: 46 },\n        { name: \"Steel and timber\", amount: 38 },\n        { name: \"Fixing it later\", amount: 12 },\n        { name: \"What we keep\", amount: 20 },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-cutaway-price",
+        "names": ["AnuimeCutawayPrice"]
+      }
+    ],
+    "registry": ["anuime-cutaway-price"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "cuts-meter": {
+    "name": "anuime-cuts-meter",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [used, setUsed] = useState(12);\n  return (\n    <div className=\"grid w-full justify-items-center gap-5\">\n      <AnuimeCutsMeter used={used} resets=\"Resets in 4h\" onRest={() => setUsed(0)} />\n      <AnuimeButton\n        character=\"kira\"\n        variant=\"secondary\"\n        disabled={used >= 20}\n        onClick={() => setUsed(used + 1)}\n      >\n        Cut once\n      </AnuimeButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-button",
+        "names": ["AnuimeButton"]
+      },
+      {
+        "module": "@/components/ui/anuime-cuts-meter",
+        "names": ["AnuimeCutsMeter"]
+      }
+    ],
+    "registry": ["anuime-cuts-meter"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "dream-jar": {
+    "name": "anuime-dream-jar",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeDreamJar\n      items={[\n        { title: \"A recipe for plum jam\", note: \"Saved 14 months ago\" },\n        { title: \"That tiny house video\", note: \"Saved in April\" },\n        { title: \"How to whistle loudly\", note: \"Saved twice, somehow\" },\n        { title: \"A lamp shaped like a goose\", note: \"Saved at 1:40 a.m.\" },\n        { title: \"Trains that sleep eight\", note: \"Saved last winter\" },\n        { title: \"The good dumpling place\", note: \"Saved by Ana, for you\" },\n        { title: \"Learn one card trick\", note: \"Saved 2 years ago\" },\n        { title: \"Rain sounds, ten hours\", note: \"Saved on a Sunday\" },\n        { title: \"The blue bicycle\", note: \"Saved before it sold\" },\n        { title: \"Soup, but purple\", note: \"Saved last week\" },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-dream-jar",
+        "names": ["AnuimeDreamJar"]
+      }
+    ],
+    "registry": ["anuime-dream-jar"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "edge-compare": {
+    "name": "anuime-edge-compare",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeEdgeCompare\n      label=\"Plans\"\n      rows={[\"People\", \"Storage\", \"Works offline\", \"Export any time\", \"History\", \"Help\"]}\n      plans={[\n        {\n          name: \"Solo\",\n          price: \"$8 a month\",\n          values: [\"1\", \"10 GB\", \"Yes\", \"Yes\", \"30 days\", \"Email\"],\n        },\n        {\n          name: \"Team\",\n          price: \"$24 a month\",\n          values: [\"10\", \"10 GB\", \"Yes\", \"Yes\", \"1 year\", \"Email\"],\n        },\n        {\n          name: \"Studio\",\n          price: \"$70 a month\",\n          values: [\"50\", \"2 TB\", \"Yes\", \"Yes\", \"1 year\", \"By phone\"],\n        },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-edge-compare",
+        "names": ["AnuimeEdgeCompare"]
+      }
+    ],
+    "registry": ["anuime-edge-compare"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "failsafe-switch": {
+    "name": "anuime-failsafe-switch",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <div className=\"flex w-full flex-wrap items-center justify-center gap-8\">\n      <AnuimeFailsafeSwitch label=\"Keep a backup\" defaultChecked />\n      <AnuimeFailsafeSwitch label=\"Lock the door\" size=\"small\" />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-failsafe-switch",
+        "names": ["AnuimeFailsafeSwitch"]
+      }
+    ],
+    "registry": ["anuime-failsafe-switch"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "file-drop": {
     "name": "anuime-file-drop",
     "category": "ui",
@@ -237,6 +317,98 @@
     "registry": ["anuime-file-drop"],
     "packages": [],
     "usesRecipe": true,
+    "usesState": false
+  },
+  "give": {
+    "name": "anuime-give",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeGive\n      label=\"Rent\"\n      min={600}\n      max={1800}\n      defaultValue={{ target: 1000, give: 80 }}\n      noun={[\"home\", \"homes\"]}\n      format={(amount) => `$${amount.toLocaleString(\"en\")}`}\n      options={[\n        640, 720, 790, 835, 880, 910, 940, 985, 1010, 1060, 1095, 1180, 1240, 1290, 1360, 1480,\n        1590, 1720,\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-give",
+        "names": ["AnuimeGive"]
+      }
+    ],
+    "registry": ["anuime-give"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "guard-toggle": {
+    "name": "anuime-guard-toggle",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <div className=\"flex w-full flex-wrap items-center justify-center gap-8\">\n      <AnuimeGuardToggle label=\"Guard this branch\" defaultChecked />\n      <AnuimeGuardToggle label=\"Guard the drafts\" size=\"small\" />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-guard-toggle",
+        "names": ["AnuimeGuardToggle"]
+      }
+    ],
+    "registry": ["anuime-guard-toggle"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "hazy-search": {
+    "name": "anuime-hazy-search",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeHazySearch\n      defaultClues={[\"blue\"]}\n      suggestions={[\"spring\", \"duck\", \"cake\", \"rain\", \"grandpa\", \"yellow\", \"summer\"]}\n      items={[\n        { title: \"The pond, Ana's birthday\", words: [\"blue\", \"spring\", \"duck\", \"cake\"] },\n        { title: \"Yellow raincoat, bus stop\", words: [\"rain\", \"autumn\"] },\n        { title: \"Grandpa's workshop\", words: [\"brown\", \"wood\", \"summer\", \"radio\"] },\n        { title: \"Snow on the tram line\", words: [\"white\", \"winter\"] },\n        { title: \"Lemon cake, disaster\", words: [\"yellow\", \"kitchen\", \"spring\"] },\n        { title: \"Night market lanterns\", words: [\"red\", \"summer\", \"food\"] },\n        { title: \"Blue door in Porto\", words: [\"summer\", \"holiday\"] },\n        { title: \"The duck in the lift\", words: [\"work\", \"funny\", \"winter\"] },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-hazy-search",
+        "names": ["AnuimeHazySearch"]
+      }
+    ],
+    "registry": ["anuime-hazy-search"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "heat-gauge": {
+    "name": "anuime-heat-gauge",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [heat, setHeat] = useState(6);\n  return (\n    <div className=\"grid w-full justify-items-center gap-4\">\n      <AnuimeHeatGauge value={heat} onAction={() => setHeat(0)} />\n      <AnuimeButton\n        character=\"atlas\"\n        variant=\"secondary\"\n        disabled={heat >= 8}\n        onClick={() => setHeat(heat + 1)}\n      >\n        Run a build\n      </AnuimeButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-button",
+        "names": ["AnuimeButton"]
+      },
+      {
+        "module": "@/components/ui/anuime-heat-gauge",
+        "names": ["AnuimeHeatGauge"]
+      }
+    ],
+    "registry": ["anuime-heat-gauge"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "huddle": {
+    "name": "anuime-huddle",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [people, setPeople] = useState([\n    { name: \"Ana\", at: 0 },\n    { name: \"Lou\", at: 2 },\n    { name: \"Theo\", at: 2 },\n  ]);\n  useEffect(() => {\n    let turn = 0;\n    const timer = setInterval(() => {\n      const mover = turn % 3;\n      turn += 1;\n      if (turn > 12) clearInterval(timer);\n      setPeople((now) =>\n        now.map((person, index) =>\n          index === mover ? { ...person, at: (person.at + 1) % 4 } : person,\n        ),\n      );\n    }, 2600);\n    return () => clearInterval(timer);\n  }, []);\n  return (\n    <AnuimeHuddle\n      label=\"The plan\"\n      sections={[\"What we're making\", \"Who it's for\", \"The scary budget bit\", \"Dates\"]}\n      people={people}\n      defaultValue={1}\n      onWave={() => {}}\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useEffect", "useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-huddle",
+        "names": ["AnuimeHuddle"]
+      }
+    ],
+    "registry": ["anuime-huddle"],
+    "packages": [],
+    "usesRecipe": false,
     "usesState": false
   },
   "icon-button": {
@@ -259,386 +431,102 @@
     "usesRecipe": true,
     "usesState": false
   },
-  "kira-blade-button": {
-    "name": "anuime-kira-blade-button",
+  "interrupted-dialog": {
+    "name": "anuime-interrupted-dialog",
     "category": "ui",
-    "fixed": "kira",
-    "body": "return (\n    <div className=\"flex flex-wrap gap-3\">\n      <AnuimeKiraBladeButton>Strike</AnuimeKiraBladeButton>\n      <AnuimeKiraBladeButton variant=\"outline\">Parry</AnuimeKiraBladeButton>\n      <AnuimeKiraBladeButton loading>Charging</AnuimeKiraBladeButton>\n    </div>\n  );",
+    "fixed": "",
+    "body": "const [open, setOpen] = useState(true);\n  return (\n    <AnuimeInterruptedDialog\n      open={open}\n      title={open ? \"Interrupted.\" : \"Clean.\"}\n      actionLabel={open ? \"Again\" : \"Break it\"}\n      onAction={() => setOpen(!open)}\n      leaveLabel={open ? \"Leave\" : undefined}\n      image=\"/characters/scenes/kira-night.webp\"\n      imageAlt=\"Kira, seen through the cut\"\n    >\n      {open ? \"Trace it back. Cut once.\" : \"The signal holds.\"}\n    </AnuimeInterruptedDialog>\n  );",
     "imports": [
       {
-        "module": "@/components/ui/anuime-kira-blade-button",
-        "names": ["AnuimeKiraBladeButton"]
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-interrupted-dialog",
+        "names": ["AnuimeInterruptedDialog"]
       }
     ],
-    "registry": ["anuime-kira-blade-button"],
+    "registry": ["anuime-interrupted-dialog"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
   },
-  "kira-blade-reveal": {
-    "name": "anuime-kira-blade-reveal",
+  "load-stack": {
+    "name": "anuime-load-stack",
     "category": "ui",
-    "fixed": "kira",
-    "body": "return (\n    <AnuimeKiraBladeReveal>\n      <div className=\"w-72 border bg-background p-5\">\n        <p className=\"font-semibold\">Kira panel</p>\n        <p className=\"mt-1 text-sm text-muted-foreground\">Revealed with the Kira entrance.</p>\n      </div>\n    </AnuimeKiraBladeReveal>\n  );",
+    "fixed": "",
+    "body": "return (\n    <AnuimeLoadStack\n      label=\"What the app stands on\"\n      items={[\n        { name: \"Confetti\", weight: 1 },\n        { name: \"Interface\", weight: 2 },\n        { name: \"Database\", weight: 4 },\n        { name: \"API\", weight: 3 },\n        { name: \"Foundation\", weight: 5 },\n      ]}\n    />\n  );",
     "imports": [
       {
-        "module": "@/components/ui/anuime-kira-blade-reveal",
-        "names": ["AnuimeKiraBladeReveal"]
+        "module": "@/components/ui/anuime-load-stack",
+        "names": ["AnuimeLoadStack"]
       }
     ],
-    "registry": ["anuime-kira-blade-reveal"],
+    "registry": ["anuime-load-stack"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
   },
-  "kira-combat-hud": {
-    "name": "anuime-kira-combat-hud",
+  "load-transfer": {
+    "name": "anuime-load-transfer",
     "category": "ui",
-    "fixed": "kira",
-    "body": "return <AnuimeKiraCombatHud />;",
+    "fixed": "",
+    "body": "const [online, setOnline] = useState(false);\n  const [queue, setQueue] = useState([\"edit 1\", \"edit 2\", \"edit 3\"]);\n  const [next, setNext] = useState(4);\n  useEffect(() => {\n    if (!online || queue.length === 0) return undefined;\n    const timer = setTimeout(() => setQueue((edits) => edits.slice(1)), 1100);\n    return () => clearTimeout(timer);\n  }, [online, queue]);\n  return (\n    <div className=\"grid w-full justify-items-center gap-4\">\n      <AnuimeLoadTransfer online={online} pending={queue} sent={next - 1 - queue.length} />\n      <div className=\"flex flex-wrap justify-center gap-3\">\n        <AnuimeButton\n          character=\"atlas\"\n          variant=\"secondary\"\n          disabled={queue.length > 4}\n          onClick={() => {\n            setQueue([...queue, `edit ${next}`]);\n            setNext(next + 1);\n          }}\n        >\n          Write something\n        </AnuimeButton>\n        <AnuimeButton character=\"atlas\" onClick={() => setOnline(!online)}>\n          {online ? \"Pull the plug\" : \"Plug it back in\"}\n        </AnuimeButton>\n      </div>\n    </div>\n  );",
     "imports": [
       {
-        "module": "@/components/ui/anuime-kira-combat-hud",
-        "names": ["AnuimeKiraCombatHud"]
+        "module": "react",
+        "names": ["useEffect", "useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-button",
+        "names": ["AnuimeButton"]
+      },
+      {
+        "module": "@/components/ui/anuime-load-transfer",
+        "names": ["AnuimeLoadTransfer"]
       }
     ],
-    "registry": ["anuime-kira-combat-hud"],
+    "registry": ["anuime-load-transfer"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
   },
-  "kira-empty-state": {
-    "name": "anuime-kira-empty-state",
+  "memory-moon": {
+    "name": "anuime-memory-moon",
     "category": "ui",
-    "fixed": "kira",
-    "body": "return <AnuimeKiraEmptyState />;",
+    "fixed": "",
+    "body": "const [left, setLeft] = useState(8);\n  return (\n    <div className=\"grid w-full justify-items-center gap-3\">\n      <AnuimeMemoryMoon left={left} onAction={() => setLeft(12)} />\n      <AnuimeButton\n        character=\"mochi\"\n        variant=\"secondary\"\n        disabled={left === 0}\n        onClick={() => setLeft(left - 1)}\n      >\n        Spend one\n      </AnuimeButton>\n    </div>\n  );",
     "imports": [
       {
-        "module": "@/components/ui/anuime-kira-empty-state",
-        "names": ["AnuimeKiraEmptyState"]
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-button",
+        "names": ["AnuimeButton"]
+      },
+      {
+        "module": "@/components/ui/anuime-memory-moon",
+        "names": ["AnuimeMemoryMoon"]
       }
     ],
-    "registry": ["anuime-kira-empty-state"],
+    "registry": ["anuime-memory-moon"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
   },
-  "kira-energy-loader": {
-    "name": "anuime-kira-energy-loader",
+  "moon-toggle": {
+    "name": "anuime-moon-toggle",
     "category": "ui",
-    "fixed": "kira",
-    "body": "return (\n    <div className=\"grid w-64 gap-4\">\n      <AnuimeKiraEnergyLoader />\n      <AnuimeKiraEnergyLoader label=\"Upload\" value={64} />\n    </div>\n  );",
+    "fixed": "",
+    "body": "return (\n    <div className=\"flex w-full flex-wrap items-center justify-center gap-8\">\n      <AnuimeMoonToggle label=\"Night mode\" />\n      <AnuimeMoonToggle label=\"Quiet hours\" size=\"small\" defaultChecked />\n    </div>\n  );",
     "imports": [
       {
-        "module": "@/components/ui/anuime-kira-energy-loader",
-        "names": ["AnuimeKiraEnergyLoader"]
+        "module": "@/components/ui/anuime-moon-toggle",
+        "names": ["AnuimeMoonToggle"]
       }
     ],
-    "registry": ["anuime-kira-energy-loader"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "kira-katana-divider": {
-    "name": "anuime-kira-katana-divider",
-    "category": "ui",
-    "fixed": "kira",
-    "body": "return (\n    <div className=\"w-80\">\n      <AnuimeKiraKatanaDivider label=\"Chapter two\" />\n    </div>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-kira-katana-divider",
-        "names": ["AnuimeKiraKatanaDivider"]
-      }
-    ],
-    "registry": ["anuime-kira-katana-divider"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "kira-loader": {
-    "name": "anuime-kira-loader",
-    "category": "ui",
-    "fixed": "kira",
-    "body": "return <AnuimeKiraLoader />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-kira-loader",
-        "names": ["AnuimeKiraLoader"]
-      }
-    ],
-    "registry": ["anuime-kira-loader"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "kira-signal-input": {
-    "name": "anuime-kira-signal-input",
-    "category": "ui",
-    "fixed": "kira",
-    "body": "return (\n    <div className=\"grid w-72 gap-4\">\n      <AnuimeKiraSignalInput label=\"Callsign\" placeholder=\"KIRA-01\" hint=\"Visible to your squad\" />\n      <AnuimeKiraSignalInput\n        label=\"Frequency\"\n        defaultValue=\"88.0\"\n        error=\"Signal lost. Check the channel.\"\n      />\n    </div>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-kira-signal-input",
-        "names": ["AnuimeKiraSignalInput"]
-      }
-    ],
-    "registry": ["anuime-kira-signal-input"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "kira-signal-toast": {
-    "name": "anuime-kira-signal-toast",
-    "category": "ui",
-    "fixed": "kira",
-    "body": "return (\n    <div className=\"grid gap-3\">\n      <AnuimeKiraSignalToast\n        tone=\"success\"\n        title=\"Deployed\"\n        description=\"Production is live in 0.8s.\"\n      />\n      <AnuimeKiraSignalToast\n        tone=\"error\"\n        title=\"Signal interrupted\"\n        description=\"Retrying the connection.\"\n      />\n    </div>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-kira-signal-toast",
-        "names": ["AnuimeKiraSignalToast"]
-      }
-    ],
-    "registry": ["anuime-kira-signal-toast"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "kira-slash-navigation": {
-    "name": "anuime-kira-slash-navigation",
-    "category": "ui",
-    "fixed": "kira",
-    "body": "return (\n    <AnuimeKiraSlashNavigation\n      aria-label=\"Sections\"\n      defaultValue=\"studio\"\n      items={[\n        { value: \"home\", label: \"Home\" },\n        { value: \"studio\", label: \"Studio\" },\n        { value: \"docs\", label: \"Docs\" },\n      ]}\n    />\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-kira-slash-navigation",
-        "names": ["AnuimeKiraSlashNavigation"]
-      }
-    ],
-    "registry": ["anuime-kira-slash-navigation"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "kira-success": {
-    "name": "anuime-kira-success",
-    "category": "ui",
-    "fixed": "kira",
-    "body": "return <AnuimeKiraSuccess />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-kira-success",
-        "names": ["AnuimeKiraSuccess"]
-      }
-    ],
-    "registry": ["anuime-kira-success"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "kira-text-reveal": {
-    "name": "anuime-kira-text-reveal",
-    "category": "ui",
-    "fixed": "kira",
-    "body": "return <AnuimeKiraTextReveal />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-kira-text-reveal",
-        "names": ["AnuimeKiraTextReveal"]
-      }
-    ],
-    "registry": ["anuime-kira-text-reveal"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-bloom-input": {
-    "name": "anuime-mochi-bloom-input",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return (\n    <div className=\"grid w-72 gap-4\">\n      <AnuimeMochiBloomInput label=\"Your name\" placeholder=\"Mochi\" hint=\"We'll greet you by it\" />\n      <AnuimeMochiBloomInput\n        label=\"Email\"\n        defaultValue=\"mochi@\"\n        error=\"That address drifted away. Try again?\"\n      />\n    </div>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-bloom-input",
-        "names": ["AnuimeMochiBloomInput"]
-      }
-    ],
-    "registry": ["anuime-mochi-bloom-input"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-dream-journal": {
-    "name": "anuime-mochi-dream-journal",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return <AnuimeMochiDreamJournal />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-dream-journal",
-        "names": ["AnuimeMochiDreamJournal"]
-      }
-    ],
-    "registry": ["anuime-mochi-dream-journal"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-dream-loader": {
-    "name": "anuime-mochi-dream-loader",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return <AnuimeMochiDreamLoader />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-dream-loader",
-        "names": ["AnuimeMochiDreamLoader"]
-      }
-    ],
-    "registry": ["anuime-mochi-dream-loader"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-empty-state": {
-    "name": "anuime-mochi-empty-state",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return <AnuimeMochiEmptyState />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-empty-state",
-        "names": ["AnuimeMochiEmptyState"]
-      }
-    ],
-    "registry": ["anuime-mochi-empty-state"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-loader": {
-    "name": "anuime-mochi-loader",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return <AnuimeMochiLoader />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-loader",
-        "names": ["AnuimeMochiLoader"]
-      }
-    ],
-    "registry": ["anuime-mochi-loader"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-magical-reveal": {
-    "name": "anuime-mochi-magical-reveal",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return (\n    <AnuimeMochiMagicalReveal>\n      <div className=\"w-72 border bg-background p-5\">\n        <p className=\"font-semibold\">Mochi panel</p>\n        <p className=\"mt-1 text-sm text-muted-foreground\">Revealed with the Mochi entrance.</p>\n      </div>\n    </AnuimeMochiMagicalReveal>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-magical-reveal",
-        "names": ["AnuimeMochiMagicalReveal"]
-      }
-    ],
-    "registry": ["anuime-mochi-magical-reveal"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-orbit-navigation": {
-    "name": "anuime-mochi-orbit-navigation",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return (\n    <AnuimeMochiOrbitNavigation\n      aria-label=\"Sections\"\n      defaultValue=\"studio\"\n      items={[\n        { value: \"home\", label: \"Home\" },\n        { value: \"studio\", label: \"Studio\" },\n        { value: \"docs\", label: \"Docs\" },\n      ]}\n    />\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-orbit-navigation",
-        "names": ["AnuimeMochiOrbitNavigation"]
-      }
-    ],
-    "registry": ["anuime-mochi-orbit-navigation"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-pearl-button": {
-    "name": "anuime-mochi-pearl-button",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return (\n    <div className=\"flex flex-wrap gap-3\">\n      <AnuimeMochiPearlButton>Make a wish</AnuimeMochiPearlButton>\n      <AnuimeMochiPearlButton variant=\"soft\">Later</AnuimeMochiPearlButton>\n      <AnuimeMochiPearlButton loading>Sending</AnuimeMochiPearlButton>\n    </div>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-pearl-button",
-        "names": ["AnuimeMochiPearlButton"]
-      }
-    ],
-    "registry": ["anuime-mochi-pearl-button"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-petal-divider": {
-    "name": "anuime-mochi-petal-divider",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return (\n    <div className=\"w-80\">\n      <AnuimeMochiPetalDivider label=\"Today\" />\n    </div>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-petal-divider",
-        "names": ["AnuimeMochiPetalDivider"]
-      }
-    ],
-    "registry": ["anuime-mochi-petal-divider"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-success": {
-    "name": "anuime-mochi-success",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return <AnuimeMochiSuccess />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-success",
-        "names": ["AnuimeMochiSuccess"]
-      }
-    ],
-    "registry": ["anuime-mochi-success"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-text-reveal": {
-    "name": "anuime-mochi-text-reveal",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return <AnuimeMochiTextReveal />;",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-text-reveal",
-        "names": ["AnuimeMochiTextReveal"]
-      }
-    ],
-    "registry": ["anuime-mochi-text-reveal"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
-  "mochi-wish-toast": {
-    "name": "anuime-mochi-wish-toast",
-    "category": "ui",
-    "fixed": "mochi",
-    "body": "return (\n    <div className=\"grid gap-3\">\n      <AnuimeMochiWishToast\n        tone=\"success\"\n        title=\"Wish granted\"\n        description=\"Your invite is on its way.\"\n      />\n      <AnuimeMochiWishToast\n        tone=\"error\"\n        title=\"It slipped away\"\n        description=\"We couldn't save that. Try once more.\"\n      />\n    </div>\n  );",
-    "imports": [
-      {
-        "module": "@/components/ui/anuime-mochi-wish-toast",
-        "names": ["AnuimeMochiWishToast"]
-      }
-    ],
-    "registry": ["anuime-mochi-wish-toast"],
+    "registry": ["anuime-moon-toggle"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -657,6 +545,98 @@
     "registry": ["anuime-number-stepper"],
     "packages": [],
     "usesRecipe": true,
+    "usesState": false
+  },
+  "one-breath": {
+    "name": "anuime-one-breath",
+    "category": "ui",
+    "fixed": "",
+    "body": "const files = [\n  { id: \"plan\", title: \"Launch plan\", note: \"Edited today\" },\n  { id: \"logos\", title: \"Old logo ideas\", note: \"Last opened in March\" },\n  { id: \"notes\", title: \"Meeting notes, Tuesday\", note: \"Shared with two people\" },\n  { id: \"blank\", title: \"Untitled 14\", note: \"Empty\" },\n];\n\n\n  return <AnuimeOneBreath label=\"Files\" items={files} onRestore={() => {}} />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-one-breath",
+        "names": ["AnuimeOneBreath"]
+      }
+    ],
+    "registry": ["anuime-one-breath"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "orbit-loader": {
+    "name": "anuime-orbit-loader",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [value, setValue] = useState(64);\n  return (\n    <div className=\"grid w-full justify-items-center gap-6\">\n      <AnuimeOrbitLoader value={value} label=\"Remembering your place\" />\n      <AnuimeButton\n        character=\"mochi\"\n        variant=\"secondary\"\n        onClick={() => setValue(value === 100 ? 8 : Math.min(100, value + 12))}\n      >\n        {value === 100 ? \"Start again\" : \"Move it on\"}\n      </AnuimeButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-button",
+        "names": ["AnuimeButton"]
+      },
+      {
+        "module": "@/components/ui/anuime-orbit-loader",
+        "names": ["AnuimeOrbitLoader"]
+      }
+    ],
+    "registry": ["anuime-orbit-loader"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "pearl-palette": {
+    "name": "anuime-pearl-palette",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimePearlPalette\n      pictures={[\n        { src: \"/characters/scenes/mochi-day.webp\", alt: \"Mochi's world by day\" },\n        { src: \"/characters/scenes/kira-night.webp\", alt: \"Kira's world at night\" },\n        { src: \"/characters/scenes/atlas-day.webp\", alt: \"Atlas's world by day\" },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-pearl-palette",
+        "names": ["AnuimePearlPalette"]
+      }
+    ],
+    "registry": ["anuime-pearl-palette"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "pearl-shelf": {
+    "name": "anuime-pearl-shelf",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimePearlShelf\n      label=\"Favourites, best view first\"\n      defaultValue={[\"Biscuit\", \"Tuesday\", \"Sir Rolls\", \"Small Thunder\", \"Plum\"]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-pearl-shelf",
+        "names": ["AnuimePearlShelf"]
+      }
+    ],
+    "registry": ["anuime-pearl-shelf"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "practice-dream": {
+    "name": "anuime-practice-dream",
+    "category": "ui",
+    "fixed": "",
+    "body": "const moods = {\n  oops: {\n    title: \"Oops, that was a practice dream.\",\n    text: \"Your page wandered off for a second. Want to try the real one?\",\n    action: \"Try again\",\n    face: \"curious\",\n    alt: \"Mochi leaning in, curious\",\n  },\n  grin: {\n    title: \"It bloomed! Did you see?\",\n    text: \"It was right there and it went poof, the good kind.\",\n    action: \"Break it again\",\n    face: \"excited\",\n    alt: \"Mochi, delighted\",\n  },\n  hush: {\n    title: \"...Okay.\",\n    text: \"It's fine.\",\n    action: \"Wait, come back\",\n    face: \"hurt\",\n    alt: \"Mochi, gone quiet\",\n  },\n} as const;\n\n\n  const [mood, setMood] = useState<keyof typeof moods>(\"oops\");\n  const now = moods[mood];\n  return (\n    <AnuimePracticeDream\n      title={now.title}\n      actionLabel={now.action}\n      onAction={() => setMood(mood === \"oops\" ? \"grin\" : \"oops\")}\n      leaveLabel={mood === \"oops\" ? \"Leave it\" : undefined}\n      onLeave={() => setMood(\"hush\")}\n      image={`/characters/concepts/mochi-face-${now.face}.webp`}\n      imageAlt={now.alt}\n    >\n      {now.text}\n    </AnuimePracticeDream>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-practice-dream",
+        "names": ["AnuimePracticeDream"]
+      }
+    ],
+    "registry": ["anuime-practice-dream"],
+    "packages": [],
+    "usesRecipe": false,
     "usesState": false
   },
   "profile-card": {
@@ -691,6 +671,178 @@
     "usesRecipe": true,
     "usesState": false
   },
+  "remember-slider": {
+    "name": "anuime-remember-slider",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeRememberSlider\n      image=\"/characters/scenes/mochi-day.webp\"\n      imageAlt=\"Mochi in her world, half forgotten\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-remember-slider",
+        "names": ["AnuimeRememberSlider"]
+      }
+    ],
+    "registry": ["anuime-remember-slider"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "resting-garden": {
+    "name": "anuime-resting-garden",
+    "category": "ui",
+    "fixed": "",
+    "body": "const days = (marks: string) => Array.from(marks, (mark) => mark === \"1\");\n\n\n  return (\n    <AnuimeRestingGarden\n      label=\"Habits, last fourteen days\"\n      defaultHabits={[\n        { name: \"Walk\", days: days(\"11011100110110\") },\n        { name: \"Read\", days: days(\"10110010011010\") },\n        { name: \"Call someone\", days: days(\"00100000100001\") },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-resting-garden",
+        "names": ["AnuimeRestingGarden"]
+      }
+    ],
+    "registry": ["anuime-resting-garden"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "rivets-report": {
+    "name": "anuime-rivets-report",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [state, setState] = useState<\"fault\" | \"fixing\" | \"fixed\">(\"fault\");\n  return (\n    <AnuimeRivetsReport\n      state={state}\n      imageBase=\"/characters/cast/\"\n      actionLabel={state === \"fixed\" ? \"Break it again\" : \"Close the joint\"}\n      onAction={() => {\n        if (state === \"fixed\") setState(\"fault\");\n        else {\n          setState(\"fixing\");\n          setTimeout(() => setState(\"fixed\"), 1500);\n        }\n      }}\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-rivets-report",
+        "names": ["AnuimeRivetsReport"]
+      }
+    ],
+    "registry": ["anuime-rivets-report"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "rivets-rounds": {
+    "name": "anuime-rivets-rounds",
+    "category": "ui",
+    "fixed": "",
+    "body": "type State = \"working\" | \"broken\";\n\n\n  const [services, setServices] = useState<{ name: string; state: State }[]>([\n    { name: \"Website\", state: \"working\" },\n    { name: \"Payments\", state: \"working\" },\n    { name: \"Search\", state: \"broken\" },\n    { name: \"Email\", state: \"working\" },\n    { name: \"Backups\", state: \"working\" },\n  ]);\n  const set = (name: string, state: State) =>\n    setServices((now) =>\n      now.map((service) => (service.name === name ? { ...service, state } : service)),\n    );\n  return (\n    <AnuimeRivetsRounds\n      label=\"Status. Press a service to break it.\"\n      services={services}\n      imageBase=\"/characters/cast/\"\n      onSelect={(name) => set(name, \"broken\")}\n      onRepair={(name) => set(name, \"working\")}\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-rivets-rounds",
+        "names": ["AnuimeRivetsRounds"]
+      }
+    ],
+    "registry": ["anuime-rivets-rounds"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "scaffold": {
+    "name": "anuime-scaffold",
+    "category": "ui",
+    "fixed": "",
+    "body": "const results: Record<string, string> = {\n  filter: \"Filtered to this week.\",\n  share: \"Link copied. It stops working on Friday.\",\n  export: \"Exported, margins and all.\",\n};\n\n\n  const [done, setDone] = useState(\"\");\n  return (\n    <AnuimeScaffold\n      title=\"Orders\"\n      onUse={setDone}\n      features={[\n        { id: \"filter\", name: \"Filter\", note: \"Now it remembers what you picked.\" },\n        { id: \"share\", name: \"Share\", note: \"Send a link that expires.\" },\n        { id: \"export\", name: \"Export\", note: \"PDF, at last.\" },\n      ]}\n    >\n      {results[done] ?? \"Three orders, nothing late.\"}\n    </AnuimeScaffold>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-scaffold",
+        "names": ["AnuimeScaffold"]
+      }
+    ],
+    "registry": ["anuime-scaffold"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "sheathe": {
+    "name": "anuime-sheathe",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeSheathe\n      top={\n        <div className=\"flex min-h-11 items-center gap-4 px-4 text-sm font-semibold\">\n          <span className=\"mr-auto\">Chapter four</span>\n          <span>Share</span>\n          <span>Export</span>\n        </div>\n      }\n      before={<p>The bridge was longer than it looked from the road.</p>}\n      after={<p>Somewhere below, water was making up its mind.</p>}\n    >\n      She counted the steps, lost count, and started again from one.\n    </AnuimeSheathe>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-sheathe",
+        "names": ["AnuimeSheathe"]
+      }
+    ],
+    "registry": ["anuime-sheathe"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "silence-dial": {
+    "name": "anuime-silence-dial",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeSilenceDial\n      callers={[\n        { name: \"Mum\", weight: 101 },\n        { name: \"On-call alert\", weight: 88 },\n        { name: \"Your team\", weight: 68 },\n        { name: \"Calendar\", weight: 48 },\n        { name: \"Shop offers\", weight: 28 },\n        { name: \"App tips\", weight: 10 },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-silence-dial",
+        "names": ["AnuimeSilenceDial"]
+      }
+    ],
+    "registry": ["anuime-silence-dial"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "soft-goodbye": {
+    "name": "anuime-soft-goodbye",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeSoftGoodbye\n      items={[\n        { name: \"Photos\", count: 214 },\n        { name: \"Notes\", count: 38 },\n        { name: \"Playlists\", count: 6 },\n      ]}\n      terms=\"You won't be charged again. Everything here is deleted in 30 days, unless you visit.\"\n      onLeave={() => {}}\n      image=\"/characters/concepts/mochi-face-relief.webp\"\n      stayImage=\"/characters/concepts/mochi-face-excited.webp\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-soft-goodbye",
+        "names": ["AnuimeSoftGoodbye"]
+      }
+    ],
+    "registry": ["anuime-soft-goodbye"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "squish-scale": {
+    "name": "anuime-squish-scale",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeSquishScale onSend={() => {}} />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-squish-scale",
+        "names": ["AnuimeSquishScale"]
+      }
+    ],
+    "registry": ["anuime-squish-scale"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "static-slider": {
+    "name": "anuime-static-slider",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeStaticSlider label=\"Compare lost and restored signal\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-static-slider",
+        "names": ["AnuimeStaticSlider"]
+      }
+    ],
+    "registry": ["anuime-static-slider"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "stepper": {
     "name": "anuime-stepper",
     "category": "ui",
@@ -707,6 +859,22 @@
     "usesRecipe": true,
     "usesState": false
   },
+  "still-water": {
+    "name": "anuime-still-water",
+    "category": "ui",
+    "fixed": "",
+    "body": "return <AnuimeStillWater defaultValue=\"asha@gmial.con\" autoComplete=\"off\" />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-still-water",
+        "names": ["AnuimeStillWater"]
+      }
+    ],
+    "registry": ["anuime-still-water"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
   "tag-input": {
     "name": "anuime-tag-input",
     "category": "ui",
@@ -721,6 +889,194 @@
     "registry": ["anuime-tag-input"],
     "packages": [],
     "usesRecipe": true,
+    "usesState": false
+  },
+  "the-lattice": {
+    "name": "anuime-the-lattice",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [accounts, setAccounts] = useState([\n    { name: \"Calendar\", connected: true },\n    { name: \"Files\", connected: true },\n    { name: \"Payments\", connected: false },\n    { name: \"Chat\", connected: true },\n  ]);\n  return (\n    <AnuimeTheLattice\n      label=\"Connected accounts\"\n      accounts={accounts}\n      onConnectedChange={(name, connected) =>\n        setAccounts((now) =>\n          now.map((account) => (account.name === name ? { name, connected } : account)),\n        )\n      }\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-the-lattice",
+        "names": ["AnuimeTheLattice"]
+      }
+    ],
+    "registry": ["anuime-the-lattice"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "the-relay": {
+    "name": "anuime-the-relay",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeTheRelay\n      heading=\"Your lamp is on its way\"\n      action=\"Track it\"\n      imageBase=\"/characters/concepts/\"\n      pieces={[\n        { text: \"We are just writing to inform you that \", by: \"kira\" },\n        { text: \"Asha, \", by: \"mochi\" },\n        { text: \"your order \" },\n        { text: \"(the blue lamp!) \", by: \"mochi\" },\n        { text: \"has \" },\n        { text: \"now been \", by: \"kira\" },\n        { text: \"shipped and \" },\n        { text: \"all being well it \", by: \"kira\" },\n        { text: \"arrives on Thursday\" },\n        { text: \", in time for the party\", by: \"mochi\" },\n        { text: \".\" },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-the-relay",
+        "names": ["AnuimeTheRelay"]
+      }
+    ],
+    "registry": ["anuime-the-relay"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "thread-cutter": {
+    "name": "anuime-thread-cutter",
+    "category": "ui",
+    "fixed": "",
+    "body": "const threads = [\n  { id: \"stream\", name: \"Streaming, extra\", note: \"$12 a month\", cost: 12 },\n  { id: \"quiz\", name: \"A quiz from 2019\", note: \"Reads your contacts\", cost: 0 },\n  { id: \"cloud\", name: \"Cloud storage, second one\", note: \"$6 a month\", cost: 6 },\n  { id: \"gym\", name: \"Gym you moved away from\", note: \"$31 a month\", cost: 31 },\n  { id: \"weather\", name: \"Weather widget\", note: \"Knows where you are\", cost: 0 },\n];\n\n\n  return (\n    <AnuimeThreadCutter\n      label=\"Subscriptions and app access\"\n      items={threads}\n      summary={(cut) => {\n        const saved = threads.reduce(\n          (sum, thread) => sum + (cut.includes(thread.id) ? thread.cost : 0),\n          0,\n        );\n        return saved > 0 ? `$${saved} a month saved.` : \"One fewer app watching.\";\n      }}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-thread-cutter",
+        "names": ["AnuimeThreadCutter"]
+      }
+    ],
+    "registry": ["anuime-thread-cutter"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "three-bolts": {
+    "name": "anuime-three-bolts",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [saved, setSaved] = useState(3);\n  const [online, setOnline] = useState(true);\n  useEffect(() => {\n    if (saved >= (online ? 3 : 1)) return undefined;\n    const timer = setTimeout(() => setSaved(saved + 1), 900);\n    return () => clearTimeout(timer);\n  }, [online, saved]);\n  return (\n    <div className=\"grid w-full max-w-[520px] gap-3\">\n      <AnuimeThreeBolts saved={saved} online={online} />\n      <div className=\"flex flex-wrap gap-3\">\n        <AnuimeButton character=\"atlas\" onClick={() => setSaved(0)}>\n          Change something\n        </AnuimeButton>\n        <AnuimeButton character=\"atlas\" variant=\"secondary\" onClick={() => setOnline(!online)}>\n          {online ? \"Unplug the cable\" : \"Plug it in\"}\n        </AnuimeButton>\n      </div>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useEffect", "useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-button",
+        "names": ["AnuimeButton"]
+      },
+      {
+        "module": "@/components/ui/anuime-three-bolts",
+        "names": ["AnuimeThreeBolts"]
+      }
+    ],
+    "registry": ["anuime-three-bolts"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "three-verdicts": {
+    "name": "anuime-three-verdicts",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeThreeVerdicts\n      imageBase=\"/characters/concepts/\"\n      defaultValue=\"Our app is basically the best way to plan a trip. It really just works, always. My dad used it to find a ferry at 5 a.m. in the rain.\"\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-three-verdicts",
+        "names": ["AnuimeThreeVerdicts"]
+      }
+    ],
+    "registry": ["anuime-three-verdicts"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "weak-joint": {
+    "name": "anuime-weak-joint",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <AnuimeWeakJoint\n      label=\"Delivery details\"\n      fields={[\n        {\n          name: \"name\",\n          label: \"Name\",\n          defaultValue: \"Asha Rao\",\n          autoComplete: \"off\",\n          check: (value) => (value.trim() ? undefined : \"Empty. Somebody has to sign for it.\"),\n        },\n        {\n          name: \"email\",\n          label: \"Email\",\n          defaultValue: \"asha@example\",\n          autoComplete: \"off\",\n          check: (value) =>\n            /^\\S+@\\S+\\.\\S{2,}$/u.test(value) ? undefined : \"The end is missing. Try .com.\",\n        },\n        {\n          name: \"pin\",\n          label: \"PIN code\",\n          defaultValue: \"56003\",\n          autoComplete: \"off\",\n          inputMode: \"numeric\",\n          check: (value) => (/^\\d{6}$/u.test(value) ? undefined : \"It needs 6 digits.\"),\n        },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-weak-joint",
+        "names": ["AnuimeWeakJoint"]
+      }
+    ],
+    "registry": ["anuime-weak-joint"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "what-leans-on-this": {
+    "name": "anuime-what-leans-on-this",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [items, setItems] = useState([\n    { id: \"login\", name: \"Login\" },\n    { id: \"customers\", name: \"Customers\" },\n    { id: \"banner\", name: \"Old banner\" },\n    { id: \"checkout\", name: \"Checkout\", needs: [\"login\", \"customers\"] },\n    { id: \"email\", name: \"Weekly email\", needs: [\"customers\"] },\n    { id: \"invoices\", name: \"Invoices\", needs: [\"checkout\"] },\n    { id: \"report\", name: \"Sales report\", needs: [\"checkout\", \"email\"] },\n  ]);\n  return (\n    <AnuimeWhatLeansOnThis\n      label=\"Parts of the shop\"\n      items={items}\n      defaultSelected=\"customers\"\n      onRemove={(id) => setItems(items.filter((item) => item.id !== id))}\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-what-leans-on-this",
+        "names": ["AnuimeWhatLeansOnThis"]
+      }
+    ],
+    "registry": ["anuime-what-leans-on-this"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "where-was-i": {
+    "name": "anuime-where-was-i",
+    "category": "ui",
+    "fixed": "",
+    "body": "const tale = [\n  \"The heron came back on the first day of the rains, which nobody had planned for.\",\n  \"It stood in the car park as if the car park were a lake that had forgotten itself.\",\n  \"By noon there were nine people at the window and a small argument about its name.\",\n  \"Lou wanted Gerald. Ana wanted something with dignity.\",\n  \"The heron looked at a puddle, and then at the bus timetable, and then at the puddle.\",\n  \"At four it ate half a sandwich that had not been offered.\",\n  \"Lou said he was staying, and went to find a bigger puddle.\",\n  \"They wrote it on the whiteboard under Visitors, and nobody rubbed it out.\",\n  \"In spring there were two of them, and one was definitely called Gerald.\",\n];\n\n\n  const [away, setAway] = useState(false);\n  return (\n    <div className=\"grid w-full justify-items-center gap-4\">\n      <AnuimeWhereWasI\n        label=\"A short story\"\n        passages={tale}\n        away={away}\n        awayTitle=\"Three days go by.\"\n        image=\"/characters/concepts/mochi-face-relief.webp\"\n        onReturn={() => setAway(false)}\n      />\n      <AnuimeButton\n        character=\"mochi\"\n        variant=\"secondary\"\n        disabled={away}\n        onClick={() => setAway(true)}\n      >\n        Leave for a while\n      </AnuimeButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-button",
+        "names": ["AnuimeButton"]
+      },
+      {
+        "module": "@/components/ui/anuime-where-was-i",
+        "names": ["AnuimeWhereWasI"]
+      }
+    ],
+    "registry": ["anuime-where-was-i"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "whisper-field": {
+    "name": "anuime-whisper-field",
+    "category": "ui",
+    "fixed": "",
+    "body": "const [value, setValue] = useState(\"moonmochi\");\n  return (\n    <AnuimeWhisperField\n      value={value}\n      onValueChange={setValue}\n      autoComplete=\"off\"\n      hint={\n        !value\n          ? \"Whisper something!\"\n          : value.length < 8\n            ? \"A little longer?\"\n            : \"Safe in the pearls.\"\n      }\n    />\n  );",
+    "imports": [
+      {
+        "module": "react",
+        "names": ["useState"]
+      },
+      {
+        "module": "@/components/ui/anuime-whisper-field",
+        "names": ["AnuimeWhisperField"]
+      }
+    ],
+    "registry": ["anuime-whisper-field"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "wish-button": {
+    "name": "anuime-wish-button",
+    "category": "ui",
+    "fixed": "",
+    "body": "return (\n    <div className=\"grid w-full justify-items-center gap-6\">\n      <AnuimeWishButton>Make a wish</AnuimeWishButton>\n      <AnuimeWishButton spent>Make a wish</AnuimeWishButton>\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-wish-button",
+        "names": ["AnuimeWishButton"]
+      }
+    ],
+    "registry": ["anuime-wish-button"],
+    "packages": [],
+    "usesRecipe": false,
     "usesState": false
   },
   "beam-background": {
@@ -2387,22 +2743,6 @@
     "usesRecipe": false,
     "usesState": false
   },
-  "atlas-gridforge": {
-    "name": "atlas-gridforge",
-    "category": "blocks",
-    "fixed": "atlas",
-    "body": "return <AtlasGridforge />;",
-    "imports": [
-      {
-        "module": "@/components/blocks/atlas-gridforge",
-        "names": ["AtlasGridforge"]
-      }
-    ],
-    "registry": ["atlas-gridforge"],
-    "packages": [],
-    "usesRecipe": false,
-    "usesState": false
-  },
   "atlas-operations-center": {
     "name": "atlas-operations-center",
     "category": "blocks",
@@ -2415,6 +2755,22 @@
       }
     ],
     "registry": ["atlas-operations-center"],
+    "packages": [],
+    "usesRecipe": false,
+    "usesState": false
+  },
+  "atlas-panel-set": {
+    "name": "atlas-panel-set",
+    "category": "blocks",
+    "fixed": "atlas",
+    "body": "return <AtlasPanelSet />;",
+    "imports": [
+      {
+        "module": "@/components/blocks/atlas-panel-set",
+        "names": ["AtlasPanelSet"]
+      }
+    ],
+    "registry": ["atlas-panel-set"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false
@@ -2499,18 +2855,18 @@
     "usesRecipe": false,
     "usesState": false
   },
-  "mochi-dream-cache": {
-    "name": "mochi-dream-cache",
+  "mochi-onboarding": {
+    "name": "mochi-onboarding",
     "category": "blocks",
     "fixed": "mochi",
-    "body": "return <MochiDreamCache />;",
+    "body": "return <MochiOnboarding />;",
     "imports": [
       {
-        "module": "@/components/blocks/mochi-dream-cache",
-        "names": ["MochiDreamCache"]
+        "module": "@/components/blocks/mochi-onboarding",
+        "names": ["MochiOnboarding"]
       }
     ],
-    "registry": ["mochi-dream-cache"],
+    "registry": ["mochi-onboarding"],
     "packages": [],
     "usesRecipe": false,
     "usesState": false

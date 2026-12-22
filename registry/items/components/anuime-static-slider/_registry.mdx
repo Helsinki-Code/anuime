@@ -1,0 +1,17 @@
+---
+name: anuime-static-slider
+type: registry:ui
+title: "AnUIme Static Slider"
+description: "Before and after, split by Kira's cut. Static on one side, whole on the other."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-special-parts
+---
+
+Drag anywhere on it, or use the arrow keys on the handle. `before` and `after` take any element that fills its box.
+
+```tsx
+import { AnuimeStaticSlider } from "@/components/ui/anuime-static-slider";
+
+<AnuimeStaticSlider before={<img src="/before.webp" alt="Before" />} after={<img src="/after.webp" alt="After" />} />
+```

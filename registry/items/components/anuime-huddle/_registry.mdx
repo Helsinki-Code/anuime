@@ -1,0 +1,19 @@
+---
+name: anuime-huddle
+type: registry:ui
+title: "AnUIme Huddle"
+description: "Live presence. Friends gather beside whatever everyone is reading."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-button
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+Send new places in `people` as they move, and the pearls hop over. Pass `onWave` to let people say hi.
+
+```tsx
+import { AnuimeHuddle } from "@/components/ui/anuime-huddle";
+
+<AnuimeHuddle label="The plan" sections={sections} people={[{ name: "Ana", at: 0 }]} />
+```

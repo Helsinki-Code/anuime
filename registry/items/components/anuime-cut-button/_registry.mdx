@@ -1,0 +1,17 @@
+---
+name: anuime-cut-button
+type: registry:ui
+title: "AnUIme Cut Button"
+description: "Kira's main action. One 17 degree line parts the plate as you press."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-special-parts
+---
+
+For the one action a page is about. It takes every prop a button does. `locked` keeps it in the tab order, so a screen reader can still find it.
+
+```tsx
+import { AnuimeCutButton } from "@/components/ui/anuime-cut-button";
+
+<AnuimeCutButton onClick={deploy}>Deploy</AnuimeCutButton>
+```

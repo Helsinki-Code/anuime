@@ -1,0 +1,20 @@
+---
+name: anuime-still-water
+type: registry:ui
+title: "AnUIme Still Water"
+description: "An email field that notices a misspelt ending and turns it aside."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-button
+  - anuime-form-parts
+  - anuime-recipe
+  - anuime-special-parts
+---
+
+It takes every prop an input does. Pass your own `domains` if your people use others, and it never blocks what they typed.
+
+```tsx
+import { AnuimeStillWater } from "@/components/ui/anuime-still-water";
+
+<AnuimeStillWater name="email" />
+```

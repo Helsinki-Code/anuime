@@ -1,0 +1,67 @@
+{
+  "specials": {
+    "kira": [
+      "anuime-cut-button",
+      "anuime-cut-loader",
+      "anuime-guard-toggle",
+      "anuime-interrupted-dialog",
+      "anuime-static-slider",
+      "anuime-cuts-meter",
+      "anuime-closed-eye-field",
+      "anuime-cut-list"
+    ],
+    "mochi": [
+      "anuime-wish-button",
+      "anuime-remember-slider",
+      "anuime-practice-dream",
+      "anuime-orbit-loader",
+      "anuime-moon-toggle",
+      "anuime-memory-moon",
+      "anuime-whisper-field",
+      "anuime-pearl-shelf"
+    ],
+    "atlas": [
+      "anuime-build-button",
+      "anuime-bridge-loader",
+      "anuime-blueprint-slider",
+      "anuime-heat-gauge",
+      "anuime-rivets-report",
+      "anuime-failsafe-switch",
+      "anuime-bolted-field",
+      "anuime-load-stack"
+    ]
+  },
+  "signature": {
+    "kira": [
+      "anuime-one-breath",
+      "anuime-silence-dial",
+      "anuime-sheathe",
+      "anuime-thread-cutter",
+      "anuime-edge-compare",
+      "anuime-still-water",
+      "anuime-best-of-seven",
+      "anuime-afterimage"
+    ],
+    "mochi": [
+      "anuime-where-was-i",
+      "anuime-squish-scale",
+      "anuime-dream-jar",
+      "anuime-hazy-search",
+      "anuime-pearl-palette",
+      "anuime-huddle",
+      "anuime-resting-garden",
+      "anuime-soft-goodbye"
+    ],
+    "atlas": [
+      "anuime-load-transfer",
+      "anuime-cutaway-price",
+      "anuime-weak-joint",
+      "anuime-what-leans-on-this",
+      "anuime-rivets-rounds",
+      "anuime-three-bolts",
+      "anuime-give",
+      "anuime-scaffold"
+    ],
+    "all": ["anuime-the-relay", "anuime-three-verdicts", "anuime-the-lattice"]
+  }
+}

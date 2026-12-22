@@ -1,15 +1,15 @@
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 
-import { AnuimeMochiBloomInput } from "../../../registry/items/components/anuime-mochi-bloom-input/anuime-mochi-bloom-input";
-import { AnuimeMochiDreamLoader } from "../../../registry/items/components/anuime-mochi-dream-loader/anuime-mochi-dream-loader";
-import { AnuimeMochiEmptyState } from "../../../registry/items/components/anuime-mochi-empty-state/anuime-mochi-empty-state";
-import { AnuimeMochiMagicalReveal } from "../../../registry/items/components/anuime-mochi-magical-reveal/anuime-mochi-magical-reveal";
-import { AnuimeMochiOrbitNavigation } from "../../../registry/items/components/anuime-mochi-orbit-navigation/anuime-mochi-orbit-navigation";
-import { AnuimeMochiPearlButton } from "../../../registry/items/components/anuime-mochi-pearl-button/anuime-mochi-pearl-button";
-import { AnuimeMochiPetalDivider } from "../../../registry/items/components/anuime-mochi-petal-divider/anuime-mochi-petal-divider";
-import { AnuimeMochiSuccess } from "../../../registry/items/components/anuime-mochi-success/anuime-mochi-success";
-import { AnuimeMochiWishToast } from "../../../registry/items/components/anuime-mochi-wish-toast/anuime-mochi-wish-toast";
+import { AnuimeMochiBloomInput } from "./legacy/mochi-bloom-input";
+import { AnuimeMochiDreamLoader } from "./legacy/mochi-dream-loader";
+import { AnuimeMochiEmptyState } from "./legacy/mochi-empty-state";
+import { AnuimeMochiMagicalReveal } from "./legacy/mochi-magical-reveal";
+import { AnuimeMochiOrbitNavigation } from "./legacy/mochi-orbit-navigation";
+import { AnuimeMochiPearlButton } from "./legacy/mochi-pearl-button";
+import { AnuimeMochiPetalDivider } from "./legacy/mochi-petal-divider";
+import { AnuimeMochiSuccess } from "./legacy/mochi-success";
+import { AnuimeMochiWishToast } from "./legacy/mochi-wish-toast";
 import { cssVars, oneOf, PremiumFrame, useToast } from "./premium-frame";
 
 export const reactions = [

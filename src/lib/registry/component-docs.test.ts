@@ -22,14 +22,14 @@ describe("component docs", () => {
   });
 
   it("relates the same role across characters, then same-character siblings", () => {
-    expect(itemRole("anuime-kira-blade-button")).toBe("button");
+    expect(itemRole("anuime-cut-button")).toBe("button");
     const related = relatedItems(
-      registryNavigationItems.find((item) => item.name === "anuime-kira-blade-button")!,
+      registryNavigationItems.find((item) => item.name === "anuime-cut-button")!,
       registryNavigationItems,
     ).map((item) => item.name);
     expect(related).toContain("anuime-button");
-    expect(related.some((name) => name.startsWith("anuime-mochi-"))).toBe(true);
-    expect(related).not.toContain("anuime-kira-blade-button");
+    expect(related.includes("anuime-wish-button")).toBe(true);
+    expect(related).not.toContain("anuime-cut-button");
     expect(related.length).toBeLessThanOrEqual(6);
   });
 

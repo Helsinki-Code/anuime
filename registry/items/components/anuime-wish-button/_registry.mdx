@@ -1,0 +1,18 @@
+---
+name: anuime-wish-button
+type: registry:ui
+title: "AnUIme Wish Button"
+description: "Mochi's main action. A pearl hops across the button and blooms."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+For the happy action on a page. It takes every prop a button does. `spent` keeps it in the tab order when there is nothing left to spend.
+
+```tsx
+import { AnuimeWishButton } from "@/components/ui/anuime-wish-button";
+
+<AnuimeWishButton onClick={save}>Make a wish</AnuimeWishButton>
+```

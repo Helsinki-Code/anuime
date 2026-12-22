@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
-import { designSystemKits } from "@/components/universe/design-system-kits";
 import { useUniverse } from "@/components/universe/universe-provider";
 import { WorldStage } from "@/components/worlds/world-stage";
 import { directorEasings, directorEffects, directorTriggers } from "@/lib/anuime/scenes";
@@ -33,6 +32,8 @@ import {
   updateKeyframe,
 } from "@/lib/anuime/universe";
 import { worldIds } from "@/lib/anuime/worlds";
+
+import { AnuimeToast } from "../../../registry/items/components/anuime-toast/anuime-toast";
 
 const easingCss: Record<CharacterDirectionV1["easing"], string> = {
   linear: "linear",
@@ -110,7 +111,6 @@ function DirectorWorkspace({
   const language = audio.subtitles.ja && !audio.subtitles.en ? "ja" : "en";
   const nodes = useMemo(() => componentNodes(scene), [scene]);
   const warnings = useMemo(() => directionWarnings(direction), [direction]);
-  const Toast = designSystemKits[character].Toast;
 
   // Live preview state, driven either by rule tests or by timeline playback.
   const [subtitle, setSubtitle] = useState<string | null>(null);
@@ -252,7 +252,7 @@ function DirectorWorkspace({
             ) : null}
             {toast ? (
               <div className="director-toast">
-                <Toast tone={toast.tone} title={toast.title} />
+                <AnuimeToast character={character} status={toast.tone} title={toast.title} />
               </div>
             ) : null}
             {subtitle ? (

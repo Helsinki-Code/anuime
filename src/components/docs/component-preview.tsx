@@ -7,6 +7,7 @@ import {
   anuimeExtendedConstructionMap,
 } from "../../../registry/items/lib/anuime-recipe/anuime-recipe";
 import { isRegistryPreviewItem } from "../../lib/anuime/registry-preview-pilot";
+import { characterItem } from "../../lib/registry/character-items";
 import { CharacterPreviewPanel } from "./character-preview-panel";
 
 type ComponentPreviewProps = {
@@ -15,11 +16,15 @@ type ComponentPreviewProps = {
 };
 
 export function ComponentPreview({ preview, itemName }: ComponentPreviewProps) {
-  const character = itemName.includes("-mochi-")
-    ? "mochi"
-    : itemName.includes("-atlas-")
-      ? "atlas"
-      : "kira";
+  const owner = characterItem(itemName)?.character;
+  const character =
+    owner && owner !== "all"
+      ? owner
+      : /(?:^|-)mochi(?:-|$)/u.test(itemName)
+        ? "mochi"
+        : /(?:^|-)atlas(?:-|$)/u.test(itemName)
+          ? "atlas"
+          : "kira";
   const extendedName = anuimeExtendedComponentNames.find(
     (componentName) => `anuime-${componentName}` === itemName,
   );

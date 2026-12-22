@@ -1,0 +1,18 @@
+---
+name: anuime-closed-eye-field
+type: registry:ui
+title: "AnUIme Closed Eye Field"
+description: "A password field that writes one slash for each letter until you open the eye."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+It takes every prop an input does, so it works in any form. Pass `hint` for advice and `error` when something is wrong.
+
+```tsx
+import { AnuimeClosedEyeField } from "@/components/ui/anuime-closed-eye-field";
+
+<AnuimeClosedEyeField name="passphrase" hint="Twelve letters or more." />
+```

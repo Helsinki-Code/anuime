@@ -2,7 +2,13 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { pausedPageRules, retiredPathRules, retiredPaths } from "./retired-paths";
+import {
+  pausedPageRules,
+  retiredItemPaths,
+  retiredItems,
+  retiredPathRules,
+  retiredPaths,
+} from "./retired-paths";
 
 describe("retired picture addresses", () => {
   const entries = Object.entries(retiredPaths);
@@ -30,8 +36,11 @@ describe("retired picture addresses", () => {
   });
 
   it("redirects every address permanently", () => {
-    expect(Object.keys(retiredPathRules)).toEqual(Object.keys(retiredPaths));
-    for (const [from, to] of entries)
+    expect(Object.keys(retiredPathRules)).toEqual([
+      ...Object.keys(retiredPaths),
+      ...Object.keys(retiredItemPaths),
+    ]);
+    for (const [from, to] of [...entries, ...Object.entries(retiredItemPaths)])
       expect(retiredPathRules[from]).toEqual({ redirect: { to, status: 308 } });
   });
 
@@ -40,5 +49,26 @@ describe("retired picture addresses", () => {
     expect(pausedPageRules).toEqual({
       "/motion": { redirect: { to: "/characters", status: 307 } },
     });
+  });
+});
+
+describe("retired components and blocks", () => {
+  it("covers the 36 components made for one character before the specials, and 2 renamed blocks", () => {
+    expect(Object.keys(retiredItems.components)).toHaveLength(36);
+    expect(Object.keys(retiredItems.blocks)).toHaveLength(2);
+  });
+
+  it.each(
+    Object.entries(retiredItems).flatMap(([section, items]) =>
+      Object.entries(items).map(([from, to]) => [section, from, to as string | null] as const),
+    ),
+  )("%s: %s is gone and its replacement is in the registry", (section, from, to) => {
+    const prefix = section === "components" ? "anuime-" : "";
+    expect(existsSync(`registry/items/${section}/${prefix}${from}`)).toBe(false);
+    const target = to
+      ? `registry/items/${section}/${prefix}${to}/_registry.mdx`
+      : `src/routes/${section}[.]md.ts`;
+    expect(existsSync(target)).toBe(true);
+    expect(retiredItemPaths[`/${section}/${prefix}${from}`]).toBeDefined();
   });
 });

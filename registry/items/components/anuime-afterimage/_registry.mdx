@@ -1,0 +1,19 @@
+---
+name: anuime-afterimage
+type: registry:ui
+title: "AnUIme Afterimage"
+description: "Version history as a plan of the page. Violet marks where things used to be."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-form-parts
+  - anuime-parts
+  - anuime-special-parts
+---
+
+Each version lists where its pieces sat, as percentages of the page: left, top, width and height.
+
+```tsx
+import { AnuimeAfterimage } from "@/components/ui/anuime-afterimage";
+
+<AnuimeAfterimage label="Versions of the page" versions={versions} />
+```

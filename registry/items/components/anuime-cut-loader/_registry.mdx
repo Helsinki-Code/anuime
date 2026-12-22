@@ -1,0 +1,17 @@
+---
+name: anuime-cut-loader
+type: registry:ui
+title: "AnUIme Cut Loader"
+description: "Progress as a number that comes out of the static as Kira's blade crosses it."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-special-parts
+---
+
+For work with a known end. Set `--loader-ground` to the colour behind it when that isn't the page's background.
+
+```tsx
+import { AnuimeCutLoader } from "@/components/ui/anuime-cut-loader";
+
+<AnuimeCutLoader value={64} label="Restoring files" />
+```

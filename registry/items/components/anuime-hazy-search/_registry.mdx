@@ -1,0 +1,18 @@
+---
+name: anuime-hazy-search
+type: registry:ui
+title: "AnUIme Hazy Search"
+description: "Search for when you only remember bits. Every clue brings a few things into focus."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+Give each item the `words` someone might half remember: a colour, the weather, who was there. Nothing is ever hidden, only hazy.
+
+```tsx
+import { AnuimeHazySearch } from "@/components/ui/anuime-hazy-search";
+
+<AnuimeHazySearch items={photos} suggestions={["blue", "raining"]} onSelect={open} />
+```

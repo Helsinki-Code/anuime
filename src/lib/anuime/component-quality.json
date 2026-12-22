@@ -42,10 +42,10 @@
     }
   ],
   "summary": {
-    "Ready": 166,
+    "Ready": 154,
     "Needs polish": 18,
     "Rebuild": 0,
-    "Experimental": 24
+    "Experimental": 51
   },
   "items": [
     {
@@ -68,6 +68,27 @@
       "failing": [],
       "status": "Ready",
       "note": ""
+    },
+    {
+      "name": "anuime-afterimage",
+      "id": "afterimage",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-alert",
@@ -116,258 +137,6 @@
       "id": "aspect-ratio",
       "kind": "Component",
       "characters": ["kira", "mochi", "atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
-    },
-    {
-      "name": "anuime-atlas-assembly-button",
-      "id": "atlas-assembly-button",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-atlas-assembly-reveal",
-      "id": "atlas-assembly-reveal",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-atlas-diagnostic-input",
-      "id": "atlas-diagnostic-input",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-atlas-dock-navigation",
-      "id": "atlas-dock-navigation",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": false,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": ["states"],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-atlas-empty-state",
-      "id": "atlas-empty-state",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
-    },
-    {
-      "name": "anuime-atlas-engineering-hud",
-      "id": "atlas-engineering-hud",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-atlas-grid-loader",
-      "id": "atlas-grid-loader",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-atlas-loader",
-      "id": "atlas-loader",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
-    },
-    {
-      "name": "anuime-atlas-structural-divider",
-      "id": "atlas-structural-divider",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-atlas-success",
-      "id": "atlas-success",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
-    },
-    {
-      "name": "anuime-atlas-system-toast",
-      "id": "atlas-system-toast",
-      "kind": "Component",
-      "characters": ["atlas"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-atlas-text-reveal",
-      "id": "atlas-text-reveal",
-      "kind": "Component",
-      "characters": ["atlas"],
       "checks": {
         "functional": true,
         "character": true,
@@ -448,6 +217,69 @@
       "note": "Automated checks flag: states."
     },
     {
+      "name": "anuime-best-of-seven",
+      "id": "best-of-seven",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-blueprint-slider",
+      "id": "blueprint-slider",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-bolted-field",
+      "id": "bolted-field",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-breadcrumb",
       "id": "breadcrumb",
       "kind": "Component",
@@ -467,6 +299,48 @@
       "failing": [],
       "status": "Ready",
       "note": ""
+    },
+    {
+      "name": "anuime-bridge-loader",
+      "id": "bridge-loader",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-build-button",
+      "id": "build-button",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-button",
@@ -595,6 +469,27 @@
       "note": ""
     },
     {
+      "name": "anuime-closed-eye-field",
+      "id": "closed-eye-field",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-collapsible",
       "id": "collapsible",
       "kind": "Component",
@@ -677,6 +572,111 @@
       "failing": ["states"],
       "status": "Needs polish",
       "note": "Automated checks flag: states."
+    },
+    {
+      "name": "anuime-cut-button",
+      "id": "cut-button",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-cut-list",
+      "id": "cut-list",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-cut-loader",
+      "id": "cut-loader",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-cutaway-price",
+      "id": "cutaway-price",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-cuts-meter",
+      "id": "cuts-meter",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-data-table",
@@ -763,6 +763,27 @@
       "note": ""
     },
     {
+      "name": "anuime-dream-jar",
+      "id": "dream-jar",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-dropdown-menu",
       "id": "dropdown-menu",
       "kind": "Component",
@@ -784,6 +805,27 @@
       "note": ""
     },
     {
+      "name": "anuime-edge-compare",
+      "id": "edge-compare",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-empty-state",
       "id": "empty-state",
       "kind": "Component",
@@ -803,6 +845,27 @@
       "failing": [],
       "status": "Ready",
       "note": ""
+    },
+    {
+      "name": "anuime-failsafe-switch",
+      "id": "failsafe-switch",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-field",
@@ -847,6 +910,90 @@
       "note": ""
     },
     {
+      "name": "anuime-give",
+      "id": "give",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-guard-toggle",
+      "id": "guard-toggle",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-hazy-search",
+      "id": "hazy-search",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-heat-gauge",
+      "id": "heat-gauge",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-hover-card",
       "id": "hover-card",
       "kind": "Component",
@@ -866,6 +1013,27 @@
       "failing": [],
       "status": "Ready",
       "note": ""
+    },
+    {
+      "name": "anuime-huddle",
+      "id": "huddle",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-icon-button",
@@ -952,6 +1120,27 @@
       "note": ""
     },
     {
+      "name": "anuime-interrupted-dialog",
+      "id": "interrupted-dialog",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-kbd",
       "id": "kbd",
       "kind": "Component",
@@ -973,199 +1162,10 @@
       "note": ""
     },
     {
-      "name": "anuime-kira-blade-button",
-      "id": "kira-blade-button",
+      "name": "anuime-load-stack",
+      "id": "load-stack",
       "kind": "Component",
-      "characters": ["kira"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-kira-blade-reveal",
-      "id": "kira-blade-reveal",
-      "kind": "Component",
-      "characters": ["kira"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-kira-combat-hud",
-      "id": "kira-combat-hud",
-      "kind": "Component",
-      "characters": ["kira"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-kira-empty-state",
-      "id": "kira-empty-state",
-      "kind": "Component",
-      "characters": ["kira"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
-    },
-    {
-      "name": "anuime-kira-energy-loader",
-      "id": "kira-energy-loader",
-      "kind": "Component",
-      "characters": ["kira"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-kira-katana-divider",
-      "id": "kira-katana-divider",
-      "kind": "Component",
-      "characters": ["kira"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-kira-loader",
-      "id": "kira-loader",
-      "kind": "Component",
-      "characters": ["kira"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
-    },
-    {
-      "name": "anuime-kira-signal-input",
-      "id": "kira-signal-input",
-      "kind": "Component",
-      "characters": ["kira"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-kira-signal-toast",
-      "id": "kira-signal-toast",
-      "kind": "Component",
-      "characters": ["kira"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-kira-slash-navigation",
-      "id": "kira-slash-navigation",
-      "kind": "Component",
-      "characters": ["kira"],
+      "characters": ["atlas"],
       "checks": {
         "functional": true,
         "character": true,
@@ -1180,13 +1180,13 @@
       },
       "failing": ["states"],
       "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
+      "note": "New; awaiting design review."
     },
     {
-      "name": "anuime-kira-success",
-      "id": "kira-success",
+      "name": "anuime-load-transfer",
+      "id": "load-transfer",
       "kind": "Component",
-      "characters": ["kira"],
+      "characters": ["atlas"],
       "checks": {
         "functional": true,
         "character": true,
@@ -1200,29 +1200,29 @@
         "export": true
       },
       "failing": [],
-      "status": "Ready",
-      "note": ""
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
-      "name": "anuime-kira-text-reveal",
-      "id": "kira-text-reveal",
+      "name": "anuime-memory-moon",
+      "id": "memory-moon",
       "kind": "Component",
-      "characters": ["kira"],
+      "characters": ["mochi"],
       "checks": {
         "functional": true,
         "character": true,
         "accessibility": true,
         "responsive": true,
-        "states": true,
+        "states": false,
         "themes": true,
         "reducedMotion": true,
         "install": true,
         "studio": true,
         "export": true
       },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-menubar",
@@ -1246,8 +1246,8 @@
       "note": "Automated checks flag: states."
     },
     {
-      "name": "anuime-mochi-bloom-input",
-      "id": "mochi-bloom-input",
+      "name": "anuime-moon-toggle",
+      "id": "moon-toggle",
       "kind": "Component",
       "characters": ["mochi"],
       "checks": {
@@ -1264,238 +1264,7 @@
       },
       "failing": [],
       "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-mochi-dream-journal",
-      "id": "mochi-dream-journal",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-mochi-dream-loader",
-      "id": "mochi-dream-loader",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-mochi-empty-state",
-      "id": "mochi-empty-state",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
-    },
-    {
-      "name": "anuime-mochi-loader",
-      "id": "mochi-loader",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
-    },
-    {
-      "name": "anuime-mochi-magical-reveal",
-      "id": "mochi-magical-reveal",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-mochi-orbit-navigation",
-      "id": "mochi-orbit-navigation",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": false,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": ["states"],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-mochi-pearl-button",
-      "id": "mochi-pearl-button",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-mochi-petal-divider",
-      "id": "mochi-petal-divider",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
-    },
-    {
-      "name": "anuime-mochi-success",
-      "id": "mochi-success",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
-    },
-    {
-      "name": "anuime-mochi-text-reveal",
-      "id": "mochi-text-reveal",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Ready",
-      "note": ""
-    },
-    {
-      "name": "anuime-mochi-wish-toast",
-      "id": "mochi-wish-toast",
-      "kind": "Component",
-      "characters": ["mochi"],
-      "checks": {
-        "functional": true,
-        "character": true,
-        "accessibility": true,
-        "responsive": true,
-        "states": true,
-        "themes": true,
-        "reducedMotion": true,
-        "install": true,
-        "studio": true,
-        "export": true
-      },
-      "failing": [],
-      "status": "Experimental",
-      "note": "New in 2.5; awaiting design review."
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-navigation-menu",
@@ -1540,6 +1309,48 @@
       "note": ""
     },
     {
+      "name": "anuime-one-breath",
+      "id": "one-breath",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-orbit-loader",
+      "id": "orbit-loader",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-pagination",
       "id": "pagination",
       "kind": "Component",
@@ -1561,6 +1372,48 @@
       "note": ""
     },
     {
+      "name": "anuime-pearl-palette",
+      "id": "pearl-palette",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-pearl-shelf",
+      "id": "pearl-shelf",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-popover",
       "id": "popover",
       "kind": "Component",
@@ -1580,6 +1433,27 @@
       "failing": ["states"],
       "status": "Needs polish",
       "note": "Automated checks flag: states."
+    },
+    {
+      "name": "anuime-practice-dream",
+      "id": "practice-dream",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-profile-card",
@@ -1666,6 +1540,111 @@
       "note": ""
     },
     {
+      "name": "anuime-remember-slider",
+      "id": "remember-slider",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-resting-garden",
+      "id": "resting-garden",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-rivets-report",
+      "id": "rivets-report",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-rivets-rounds",
+      "id": "rivets-rounds",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-scaffold",
+      "id": "scaffold",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-scroll-area",
       "id": "scroll-area",
       "kind": "Component",
@@ -1729,6 +1708,27 @@
       "note": ""
     },
     {
+      "name": "anuime-sheathe",
+      "id": "sheathe",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-sheet",
       "id": "sheet",
       "kind": "Component",
@@ -1769,6 +1769,27 @@
       "failing": [],
       "status": "Ready",
       "note": ""
+    },
+    {
+      "name": "anuime-silence-dial",
+      "id": "silence-dial",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-skeleton",
@@ -1813,6 +1834,27 @@
       "note": ""
     },
     {
+      "name": "anuime-soft-goodbye",
+      "id": "soft-goodbye",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-spinner",
       "id": "spinner",
       "kind": "Component",
@@ -1834,6 +1876,48 @@
       "note": ""
     },
     {
+      "name": "anuime-squish-scale",
+      "id": "squish-scale",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-static-slider",
+      "id": "static-slider",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-stepper",
       "id": "stepper",
       "kind": "Component",
@@ -1853,6 +1937,27 @@
       "failing": [],
       "status": "Ready",
       "note": ""
+    },
+    {
+      "name": "anuime-still-water",
+      "id": "still-water",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-switch",
@@ -1960,6 +2065,111 @@
       "note": ""
     },
     {
+      "name": "anuime-the-lattice",
+      "id": "the-lattice",
+      "kind": "Component",
+      "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-the-relay",
+      "id": "the-relay",
+      "kind": "Component",
+      "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-thread-cutter",
+      "id": "thread-cutter",
+      "kind": "Component",
+      "characters": ["kira"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-three-bolts",
+      "id": "three-bolts",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-three-verdicts",
+      "id": "three-verdicts",
+      "kind": "Component",
+      "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
       "name": "anuime-toast",
       "id": "toast",
       "kind": "Component",
@@ -2063,6 +2273,111 @@
       "failing": [],
       "status": "Ready",
       "note": ""
+    },
+    {
+      "name": "anuime-weak-joint",
+      "id": "weak-joint",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-what-leans-on-this",
+      "id": "what-leans-on-this",
+      "kind": "Component",
+      "characters": ["atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-where-was-i",
+      "id": "where-was-i",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-whisper-field",
+      "id": "whisper-field",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
+    },
+    {
+      "name": "anuime-wish-button",
+      "id": "wish-button",
+      "kind": "Component",
+      "characters": ["mochi"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Experimental",
+      "note": "New; awaiting design review."
     },
     {
       "name": "anuime-beam-background",
@@ -4249,8 +4564,8 @@
       "note": ""
     },
     {
-      "name": "atlas-gridforge",
-      "id": "atlas-gridforge",
+      "name": "atlas-operations-center",
+      "id": "atlas-operations-center",
       "kind": "Block",
       "characters": ["atlas"],
       "checks": {
@@ -4270,8 +4585,8 @@
       "note": ""
     },
     {
-      "name": "atlas-operations-center",
-      "id": "atlas-operations-center",
+      "name": "atlas-panel-set",
+      "id": "atlas-panel-set",
       "kind": "Block",
       "characters": ["atlas"],
       "checks": {
@@ -4396,8 +4711,8 @@
       "note": "Automated checks flag: states."
     },
     {
-      "name": "mochi-dream-cache",
-      "id": "mochi-dream-cache",
+      "name": "mochi-onboarding",
+      "id": "mochi-onboarding",
       "kind": "Block",
       "characters": ["mochi"],
       "checks": {
@@ -4417,5 +4732,5 @@
       "note": ""
     }
   ],
-  "implementations": 534
+  "implementations": 555
 }

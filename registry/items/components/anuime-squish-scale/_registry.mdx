@@ -1,0 +1,19 @@
+---
+name: anuime-squish-scale
+type: registry:ui
+title: "AnUIme Squish Scale"
+description: "A rating you stretch. Pull the mochi up for good, push it down for bad."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-button
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+The value runs from -100 to 100. Give it `onSend` to show the button.
+
+```tsx
+import { AnuimeSquishScale } from "@/components/ui/anuime-squish-scale";
+
+<AnuimeSquishScale label="How was it?" onSend={save} />
+```

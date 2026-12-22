@@ -117,7 +117,7 @@ Practical techniques you can use in components:
 4. **Overshoot only where the character allows it.** Mochi can bounce gently. Atlas locks into place with no bounce. Kira never bounces.
 5. **Stagger with purpose.** Atlas assembles panels one by one. Mochi's petals drift in slightly out of sync. The stagger pattern is part of the character.
 
-AnUIme stores these as motion tokens per character. You can compare them on the [Themes](/themes) page, and try the [Kira Text Reveal](/components/anuime-kira-text-reveal) or the [Mochi Magical Reveal](/components/anuime-mochi-magical-reveal) to feel the difference.
+AnUIme stores these as motion tokens per character. You can compare them on the [Themes](/themes) page, and try the [Cut Button](/components/anuime-cut-button) or the [Wish Button](/components/anuime-wish-button) to feel the difference.
 
 In React, the [Motion](https://motion.dev) library is a good fit for this kind of timing, and plain CSS transitions handle most simple cases.
 
@@ -147,7 +147,7 @@ Expressions are especially useful. Map each one to a UI state, and suddenly your
 
 ![A character sheet for Mochi with her crescent moon staff beside six labeled expressions, from curious to wink](/articles/anime-ui-design/mochi-sheet.webp "A character sheet for Mochi. Named expressions like these can guide empty, loading and success states.")
 
-Each AnUIme character has state components built from its sheet, for example the [Kira Empty State](/components/anuime-kira-empty-state), the [Mochi Dream Loader](/components/anuime-mochi-dream-loader) and the [Atlas Success](/components/anuime-atlas-success) component.
+Each AnUIme character has components built from their sheet, for example Kira's [Cuts Meter](/components/anuime-cuts-meter), Mochi's [Orbit Loader](/components/anuime-orbit-loader) and Atlas's [Bridge Loader](/components/anuime-bridge-loader).
 
 ![A character sheet for Atlas raising his hammer beside six labeled expressions, from raised eyebrow to exhausted](/articles/anime-ui-design/atlas-sheet.webp "A character sheet for Atlas. His signature prop, the hammer, sits next to the expressions he uses.")
 
@@ -160,7 +160,7 @@ A simple rule we use: **workhorse components stay calm, expressive components ge
 Good candidates for effects:
 
 - A [particle field](/components/anuime-particle-field) or [beam background](/components/anuime-beam-background) behind a hero
-- A signature button like the [Kira Blade Button](/components/anuime-kira-blade-button) for the single most important action on a page
+- A signature button like the [Cut Button](/components/anuime-cut-button) for the single most important action on a page
 - A [success burst](/components/anuime-success-burst) when a user finishes onboarding
 
 ## Keep it accessible

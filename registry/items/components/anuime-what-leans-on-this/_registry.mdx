@@ -1,0 +1,18 @@
+---
+name: anuime-what-leans-on-this
+type: registry:ui
+title: "AnUIme What Leans on This"
+description: "A delete preview. Press a piece, and everything that would fall with it trembles."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-button
+  - anuime-special-parts
+---
+
+List what each piece `needs`, and it works out the rest. Nothing can be removed while something still leans on it.
+
+```tsx
+import { AnuimeWhatLeansOnThis } from "@/components/ui/anuime-what-leans-on-this";
+
+<AnuimeWhatLeansOnThis label="Your app" items={pieces} onRemove={remove} />
+```

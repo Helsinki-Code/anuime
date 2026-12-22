@@ -1,0 +1,19 @@
+---
+name: anuime-rivets-report
+type: registry:ui
+title: "AnUIme Rivet's Report"
+description: "An error panel that shows the joint that slipped, with Rivet standing over it."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-button
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+Move `state` from `fault` to `fixing` to `fixed`. Rivet's pictures come from anuime.com unless you host them and set `imageBase`.
+
+```tsx
+import { AnuimeRivetsReport } from "@/components/ui/anuime-rivets-report";
+
+<AnuimeRivetsReport state="fault" actionLabel="Repair" onAction={repair} />
+```

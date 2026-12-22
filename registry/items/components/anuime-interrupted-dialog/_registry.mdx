@@ -1,0 +1,18 @@
+---
+name: anuime-interrupted-dialog
+type: registry:ui
+title: "AnUIme Interrupted Dialog"
+description: "An error panel cut open along one line, with Kira on the other side of it."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-button
+  - anuime-special-parts
+---
+
+Shows what went wrong and one way out. Set `open` to false once it is mended and the cut closes. The picture comes from anuime.com unless you pass your own `image`.
+
+```tsx
+import { AnuimeInterruptedDialog } from "@/components/ui/anuime-interrupted-dialog";
+
+<AnuimeInterruptedDialog actionLabel="Try again" onAction={retry} />
+```

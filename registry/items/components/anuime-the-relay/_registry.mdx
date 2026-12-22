@@ -1,0 +1,20 @@
+---
+name: anuime-the-relay
+type: registry:ui
+title: "AnUIme The Relay"
+description: "Progress for AI jobs. You always see which of the three is holding it."
+localRegistryDependencies:
+  - anuime-button
+  - anuime-form-parts
+  - anuime-parts
+  - anuime-recipe
+  - anuime-special-parts
+---
+
+Mark each piece of the draft that Kira cuts or Mochi adds. Send your job's real progress to `stage`, or leave it out and it runs when pressed.
+
+```tsx
+import { AnuimeTheRelay } from "@/components/ui/anuime-the-relay";
+
+<AnuimeTheRelay pieces={pieces} heading="Your lamp is on its way" action="Track it" />
+```

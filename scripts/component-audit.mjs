@@ -34,16 +34,20 @@ export const criteria = [
 
 /**
  * Human review verdicts. A status here wins over the computed one; notes explain why.
- * The 2.5 character-native set stays Experimental until a design review signs it off.
+ * The specials and signature components stay Experimental until a design review signs it off.
  */
-const reviews = {};
-for (const name of readdirSync("registry/items/components")) {
-  if (
-    /^anuime-(kira|mochi|atlas)-/.test(name) &&
-    !/^anuime-(kira|mochi|atlas)-(empty-state|loader|success|text-reveal)$/.test(name)
-  )
-    reviews[name] ??= { status: "Experimental", note: "New in 2.5; awaiting design review." };
-}
+const own = JSON.parse(readFileSync("design-spec/character-items.json", "utf8"));
+const owners = new Map(
+  Object.values(own).flatMap((group) =>
+    Object.entries(group).flatMap(([character, names]) => names.map((name) => [name, character])),
+  ),
+);
+const reviews = Object.fromEntries(
+  [...owners.keys()].map((name) => [
+    name,
+    { status: "Experimental", note: "New; awaiting design review." },
+  ]),
+);
 
 const roots = [
   ["components", "Component"],
@@ -62,7 +66,8 @@ function assess(folder, name) {
   const source = sourceFile ? readFileSync(dir + sourceFile, "utf8") : "";
   const mdx = existsSync(dir + "_registry.mdx") ? readFileSync(dir + "_registry.mdx", "utf8") : "";
   const id = name.replace(/^anuime-/, "");
-  const fixed = id.match(/^(kira|mochi|atlas)-/)?.[1] ?? null;
+  const owner = owners.get(name) ?? id.match(/^(kira|mochi|atlas)-/)?.[1];
+  const fixed = owner && owner !== "all" ? owner : null;
   const animated = /animate-|animation|@keyframes|transition/.test(source);
   const deps = [...mdx.matchAll(/^\s+-\s+([\w-]+)\s*$/gm)].map((m) => m[1]);
   const relative = [...source.matchAll(/from "\.\/([\w-]+)"/g)].map((m) => m[1]);
@@ -88,7 +93,7 @@ function assess(folder, name) {
     // The shared anuime-parts styles stop every movement for the parts built on them.
     reducedMotion:
       !animated ||
-      /prefers-reduced-motion|lib\/anuime-(?:form-)?parts|motion-safe|motion-reduce|useReducedMotion|reducedMotion/.test(
+      /prefers-reduced-motion|lib\/anuime-(?:form-|overlay-|special-)?parts|motion-safe|motion-reduce|useReducedMotion|reducedMotion/.test(
         source,
       ),
     install: Boolean(mdx) && deps.every((d) => allItems.has(d)),

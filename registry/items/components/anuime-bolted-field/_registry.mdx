@@ -1,0 +1,18 @@
+---
+name: anuime-bolted-field
+type: registry:ui
+title: "AnUIme Bolted Field"
+description: "A password field where each letter is a bolt turned home. A padlock shows them."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+It takes every prop an input does, so it works in any form. Pass `hint` for advice and `error` when something is wrong.
+
+```tsx
+import { AnuimeBoltedField } from "@/components/ui/anuime-bolted-field";
+
+<AnuimeBoltedField name="passphrase" hint="Ten letters or more." />
+```

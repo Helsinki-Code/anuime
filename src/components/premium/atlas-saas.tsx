@@ -1,16 +1,16 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 
-import { AnuimeAtlasAssemblyButton } from "../../../registry/items/components/anuime-atlas-assembly-button/anuime-atlas-assembly-button";
-import { AnuimeAtlasAssemblyReveal } from "../../../registry/items/components/anuime-atlas-assembly-reveal/anuime-atlas-assembly-reveal";
-import { AnuimeAtlasDiagnosticInput } from "../../../registry/items/components/anuime-atlas-diagnostic-input/anuime-atlas-diagnostic-input";
-import { AnuimeAtlasDockNavigation } from "../../../registry/items/components/anuime-atlas-dock-navigation/anuime-atlas-dock-navigation";
-import { AnuimeAtlasEmptyState } from "../../../registry/items/components/anuime-atlas-empty-state/anuime-atlas-empty-state";
-import { AnuimeAtlasEngineeringHud } from "../../../registry/items/components/anuime-atlas-engineering-hud/anuime-atlas-engineering-hud";
-import { AnuimeAtlasGridLoader } from "../../../registry/items/components/anuime-atlas-grid-loader/anuime-atlas-grid-loader";
-import { AnuimeAtlasStructuralDivider } from "../../../registry/items/components/anuime-atlas-structural-divider/anuime-atlas-structural-divider";
-import { AnuimeAtlasSuccess } from "../../../registry/items/components/anuime-atlas-success/anuime-atlas-success";
-import { AnuimeAtlasSystemToast } from "../../../registry/items/components/anuime-atlas-system-toast/anuime-atlas-system-toast";
+import { AnuimeAtlasAssemblyButton } from "./legacy/atlas-assembly-button";
+import { AnuimeAtlasAssemblyReveal } from "./legacy/atlas-assembly-reveal";
+import { AnuimeAtlasDiagnosticInput } from "./legacy/atlas-diagnostic-input";
+import { AnuimeAtlasDockNavigation } from "./legacy/atlas-dock-navigation";
+import { AnuimeAtlasEmptyState } from "./legacy/atlas-empty-state";
+import { AnuimeAtlasEngineeringHud } from "./legacy/atlas-engineering-hud";
+import { AnuimeAtlasGridLoader } from "./legacy/atlas-grid-loader";
+import { AnuimeAtlasStructuralDivider } from "./legacy/atlas-structural-divider";
+import { AnuimeAtlasSuccess } from "./legacy/atlas-success";
+import { AnuimeAtlasSystemToast } from "./legacy/atlas-system-toast";
 import { oneOf, PremiumFrame, useToast } from "./premium-frame";
 
 export const roles = ["owner", "admin", "member", "viewer"] as const;

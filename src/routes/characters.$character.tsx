@@ -116,7 +116,7 @@ function CharacterPage() {
               Waiting and transition can assemble power.
             </h2>
             <p className="mt-4 leading-7 text-muted-foreground">
-              These four installable moments may use the complete {character.role.toLowerCase()}.
+              These four installable parts may use the complete {character.role.toLowerCase()}.
               Their geometry still comes from the same seven-artifact map.
             </p>
           </div>

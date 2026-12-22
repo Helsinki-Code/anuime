@@ -1,0 +1,18 @@
+---
+name: anuime-blueprint-slider
+type: registry:ui
+title: "AnUIme Blueprint Slider"
+description: "Before and after as drawing and build. It goes up one whole panel at a time."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+Drag anywhere on it, or use the arrow keys on the line. `drawing` and `built` take a picture or any element at the same size.
+
+```tsx
+import { AnuimeBlueprintSlider } from "@/components/ui/anuime-blueprint-slider";
+
+<AnuimeBlueprintSlider drawing={<img src="/plan.webp" alt="The plan" />} built={<img src="/house.webp" alt="The house" />} />
+```

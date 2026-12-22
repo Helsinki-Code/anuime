@@ -1,0 +1,17 @@
+---
+name: anuime-heat-gauge
+type: registry:ui
+title: "AnUIme Heat Gauge"
+description: "Usage as eight plates that light up, run hot and lock."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-special-parts
+---
+
+Past `warmAt` the plates run hot, and at `max` it locks. Give it `onAction` to show the reset button.
+
+```tsx
+import { AnuimeHeatGauge } from "@/components/ui/anuime-heat-gauge";
+
+<AnuimeHeatGauge value={3} max={8} unit="builds" />
+```

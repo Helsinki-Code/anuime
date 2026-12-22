@@ -1,0 +1,19 @@
+---
+name: anuime-where-was-i
+type: registry:ui
+title: "AnUIme Where Was I?"
+description: "A page that remembers your place. Come back, and a pearl rolls to the line you left."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-button
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+Pass `storageKey` and it remembers after a reload. Set `away` to cover the page while someone is gone.
+
+```tsx
+import { AnuimeWhereWasI } from "@/components/ui/anuime-where-was-i";
+
+<AnuimeWhereWasI label="A short story" passages={paragraphs} storageKey="story" />
+```

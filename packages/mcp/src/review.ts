@@ -203,6 +203,13 @@ const namedCssColor =
  * ("use rounded-full here") is not reviewed as code. Offsets are preserved,
  * so line and column numbers stay correct.
  */
+/** Components built on the shared parts get `--part-*` values and a still version from them. */
+const sharedParts = /from\s*["'][^"']*\/anuime-(?:form-|overlay-|special-)?parts["']/u;
+
+function isStill(code: string): boolean {
+  return reducedMotionGuard.test(code) || sharedParts.test(code);
+}
+
 function maskNonCode(code: string): string {
   const blank = (text: string) => text.replace(/[^\n]/gu, " ");
   return code
@@ -258,7 +265,7 @@ const globalRules: Rule[] = [
     pattern: animatedOutput,
     message: "Animated output has no reduced-motion guard with a recognizable static state.",
     fix: "Add @media (prefers-reduced-motion: reduce), set animation: none !important, and keep the final geometry visible.",
-    when: (code) => !reducedMotionGuard.test(code),
+    when: (code) => !isStill(code),
   },
   {
     ruleId: "global.reduced-motion",
@@ -266,8 +273,7 @@ const globalRules: Rule[] = [
     pattern: new RegExp(bezier.source, "giu"),
     message: "A signature movement has no reduced-motion version.",
     fix: "Add @media (prefers-reduced-motion: reduce) with transition: none, or motion-reduce:transition-none, so the end state appears at once.",
-    when: (code, match) =>
-      signatureCurves.has(curveKey(match[0]) ?? "") && !reducedMotionGuard.test(code),
+    when: (code, match) => signatureCurves.has(curveKey(match[0]) ?? "") && !isStill(code),
   },
   {
     ruleId: "global.two-tier",
@@ -517,6 +523,7 @@ function unknownTokenRule(character: CharacterId): Rule | undefined {
     when: (code, match) => {
       const name = match[1] ?? "";
       if (tokens.has(name) || standardVariable.test(name)) return false;
+      if (name.startsWith("--part-") && sharedParts.test(code)) return false;
       // Declared in the same code (CSS `--x: 1` or a style object `"--x": 1`).
       return !new RegExp(`(?:^|[\\s;{"'\`,(])${name}["'\`]?\\s*:`, "u").test(code);
     },

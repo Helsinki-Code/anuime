@@ -62,19 +62,23 @@ const characterFocus: Record<CharacterId, string> = {
   atlas: "A solid 2 to 3px outline, or four panel brackets that dock around the control in 180ms.",
 };
 
-const expressiveRegistrySuffix = {
-  loader: "loader",
-  textReveal: "text-reveal",
-  success: "success",
-  empty: "empty-state",
-} as const;
+type CharacterItemsSpec = Record<
+  "specials" | "signature",
+  Record<CharacterId, string[]> & { all?: string[] }
+>;
 
-const expressiveKind = {
-  loader: "loader",
-  textReveal: "text-reveal",
-  success: "success",
-  empty: "empty-state",
-} as const;
+/** The component to install for each moment. Text reveals come with the character's powers. */
+const momentItems: Record<CharacterId, Record<"loader" | "success" | "empty", string>> = {
+  kira: { loader: "cut-loader", success: "cut-button", empty: "empty-state" },
+  mochi: { loader: "orbit-loader", success: "wish-button", empty: "empty-state" },
+  atlas: { loader: "bridge-loader", success: "build-button", empty: "empty-state" },
+};
+
+const momentKind = { loader: "loader", success: "success", empty: "empty-state" } as const;
+
+/** Item names go out without the shared prefix, which `itemPrefix` states once. */
+const itemPrefix = "anuime-";
+const shortName = (name: string) => name.replace(/^anuime-/u, "");
 
 type CharacterSummary = {
   id: CharacterId;
@@ -99,20 +103,18 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
   const motion = readDesignSpec<MotionSpec>("motion.json");
   const characterThemes = themes.characters[character];
   const characterLaws = laws.characters[character];
+  const own = readDesignSpec<CharacterItemsSpec>("character-items.json");
+  const owned = new Set(
+    [own.specials, own.signature].flatMap((group) => Object.values(group).flat()),
+  );
   const workhorseItems = listComponentItems()
     .map((item) => item.name)
-    .filter((name) => !/^anuime-(?:kira|mochi|atlas)-/u.test(name));
-  const expressiveItems = Object.values(expressiveRegistrySuffix).map(
-    (suffix) => `anuime-${character}-${suffix}`,
-  );
-  // AnUIme 2.5 character-native set: eight components that exist only for this character.
-  const nativeItems = listComponentItems()
-    .map((item) => item.name)
-    .filter((name) => name.startsWith(`anuime-${character}-`) && !expressiveItems.includes(name));
-  const momentEntries = Object.entries(motion.characters[character].expressiveMoments) as [
-    keyof typeof expressiveRegistrySuffix,
-    { name: string; tier: string; reducedMotionFallback: string },
-  ][];
+    .filter((name) => !owned.has(name))
+    .map(shortName);
+  // Eight specials and eight signature components belong to this character, and three to all.
+  const expressiveItems = own.specials[character].map(shortName);
+  const signatureItems = [...own.signature[character], ...(own.signature.all ?? [])].map(shortName);
+  const moments = motion.characters[character].expressiveMoments;
   const preliminary = {
     schemaVersion: "anuime.persona.v2" as const,
     specVersion: themes.specVersion,
@@ -136,20 +138,21 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
       focusMechanism: characterFocus[character],
     },
     componentCli: {
-      commandTemplate: "npx anuime add {registry-item}",
+      commandTemplate: "npx anuime add {item}",
       themeItem: `anuime-theme-${character}`,
+      itemPrefix,
       workhorseItems,
       expressiveItems,
-      nativeItems,
+      signatureItems,
     },
     expressiveMoments: {
       allowedOnlyFor: ["waiting", "transition", "success", "empty/waiting ambient"],
       reducedMotionRule:
         "Every expressive implementation must include @media (prefers-reduced-motion: reduce), disable animation, and preserve a recognizable static state.",
-      items: momentEntries.map(([kind, moment]) => ({
-        kind: expressiveKind[kind],
-        registryItem: `anuime-${character}-${expressiveRegistrySuffix[kind]}`,
-        usage: `${moment.name}; tier ${moment.tier}; still: ${moment.reducedMotionFallback}`,
+      items: (["loader", "success", "empty"] as const).map((kind) => ({
+        kind: momentKind[kind],
+        registryItem: momentItems[character][kind],
+        usage: `tier ${moments[kind].tier}; still: ${moments[kind].reducedMotionFallback}`,
       })),
     },
   };

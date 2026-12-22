@@ -1,0 +1,19 @@
+---
+name: anuime-three-verdicts
+type: registry:ui
+title: "AnUIme Three Verdicts"
+description: "One draft, three opinions. Edit it, and they change their minds."
+localRegistryDependencies:
+  - anuime-form-parts
+  - anuime-parts
+  - anuime-recipe
+  - anuime-special-parts
+---
+
+It reads the words in the browser with a few plain rules, in English. Nothing is sent anywhere.
+
+```tsx
+import { AnuimeThreeVerdicts } from "@/components/ui/anuime-three-verdicts";
+
+<AnuimeThreeVerdicts defaultValue={draft} />
+```
