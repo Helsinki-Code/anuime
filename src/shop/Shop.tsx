@@ -330,7 +330,7 @@ export function Shop({ page, slug }: { page: string; slug?: string }) {
           <article>
             <small>Open source</small>
             <h2>Free · $0</h2>
-            <p>56 controls, 12 expressive moments, Studio and MCP.</p>
+            <p>60 controls, 12 expressive moments, Studio and MCP.</p>
             <a href="/components">Browse components →</a>
           </article>
           <Card id="pro" />

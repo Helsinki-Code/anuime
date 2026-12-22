@@ -1,0 +1,18 @@
+---
+name: anuime-stepper
+type: registry:ui
+title: "AnUIme Stepper"
+description: "Where you are in a job with several steps."
+localRegistryDependencies:
+  - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
+  - anuime-button
+---
+
+The component keeps count itself; pass `step` and `onStepChange` to keep it in your own code, and
+`controls={false}` to use your own buttons. `step` is how many steps are done.
+
+```tsx
+import { AnuimeStepper } from "@/components/ui/anuime-stepper";
+```

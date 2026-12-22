@@ -2,10 +2,15 @@
 name: anuime-accordion
 type: registry:ui
 title: "AnUIme Accordion"
-description: "A native disclosure group for inspectable character-driven content."
+description: "Questions that open in place, with or without JavaScript."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
+
+Built on the browser's own disclosure rows. Opening one closes the last; pass `multiple` to keep
+several open, and `defaultOpen` to choose which row starts open.
 
 ```tsx
 import { AnuimeAccordion } from "@/components/ui/anuime-accordion";

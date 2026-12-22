@@ -1,0 +1,20 @@
+---
+name: anuime-overlay-parts
+type: registry:lib
+title: "AnUIme Overlay Parts"
+description: "The shared window under the dialog, drawer, sheet and command palette."
+localRegistryDependencies:
+  - anuime-recipe
+  - anuime-parts
+  - anuime-button
+files:
+  - path: anuime-overlay-parts.tsx
+    type: registry:lib
+---
+
+The browser's own `<dialog>`, dressed by each character. It keeps focus inside, closes on Escape, and
+gives focus back. The dialog, drawer, sheet and command palette install it for you.
+
+```tsx
+import { AnuimeOverlay, useAnuimeOverlay } from "@/lib/anuime-overlay-parts";
+```

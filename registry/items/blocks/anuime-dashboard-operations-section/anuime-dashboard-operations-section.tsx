@@ -5,10 +5,24 @@ import { AnuimeNodeMap } from "@/components/ui/anuime-node-map";
 import { AnuimeProgress } from "@/components/ui/anuime-progress";
 import { AnuimeSidebar } from "@/components/ui/anuime-sidebar";
 import { AnuimeSignalCard } from "@/components/ui/anuime-signal-card";
-import { AnuimeTable } from "@/components/ui/anuime-table";
+import {
+  AnuimeTable,
+  AnuimeTableBody,
+  AnuimeTableCell,
+  AnuimeTableHead,
+  AnuimeTableHeader,
+  AnuimeTableRow,
+} from "@/components/ui/anuime-table";
 import { AnuimeTimelineFlow } from "@/components/ui/anuime-timeline-flow";
 import { AnuimeToolbar } from "@/components/ui/anuime-toolbar";
 import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
+
+const columns = ["Service", "State", "Last event"];
+const rows = [
+  ["Checkout", "Running", "2 minutes ago"],
+  ["Search", "Slow", "11 minutes ago"],
+  ["Email", "Running", "1 hour ago"],
+];
 
 export type AnuimeDashboardOperationsSectionProps = {
   character?: AnuimeCharacter;
@@ -47,7 +61,24 @@ export function AnuimeDashboardOperationsSection({
             <AnuimeSidebar character={character} />
           </div>
           <div className="min-w-0 lg:col-span-2" data-composes="anuime-table">
-            <AnuimeTable character={character} />
+            <AnuimeTable character={character}>
+              <AnuimeTableHeader>
+                <AnuimeTableRow>
+                  {columns.map((column) => (
+                    <AnuimeTableHead key={column}>{column}</AnuimeTableHead>
+                  ))}
+                </AnuimeTableRow>
+              </AnuimeTableHeader>
+              <AnuimeTableBody>
+                {rows.map((row) => (
+                  <AnuimeTableRow key={row.join()}>
+                    {row.map((cell, index) => (
+                      <AnuimeTableCell key={columns[index]}>{cell}</AnuimeTableCell>
+                    ))}
+                  </AnuimeTableRow>
+                ))}
+              </AnuimeTableBody>
+            </AnuimeTable>
           </div>
           <div className="min-w-0" data-composes="anuime-progress">
             <AnuimeProgress character={character} label="Completion" value={68} />

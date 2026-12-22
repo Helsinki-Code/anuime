@@ -2,10 +2,13 @@
 name: anuime-skeleton
 type: registry:ui
 title: "AnUIme Skeleton"
-description: "A reduced-motion-safe loading placeholder for AnUIme surfaces."
+description: "Holds the place of something still loading."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
+
+Match `lines` and `avatar` to what is coming, so the page does not jump when it arrives.
 
 ```tsx
 import { AnuimeSkeleton } from "@/components/ui/anuime-skeleton";

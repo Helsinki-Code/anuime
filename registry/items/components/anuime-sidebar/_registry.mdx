@@ -2,12 +2,15 @@
 name: anuime-sidebar
 type: registry:ui
 title: "AnUIme Sidebar"
-description: "A responsive application sidebar."
+description: "Side navigation with a mark that slides to the page you are on."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-A responsive application sidebar.
+Mark the current page with `active`. `note` puts a small number at the end of a row, and `collapsed`
+leaves only the icons.
 
 ```tsx
 import { AnuimeSidebar } from "@/components/ui/anuime-sidebar";

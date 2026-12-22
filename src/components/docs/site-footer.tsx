@@ -19,7 +19,7 @@ export function SiteFooter() {
             <div>
               <p className="font-semibold">Build with a character. Ship with a system.</p>
               <p className="mt-0.5 text-sm text-muted-foreground">
-                56 workhorses, 12 expressive moments, and one agent-ready registry.
+                60 workhorses, 12 expressive moments, and one agent-ready registry.
               </p>
             </div>
           </div>

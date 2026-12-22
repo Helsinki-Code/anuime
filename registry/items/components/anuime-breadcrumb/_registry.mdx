@@ -2,12 +2,14 @@
 name: anuime-breadcrumb
 type: registry:ui
 title: "AnUIme Breadcrumb"
-description: "A semantic breadcrumb navigation trail."
+description: "The path from the first page to this one."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-A semantic breadcrumb navigation trail.
+The last item is the page you are on. Pass `linkProps` to add your router's attributes to each link.
 
 ```tsx
 import { AnuimeBreadcrumb } from "@/components/ui/anuime-breadcrumb";

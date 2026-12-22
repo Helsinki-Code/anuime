@@ -1,30 +1,45 @@
 "use client";
 
+import { AnuimeBadge } from "@/components/ui/anuime-badge";
+import { AnuimeTableLevel } from "@/components/ui/anuime-table";
 import type { AnuimeCharacter } from "@/lib/anuime-recipe";
 
 import { AnuimeDataTable } from "./anuime-data-table";
 
 const rows = [
-  { id: "1", component: "Button", owner: "Core UI", status: "Ready" },
-  { id: "2", component: "Dialog", owner: "Platform", status: "Review" },
-  { id: "3", component: "Card", owner: "Growth", status: "Ready" },
+  { id: "north", service: "North server", state: "Running", load: 42 },
+  { id: "east", service: "East server", state: "Stopped", load: 0 },
+  { id: "south", service: "South server", state: "Busy", load: 88 },
+  { id: "west", service: "West server", state: "Running", load: 61 },
 ];
+const tones: Record<string, "success" | "danger" | "warning"> = {
+  Running: "success",
+  Stopped: "danger",
+  Busy: "warning",
+};
 
 export function Preview({ character = "kira" }: { character?: AnuimeCharacter }) {
   return (
     <AnuimeDataTable
       character={character}
-      caption="Component readiness"
+      caption="Servers"
       rows={rows}
+      defaultSort={{ key: "load", direction: "descending" }}
       columns={[
-        { key: "component", header: "Component" },
-        { key: "owner", header: "Owner" },
+        { key: "service", header: "Server" },
         {
-          key: "status",
-          header: "Status",
+          key: "state",
+          header: "State",
           render: (value) => (
-            <span className="rounded-[4px] border px-2 py-1 text-xs">{value}</span>
+            <AnuimeBadge character={character} tone={tones[value]}>
+              {value}
+            </AnuimeBadge>
           ),
+        },
+        {
+          key: "load",
+          header: "Load",
+          render: (value) => <AnuimeTableLevel character={character} value={Number(value)} />,
         },
       ]}
     />

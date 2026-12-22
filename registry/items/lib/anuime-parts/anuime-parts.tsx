@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type RefObject,
   type SVGAttributes,
@@ -18,7 +19,7 @@ import type { AnuimeRecipeV2 } from "@/lib/anuime-recipe";
  * a mixed recipe can take Atlas's plates with Mochi's corners.
  */
 const partsCss = `
-.anuime-part{--part-line:var(--border);--part-mute:var(--muted-foreground);--part-well:var(--anuime-canvas,var(--muted));--part-ink:var(--anuime-accent-foreground,var(--foreground));--part-bad:var(--destructive);font-variant-numeric:tabular-nums}
+.anuime-part{--part-line:var(--border);--part-mute:var(--muted-foreground);--part-well:var(--anuime-canvas,var(--muted));--part-ink:var(--anuime-accent-foreground,var(--foreground));--part-bad:var(--destructive);--part-ok:color-mix(in oklab,oklch(.7 .15 160) 58%,var(--foreground));--part-warn:color-mix(in oklab,oklch(.76 .15 70) 58%,var(--foreground));font-variant-numeric:tabular-nums}
 .anuime-part[data-character="kira"]{--part-face:linear-gradient(165deg,var(--popover),var(--card));--part-pipe:linear-gradient(170deg,var(--anuime-secondary-accent,var(--border)),var(--anuime-border-strong,var(--border)));--part-sheet:var(--popover);--part-edge:0 0 0 1px var(--anuime-border-strong,var(--border));--part-lift:0 18px 40px color-mix(in oklab,black 38%,transparent);--part-hover:color-mix(in oklab,var(--accent) 18%,transparent);--part-hover-ink:var(--foreground);--part-weight:550}
 .anuime-part[data-character="mochi"]{--part-face:var(--popover);--part-pink:linear-gradient(color-mix(in oklab,var(--accent) 62%,white),var(--accent) 55%,color-mix(in oklab,var(--accent) 82%,var(--anuime-accent,var(--accent))));--part-lavender:linear-gradient(color-mix(in oklab,var(--anuime-secondary-accent,var(--secondary)) 62%,white),var(--anuime-secondary-accent,var(--secondary)) 55%,color-mix(in oklab,var(--anuime-secondary-accent,var(--secondary)) 86%,black));--part-puff:0 7px 16px color-mix(in oklab,var(--anuime-accent,var(--accent)) 22%,transparent),inset 0 2px 0 color-mix(in oklab,white 55%,transparent),inset 0 -3px 6px color-mix(in oklab,var(--anuime-accent,var(--accent)) 22%,transparent);--part-soft:0 6px 16px color-mix(in oklab,black 12%,transparent),inset 0 1px 0 color-mix(in oklab,white 32%,transparent),inset 0 0 0 1px var(--border);--part-sheet:var(--popover);--part-edge:0 0 0 1px var(--border);--part-lift:0 18px 44px color-mix(in oklab,black 24%,transparent);--part-hover:var(--anuime-subtle-hover,var(--secondary));--part-hover-ink:var(--foreground);--part-well:color-mix(in oklab,var(--foreground) 9%,var(--card));--part-weight:700}
 .anuime-part[data-character="atlas"]{--part-face:var(--secondary);--part-live:var(--anuime-secondary-accent,var(--accent));--part-on-live:color-mix(in oklab,var(--part-live) 16%,black);--part-sheet:var(--anuime-canvas,var(--popover));--part-edge:0 0 0 1px var(--border);--part-lift:0 14px 30px color-mix(in oklab,black 38%,transparent);--part-hover:var(--primary);--part-hover-ink:var(--primary-foreground);--part-weight:600}
@@ -40,10 +41,17 @@ const partsCss = `
 .anuime-part-icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 [data-character="mochi"] .anuime-part-icon{stroke-width:2}
 [data-character="atlas"] .anuime-part-icon{stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
-.anuime-part-wait{display:inline-block;flex:none;width:20px;height:20px}
+.anuime-part-wait{display:inline-block;flex:none;clip-path:circle();width:var(--wait,20px);height:var(--wait,20px)}
 .anuime-part-wait[data-wait="kira"]{background:conic-gradient(currentColor 0 28%,color-mix(in oklab,currentColor 28%,transparent) 28% 94%,transparent 94%);mask:radial-gradient(closest-side,transparent 76%,black 80%);animation:anuime-part-turn .9s cubic-bezier(.6,.1,.3,.9) infinite}
 .anuime-part-wait[data-wait="mochi"]{background:radial-gradient(circle at 50% 12%,currentColor 0 3px,transparent 3.6px),radial-gradient(circle at 88% 50%,color-mix(in oklab,currentColor 72%,transparent) 0 3px,transparent 3.6px),radial-gradient(circle at 50% 88%,color-mix(in oklab,currentColor 48%,transparent) 0 3px,transparent 3.6px),radial-gradient(circle at 12% 50%,color-mix(in oklab,currentColor 26%,transparent) 0 3px,transparent 3.6px);animation:anuime-part-turn 2.6s ease-in-out infinite}
 .anuime-part-wait[data-wait="atlas"]{background:conic-gradient(currentColor 0 25%,color-mix(in oklab,currentColor 32%,transparent) 0);mask:radial-gradient(closest-side,transparent 48%,black 52%),repeating-conic-gradient(black 0 22deg,transparent 22deg 30deg);mask-composite:intersect;animation:anuime-part-turn 1.5s steps(12) infinite}
+.anuime-sign{--tone:var(--part-ink);display:inline-grid;flex:none;place-items:center;color:var(--tone)}
+.anuime-sign[data-tone="success"]{--tone:var(--part-ok)}
+.anuime-sign[data-tone="warning"]{--tone:var(--part-warn)}
+.anuime-sign[data-tone="error"]{--tone:var(--part-bad)}
+.anuime-sign[data-sign="kira"]{width:4px;height:24px;background:currentColor;transform:skewX(-17deg)}
+.anuime-sign[data-sign="mochi"]{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 38% 32%,white,color-mix(in oklab,var(--tone) 34%,white) 70%);box-shadow:0 0 0 3px var(--tone);color:color-mix(in oklab,var(--tone) 20%,black)}
+.anuime-sign[data-sign="atlas"]{width:36px;height:34px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--tone);color:var(--card)}
 @keyframes anuime-part-turn{to{rotate:1turn}}
 @media (prefers-reduced-motion: reduce){.anuime-part,.anuime-part *,.anuime-part *::before,.anuime-part *::after,.anuime-part::before,.anuime-part::after{transition:none!important;animation:none!important}}
 `;
@@ -125,12 +133,52 @@ export function AnuimeIcon({
 }
 
 /** The small waiting mark: Kira's ring, Mochi's pearls, Atlas's ratchet. */
-export function AnuimeWait({ character }: { character: AnuimeRecipeV2["structureSystem"] }) {
-  return <span aria-hidden="true" className="anuime-part-wait" data-wait={character} />;
+export function AnuimeWait({
+  character,
+  size = 20,
+}: {
+  character: AnuimeRecipeV2["structureSystem"];
+  size?: number;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className="anuime-part-wait"
+      data-wait={character}
+      style={{ "--wait": `${size}px` } as CSSProperties}
+    />
+  );
 }
 
+export type AnuimeTone = "info" | "success" | "warning" | "error";
+
+const toneIcons = { info: "info", success: "check", warning: "alert", error: "close" } as const;
+
+/** What kind of message this is: Kira's cut, Mochi's pearl or Atlas's bolt, in the tone's colour. */
+export function AnuimeSign({
+  character,
+  tone,
+}: {
+  character: AnuimeRecipeV2["structureSystem"];
+  tone: AnuimeTone;
+}) {
+  return (
+    <span aria-hidden="true" className="anuime-sign" data-sign={character} data-tone={tone}>
+      {character === "kira" ? null : <AnuimeIcon name={toneIcons[tone]} />}
+    </span>
+  );
+}
+
+/** The word a screen reader hears before the message. */
+export const anuimeToneWords = {
+  info: "Note",
+  success: "Success",
+  warning: "Warning",
+  error: "Error",
+} as const;
+
 const nextKeys = new Set(["ArrowDown", "ArrowRight"]);
-const previousKeys = ["ArrowUp", "ArrowLeft"];
+const previousKeys = new Set(["ArrowUp", "ArrowLeft"]);
 
 /** Arrow keys, Home and End move focus between the matching controls inside the element. */
 export function moveFocus(event: KeyboardEvent<HTMLElement>, selector = "button") {
@@ -141,7 +189,7 @@ export function moveFocus(event: KeyboardEvent<HTMLElement>, selector = "button"
   const current = controls.findIndex((control) => control === document.activeElement);
   let next: number;
   if (nextKeys.has(event.key)) next = (current + 1) % controls.length;
-  else if (previousKeys.includes(event.key)) {
+  else if (previousKeys.has(event.key)) {
     next = (Math.max(current, 0) - 1 + controls.length) % controls.length;
   } else if (event.key === "Home") next = 0;
   else if (event.key === "End") next = controls.length - 1;

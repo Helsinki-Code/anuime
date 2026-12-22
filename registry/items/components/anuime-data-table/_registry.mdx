@@ -2,12 +2,15 @@
 name: anuime-data-table
 type: registry:ui
 title: "AnUIme Data Table"
-description: "A character-driven responsive data table with status styling."
+description: "Hand it rows and columns, and press a heading to sort."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-table
 ---
 
-A character-driven responsive data table with status styling.
+Hand it rows and columns, and press a heading to sort. Set `defaultSort` for the order it starts in,
+`sortable: false` on a column that should not sort, and `render` to draw a cell yourself.
 
 ```tsx
 import { AnuimeDataTable } from "@/components/ui/anuime-data-table";

@@ -2,12 +2,15 @@
 name: anuime-dialog
 type: registry:ui
 title: "AnUIme Dialog"
-description: "A character-driven accessible dialog for focused workflows."
+description: "A window over the page for one task."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-overlay-parts
+  - anuime-button
 ---
 
-A character-driven accessible dialog for focused workflows.
+A window over the page for one task. It is the browser's own dialog, so focus stays inside, Escape closes it, and focus goes back to the button. Pass `open` and `onOpenChange` to run it yourself, with `triggerLabel={null}` for no button.
 
 ```tsx
 import { AnuimeDialog } from "@/components/ui/anuime-dialog";

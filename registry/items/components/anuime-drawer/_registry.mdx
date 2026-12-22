@@ -2,12 +2,15 @@
 name: anuime-drawer
 type: registry:ui
 title: "AnUIme Drawer"
-description: "A modal drawer and bottom sheet."
+description: "A panel that comes up from the bottom, or in from a side."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-overlay-parts
 ---
 
-A modal drawer and bottom sheet.
+A panel that comes up from the bottom, or in from a side (`placement`). `AnuimeBottomSheet` is the
+bottom one by name. It is the browser's own dialog, so focus stays inside, Escape closes it, and focus goes back to the button. Pass `open` and `onOpenChange` to run it yourself, with `triggerLabel={null}` for no button.
 
 ```tsx
 import { AnuimeDrawer } from "@/components/ui/anuime-drawer";

@@ -2,13 +2,17 @@
 name: anuime-metric-card
 type: registry:ui
 title: "AnUIme Metric Card"
-description: "A measured value card with character-specific trend construction."
+description: "One number that matters, and how it moved."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 files:
   - path: anuime-metric-card.tsx
     type: registry:ui
 ---
+
+One number that matters, and how it moved. `direction` turns the arrow and `tone` says if that is good.
+Hand it `points` to draw the numbers behind it.
 
 ```tsx
 import { AnuimeMetricCard } from "@/components/ui/anuime-metric-card";

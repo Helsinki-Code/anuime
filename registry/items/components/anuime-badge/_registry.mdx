@@ -2,12 +2,14 @@
 name: anuime-badge
 type: registry:ui
 title: "AnUIme Badge"
-description: "A compact badge and status indicator."
+description: "A short label, a status, or a number on a control."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-A compact badge and status indicator.
+`AnuimeStatusIndicator` adds the character's mark, and `AnuimeCount` puts a number on the corner of a
+control. Say the number in the control's own name too.
 
 ```tsx
 import { AnuimeBadge } from "@/components/ui/anuime-badge";

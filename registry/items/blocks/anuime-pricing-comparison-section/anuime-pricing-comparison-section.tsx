@@ -5,9 +5,24 @@ import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeCheckbox } from "@/components/ui/anuime-checkbox";
 import { AnuimeComparisonCard } from "@/components/ui/anuime-comparison-card";
 import { AnuimeStickyRail } from "@/components/ui/anuime-sticky-rail";
-import { AnuimeTable } from "@/components/ui/anuime-table";
+import {
+  AnuimeTable,
+  AnuimeTableBody,
+  AnuimeTableCell,
+  AnuimeTableHead,
+  AnuimeTableHeader,
+  AnuimeTableRow,
+} from "@/components/ui/anuime-table";
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
 import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
+
+const columns = ["What you get", "Starter", "Team", "Studio"];
+const rows = [
+  ["Projects", "3", "20", "No limit"],
+  ["People", "1", "10", "40"],
+  ["Version history", "7 days", "90 days", "1 year"],
+  ["Support", "Email", "Email and chat", "Named contact"],
+];
 
 export type AnuimePricingComparisonSectionProps = {
   character?: AnuimeCharacter;
@@ -42,7 +57,24 @@ export function AnuimePricingComparisonSection({
           className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] items-start gap-5"
         >
           <div className="min-w-0 lg:col-span-2" data-composes="anuime-table">
-            <AnuimeTable character={character} />
+            <AnuimeTable character={character}>
+              <AnuimeTableHeader>
+                <AnuimeTableRow>
+                  {columns.map((column) => (
+                    <AnuimeTableHead key={column}>{column}</AnuimeTableHead>
+                  ))}
+                </AnuimeTableRow>
+              </AnuimeTableHeader>
+              <AnuimeTableBody>
+                {rows.map((row) => (
+                  <AnuimeTableRow key={row.join()}>
+                    {row.map((cell, index) => (
+                      <AnuimeTableCell key={columns[index]}>{cell}</AnuimeTableCell>
+                    ))}
+                  </AnuimeTableRow>
+                ))}
+              </AnuimeTableBody>
+            </AnuimeTable>
           </div>
           <div className="min-w-0" data-composes="anuime-checkbox">
             <AnuimeCheckbox

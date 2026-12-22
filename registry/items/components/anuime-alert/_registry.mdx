@@ -2,12 +2,14 @@
 name: anuime-alert
 type: registry:ui
 title: "AnUIme Alert"
-description: "An accessible semantic alert surface."
+description: "A message that stays on the page."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-An accessible semantic alert surface.
+Four tones: `info`, `success`, `warning` and `error`. An error is read out at once. Pass `onDismiss` to
+add a close button.
 
 ```tsx
 import { AnuimeAlert } from "@/components/ui/anuime-alert";

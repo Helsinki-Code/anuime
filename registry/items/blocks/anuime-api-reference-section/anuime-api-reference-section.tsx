@@ -6,9 +6,24 @@ import { AnuimeCodeWindow } from "@/components/ui/anuime-code-window";
 import { AnuimeCopyButton } from "@/components/ui/anuime-copy-button";
 import { AnuimeFileTree } from "@/components/ui/anuime-file-tree";
 import { AnuimeKbd } from "@/components/ui/anuime-kbd";
-import { AnuimeTable } from "@/components/ui/anuime-table";
+import {
+  AnuimeTable,
+  AnuimeTableBody,
+  AnuimeTableCell,
+  AnuimeTableHead,
+  AnuimeTableHeader,
+  AnuimeTableRow,
+} from "@/components/ui/anuime-table";
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";
 import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
+
+const columns = ["Method", "Path", "What it does"];
+const rows = [
+  ["GET", "/v1/projects", "Lists your projects"],
+  ["POST", "/v1/projects", "Makes a project"],
+  ["GET", "/v1/projects/:id", "Reads one project"],
+  ["DELETE", "/v1/projects/:id", "Deletes one project"],
+];
 
 export type AnuimeApiReferenceSectionProps = {
   character?: AnuimeCharacter;
@@ -79,7 +94,24 @@ export function AnuimeApiReferenceSection({
             />
           </div>
           <div className="min-w-0 lg:col-span-2" data-composes="anuime-table">
-            <AnuimeTable character={character} />
+            <AnuimeTable character={character}>
+              <AnuimeTableHeader>
+                <AnuimeTableRow>
+                  {columns.map((column) => (
+                    <AnuimeTableHead key={column}>{column}</AnuimeTableHead>
+                  ))}
+                </AnuimeTableRow>
+              </AnuimeTableHeader>
+              <AnuimeTableBody>
+                {rows.map((row) => (
+                  <AnuimeTableRow key={row.join()}>
+                    {row.map((cell, index) => (
+                      <AnuimeTableCell key={columns[index]}>{cell}</AnuimeTableCell>
+                    ))}
+                  </AnuimeTableRow>
+                ))}
+              </AnuimeTableBody>
+            </AnuimeTable>
           </div>
           <div className="min-w-0" data-composes="anuime-badge">
             <AnuimeBadge character={character}>API Reference</AnuimeBadge>

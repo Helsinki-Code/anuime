@@ -1,15 +1,18 @@
 "use client";
 
+import { AnuimeButton } from "@/components/ui/anuime-button";
 import type { AnuimeCharacter } from "@/lib/anuime-recipe";
 
 import { AnuimeTooltip } from "./anuime-tooltip";
 
 export function Preview({ character = "kira" }: { character?: AnuimeCharacter }) {
   return (
-    <AnuimeTooltip character={character} label="A contextual system hint">
-      <button className="rounded-[var(--anuime-control-radius,6px)] border px-4 py-2">
-        Focus me
-      </button>
-    </AnuimeTooltip>
+    <div className="pt-16">
+      <AnuimeTooltip character={character} label="Saves to every device">
+        <AnuimeButton character={character} variant="secondary">
+          Focus or hover
+        </AnuimeButton>
+      </AnuimeTooltip>
+    </div>
   );
 }

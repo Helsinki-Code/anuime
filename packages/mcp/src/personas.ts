@@ -136,7 +136,7 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
       focusMechanism: characterFocus[character],
     },
     componentCli: {
-      commandTemplate: "npx shadcn@latest add https://anuime.com/r/{registry-item}.json",
+      commandTemplate: "npx anuime add {registry-item}",
       themeItem: `anuime-theme-${character}`,
       workhorseItems,
       expressiveItems,
@@ -149,7 +149,7 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
       items: momentEntries.map(([kind, moment]) => ({
         kind: expressiveKind[kind],
         registryItem: `anuime-${character}-${expressiveRegistrySuffix[kind]}`,
-        usage: `${moment.name}; tier ${moment.tier}; reduced motion: ${moment.reducedMotionFallback}`,
+        usage: `${moment.name}; tier ${moment.tier}; still: ${moment.reducedMotionFallback}`,
       })),
     },
   };

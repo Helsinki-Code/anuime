@@ -2,12 +2,14 @@
 name: anuime-sheet
 type: registry:ui
 title: "AnUIme Sheet"
-description: "A side-mounted modal sheet."
+description: "A panel that slides in from the left or the right."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-overlay-parts
 ---
 
-A side-mounted modal sheet.
+A panel that slides in from the left or the right (`side`). It is the browser's own dialog, so focus stays inside, Escape closes it, and focus goes back to the button. Pass `open` and `onOpenChange` to run it yourself, with `triggerLabel={null}` for no button.
 
 ```tsx
 import { AnuimeSheet } from "@/components/ui/anuime-sheet";
