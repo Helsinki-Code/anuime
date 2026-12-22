@@ -2,12 +2,16 @@
 name: anuime-alert-dialog
 type: registry:ui
 title: "AnUIme Alert Dialog"
-description: "A focused confirmation dialog."
+description: "Asks before something that is hard to undo."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-overlay-parts
+  - anuime-button
 ---
 
-A focused confirmation dialog.
+Asks before something that is hard to undo. Focus starts on the safe answer, and a press on the page
+behind does nothing. Use `destructive` for the red answer. It is the browser's own dialog, so focus stays inside, Escape closes it, and focus goes back to the button. Pass `open` and `onOpenChange` to run it yourself, with `triggerLabel={null}` for no button.
 
 ```tsx
 import { AnuimeAlertDialog } from "@/components/ui/anuime-alert-dialog";

@@ -2,12 +2,15 @@
 name: anuime-tabs
 type: registry:ui
 title: "AnUIme Tabs"
-description: "Character-driven tabs with keyboard navigation and animated selection."
+description: "Tabs that move with the arrow keys."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-Character-driven tabs with keyboard navigation and animated selection.
+Arrow keys, Home and End move between tabs. The component keeps the open tab itself; pass `value` and
+`onValueChange` to keep it in your own code.
 
 ```tsx
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";

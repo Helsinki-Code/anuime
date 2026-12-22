@@ -8,6 +8,12 @@
     "paths": {
       "@/lib/anuime-recipe": ["./registry/items/lib/anuime-recipe/anuime-recipe.ts"],
       "@/lib/anuime-parts": ["./registry/items/lib/anuime-parts/anuime-parts.tsx"],
+      "@/lib/anuime-overlay-parts": [
+        "./registry/items/lib/anuime-overlay-parts/anuime-overlay-parts.tsx"
+      ],
+      "@/components/ui/anuime-icon-button": [
+        "./registry/items/components/anuime-icon-button/anuime-icon-button.tsx"
+      ],
       "@/lib/anuime-form-parts": ["./registry/items/lib/anuime-form-parts/anuime-form-parts.tsx"],
       "@/components/ui/anuime-accordion": [
         "./registry/items/components/anuime-accordion/anuime-accordion.tsx"

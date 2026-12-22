@@ -2,12 +2,15 @@
 name: anuime-command-palette
 type: registry:ui
 title: "AnUIme Command Palette"
-description: "A character-driven command palette for fast actions."
+description: "Type to find an action, then press Enter."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-overlay-parts
 ---
 
-A character-driven command palette for fast actions.
+Type to find an action, choose with the arrow keys, and press Enter. Set `hotkey` to a letter to open
+it with Ctrl or Command. It is the browser's own dialog, so focus stays inside, Escape closes it, and focus goes back to the button. Pass `open` and `onOpenChange` to run it yourself, with `triggerLabel={null}` for no button.
 
 ```tsx
 import { AnuimeCommandPalette } from "@/components/ui/anuime-command-palette";

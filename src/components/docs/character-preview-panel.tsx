@@ -57,6 +57,7 @@ import { Preview as SidebarPreview } from "../../../registry/items/components/an
 import { Preview as SkeletonPreview } from "../../../registry/items/components/anuime-skeleton/_preview";
 import { Preview as SliderPreview } from "../../../registry/items/components/anuime-slider/_preview";
 import { Preview as SpinnerPreview } from "../../../registry/items/components/anuime-spinner/_preview";
+import { Preview as StepperPreview } from "../../../registry/items/components/anuime-stepper/_preview";
 import { Preview as SwitchPreview } from "../../../registry/items/components/anuime-switch/_preview";
 import { Preview as TablePreview } from "../../../registry/items/components/anuime-table/_preview";
 import { Preview as TabsPreview } from "../../../registry/items/components/anuime-tabs/_preview";
@@ -255,6 +256,7 @@ function CharacterSpecimen({
   if (itemName === "anuime-file-drop") return <FileDropPreview character={character} />;
   if (itemName === "anuime-tag-input") return <TagInputPreview character={character} />;
   if (itemName === "anuime-rating") return <RatingPreview character={character} />;
+  if (itemName === "anuime-stepper") return <StepperPreview character={character} />;
   if (itemName === "anuime-icon-button") return <IconButtonPreview character={character} />;
   if (itemName === "anuime-input") return <InputPreview character={character} />;
   if (itemName === "anuime-kbd") return <KbdPreview character={character} />;

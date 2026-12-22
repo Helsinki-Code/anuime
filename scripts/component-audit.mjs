@@ -85,9 +85,10 @@ function assess(folder, name) {
       !control ||
       /\b(disabled|loading|error|aria-busy|aria-invalid|data-disabled|data-state)\b/.test(source),
     themes: !/#[0-9a-fA-F]{6}\b/.test(source.replace(/\/\*[\s\S]*?\*\//g, "")),
+    // The shared anuime-parts styles stop every movement for the parts built on them.
     reducedMotion:
       !animated ||
-      /prefers-reduced-motion|motion-safe|motion-reduce|useReducedMotion|reducedMotion/.test(
+      /prefers-reduced-motion|lib\/anuime-(?:form-)?parts|motion-safe|motion-reduce|useReducedMotion|reducedMotion/.test(
         source,
       ),
     install: Boolean(mdx) && deps.every((d) => allItems.has(d)),

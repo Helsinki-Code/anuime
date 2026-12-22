@@ -92,8 +92,8 @@ describe("registry preview pilot source discipline", () => {
       components.extendedBoardComponents.filter((item) => item !== "anuime-breadcrumb"),
     );
     expect(registryPreviewExtendedItems).toHaveLength(33);
-    expect(registryPreviewItems).toHaveLength(56);
-    expect(new Set(registryPreviewItems).size).toBe(56);
+    expect(registryPreviewItems).toHaveLength(57);
+    expect(new Set(registryPreviewItems).size).toBe(57);
   });
 
   it("derives every Extended disclosure from the authoritative component mapping", () => {

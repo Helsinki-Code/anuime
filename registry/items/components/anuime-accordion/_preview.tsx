@@ -10,14 +10,19 @@ export function Preview({ character = "kira" }: { character?: AnuimeCharacter })
       character={character}
       items={[
         {
-          id: "power",
-          title: "What is a construction map?",
-          content: "A board artifact translated into repeatable geometry and a component job.",
+          id: "keyboard",
+          title: "Does it work with a keyboard?",
+          content: "Yes. Tab to a question and press Enter to open it.",
         },
         {
-          id: "motion",
-          title: "Does it animate?",
-          content: "Only when the recipe and user preference allow it.",
+          id: "color",
+          title: "Can I change the colors?",
+          content: "Yes. They come from the theme you installed, so change them in one place.",
+        },
+        {
+          id: "script",
+          title: "Does it need JavaScript to open?",
+          content: "No. The rows are the browser's own.",
         },
       ]}
     />

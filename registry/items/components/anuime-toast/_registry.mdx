@@ -2,12 +2,16 @@
 name: anuime-toast
 type: registry:ui
 title: "AnUIme Toast"
-description: "Character-driven toast feedback with semantic status styling."
+description: "A short notice, and the corner that raises them."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-button
 ---
 
-Character-driven toast feedback with semantic status styling.
+`AnuimeToast` is one notice. To raise them over a page, keep them with `useAnuimeToasts` and show them
+with `AnuimeToaster`. They leave after five seconds, wait while someone points at one, and errors stay
+until they are dismissed.
 
 ```tsx
 import { AnuimeToast } from "@/components/ui/anuime-toast";

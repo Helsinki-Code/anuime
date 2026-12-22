@@ -2,10 +2,13 @@
 name: anuime-pagination
 type: registry:ui
 title: "AnUIme Pagination"
-description: "Accessible controlled pagination with character-driven controls."
+description: "Page numbers, with gaps when there are many."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
+
+Pass `page`, `pageCount` and `onPageChange`. From eight pages up, the pages far from yours fold into a gap.
 
 ```tsx
 import { AnuimePagination } from "@/components/ui/anuime-pagination";

@@ -2,12 +2,14 @@
 name: anuime-spinner
 type: registry:ui
 title: "AnUIme Spinner"
-description: "A reduced-motion-safe loading indicator."
+description: "Something is on its way."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-A reduced-motion-safe loading indicator.
+Three sizes: `sm` sits in a line of text, `md` in a card, `lg` on a page. Pass `label` to say what is
+loading.
 
 ```tsx
 import { AnuimeSpinner } from "@/components/ui/anuime-spinner";

@@ -233,3 +233,165 @@ for (const character of characters) {
     });
   });
 }
+
+for (const character of characters) {
+  test.describe(`${character} navigation`, () => {
+    test("tabs move with the arrow keys and show one page", async ({ page }) => {
+      const stage = await open(page, "anuime-tabs", character);
+      await stage.getByRole("tab", { name: "Brief" }).focus();
+      await page.keyboard.press("ArrowRight");
+      await expect(stage.getByRole("tab", { name: "Tokens" })).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+      await expect(stage.getByRole("tabpanel")).toHaveCount(1);
+      await expect(stage.getByRole("tabpanel")).toContainText("remain explicit");
+      await page.keyboard.press("End");
+      await expect(stage.getByRole("tab", { name: "Code" })).toBeFocused();
+    });
+
+    test("pagination moves, folds far pages and stops at the end", async ({ page }) => {
+      const stage = await open(page, "anuime-pagination", character);
+      const pages = stage.getByRole("navigation", { name: "Pagination" });
+      await pages.getByRole("button", { name: "Page 5" }).click();
+      await expect(pages.locator("[aria-current=page]")).toHaveText("5");
+      await expect(pages.getByRole("button", { name: "Next page" })).toBeDisabled();
+      const many = stage.getByRole("navigation", { name: "Many pages" });
+      await expect(many.getByRole("button", { name: /^Page/u })).toHaveCount(5);
+    });
+
+    test("accordion opens one row at a time from the keyboard", async ({ page }) => {
+      const stage = await open(page, "anuime-accordion", character);
+      await expect(stage.getByText("Tab to a question")).toBeVisible();
+      await stage.locator("summary").nth(1).focus();
+      await page.keyboard.press("Enter");
+      await expect(stage.getByText("They come from the theme")).toBeVisible();
+      await expect(stage.locator("details[open]")).toHaveCount(1);
+    });
+
+    test("sidebar marks the page you are on", async ({ page }) => {
+      const stage = await open(page, "anuime-sidebar", character);
+      await stage.getByRole("link", { name: "People" }).click();
+      await expect(stage.locator("[aria-current=page]")).toHaveText("People");
+    });
+
+    test("stepper goes forward, back and says when it is done", async ({ page }) => {
+      const stage = await open(page, "anuime-stepper", character);
+      const current = stage.locator("[aria-current=step]");
+      await expect(current).toContainText("Review");
+      await stage.getByRole("button", { name: "Back" }).click();
+      await expect(current).toContainText("Draft");
+      const forward = stage.locator("button").nth(1);
+      for (let press = 0; press < 3; press += 1) await forward.click();
+      await expect(current).toHaveCount(0);
+      await expect(forward).toBeDisabled();
+      await expect(stage.getByText(", done")).toHaveCount(3);
+    });
+  });
+
+  test.describe(`${character} feedback`, () => {
+    test("a note is announced, stays while you read it, and closes", async ({ page }) => {
+      const stage = await open(page, "anuime-toast", character);
+      await stage.getByRole("button", { name: "Raise an error" }).click();
+      const note = page.getByText("Upload failed");
+      await expect(note).toBeVisible();
+      await note.hover();
+      await page.waitForTimeout(6000);
+      await expect(note).toBeVisible();
+      await page
+        .getByRole("button", { name: /Dismiss|Close/u })
+        .last()
+        .click();
+      await expect(note).toHaveCount(0);
+    });
+
+    test("a tooltip shows on focus, names the control and leaves on Escape", async ({ page }) => {
+      const stage = await open(page, "anuime-tooltip", character);
+      const control = stage.getByRole("button", { name: "Focus or hover" });
+      await control.focus();
+      await expect(stage.getByRole("tooltip")).toBeVisible();
+      await expect(control).toHaveAccessibleDescription("Saves to every device");
+      await page.keyboard.press("Escape");
+      await expect(stage.getByRole("tooltip")).toBeHidden();
+    });
+
+    test("alerts close one by one", async ({ page }) => {
+      const stage = await open(page, "anuime-alert", character);
+      const close = stage.getByRole("button", { name: /Dismiss|Close/u });
+      for (let left = await close.count(); left > 0; left -= 1) {
+        await close.first().click();
+        await expect(close).toHaveCount(left - 1);
+      }
+      await stage.getByRole("button", { name: "Bring them back" }).click();
+      await expect(close.first()).toBeVisible();
+    });
+  });
+
+  test.describe(`${character} overlays`, () => {
+    test("dialog opens, closes on Escape and gives focus back", async ({ page }) => {
+      const stage = await open(page, "anuime-dialog", character);
+      const trigger = stage.getByRole("button", { name: "Open dialog" });
+      await trigger.click();
+      const dialog = page.getByRole("dialog", { name: "Invite your team" });
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toHaveAccessibleDescription(
+        "Anyone with the link can join until Friday.",
+      );
+      await expect(dialog.getByRole("button", { name: "Done" })).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(trigger).toBeFocused();
+      await trigger.click();
+      await page.mouse.click(5, 5);
+      await expect(dialog).toBeHidden();
+    });
+
+    test("alert dialog waits for an answer, safe one first", async ({ page }) => {
+      const stage = await open(page, "anuime-alert-dialog", character);
+      await stage.getByRole("button", { name: "Delete project" }).click();
+      const dialog = page.getByRole("alertdialog", { name: "Delete this project?" });
+      await expect(dialog.getByRole("button", { name: "Keep it" })).toBeFocused();
+      await page.mouse.click(5, 5);
+      await expect(dialog).toBeVisible();
+      await dialog.getByRole("button", { name: "Delete" }).click();
+      await expect(dialog).toBeHidden();
+      await expect(stage.getByText("Deleted.")).toBeVisible();
+    });
+
+    test("sheet and drawer reach their edge and close", async ({ page }) => {
+      const width = page.viewportSize()!.width;
+      const sheets = await open(page, "anuime-sheet", character);
+      await sheets.getByRole("button", { name: "Open settings" }).click();
+      const sheet = page.getByRole("dialog", { name: "Settings" });
+      await expect
+        .poll(async () => {
+          const box = await sheet.boundingBox();
+          return Math.round(box!.x + box!.width);
+        })
+        .toBe(width);
+      await sheet.getByRole("button", { name: "Close" }).click();
+      await expect(sheet).toBeHidden();
+      const drawers = await open(page, "anuime-drawer", character);
+      await drawers.getByRole("button", { name: "From the left" }).click();
+      const drawer = page.getByRole("dialog", { name: "Filters" });
+      await expect.poll(async () => Math.round((await drawer.boundingBox())!.x)).toBe(0);
+      await page.keyboard.press("Escape");
+      await expect(drawer).toBeHidden();
+    });
+
+    test("command palette finds, points and runs from the keyboard", async ({ page }) => {
+      const stage = await open(page, "anuime-command-palette", character);
+      await stage.getByRole("button", { name: "Open command palette" }).click();
+      const input = page.getByRole("combobox", { name: "Search commands" });
+      await expect(input).toBeFocused();
+      await page.keyboard.press("ArrowDown");
+      await expect(page.getByRole("option", { selected: true })).toContainText("Find a page");
+      await input.fill("zzz");
+      await expect(page.getByRole("option")).toHaveCount(0);
+      await input.fill("invite");
+      await page.keyboard.press("Enter");
+      await expect(input).toBeHidden();
+      await expect(stage.getByText("Invite someone.")).toBeVisible();
+    });
+  });
+}

@@ -643,6 +643,22 @@
     "usesRecipe": true,
     "usesState": false
   },
+  "stepper": {
+    "name": "anuime-stepper",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeStepper\n      character={character}\n      aria-label=\"Publish a page\"\n      steps={[\"Draft\", \"Review\", \"Publish\"]}\n      defaultStep={1}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-stepper",
+        "names": ["AnuimeStepper"]
+      }
+    ],
+    "registry": ["anuime-stepper"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
   "tag-input": {
     "name": "anuime-tag-input",
     "category": "ui",

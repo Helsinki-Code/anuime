@@ -61,6 +61,7 @@ export const anuimeComponentConstructionMap = {
   "file-drop": { specification: "specified", carrier: "frame" },
   "tag-input": { specification: "specified", carrier: "focus-control" },
   rating: { specification: "specified", carrier: "selection-mark" },
+  stepper: { specification: "specified", carrier: "selection-mark" },
   "icon-button": { specification: "specified", carrier: "focus-control" },
   calendar: { specification: "specified", carrier: "grid-node" },
   card: { specification: "specified", carrier: "frame" },

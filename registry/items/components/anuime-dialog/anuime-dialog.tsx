@@ -1,8 +1,14 @@
 "use client";
 
-import type { HTMLAttributes } from "react";
-import { useRef, type ReactNode } from "react";
+import { useId, type HTMLAttributes, type ReactNode } from "react";
 
+import { AnuimeButton } from "@/components/ui/anuime-button";
+import {
+  AnuimeOverlay,
+  AnuimeOverlayHead,
+  useAnuimeOverlay,
+  type AnuimeOverlayState,
+} from "@/lib/anuime-overlay-parts";
 import {
   anuimeCharacter,
   resolveAnuimeRecipe,
@@ -10,72 +16,64 @@ import {
   type AnuimeRecipeV2,
 } from "@/lib/anuime-recipe";
 
-type AnuimeDialogOwnProps = {
+type AnuimeDialogOwnProps = AnuimeOverlayState & {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
-  triggerLabel?: string;
   title: string;
   description?: string;
   children?: ReactNode;
+  closeLabel?: string;
   /** Added to the root element's classes. */
   className?: string;
 };
 export type AnuimeDialogProps = AnuimeDialogOwnProps &
-  Omit<HTMLAttributes<HTMLElement>, keyof AnuimeDialogOwnProps>;
+  Omit<HTMLAttributes<HTMLDialogElement>, keyof AnuimeDialogOwnProps>;
 
+/** A window over the page. Kira cuts it open, Mochi ties it with a bow, and Atlas closes two doors. */
 export function AnuimeDialog({
   character = anuimeCharacter("kira"),
   recipe,
   triggerLabel = "Open dialog",
+  open,
+  onOpenChange,
   title,
   description,
   children,
+  closeLabel = "Close",
   className = "",
   ...props
 }: AnuimeDialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const styles = resolveAnuimeRecipe(recipe, character, "dialog");
-  const system = styles.recipe.structureSystem;
-  const panelLayer = {
-    kira: "bg-[linear-gradient(114deg,color-mix(in_oklab,var(--anuime-accent,var(--accent))_6%,transparent),transparent_30%)] shadow-[0_12px_32px_color-mix(in_oklab,var(--foreground)_20%,transparent)]",
-    mochi: "shadow-[0_18px_44px_color-mix(in_oklab,var(--foreground)_18%,transparent)]",
-    atlas: "shadow-[0_12px_32px_color-mix(in_oklab,var(--foreground)_18%,transparent)]",
-  }[system];
+  const id = useId();
+  const overlay = useAnuimeOverlay({ open, onOpenChange });
+  const { recipe: resolved } = resolveAnuimeRecipe(recipe, character, "dialog");
   return (
-    <>
-      <button
-        // The trigger sits outside the dialog, so it carries the character scope itself.
-        data-character={styles.recipe.structureSystem}
-        type="button"
-        className={`px-4 py-2 text-sm font-bold ${styles.primary}`}
-        onClick={() => ref.current?.showModal()}
-      >
-        {triggerLabel}
-      </button>
-      <dialog
-        {...props}
-        ref={ref}
-        data-character={system}
-        className={`m-auto w-[min(320px,calc(100%-2rem))] p-0 backdrop:bg-foreground/30 ${panelLayer} ${styles.surface} ${className}`}
-      >
-        <div className="p-[22px]">
-          <div className={`font-mono text-xs tracking-[0.18em] uppercase ${styles.accent}`}>
-            AnUIme transmission
-          </div>
-          <h2
-            className={`mt-3 font-semibold ${system === "mochi" ? "font-serif text-[19px]" : "text-xl"}`}
-          >
-            {title}
-          </h2>
-          {description ? (
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
-          ) : null}
-          {children ? <div className="mt-5">{children}</div> : null}
-          <form method="dialog" className="mt-6 flex justify-end">
-            <button className={`px-4 py-2 text-sm font-bold ${styles.secondary}`}>Close</button>
-          </form>
-        </div>
-      </dialog>
-    </>
+    <AnuimeOverlay
+      aria-labelledby={`${id}-title`}
+      aria-describedby={description ? `${id}-more` : undefined}
+      {...props}
+      part={resolved}
+      character={character}
+      recipe={recipe}
+      name="dialog"
+      place="center"
+      window={overlay}
+      triggerLabel={triggerLabel}
+      open={open}
+      onOpenChange={onOpenChange}
+      className={className}
+    >
+      <AnuimeOverlayHead part={resolved} id={id} title={title} description={description} />
+      {children ? <div className="anuime-overlay__body">{children}</div> : null}
+      <div className="anuime-overlay__row">
+        <AnuimeButton
+          character={character}
+          recipe={recipe}
+          variant="secondary"
+          onClick={overlay.hide}
+        >
+          {closeLabel}
+        </AnuimeButton>
+      </div>
+    </AnuimeOverlay>
   );
 }

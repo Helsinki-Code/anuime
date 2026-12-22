@@ -2,10 +2,14 @@
 name: anuime-tooltip
 type: registry:ui
 title: "AnUIme Tooltip"
-description: "A focus and hover accessible tooltip using the canonical recipe."
+description: "A short hint on hover or focus."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
+
+Put one control inside. The hint shows on hover and on focus, and Escape hides it. Never put anything
+in it that people need: a touch screen has no hover.
 
 ```tsx
 import { AnuimeTooltip } from "@/components/ui/anuime-tooltip";
