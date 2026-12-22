@@ -141,15 +141,15 @@ Animation studios build model sheets so every artist draws a character the same 
 - The signature prop or move, which becomes your expressive component
 - What the character never does
 
-![An early concept sheet for Kira with turnaround poses, expressions, a color strip and a glowing interface panel](/articles/anime-ui-design/kira-sheet.webp "An early concept sheet for Kira. Turnarounds, expressions and a palette strip, just like an animation model sheet.")
+![A character sheet for Kira with a kneeling pose beside six labeled expressions, from calm to soft smile](/articles/anime-ui-design/kira-sheet.webp "A character sheet for Kira. One full pose and six named expressions, drawn in the colors of her world.")
 
 Expressions are especially useful. Map each one to a UI state, and suddenly your empty states, loading states and errors have a consistent emotional tone.
 
-![An early concept sheet for Mochi with front and back poses, expressions and a magical interface interaction](/articles/anime-ui-design/mochi-sheet.webp "An early concept sheet for Mochi. Her expressions became the emotional guide for empty, loading and success states.")
+![A character sheet for Mochi with her crescent moon staff beside six labeled expressions, from curious to wink](/articles/anime-ui-design/mochi-sheet.webp "A character sheet for Mochi. Named expressions like these can guide empty, loading and success states.")
 
 Each AnUIme character has state components built from its sheet, for example the [Kira Empty State](/components/anuime-kira-empty-state), the [Mochi Dream Loader](/components/anuime-mochi-dream-loader) and the [Atlas Success](/components/anuime-atlas-success) component.
 
-![An early concept sheet for Atlas with turnarounds, expressions and holographic grid panels](/articles/anime-ui-design/atlas-sheet.webp "An early concept sheet for Atlas. The holographic grid panels became the basis for his dashboard components.")
+![A character sheet for Atlas raising his hammer beside six labeled expressions, from raised eyebrow to exhausted](/articles/anime-ui-design/atlas-sheet.webp "A character sheet for Atlas. His signature prop, the hammer, sits next to the expressions he uses.")
 
 ## Effects: use them like a director
 

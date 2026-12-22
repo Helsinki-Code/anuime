@@ -73,11 +73,11 @@ export interface WorldDefinition {
 const technicalFont = "JetBrains Mono Variable";
 const technicalPackage = "@fontsource-variable/jetbrains-mono";
 
-function assets(id: WorldId, reference: string): WorldDefinition["assets"] {
+function assets(id: WorldId): WorldDefinition["assets"] {
   return {
-    portrait: `/characters/${id}-key-art.webp`,
-    reference: `/characters/${reference}.webp`,
-    fallback: { src: `/characters/${id}-key-art.webp`, version: "1", status: "draft" },
+    portrait: `/characters/cast/${id}1.webp`,
+    reference: `/characters/concepts/${id}-weapon-sheet.webp`,
+    fallback: { src: `/characters/cast/${id}1.webp`, version: "2", status: "draft" },
     character: {
       source: { src: `/characters/3d-models/${id}-3d-model.glb`, version: "1", status: "source" },
       desktop: { src: `/characters/3d-models/${id}-desktop.glb`, version: "2", status: "approved" },
@@ -134,7 +134,7 @@ export const worlds: Record<WorldId, WorldDefinition> = {
       light: { key: "#fff0dc", ambient: 1.3, fog: "#c7c5e7" },
       dark: { key: "#bdb7ff", ambient: 0.65, fog: "#100e24" },
     },
-    assets: assets("kira", "kira-signal-cut-sheet"),
+    assets: assets("kira"),
     motion: {
       entryMs: 650,
       feedbackMs: 140,
@@ -193,7 +193,7 @@ export const worlds: Record<WorldId, WorldDefinition> = {
       light: { key: "#fff1d6", ambient: 1.5, fog: "#e7d5e3" },
       dark: { key: "#eadcff", ambient: 0.85, fog: "#231a30" },
     },
-    assets: assets("mochi", "mochi-dream-cache-sheet"),
+    assets: assets("mochi"),
     motion: {
       entryMs: 850,
       feedbackMs: 180,
@@ -248,7 +248,7 @@ export const worlds: Record<WorldId, WorldDefinition> = {
       light: { key: "#e6f3ff", ambient: 1.4, fog: "#c4d4e0" },
       dark: { key: "#a8cbff", ambient: 0.75, fog: "#0c1929" },
     },
-    assets: assets("atlas", "atlas-gridforge-sheet"),
+    assets: assets("atlas"),
     motion: {
       entryMs: 700,
       feedbackMs: 120,

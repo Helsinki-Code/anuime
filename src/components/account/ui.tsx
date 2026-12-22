@@ -2,6 +2,7 @@ import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { useState, type ReactNode } from "react";
 
 import { useUniverse } from "@/components/universe/universe-provider";
+import { conceptArt } from "@/lib/anuime/concept-art";
 
 import "./account.css";
 
@@ -115,7 +116,7 @@ export function Empty({
   const { character } = useUniverse();
   return (
     <div className="acct-empty">
-      <img src={`/characters/${character}-key-art.webp`} alt="" loading="lazy" />
+      <img src={conceptArt[character].companion.src} alt="" loading="lazy" />
       <div>
         <h3>{title}</h3>
         <p>{text}</p>

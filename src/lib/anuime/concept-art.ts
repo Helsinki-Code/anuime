@@ -19,6 +19,8 @@ export interface ConceptExpression {
 }
 
 export interface CharacterConceptArt {
+  /** Wide painted scene of the character by day and by night, for large areas. */
+  scene: { day: string; night: string };
   /** Rooftop, atelier or hangar scene behind the character, used by the home hero. */
   heroScene: string;
   /** Short line shown in the subtitle bubble next to the hero character. */
@@ -39,6 +41,10 @@ export interface CharacterConceptArt {
 }
 
 const base = "/characters/concepts/";
+const scene = (character: CharacterId) => ({
+  day: `/characters/scenes/${character}-day.webp`,
+  night: `/characters/scenes/${character}-night.webp`,
+});
 const outfit = (character: CharacterId, id: string, label: string): ConceptOutfit => ({
   id,
   label,
@@ -79,6 +85,7 @@ const atlasFaces = [
 
 export const conceptArt: Record<CharacterId, CharacterConceptArt> = {
   kira: {
+    scene: scene("kira"),
     heroScene: `${base}kira-hero-scene.webp`,
     bubble: "One clean cut.",
     summonLine: "Clean.",
@@ -96,6 +103,7 @@ export const conceptArt: Record<CharacterId, CharacterConceptArt> = {
     weaponTone: "dark",
   },
   mochi: {
+    scene: scene("mochi"),
     heroScene: `${base}mochi-hero-scene.webp`,
     bubble: "Make a wish!",
     summonLine: "It bloomed!",
@@ -113,6 +121,7 @@ export const conceptArt: Record<CharacterId, CharacterConceptArt> = {
     weaponTone: "light",
   },
   atlas: {
+    scene: scene("atlas"),
     heroScene: `${base}atlas-hero-scene.webp`,
     bubble: "Give me the impossible.",
     summonLine: "Small fix.",
@@ -130,6 +139,11 @@ export const conceptArt: Record<CharacterId, CharacterConceptArt> = {
     weaponTone: "dark",
   },
 };
+
+/** The character's full-body cutout with the whole weapon, for cards. Always show it uncropped. */
+export function characterCutout(character: CharacterId): string {
+  return `/characters/cast/${character}1.webp`;
+}
 
 /** The fixed world colours from the bibles, for surfaces that show all three worlds at once. */
 export const worldInk: Record<

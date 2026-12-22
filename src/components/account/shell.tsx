@@ -15,6 +15,7 @@ import { useEffect, type ComponentType } from "react";
 
 import { auth, loginUrl, useSession } from "@/account/client";
 import { useUniverse } from "@/components/universe/universe-provider";
+import { conceptArt } from "@/lib/anuime/concept-art";
 
 import "./account.css";
 
@@ -74,7 +75,7 @@ export function AccountLayout() {
               referrerPolicy="no-referrer"
             />
           ) : (
-            <img className="acct-avatar" src={`/characters/${character}-key-art.webp`} alt="" />
+            <img className="acct-avatar" src={conceptArt[character].expressions[0].src} alt="" />
           )}
           <div style={{ minWidth: 0 }}>
             <b>{name || "Your account"}</b>

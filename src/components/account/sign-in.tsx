@@ -2,6 +2,7 @@ import { IconCheck, IconMail } from "@tabler/icons-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 
 import { accessToken, auth, loginUrl, safeNext, useSession } from "@/account/client";
+import { CharacterScene } from "@/components/universe/character-scene";
 import { useUniverse } from "@/components/universe/universe-provider";
 import { signInProviders, type SignInProviders } from "@/shop/auth-settings";
 
@@ -18,7 +19,7 @@ function Split({ children }: { children: ReactNode }) {
         <div data-acct-enter>{children}</div>
       </div>
       <div className="acct-split-art" aria-hidden>
-        <img src={`/characters/${character}-key-art.webp`} alt="" />
+        <CharacterScene character={character} />
       </div>
     </main>
   );

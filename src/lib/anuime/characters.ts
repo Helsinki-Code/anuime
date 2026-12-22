@@ -17,7 +17,7 @@ export type CharacterSystem = {
   glow: string;
   story: string;
   silhouette: string;
-  keyArt: { webp: string; png: string; alt: string };
+  keyArt: { webp: string; alt: string };
   tokens: { surface: string; radius: string; motion: string };
   motifLaws: {
     artifact: string;
@@ -31,7 +31,7 @@ export type CharacterSystem = {
     promise: string;
     mechanics: string[];
     signatureComponent: "checkbox" | "switch" | "progress";
-    designBible?: { avif: string; webp: string; png: string };
+    designBible?: { webp: string };
   };
 };
 
@@ -53,9 +53,8 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
     silhouette:
       "Chevron, kite, circuit node, strap-buckle, collar ring, fringe diagonal, and light shard.",
     keyArt: {
-      webp: "/characters/kira-key-art.webp",
-      png: "/characters/kira-key-art.png",
-      alt: "Kira, an original cyber ronin in a practical charcoal outfit with cyan signal lighting.",
+      webp: "/characters/cast/kira1.webp",
+      alt: "Kira, a swordswoman with black hair tied back, kneeling in a black coat with violet and silver edges, her sheathed katana Hikari at her side and her cybernetic right arm raised.",
     },
     tokens: {
       surface: "Violet paper / nocturne violet",
@@ -84,11 +83,7 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
         "Fast focus transitions without decorative delay",
       ],
       signatureComponent: "checkbox",
-      designBible: {
-        avif: "/characters/kira-signal-cut-sheet.avif",
-        webp: "/characters/kira-signal-cut-sheet.webp",
-        png: "/characters/kira-signal-cut-sheet.png",
-      },
+      designBible: { webp: "/characters/concepts/kira-weapon-sheet.webp" },
     },
   },
   mochi: {
@@ -107,9 +102,8 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
       "Mochi translates atelier artifacts into a restrained system that is gracious, never sweet. Ornament always carries state, structure, or feedback.",
     silhouette: "Clasp, pearl, crescent, star, ribbon, drape, and veil.",
     keyArt: {
-      webp: "/characters/mochi-key-art.webp",
-      png: "/characters/mochi-key-art.png",
-      alt: "Mochi, an original dream familiar in a cream and rose creator outfit with warm orbiting charms.",
+      webp: "/characters/cast/mochi1.webp",
+      alt: "Mochi, a dream mage with pink-to-lavender hair in two buns, walking with her eyes closed in a sakura and cream robe, holding the crescent-moon staff Luminelle.",
     },
     tokens: {
       surface: "Warm ivory / deep mauve",
@@ -138,11 +132,7 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
         "Optional micro-rewards that respect reduced motion",
       ],
       signatureComponent: "switch",
-      designBible: {
-        avif: "/characters/mochi-dream-cache-sheet.avif",
-        webp: "/characters/mochi-dream-cache-sheet.webp",
-        png: "/characters/mochi-dream-cache-sheet.png",
-      },
+      designBible: { webp: "/characters/concepts/mochi-weapon-sheet.webp" },
     },
   },
   atlas: {
@@ -162,9 +152,8 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
     silhouette:
       "Buckle, strap band, panel bracket, survey diamond, lens bezel, beam, and core ring.",
     keyArt: {
-      webp: "/characters/atlas-key-art.webp",
-      png: "/characters/atlas-key-art.png",
-      alt: "Atlas, an original mecha architect in a modular slate coat holding a blue drafting display.",
+      webp: "/characters/cast/atlas1.webp",
+      alt: "Atlas, a broad-shouldered engineer with a short beard and a glowing mechanical arm, swinging the Gridforge hammer over his shoulder.",
     },
     tokens: {
       surface: "Cool drawing paper / ink navy",
@@ -193,11 +182,7 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
         "Composable layout modules with predictable alignment",
       ],
       signatureComponent: "progress",
-      designBible: {
-        avif: "/characters/atlas-gridforge-sheet.avif",
-        webp: "/characters/atlas-gridforge-sheet.webp",
-        png: "/characters/atlas-gridforge-sheet.png",
-      },
+      designBible: { webp: "/characters/concepts/atlas-weapon-sheet.webp" },
     },
   },
 };

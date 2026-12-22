@@ -90,8 +90,14 @@
 .studio-assets img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 6%;
+  object-fit: contain;
+}
+/* The figure stands clear of the name below it, so nothing covers a hand or a weapon. */
+.starter-art img {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% - 92px);
+  padding: 14px 10px 0;
 }
 .starter-art span {
   position: absolute;
@@ -111,7 +117,7 @@
   }
   .starter-art:hover img,
   .starter-art:focus-visible img {
-    scale: 1.04;
+    scale: 1.03;
   }
 }
 .scene-studio .scene-studio-bar {

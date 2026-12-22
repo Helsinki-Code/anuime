@@ -56,19 +56,19 @@ export type AnuimeRecipeV2 = z.infer<typeof recipeSchema>;
 
 export const characterDefinitions = {
   kira: {
-    role: "Neon Ronin",
+    role: "The Blade of Silence",
     specialty: "Signal Cut",
     behavior: "Isolate one decisive action through keyboard-first focus and fast transitions.",
     bestFor: ["developer tools", "gaming", "launches"],
   },
   mochi: {
-    role: "Dream Familiar",
+    role: "The Weaver of Dreams",
     specialty: "Dream Cache",
     behavior: "Reveal contextual help, recovery, and optional micro-rewards beside the task.",
     bestFor: ["communities", "creator tools", "onboarding"],
   },
   atlas: {
-    role: "Mecha Architect",
+    role: "The Architect of Tomorrow",
     specialty: "Gridforge",
     behavior: "Expose complex hierarchy as modular, inspectable, predictable structure.",
     bestFor: ["dashboards", "productivity", "data"],
