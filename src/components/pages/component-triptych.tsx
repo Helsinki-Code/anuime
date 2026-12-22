@@ -10,6 +10,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
+  type ReactNode,
 } from "react";
 
 import { conceptArt } from "../../lib/anuime/concept-art";
@@ -28,10 +29,48 @@ import { inkStyle } from "./team-loop";
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 /**
+ * Lays the preview out at its natural size, then shrinks the whole picture to fit its third. A
+ * phone's third is 119px wide, and laying a button out in that broke its label.
+ */
+function FitPreview({ wide, children }: { wide: boolean; children: ReactNode }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const picture = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.6);
+  useEffect(() => {
+    if (!frame.current || !picture.current) return undefined;
+    const fit = () => {
+      const room = (frame.current?.clientWidth ?? 0) - 20;
+      const needed = picture.current?.offsetWidth ?? 0;
+      if (room > 0 && needed > 0) setScale(Math.min(1, room / needed));
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(frame.current);
+    observer.observe(picture.current);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={frame} className="triptych-layer-preview">
+      <div ref={picture} data-wide={wide || undefined} style={{ scale }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/**
  * Component detail hero (components-page mockup 02): the live component in all three worlds,
  * split by two draggable handles, with props, moment chips, quality bars and a Summon bar.
  */
-export function ComponentTriptych({ itemName, title }: { itemName: string; title: string }) {
+export function ComponentTriptych({
+  itemName,
+  title,
+  wide = false,
+}: {
+  itemName: string;
+  title: string;
+  /** A whole page section needs more room to lay out than a single control. */
+  wide?: boolean;
+}) {
   const componentId = playgroundComponentId(itemName);
   const definition = componentId ? sceneCatalog[componentId] : undefined;
   const { character } = useUniverse();
@@ -134,9 +173,9 @@ export function ComponentTriptych({ itemName, title }: { itemName: string; title
               aria-label={`${characterCanon[world].name} world`}
               role="group"
             >
-              <div className="triptych-layer-preview">
+              <FitPreview wide={wide}>
                 {scenes[index] ? <ScenePreview scene={scenes[index]} /> : null}
-              </div>
+              </FitPreview>
             </div>
           ))}
           <div className="triptych-labels" aria-hidden="true">

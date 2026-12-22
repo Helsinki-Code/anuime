@@ -1496,10 +1496,12 @@
 .triptych {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 .triptych-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 @media (min-width: 1100px) {
@@ -1539,9 +1541,30 @@
     var(--ink-bg);
 }
 .triptych-layer-preview {
-  width: 100%;
-  min-width: 0;
-  padding: 36px 18px 56px;
+  position: absolute;
+  inset: 0 0 24px;
+}
+.triptych-layer-preview > div {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  min-width: 140px;
+  max-width: 360px;
+  translate: -50% -50%;
+}
+/* A whole section is taller than the frame, so it starts at the top. */
+.triptych-layer-preview > div[data-wide] {
+  top: 16px;
+  width: 480px;
+  max-width: none;
+  translate: -50% 0;
+  transform-origin: 50% 0;
+}
+@media (min-width: 1024px) {
+  .triptych-layer-preview > div[data-wide] {
+    width: 800px;
+  }
 }
 .triptych-layer-preview .scene-preview-surface {
   background: transparent;

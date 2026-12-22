@@ -8,6 +8,8 @@ export function itemCharacter(name: string) {
 /** The role an item plays, with the namespace and character removed: "blade-button" -> "button". */
 export function itemRole(name: string) {
   const bare = name.replace(characterPrefix, "").replace(/^anuime-/, "");
+  // An icon button is a different control from a button, so it is not "the same role".
+  if (bare.endsWith("icon-button")) return "icon-button";
   return bare.split("-").at(-1) ?? bare;
 }
 

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import components from "../../../design-spec/components.json";
 import laws from "../../../design-spec/laws.json";
 import themes from "../../../design-spec/themes.json";
+import { isRebuilt } from "./rebuilt-notes";
 import {
   getExtendedComponentTreatment,
   registryPreviewCharacters,
@@ -91,12 +92,13 @@ describe("registry preview pilot source discipline", () => {
       components.extendedBoardComponents.filter((item) => item !== "anuime-breadcrumb"),
     );
     expect(registryPreviewExtendedItems).toHaveLength(33);
-    expect(registryPreviewItems).toHaveLength(51);
-    expect(new Set(registryPreviewItems).size).toBe(51);
+    expect(registryPreviewItems).toHaveLength(52);
+    expect(new Set(registryPreviewItems).size).toBe(52);
   });
 
   it("derives every Extended disclosure from the authoritative component mapping", () => {
-    for (const item of registryPreviewExtendedItems) {
+    // Rebuilt components describe their new shapes in rebuilt-notes.ts, not the old boards.
+    for (const item of registryPreviewExtendedItems.filter((name) => !isRebuilt(name))) {
       for (const character of ["kira", "mochi", "atlas"] as const) {
         const mapping = getExtendedComponentTreatment(item, character);
         const note = registryPreviewConstruction[item][character];

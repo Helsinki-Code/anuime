@@ -1,4 +1,4 @@
-import { IconBolt, IconLoader2 } from "@tabler/icons-react";
+import { IconBolt } from "@tabler/icons-react";
 
 import type { StudioDocument } from "@/lib/anuime/studio";
 
@@ -99,18 +99,11 @@ export function ComponentPreview({ document }: { document: StudioDocument }) {
         <AnuimeButton
           recipe={recipe}
           variant={previewState === "secondary" ? "secondary" : "primary"}
-          disabled={previewState === "disabled" || previewState === "loading"}
+          disabled={previewState === "disabled"}
+          busy={previewState === "loading"}
+          busyLabel="Activating"
         >
-          {previewState === "loading" ? (
-            <>
-              <IconLoader2 className="size-4 animate-spin motion-reduce:animate-none" />
-              Activating…
-            </>
-          ) : (
-            <>
-              <IconBolt className="size-4" /> Activate sequence
-            </>
-          )}
+          <IconBolt className="size-4" /> Activate sequence
         </AnuimeButton>
       );
     case "input":

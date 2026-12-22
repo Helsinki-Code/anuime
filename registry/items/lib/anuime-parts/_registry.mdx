@@ -1,0 +1,21 @@
+---
+name: anuime-parts
+type: registry:lib
+title: "AnUIme Parts"
+description: "Shared materials, icons and keyboard helpers used by the AnUIme components."
+localRegistryDependencies:
+  - anuime-recipe
+files:
+  - path: anuime-parts.tsx
+    type: registry:lib
+---
+
+Every AnUIme component takes its material from here: Kira's lacquer and 17° seam, Mochi's puffs and
+pearls, and Atlas's bolted plates. It also holds the icons, the popup behaviour, and the arrow-key
+movement the components share.
+
+You do not need to import it yourself. Installing a component installs it too.
+
+```tsx
+import { AnuimeIcon } from "@/lib/anuime-parts";
+```

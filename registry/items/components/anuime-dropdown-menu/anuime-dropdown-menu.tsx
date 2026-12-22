@@ -1,8 +1,15 @@
 "use client";
 
-import type { HTMLAttributes } from "react";
-import type { ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, type HTMLAttributes, type ReactNode } from "react";
 
+import {
+  AnuimeIcon,
+  AnuimeStyle,
+  anuimePart,
+  moveFocus,
+  useAnuimePopup,
+  type AnuimeIconName,
+} from "@/lib/anuime-parts";
 import {
   anuimeCharacter,
   resolveAnuimeRecipe,
@@ -13,6 +20,11 @@ import {
 export type AnuimeDropdownItem = {
   id: string;
   label: string;
+  icon?: AnuimeIconName;
+  /** Marks an action that removes something. */
+  danger?: boolean;
+  /** Draws a line above this item. */
+  separated?: boolean;
   disabled?: boolean;
   onSelect?: () => void;
 };
@@ -22,11 +34,44 @@ type AnuimeDropdownMenuOwnProps = {
   trigger?: ReactNode;
   label?: string;
   items?: AnuimeDropdownItem[];
+  /** Which edge of the trigger the menu lines up with. */
+  align?: "start" | "end";
+  disabled?: boolean;
   /** Added to the root element's classes. */
   className?: string;
 };
 export type AnuimeDropdownMenuProps = AnuimeDropdownMenuOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeDropdownMenuOwnProps>;
+
+const css = `
+.anuime-menu{position:relative;display:inline-block}
+.anuime-menu__trigger{position:relative;display:inline-flex;min-height:var(--part-h);align-items:center;justify-content:center;gap:10px;border:0;border-radius:var(--part-r);padding:4px var(--part-x);background:var(--part-face);color:var(--foreground);font-size:var(--part-text);font-weight:var(--part-weight);white-space:nowrap;cursor:pointer}
+.anuime-menu__trigger:disabled{opacity:.42;cursor:not-allowed}
+.anuime-menu__trigger .anuime-part-icon{transition:transform var(--part-time) var(--part-settle)}
+.anuime-menu__trigger[aria-expanded="true"] .anuime-part-icon{transform:scaleY(-1)}
+.anuime-menu[data-character="kira"] .anuime-menu__trigger{border:1.5px solid transparent;background:var(--part-face) padding-box,var(--part-pipe) border-box}
+.anuime-menu[data-character="mochi"] .anuime-menu__trigger{box-shadow:var(--part-soft);transition:transform var(--part-time) var(--part-ease)}
+.anuime-menu[data-character="mochi"] .anuime-menu__trigger:hover:not(:disabled){transform:translateY(-3px)}
+.anuime-menu[data-character="atlas"] .anuime-menu__trigger{isolation:isolate;background:none}
+.anuime-menu[data-character="atlas"] .anuime-menu__trigger::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--part-face);clip-path:var(--part-clip)}
+.anuime-menu[data-character="atlas"] .anuime-menu__trigger:hover:not(:disabled)::before{background:var(--anuime-subtle-hover,var(--part-face))}
+.anuime-menu__sheet{position:absolute;z-index:40;top:calc(100% + 8px);width:max-content;min-width:200px;max-width:min(320px,calc(100vw - 32px));padding:6px;border-radius:var(--part-r-sheet);background:var(--part-sheet);color:var(--foreground);box-shadow:var(--part-edge),var(--part-lift);transition:opacity var(--part-quick),transform var(--part-time) var(--part-settle)}
+.anuime-menu__sheet[data-align="start"]{left:0}
+.anuime-menu__sheet[data-align="end"]{right:0}
+.anuime-menu__sheet[data-character="kira"]{transition-duration:.24s}
+.anuime-menu[data-character="mochi"] .anuime-menu__sheet{min-width:210px;padding:8px}
+.anuime-menu[data-character="atlas"] .anuime-menu__sheet{display:grid;min-width:220px;gap:2px;padding:3px}
+@starting-style{.anuime-menu__sheet{opacity:0;transform:translateY(-6px) scaleY(.9)}}
+.anuime-menu__item{display:flex;width:100%;min-height:max(44px,var(--part-h));align-items:center;gap:12px;border:0;border-radius:var(--part-r-row);padding:4px 14px;background:none;color:inherit;font-size:var(--part-text);text-align:left;cursor:pointer}
+.anuime-menu[data-character="atlas"] .anuime-menu__item{background:var(--card);font-weight:600}
+.anuime-menu__item[data-danger="true"]{color:var(--part-bad)}
+.anuime-menu__item:is(:hover,:focus-visible):not(:disabled){background:var(--part-hover);color:var(--part-hover-ink);outline-offset:-3px}
+.anuime-menu__item[data-danger="true"]:is(:hover,:focus-visible):not(:disabled){color:var(--part-bad)}
+.anuime-menu[data-character="atlas"] .anuime-menu__item[data-danger="true"]:is(:hover,:focus-visible):not(:disabled){background:var(--destructive);color:var(--destructive-foreground)}
+.anuime-menu__item:disabled{opacity:.42;cursor:not-allowed}
+.anuime-menu__rule{margin:6px;border:0;border-top:1px solid var(--part-line)}
+.anuime-menu[data-character="atlas"] .anuime-menu__rule{margin:2px 0}
+`;
 
 export function AnuimeDropdownMenu({
   character = anuimeCharacter("kira"),
@@ -37,59 +82,92 @@ export function AnuimeDropdownMenu({
     { id: "edit", label: "Edit recipe" },
     { id: "share", label: "Share signal" },
   ],
+  align = "end",
+  disabled,
   className = "",
   ...props
 }: AnuimeDropdownMenuProps) {
-  const styles = resolveAnuimeRecipe(recipe, character, "dropdown-menu");
-  const system = styles.recipe.structureSystem;
-  const construction = {
-    kira: {
-      menu: "w-[230px] rounded-[6px] p-1",
-      row: "h-8 rounded-[4px] px-2.5",
-      marker:
-        "size-[9px] border-r-[1.5px] border-b-[1.5px] border-[var(--anuime-accent,var(--accent))] rotate-45",
-    },
-    mochi: {
-      menu: "w-[230px] rounded-[12px] p-[5px]",
-      row: "h-8 rounded-[8px] px-[11px]",
-      marker:
-        "h-2.5 w-2.5 rounded-full border-r-[1.5px] border-b-[1.5px] border-[var(--anuime-accent,var(--accent))] rotate-45",
-    },
-    atlas: {
-      menu: "w-[230px] rounded-[7px] p-1",
-      row: "h-8 rounded-[4px] px-2.5",
-      marker: "size-1.5 rotate-45 bg-[var(--anuime-accent,var(--accent))]",
-    },
-  }[system];
+  const { recipe: resolved } = resolveAnuimeRecipe(recipe, character, "dropdown-menu");
+  const { open, setOpen, close, rootRef, triggerRef } = useAnuimePopup<
+    HTMLDivElement,
+    HTMLButtonElement
+  >();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const openAtEnd = useRef(false);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const rows = menuRef.current?.querySelectorAll<HTMLElement>("[role=menuitem]:not(:disabled)");
+    rows?.[openAtEnd.current ? rows.length - 1 : 0]?.focus();
+    openAtEnd.current = false;
+  }, [open]);
+
   return (
-    <details
-      {...props}
-      data-character={system}
-      className={`group relative inline-block ${className}`}
-    >
-      <summary
-        className={`${styles.primary} ${styles.control} cursor-pointer list-none marker:hidden`}
-      >
-        {trigger}
-        <span aria-hidden="true" className={`ml-2 inline-block ${construction.marker}`} />
-      </summary>
+    <>
+      <AnuimeStyle name="dropdown-menu" css={css} />
       <div
-        role="menu"
-        aria-label={label}
-        className={`${styles.surface} ${construction.menu} absolute right-0 z-40 mt-2 overflow-hidden shadow-[0_8px_24px_color-mix(in_oklab,var(--foreground)_18%,transparent)]`}
+        {...props}
+        ref={rootRef}
+        {...anuimePart(resolved)}
+        className={`anuime-part anuime-menu ${className}`}
       >
-        {items.map((item) => (
-          <button
-            key={item.id}
-            role="menuitem"
-            disabled={item.disabled}
-            className={`flex w-full items-center text-left text-sm outline-none before:mr-2 before:block before:shrink-0 before:opacity-0 before:content-[''] hover:bg-secondary hover:before:opacity-100 focus-visible:bg-secondary focus-visible:before:opacity-100 disabled:opacity-50 ${construction.row} ${system === "kira" ? "before:size-[9px] before:rotate-45 before:border-r-[1.5px] before:border-b-[1.5px] before:border-[var(--anuime-accent,var(--accent))]" : system === "mochi" ? "before:size-2.5 before:rotate-45 before:rounded-full before:border-r-[1.5px] before:border-b-[1.5px] before:border-[var(--anuime-accent,var(--accent))]" : "before:size-1.5 before:rotate-45 before:bg-[var(--anuime-accent,var(--accent))]"}`}
-            onClick={item.onSelect}
+        <button
+          ref={triggerRef}
+          type="button"
+          disabled={disabled}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={open ? menuId : undefined}
+          className="anuime-menu__trigger"
+          onClick={() => setOpen(!open)}
+          onKeyDown={(event) => {
+            if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+            event.preventDefault();
+            openAtEnd.current = event.key === "ArrowUp";
+            setOpen(true);
+          }}
+        >
+          {trigger}
+          <AnuimeIcon name="down" />
+        </button>
+        {open ? (
+          <div
+            ref={menuRef}
+            id={menuId}
+            role="menu"
+            tabIndex={-1}
+            aria-label={label}
+            data-align={align}
+            className="anuime-menu__sheet"
+            onKeyDown={(event) => {
+              if (event.key === "Tab") setOpen(false);
+              else moveFocus(event, "[role=menuitem]");
+            }}
           >
-            {item.label}
-          </button>
-        ))}
+            {items.map((item) => (
+              <Fragment key={item.id}>
+                {item.separated ? <hr className="anuime-menu__rule" /> : null}
+                <button
+                  type="button"
+                  role="menuitem"
+                  tabIndex={-1}
+                  disabled={item.disabled}
+                  data-danger={item.danger || undefined}
+                  className="anuime-menu__item"
+                  onClick={() => {
+                    close();
+                    item.onSelect?.();
+                  }}
+                >
+                  {item.icon ? <AnuimeIcon name={item.icon} /> : null}
+                  {item.label}
+                </button>
+              </Fragment>
+            ))}
+          </div>
+        ) : null}
       </div>
-    </details>
+    </>
   );
 }

@@ -58,10 +58,14 @@ export const registryPreviewExtendedItems = [
   "anuime-typography",
 ] as const;
 
+/** Components added in the 2026 rebuild. Their design notes come from the approved character designs. */
+export const registryPreviewAddedItems = ["anuime-icon-button"] as const;
+
 export const registryPreviewItems = [
   ...registryPreviewPilotItems,
   ...registryPreviewCheckpointItems,
   ...registryPreviewExtendedItems,
+  ...registryPreviewAddedItems,
 ] as const;
 
 export type RegistryPreviewItem = (typeof registryPreviewItems)[number];
@@ -478,7 +482,10 @@ const registryPreviewCoreConstruction = {
     },
   },
 } as const satisfies Record<
-  Exclude<RegistryPreviewItem, (typeof registryPreviewExtendedItems)[number]>,
+  Exclude<
+    RegistryPreviewItem,
+    (typeof registryPreviewExtendedItems)[number] | (typeof registryPreviewAddedItems)[number]
+  >,
   Record<RegistryPreviewCharacter, ConstructionNote>
 >;
 
@@ -764,12 +771,38 @@ const registryPreviewExtendedConstruction = {
   Record<RegistryPreviewCharacter, ConstructionNote>
 >;
 
-export const registryPreviewConstruction = {
+/** The rule each character's rebuilt shapes answer to (design-spec/laws.json). */
+const rebuiltLaws = {
+  kira: "kira.directional-angle",
+  mochi: "mochi.soft-edges",
+  atlas: "atlas.deliberate-motion",
+} as const;
+
+function rebuiltConstruction(item: keyof typeof rebuiltNotes) {
+  const note = (character: RegistryPreviewCharacter): ConstructionNote => ({
+    headline: rebuiltNotes[item][character].headline,
+    provenance: `${rebuiltNotes[item][character].build} Law: ${rebuiltLaws[character]}.`,
+    lawIds: [rebuiltLaws[character]],
+  });
+  return { kira: note("kira"), mochi: note("mochi"), atlas: note("atlas") };
+}
+
+const earlierConstruction = {
   ...registryPreviewCoreConstruction,
   ...registryPreviewExtendedConstruction,
-} satisfies Record<RegistryPreviewItem, Record<RegistryPreviewCharacter, ConstructionNote>>;
+};
+
+export const registryPreviewConstruction = Object.fromEntries(
+  registryPreviewItems.map((item) => [
+    item,
+    isRebuilt(item)
+      ? rebuiltConstruction(item)
+      : earlierConstruction[item as keyof typeof earlierConstruction],
+  ]),
+) as Record<RegistryPreviewItem, Record<RegistryPreviewCharacter, ConstructionNote>>;
 
 export function isRegistryPreviewItem(value: string): value is RegistryPreviewItem {
   return registryPreviewItems.some((item) => item === value);
 }
 import components from "../../../design-spec/components.json";
+import { isRebuilt, rebuiltNotes } from "./rebuilt-notes";

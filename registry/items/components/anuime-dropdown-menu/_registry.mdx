@@ -2,12 +2,15 @@
 name: anuime-dropdown-menu
 type: registry:ui
 title: "AnUIme Dropdown Menu"
-description: "A recipe-aware dropdown action menu."
+description: "A button that opens a short list of actions."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-A recipe-aware dropdown action menu.
+A button that opens a short list of actions. Arrow keys, Home and End move through the list, and
+Escape closes it and returns to the button. Items can take an `icon`, a line above (`separated`), and
+a warning colour (`danger`).
 
 ```tsx
 import { AnuimeDropdownMenu } from "@/components/ui/anuime-dropdown-menu";

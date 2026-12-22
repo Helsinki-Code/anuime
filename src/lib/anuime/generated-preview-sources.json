@@ -1,10 +1,10 @@
 {
   "button": {
-    "body": "return (\n        <AnuimeButton\n          recipe={recipe}\n          variant={previewState === \"secondary\" ? \"secondary\" : \"primary\"}\n          disabled={previewState === \"disabled\" || previewState === \"loading\"}\n        >\n          {previewState === \"loading\" ? (\n            <>\n              <IconLoader2 className=\"size-4 animate-spin motion-reduce:animate-none\" />\n              Activating…\n            </>\n          ) : (\n            <>\n              <IconBolt className=\"size-4\" /> Activate sequence\n            </>\n          )}\n        </AnuimeButton>\n      );",
+    "body": "return (\n        <AnuimeButton\n          recipe={recipe}\n          variant={previewState === \"secondary\" ? \"secondary\" : \"primary\"}\n          disabled={previewState === \"disabled\"}\n          busy={previewState === \"loading\"}\n          busyLabel=\"Activating\"\n        >\n          <IconBolt className=\"size-4\" /> Activate sequence\n        </AnuimeButton>\n      );",
     "imports": [
       {
         "module": "@tabler/icons-react",
-        "names": ["IconBolt", "IconLoader2"]
+        "names": ["IconBolt"]
       },
       {
         "module": "@/components/ui/anuime-button",
