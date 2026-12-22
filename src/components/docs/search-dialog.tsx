@@ -36,7 +36,7 @@ export function SearchDialog() {
     <>
       <Button
         variant="outline"
-        className="mr-4 hidden w-56 justify-between text-muted-foreground sm:flex"
+        className="mr-4 hidden w-56 min-w-0 shrink justify-between text-muted-foreground sm:flex"
         onClick={() => setOpen(true)}
         onFocus={preloadSearchDialogPanel}
         onPointerEnter={preloadSearchDialogPanel}

@@ -973,6 +973,10 @@ html.theme-switching [data-theme-control] {
   background: var(--world-accent);
   color: var(--world-sky);
 }
+/* The day sky is too close to the accent to read on it. The day surface is lighter. */
+[data-world-theme="light"] .world-primary-action {
+  color: var(--world-surface);
+}
 .world-secondary-action {
   background: var(--world-surface);
   color: var(--world-text);
@@ -1171,6 +1175,7 @@ html.theme-switching [data-theme-control] {
 .scene-studio button[aria-pressed="true"] {
   border-color: var(--primary);
   background: var(--accent);
+  color: var(--accent-foreground);
 }
 .scene-studio :is(button, select, input):focus-visible {
   outline: 2px solid var(--ring);

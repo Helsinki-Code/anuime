@@ -14,6 +14,38 @@ import { getSiteNavigationSections, type SiteNavigationSection } from "../../lib
 import { siteConfig } from "../../lib/site-config";
 import { cn } from "../../lib/utils";
 
+const componentLinks = [
+  { href: "/components", label: "All components" },
+  { href: "/blocks", label: "Application blocks" },
+  { href: "/characters", label: "Characters" },
+  { href: "/creators", label: "Creator characters" },
+  { href: "/story", label: "The story" },
+  { href: "/utilities", label: "Utilities" },
+  { href: "/gallery", label: "Examples" },
+];
+
+const templateLinks = [
+  { href: "/templates", label: "All templates" },
+  { href: "/templates/kira", label: "Kira · Portfolio" },
+  { href: "/templates/mochi", label: "Mochi · Community" },
+  { href: "/templates/atlas", label: "Atlas · SaaS" },
+  { href: "/pro", label: "Pro flows" },
+];
+
+/** Everything the full header links to. The menu shows it when the full header does not fit. */
+const menuLinks = [
+  { href: "/studio", label: "Studio" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/pro", label: "Get Pro" },
+  { href: "/login", label: "Sign in" },
+  { href: "/account", label: "Account" },
+];
+
+/*
+ * Labels never wrap, so each step only shows what fits beside the widest version of the rest:
+ * the search box from 640px, Get Pro from 768px, Studio and Pricing from 1024px, and the full menu
+ * from 1200px. tests/browser/site-header.spec.ts checks every 20px.
+ */
 export function SiteHeader() {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
@@ -25,24 +57,23 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="mx-auto flex h-14 max-w-screen-2xl items-center gap-4 px-4">
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger render={<Button variant="ghost" size="icon" className="lg:hidden" />}>
+          <SheetTrigger
+            render={<Button variant="ghost" size="icon" className="min-[1200px]:hidden" />}
+          >
             <IconMenu2 data-icon />
             <span className="sr-only">Toggle menu</span>
           </SheetTrigger>
           <SheetContent side="left" className="w-66! bg-background/96 p-0 backdrop-blur-lg">
             <SheetTitle className="sr-only">Navigation</SheetTitle>
-            <div className="flex flex-wrap gap-3 px-4 pt-10 text-sm">
-              <a href="/studio">Studio</a>
-              <a href="/templates">Templates</a>
-              <a href="/pricing">Pricing</a>
-              <a href="/pro">Get Pro</a>
-              <a href="/login">Sign in</a>
-              <a href="/account">Account</a>
+            <div className="flex flex-col gap-4 px-4 pt-10 text-sm">
+              <MenuLinks links={menuLinks} />
+              <MenuLinks title="Components" links={componentLinks} />
+              <MenuLinks title="Templates" links={templateLinks} />
             </div>
             <DocsSidebar
               sections={visibleSections}
               pathname={pathname}
-              className="overflow-y-auto p-4 pt-12"
+              className="overflow-y-auto p-4"
               onNavigate={() => setOpen(false)}
             />
           </SheetContent>
@@ -53,27 +84,25 @@ export function SiteHeader() {
           <SiteLogo className="hidden sm:inline-block" />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden shrink-0 items-center gap-1 whitespace-nowrap min-[1200px]:flex">
           <details className="site-flyout">
             <summary>Components</summary>
             <div>
-              <a href="/components">All components</a>
-              <a href="/blocks">Application blocks</a>
-              <a href="/characters">Characters</a>
-              <a href="/creators">Creator characters</a>
-              <a href="/story">The story</a>
-              <a href="/utilities">Utilities</a>
-              <a href="/gallery">Examples</a>
+              {componentLinks.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
             </div>
           </details>
           <details className="site-flyout">
             <summary>Templates</summary>
             <div>
-              <a href="/templates">All templates</a>
-              <a href="/templates/kira">Kira · Portfolio</a>
-              <a href="/templates/mochi">Mochi · Community</a>
-              <a href="/templates/atlas">Atlas · SaaS</a>
-              <a href="/pro">Pro flows</a>
+              {templateLinks.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
             </div>
           </details>
           {visibleSections
@@ -87,15 +116,15 @@ export function SiteHeader() {
           variant="ghost"
           size="sm"
           nativeButton={false}
-          className="hidden md:inline-flex"
+          className="hidden lg:inline-flex"
           render={<Link to="/studio" />}
         >
           <IconSparkles data-icon="inline-start" />
           Studio
         </Button>
 
-        <div className="ml-auto flex items-center gap-1">
-          <a href="/pricing" className="hidden px-2 text-sm font-semibold md:inline-flex">
+        <div className="ml-auto flex min-w-0 items-center gap-1 whitespace-nowrap">
+          <a href="/pricing" className="hidden px-2 text-sm font-semibold lg:inline-flex">
             Pricing
           </a>
           <SearchDialog />
@@ -119,13 +148,34 @@ export function SiteHeader() {
           <HeaderAccount />
           <a
             href="/pro"
-            className="hidden rounded bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground sm:block"
+            className="hidden rounded bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground md:block"
           >
             Get Pro ↗
           </a>
         </div>
       </div>
     </header>
+  );
+}
+
+function MenuLinks({
+  title,
+  links,
+}: {
+  title?: string;
+  links: readonly { href: string; label: string }[];
+}) {
+  return (
+    <div className="flex flex-col gap-2">
+      {title && <p className="font-medium">{title}</p>}
+      <div className="flex flex-wrap gap-x-3 gap-y-2">
+        {links.map((link) => (
+          <a key={link.href} href={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }
 
