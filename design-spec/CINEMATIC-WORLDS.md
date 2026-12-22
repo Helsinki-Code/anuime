@@ -24,7 +24,7 @@ Props: rooftop rails, antenna modules, control terminal, roof vents, city blocks
 
 An open studio leads through an arch into a moon garden. Folded fabric, a worktable, shelves, and suspended keepsakes create a lived-in creative space. Day uses ivory, champagne, and soft rose light. Night uses plum shadow, pearl highlights, and moonlit garden silhouettes.
 
-Mochi has pink-to-lavender hair in two buns with crescent hairpins, a cream and sakura robe with a lavender bow, and the crescent-moon staff Luminelle. The thin floating ornament structures in the source GLB need inspection during simplification and rigging; do not erase them merely to meet a polygon target.
+Mochi has pink-to-lavender hair in two buns with crescent hairpins, a cream and sakura robe with a lavender bow, and the crescent-moon staff Luminelle.
 
 Karla carries controls and body copy. Cormorant Garamond is reserved for display titles. Rounded folded panels open from a stable anchor. Creative Sanctuary guides a user through naming a collection, adding an idea, organizing a project, and publishing a local sample collection. Completion changes the collection's state and provides an editable summary.
 
@@ -54,9 +54,7 @@ Idle must loop without a visible pose jump. Interrupted reactions blend back to 
 
 ## Asset delivery and acceptance
 
-The current GLBs are high-detail, textured, static sources. Keep them unchanged. Produce separate desktop/mobile runtime exports after topology cleanup and texture compression. Initial character targets are approximately 35–60k triangles desktop and 12–25k mobile, subject to silhouette review; the complete world transfer budgets remain 6 MB desktop and 3 MB mobile. These polygon targets are production starting points, not proven performance.
-
-Deliver each character with idle, greeting, attention, confirmation, and recovery clips; neutral, focused, pleased, and concerned expressions; and editable rig/texture sources. Inspect hands, face, coat folds, accessory contacts, and deformation in every clip. Export at consistent world scale and origin with documented forward direction. Preserve material/texture color-space settings.
+Characters are drawings. The first cast's models were withdrawn on 2026-12-22, together with the code that rendered them. Every drawing shows the whole figure: hands, face and weapon tips are never cropped, and interface never covers a face.
 
 Each environment needs modular source assets, authored day/night lighting, desktop/mobile variants, and desktop/tablet/mobile poster crops. The current character pictures are a temporary fallback only; they do not satisfy environment-poster acceptance.
 

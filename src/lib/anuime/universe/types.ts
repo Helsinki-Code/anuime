@@ -2,8 +2,8 @@
  * Shared contracts for the AnUIme 2.5 character universe.
  *
  * Character definitions, animation clips, voice tracks, cinematic scenes and audio assets are
- * versioned independently: a cinematic re-render, a new model export and a new commercial
- * download never force each other to change.
+ * versioned independently: a cinematic re-render, a new drawing and a new commercial download
+ * never force each other to change.
  */
 import type { WorldId } from "../worlds";
 
@@ -85,8 +85,6 @@ export interface AnimationClipSpec {
   durationSeconds: number;
   /** Anticipation, movement, impact, follow-through and recovery, as fractions of duration. */
   phases: { anticipation: number; movement: number; impact: number; followThrough: number };
-  /** Clip name in the shipped GLB used until the authored clip is delivered. */
-  runtimeClip: string;
   status: ReviewStatus;
 }
 

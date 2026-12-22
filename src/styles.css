@@ -1074,12 +1074,6 @@ html.theme-switching [data-theme-control] {
   outline: 2px solid var(--world-secondary);
   outline-offset: 4px;
 }
-.world-stage-notice {
-  position: relative;
-  padding: 12px 24px;
-  font-size: 12px;
-  background: var(--world-surface);
-}
 @media (max-width: 767px) {
   .world-showcase-top {
     align-items: stretch;
@@ -1443,7 +1437,7 @@ html.theme-switching [data-theme-control] {
 .world-showcase-layout > .world-showcase-cast {
   grid-area: cast;
 }
-/* The character slot is the only space the 3D character (or its illustration) may occupy. */
+/* The character slot is the only space the character drawing may occupy. */
 .world-showcase-cast {
   display: flex;
   flex-direction: column;
@@ -1703,23 +1697,6 @@ html.theme-switching [data-theme-control] {
     font-size: 12px;
   }
 }
-.home-stage .cue-picker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--world-surface);
-  color: var(--world-text);
-  border-radius: var(--world-radius);
-  padding: 0 12px;
-  font-size: 14px;
-}
-.cue-picker select {
-  min-height: 44px;
-  background: var(--world-surface);
-  color: var(--world-text);
-  text-transform: capitalize;
-}
-
 /* AnUIme 2.5 — scene 04 world actions, subtitles and panels. */
 .world-actions {
   display: flex;
@@ -1818,26 +1795,7 @@ html.theme-switching [data-theme-control] {
   font-weight: 600;
 }
 
-/* Motion library (/motion) */
-.motion-layout {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: stretch;
-  min-height: clamp(520px, calc(100svh - 200px), 760px);
-}
-.motion-slot {
-  min-height: 420px;
-}
-@media (max-width: 759px) {
-  .motion-layout {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-  }
-  .motion-slot {
-    order: -1;
-    min-height: 0;
-    height: clamp(260px, 50svh, 440px);
-  }
-}
+/* Small toggle buttons (/themes and the Studio director) */
 .motion-chip {
   border: 1px solid var(--border);
   padding: 0.4rem 0.75rem;
@@ -1852,38 +1810,11 @@ html.theme-switching [data-theme-control] {
   background: var(--foreground);
   color: var(--background);
 }
-.motion-chip:focus-visible,
-.motion-clip:focus-visible {
+.motion-chip:focus-visible {
   outline: 2px solid var(--ring, currentColor);
   outline-offset: 2px;
 }
-.motion-clip {
-  display: block;
-  width: 100%;
-  padding: 1rem;
-  text-align: left;
-}
-.motion-clip[aria-pressed="true"] {
-  box-shadow: inset 3px 0 0 var(--primary);
-  background: color-mix(in oklab, var(--primary) 8%, var(--background));
-}
-.motion-phases {
-  display: flex;
-  gap: 2px;
-  height: 6px;
-  margin-top: 0.6rem;
-}
-.motion-phases > span {
-  background: color-mix(in oklab, var(--primary) 70%, transparent);
-}
-.motion-phases > span:nth-child(3) {
-  background: var(--primary);
-}
-.motion-phases > span:nth-child(5) {
-  background: color-mix(in oklab, var(--foreground) 25%, transparent);
-}
 @media (prefers-reduced-motion: reduce) {
-  .motion-clip,
   .motion-chip {
     transition: none;
   }

@@ -5,6 +5,14 @@ order: 6
 group: Project
 ---
 
+## 2026-12-22: Drawn characters only
+
+- Removed the character models and everything that rendered them. The home page now shows each character as a drawing, and Studio offers the artwork download only.
+- Removed three settings that only changed the models: the Balanced mode, and the camera and clip pickers in Studio's Character Director. Saved projects and shared links that contain them still open, and the settings stay in the file.
+- `anuime-world` no longer includes `world.assets.character`, `world.lighting`, `getCharacterAsset`, `characterCues`, the `quality` preference or the `balanced` mode. Saved preferences still load.
+- `anuime-scene` now treats `clip`, `camera` and `weaponVisible` as optional.
+- The Motion page is away for now. Its address leads to the characters.
+
 ## 0.2.0 — Production expansion
 
 - Expanded the registry from twelve initial primitives to 51 installable components.

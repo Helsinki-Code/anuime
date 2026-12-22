@@ -12,7 +12,7 @@ import remarkGfm from "remark-gfm";
 import { defineConfig } from "vite-plus";
 
 import { getPrerenderPages } from "./src/lib/prerender-pages.ts";
-import { retiredPathRules } from "./src/lib/retired-paths.ts";
+import { pausedPageRules, retiredPathRules } from "./src/lib/retired-paths.ts";
 import { shouldExcludeFromSitemap } from "./src/lib/seo.ts";
 import { siteConfig } from "./src/lib/site-config.ts";
 
@@ -254,7 +254,7 @@ const config = defineConfig({
             // Vercel with 'Could not load the "sharp" module'.
             rolldownConfig: { external: ["sharp"] },
             // Old picture addresses lead to the pictures that replaced them.
-            routeRules: retiredPathRules,
+            routeRules: { ...retiredPathRules, ...pausedPageRules },
             // A module, not `hooks: { compiled }`: a config hook replaces the deploy
             // preset's own `compiled` hook (Vercel's writes .vercel/output/config.json).
             modules: [

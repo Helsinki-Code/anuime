@@ -117,7 +117,7 @@ Practical techniques you can use in components:
 4. **Overshoot only where the character allows it.** Mochi can bounce gently. Atlas locks into place with no bounce. Kira never bounces.
 5. **Stagger with purpose.** Atlas assembles panels one by one. Mochi's petals drift in slightly out of sync. The stagger pattern is part of the character.
 
-AnUIme stores these as motion tokens and authored clips per character. You can watch all of them on the [Motion](/motion) page, and try the [Kira Text Reveal](/components/anuime-kira-text-reveal) or the [Mochi Magical Reveal](/components/anuime-mochi-magical-reveal) to feel the difference.
+AnUIme stores these as motion tokens per character. You can compare them on the [Themes](/themes) page, and try the [Kira Text Reveal](/components/anuime-kira-text-reveal) or the [Mochi Magical Reveal](/components/anuime-mochi-magical-reveal) to feel the difference.
 
 In React, the [Motion](https://motion.dev) library is a good fit for this kind of timing, and plain CSS transitions handle most simple cases.
 

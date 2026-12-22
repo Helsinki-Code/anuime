@@ -1,26 +1,13 @@
-/** Renderer-independent world contracts. Ordinary controls do not depend on Three.js. */
+/** World contracts: plain data and CSS values, with no rendering code or dependencies. */
 export const worldIds = ["kira", "mochi", "atlas"] as const;
 export type WorldId = (typeof worldIds)[number];
-export const characterCues = [
-  "idle",
-  "greeting",
-  "attention",
-  "confirmation",
-  "recovery",
-  "action",
-  "loading",
-  "empty",
-  "farewell",
-] as const;
-export type CharacterCue = (typeof characterCues)[number];
-export type ExperienceMode = "cinematic" | "balanced" | "still";
+export type ExperienceMode = "cinematic" | "still";
 export type WorldTheme = "light" | "dark";
 
 export interface ExperiencePreferences {
   version: 1;
   mode: ExperienceMode;
   characterVisible: boolean;
-  quality: "auto" | "low" | "high";
   paused: boolean;
   sound: boolean;
 }
@@ -38,7 +25,7 @@ export interface WorldPalette {
 export interface WorldAsset {
   src: string;
   version: string;
-  status: "source" | "draft" | "approved";
+  status: "draft" | "approved";
 }
 
 export interface WorldDefinition {
@@ -52,19 +39,11 @@ export interface WorldDefinition {
   typography: { body: string; display: string; technical: string; packages: readonly string[] };
   geometry: { radius: number; motif: string; panel: string };
   palettes: Record<WorldTheme, WorldPalette>;
-  lighting: Record<WorldTheme, { key: string; ambient: number; fog: string }>;
   assets: {
     portrait: string;
     reference: string;
-    /** Existing artwork is a temporary fallback until environment posters pass art review. */
+    /** The drawing a stage shows when the page does not name another one. */
     fallback: WorldAsset;
-    character: {
-      source: WorldAsset;
-      desktop: WorldAsset | null;
-      mobile: WorldAsset | null;
-      clips: Partial<Record<CharacterCue, string>>;
-      expressions: Partial<Record<"neutral" | "focused" | "pleased" | "concerned", string>>;
-    };
     environment: WorldAsset | null;
   };
   motion: { entryMs: number; feedbackMs: number; description: string };
@@ -78,13 +57,6 @@ function assets(id: WorldId): WorldDefinition["assets"] {
     portrait: `/characters/cast/${id}1.webp`,
     reference: `/characters/concepts/${id}-weapon-sheet.webp`,
     fallback: { src: `/characters/cast/${id}1.webp`, version: "2", status: "draft" },
-    character: {
-      source: { src: `/characters/3d-models/${id}-3d-model.glb`, version: "1", status: "source" },
-      desktop: { src: `/characters/3d-models/${id}-desktop.glb`, version: "2", status: "approved" },
-      mobile: { src: `/characters/3d-models/${id}-mobile.glb`, version: "2", status: "approved" },
-      clips: Object.fromEntries(characterCues.map((cue) => [cue, cue])),
-      expressions: {},
-    },
     environment: null,
   };
 }
@@ -129,10 +101,6 @@ export const worlds: Record<WorldId, WorldDefinition> = {
         secondary: "#74e3ec",
         text: "#f5f1ff",
       },
-    },
-    lighting: {
-      light: { key: "#fff0dc", ambient: 1.3, fog: "#c7c5e7" },
-      dark: { key: "#bdb7ff", ambient: 0.65, fog: "#100e24" },
     },
     assets: assets("kira"),
     motion: {
@@ -189,10 +157,6 @@ export const worlds: Record<WorldId, WorldDefinition> = {
         text: "#fff4e9",
       },
     },
-    lighting: {
-      light: { key: "#fff1d6", ambient: 1.5, fog: "#e7d5e3" },
-      dark: { key: "#eadcff", ambient: 0.85, fog: "#231a30" },
-    },
     assets: assets("mochi"),
     motion: {
       entryMs: 850,
@@ -244,10 +208,6 @@ export const worlds: Record<WorldId, WorldDefinition> = {
         text: "#edf4ff",
       },
     },
-    lighting: {
-      light: { key: "#e6f3ff", ambient: 1.4, fog: "#c4d4e0" },
-      dark: { key: "#a8cbff", ambient: 0.75, fog: "#0c1929" },
-    },
     assets: assets("atlas"),
     motion: {
       entryMs: 700,
@@ -266,7 +226,6 @@ export function defaultExperiencePreferences(): ExperiencePreferences {
     version: 1,
     mode: "cinematic",
     characterVisible: true,
-    quality: "auto",
     paused: false,
     sound: false,
   };
@@ -278,58 +237,30 @@ export function parseExperiencePreferences(value: unknown): ExperiencePreference
   if (!value || typeof value !== "object" || Array.isArray(value)) return result;
   const input: Record<string, unknown> = Object.fromEntries(Object.entries(value));
   if (input.version !== 1) return result;
-  if (input.mode === "cinematic" || input.mode === "balanced" || input.mode === "still")
-    result.mode = input.mode;
-  if (input.quality === "auto" || input.quality === "low" || input.quality === "high")
-    result.quality = input.quality;
+  if (input.mode === "cinematic" || input.mode === "still") result.mode = input.mode;
   for (const key of ["characterVisible", "paused", "sound"] as const) {
     if (typeof input[key] === "boolean") result[key] = input[key];
   }
   return result;
 }
 
-/** Capability and accessibility constraints override preferences without overwriting them. */
+/** Accessibility settings and page visibility override preferences without overwriting them. */
 export function resolveExperience(
   preferences: ExperiencePreferences,
-  capabilities: {
-    reducedMotion: boolean;
-    graphics: boolean;
-    visible: boolean;
-    lowPerformance: boolean;
-    /** The browser asked to save data (Save-Data / navigator.connection.saveData). */
-    saveData?: boolean;
-  },
+  conditions: { reducedMotion: boolean; visible: boolean },
 ) {
-  const mode = capabilities.reducedMotion || !capabilities.graphics ? "still" : preferences.mode;
-  const animate = mode !== "still" && !preferences.paused && capabilities.visible;
+  const mode = conditions.reducedMotion ? "still" : preferences.mode;
   return {
     mode,
-    animate,
-    render3d: capabilities.graphics && mode !== "still" && capabilities.visible,
-    cameraTravel: animate && mode === "cinematic",
-    quality:
-      capabilities.lowPerformance || preferences.quality === "low" || mode === "balanced"
-        ? ("low" as const)
-        : ("high" as const),
+    animate: mode !== "still" && !preferences.paused && conditions.visible,
     characterVisible: preferences.characterVisible,
-    sound: preferences.sound && capabilities.visible && !preferences.paused,
-    /** Skip cinematic and model preloads; models still load when a visitor asks for them. */
-    saveData: Boolean(capabilities.saveData),
+    sound: preferences.sound && conditions.visible && !preferences.paused,
   };
-}
-
-/** Use only reviewed runtime assets. High-poly source files are never selected implicitly. */
-export function getCharacterAsset(
-  world: WorldDefinition,
-  quality: "low" | "high",
-): WorldAsset | null {
-  const asset = quality === "low" ? world.assets.character.mobile : world.assets.character.desktop;
-  return asset?.status === "approved" ? asset : null;
 }
 
 /**
  * Scene colours that have a matching theme token. Sky and horizon are scene-only: no theme
- * token describes them, and lighting always needs concrete colours for the renderer.
+ * token describes them.
  */
 export const worldThemeTokens = {
   surface: "--anuime-surface",

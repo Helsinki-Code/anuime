@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "id": "saved-with-camera",
+  "name": "Untitled scene",
+  "world": "kira",
+  "recipe": {
+    "version": 2,
+    "colorSystem": "kira",
+    "shapeSystem": "kira",
+    "structureSystem": "kira",
+    "motionSystem": "kira",
+    "density": "comfortable",
+    "motionLevel": "expressive",
+    "mode": "system"
+  },
+  "lighting": "dark",
+  "sections": [],
+  "attribution": [],
+  "direction": {
+    "version": 1,
+    "character": "kira",
+    "clip": "kira.greeting.studies-then-nods",
+    "voiceLine": "kira.greeting.1",
+    "subtitles": true,
+    "weaponVisible": false,
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "scale": 1.1,
+    "camera": "close",
+    "speed": 1,
+    "loop": false,
+    "easing": "decisive",
+    "rules": [
+      {
+        "id": "rule-success",
+        "when": {
+          "trigger": "success"
+        },
+        "actions": [
+          {
+            "type": "play-clip",
+            "clip": "kira.celebration.hair-brush-after-the-cut"
+          },
+          {
+            "type": "particles",
+            "effect": "sparks"
+          },
+          {
+            "type": "toast",
+            "tone": "success",
+            "title": "Checkout complete"
+          },
+          {
+            "type": "voice",
+            "line": "kira.success.1"
+          },
+          {
+            "type": "return-idle"
+          }
+        ]
+      }
+    ],
+    "timeline": {
+      "duration": 6000,
+      "tracks": [
+        {
+          "id": "track-components",
+          "kind": "components",
+          "keyframes": []
+        },
+        {
+          "id": "track-character",
+          "kind": "character",
+          "keyframes": [
+            {
+              "id": "kf-greet",
+              "at": 0,
+              "duration": 2400,
+              "value": "kira.greeting.studies-then-nods"
+            }
+          ]
+        },
+        {
+          "id": "track-dialogue",
+          "kind": "dialogue",
+          "keyframes": [
+            {
+              "id": "kf-line",
+              "at": 400,
+              "duration": 2200,
+              "value": "kira.greeting.1"
+            }
+          ]
+        },
+        {
+          "id": "track-camera",
+          "kind": "camera",
+          "keyframes": [
+            {
+              "id": "kf-cam",
+              "at": 0,
+              "duration": 6000,
+              "value": "medium"
+            }
+          ]
+        },
+        {
+          "id": "track-effects",
+          "kind": "effects",
+          "keyframes": []
+        }
+      ]
+    }
+  }
+}

@@ -67,7 +67,7 @@ What you get:
 - Its own CLI: `npx anuime add scramble-text`.
 - A remote [MCP server](/docs/mcp) that lets agents fetch components and review their output against each character's rules.
 
-![The AnUIme motion page showing Kira's thirty authored motion clips](/articles/magic-ui-alternatives/motion.webp "The Motion page. Every character has its own authored clips, grouped by purpose: entrances, attention, success and error.")
+![The AnUIme themes page comparing dialogs, typography and motion for Kira, Mochi and Atlas](/articles/magic-ui-alternatives/motion.webp "The Themes page. The Motion row replays each character's own timing: Kira is rapid, Mochi is elastic, Atlas is weighted.")
 
 **Pricing:** components are free under MIT. [Pro](/pro) adds 40 production screens for $49 a year, and full [templates](/templates) start at $79 one-time.
 

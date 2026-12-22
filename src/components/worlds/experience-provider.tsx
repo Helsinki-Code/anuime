@@ -15,7 +15,6 @@ interface ExperienceContextValue {
   resolved: ReturnType<typeof resolveExperience>;
   reducedMotion: boolean;
   storageUnavailable: boolean;
-  reportSlowGraphics: () => void;
 }
 const ExperienceContext = createContext<ExperienceContextValue | null>(null);
 
@@ -25,8 +24,6 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   const [storageUnavailable, setStorageUnavailable] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
   const [visible, setVisible] = useState(false);
-  const [lowPerformance, setLowPerformance] = useState(false);
-  const [saveData, setSaveData] = useState(false);
 
   useEffect(() => {
     try {
@@ -48,9 +45,6 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
         setStorageUnavailable(true);
       }
     };
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
-      .connection;
-    setSaveData(Boolean(connection?.saveData));
     syncMotion();
     syncVisibility();
     setReady(true);
@@ -77,33 +71,15 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
     }
   }, [preferences, ready]);
 
-  const reportSlowGraphics = useCallback(() => setLowPerformance(true), []);
   const value = useMemo(
     () => ({
       preferences,
       update,
       reducedMotion,
       storageUnavailable,
-      reportSlowGraphics,
-      resolved: resolveExperience(preferences, {
-        reducedMotion,
-        graphics: ready,
-        visible,
-        lowPerformance,
-        saveData,
-      }),
+      resolved: resolveExperience(preferences, { reducedMotion, visible }),
     }),
-    [
-      preferences,
-      update,
-      reducedMotion,
-      storageUnavailable,
-      reportSlowGraphics,
-      ready,
-      visible,
-      lowPerformance,
-      saveData,
-    ],
+    [preferences, update, reducedMotion, storageUnavailable, visible],
   );
   return <ExperienceContext.Provider value={value}>{children}</ExperienceContext.Provider>;
 }
@@ -127,7 +103,6 @@ export function ExperienceControls() {
           }
         >
           <option value="cinematic">Cinematic</option>
-          <option value="balanced">Balanced</option>
           <option value="still">Still</option>
         </select>
       </label>

@@ -102,6 +102,7 @@ export const directorTriggers = [
   "error",
   "idle-timeout",
 ] as const;
+/** Kept so scenes saved with camera settings still open. Nothing reads them any more. */
 export const directorCameras = ["wide", "medium", "close", "low-angle"] as const;
 export const directorEasings = ["linear", "decisive", "elastic", "weighted"] as const;
 export const directorEffects = ["sparks", "pearls", "grid"] as const;
@@ -114,10 +115,12 @@ export const timelineTrackKinds = [
 ] as const;
 export type DirectorTrigger = (typeof directorTriggers)[number];
 export type DirectorAction =
+  /** Kept so saved scenes still open; it has no effect. */
   | { type: "play-clip"; clip: string }
   | { type: "particles"; effect: (typeof directorEffects)[number] }
   | { type: "toast"; tone: "info" | "success" | "error"; title: string }
   | { type: "voice"; line: string }
+  /** Kept so saved scenes still open; it has no effect. */
   | { type: "return-idle" };
 export interface DirectorRule {
   id: string;
@@ -129,7 +132,7 @@ export interface TimelineKeyframe {
   /** Milliseconds from the start of the timeline. */
   at: number;
   duration: number;
-  /** Clip id, line id, camera preset, effect or component node id, depending on the track. */
+  /** Line id, effect or component node id, depending on the track. */
   value: string;
 }
 export interface TimelineTrack {
@@ -140,14 +143,17 @@ export interface TimelineTrack {
 export interface CharacterDirectionV1 {
   version: 1;
   character: AnuimeCharacter;
-  clip: string;
+  /** Only in scenes saved before 2026-12-22. Kept when the scene is saved again, never read. */
+  clip?: string;
   voiceLine: string | null;
   subtitles: boolean;
-  weaponVisible: boolean;
+  /** Only in scenes saved before 2026-12-22. Kept when the scene is saved again, never read. */
+  weaponVisible?: boolean;
   /** Offset within the stage, -1 to 1 on each axis. */
   position: { x: number; y: number };
   scale: number;
-  camera: (typeof directorCameras)[number];
+  /** Only in scenes saved before 2026-12-22. Kept when the scene is saved again, never read. */
+  camera?: (typeof directorCameras)[number];
   speed: number;
   loop: boolean;
   easing: (typeof directorEasings)[number];
@@ -266,13 +272,13 @@ const directionSchema = z
   .object({
     version: z.literal(1),
     character: z.enum(anuimeCharacters),
-    clip: shortText,
+    clip: shortText.optional(),
     voiceLine: shortText.nullable(),
     subtitles: z.boolean(),
-    weaponVisible: z.boolean(),
+    weaponVisible: z.boolean().optional(),
     position: z.object({ x: z.number().min(-1).max(1), y: z.number().min(-1).max(1) }).strict(),
     scale: z.number().min(0.5).max(1.5),
-    camera: z.enum(directorCameras),
+    camera: z.enum(directorCameras).optional(),
     speed: z.number().min(0.25).max(2),
     loop: z.boolean(),
     easing: z.enum(directorEasings),

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/creators/")({
     getSeoHead({
       title: "Create and sell your own anime character — AnUIme creators",
       description:
-        "Pay $999 once and AnUIme designs, rigs and builds your own anime character with a component kit and page. Set your price and keep 80% of every sale.",
+        "Pay $999 once and AnUIme designs, draws and builds your own anime character with a component kit and page. Set your price and keep 80% of every sale.",
       path: "/creators",
       jsonLd: [
         getBreadcrumbJsonLd([

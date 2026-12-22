@@ -80,11 +80,24 @@
   height: clamp(230px, 28vw, 380px);
   width: 100%;
   padding: 0;
-  background: #130f22;
+  /* A soft light in the character's colour, so a black coat still stands out. */
+  background: radial-gradient(
+      closest-side at 50% 42%,
+      color-mix(in srgb, var(--starter-glow, #9a78ff) 62%, transparent),
+      color-mix(in srgb, var(--starter-glow, #9a78ff) 24%, transparent) 60%,
+      transparent
+    )
+    #130f22;
   color: white;
   text-align: left;
   border: none;
   border-radius: 10px;
+}
+.starter-art[data-world="mochi"] {
+  --starter-glow: #e27fa3;
+}
+.starter-art[data-world="atlas"] {
+  --starter-glow: #5ad1e6;
 }
 .starter-art img,
 .studio-assets img {
@@ -825,4 +838,18 @@
 }
 .component-playground-stage[data-motion="calm"] * {
   animation-iteration-count: 1 !important;
+}
+
+/* The director's figure stands in clear light: no fade over it, and a glow in its own colour. */
+.director-stage .world-stage-character[data-slotted] {
+  mask-image: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--world-accent) 40%, transparent),
+    color-mix(in srgb, var(--world-accent) 15%, transparent) 60%,
+    transparent
+  );
+}
+.director-stage .world-stage-scrim {
+  display: none;
 }

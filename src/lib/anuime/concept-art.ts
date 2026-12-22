@@ -4,7 +4,7 @@ import type { CharacterId } from "./characters";
  * Approved concept art (2026-12-18 concept sheets and site mockups), cut into the pieces the
  * Home, Components and Character pages use. Crops live in public/characters/concepts/ and are
  * made by cutting the sheets, never by redrawing them. The character bibles stay canonical when
- * a sheet disagrees with them (for example Kira's Signal Stitch sheet draws long hair).
+ * a sheet disagrees with them.
  */
 export interface ConceptOutfit {
   id: string;
@@ -21,8 +21,8 @@ export interface ConceptExpression {
 export interface CharacterConceptArt {
   /** Wide painted scene of the character by day and by night, for large areas. */
   scene: { day: string; night: string };
-  /** Rooftop, atelier or hangar scene behind the character, used by the home hero. */
-  heroScene: string;
+  /** Action drawing with the whole weapon, shown whole over the world on the home stage. */
+  stage: { src: string; width: number; height: number };
   /** Short line shown in the subtitle bubble next to the hero character. */
   bubble: string;
   /** What the companion says when a component is summoned. */
@@ -86,7 +86,7 @@ const atlasFaces = [
 export const conceptArt: Record<CharacterId, CharacterConceptArt> = {
   kira: {
     scene: scene("kira"),
-    heroScene: `${base}kira-hero-scene.webp`,
+    stage: { src: "/characters/cast/kira2.webp", width: 1000, height: 530 },
     bubble: "One clean cut.",
     summonLine: "Clean.",
     ask: "Ask Kira",
@@ -104,7 +104,7 @@ export const conceptArt: Record<CharacterId, CharacterConceptArt> = {
   },
   mochi: {
     scene: scene("mochi"),
-    heroScene: `${base}mochi-hero-scene.webp`,
+    stage: { src: "/characters/cast/mochi2.webp", width: 520, height: 585 },
     bubble: "Make a wish!",
     summonLine: "It bloomed!",
     ask: "Ask Mochi",
@@ -122,7 +122,7 @@ export const conceptArt: Record<CharacterId, CharacterConceptArt> = {
   },
   atlas: {
     scene: scene("atlas"),
-    heroScene: `${base}atlas-hero-scene.webp`,
+    stage: { src: "/characters/cast/atlas2.webp", width: 640, height: 493 },
     bubble: "Give me the impossible.",
     summonLine: "Small fix.",
     ask: "Ask Atlas",

@@ -43,8 +43,8 @@ export function CreatorsOffer({
             <p className="page-eyebrow">AnUIme creators</p>
             <h1>Your own anime character, built with us and sold on AnUIme.</h1>
             <p className="cr-lede">
-              Pay once. We design your character, rig it in 3D, build its component kit and give it
-              a page. You set the price and keep {CREATOR_SHARE}% of every sale.
+              Pay once. We design your character, draw its poses and powers, build its component kit
+              and give it a page. You set the price and keep {CREATOR_SHARE}% of every sale.
             </p>
             <div className="cr-fact">
               <span>
@@ -74,7 +74,12 @@ export function CreatorsOffer({
           </div>
           <div className="cr-cast">
             {characterIds.map((id) => (
-              <img key={id} src={characterCutout(id)} alt={characterSystems[id].keyArt.alt} />
+              <img
+                key={id}
+                src={characterCutout(id)}
+                alt={characterSystems[id].keyArt.alt}
+                data-character={id}
+              />
             ))}
           </div>
         </section>
@@ -112,7 +117,7 @@ export function CreatorsOffer({
               personality, world and voice.
             </li>
             <li>
-              <b>We build, you approve</b>Reference sheets first, then the rig, motion, components
+              <b>We build, you approve</b>Reference sheets first, then the poses, powers, components
               and story. Every character passes our review and originality check.
             </li>
             <li>

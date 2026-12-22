@@ -130,7 +130,6 @@ export function getMarketingPageSeo(path: string): MarketingPageSeo {
 export const additionalSitemapPaths = [
   "/story",
   "/themes",
-  "/motion",
   "/quality",
   "/design-philosophy",
 ] as const;

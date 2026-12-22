@@ -159,6 +159,19 @@
   object-fit: contain;
   object-position: center bottom;
   transition: transform 300ms;
+  /* A soft light in the character's colour, so a black coat still stands out. */
+  background: radial-gradient(
+    closest-side at 50% 58%,
+    color-mix(in srgb, var(--cr-glow, #9a78ff) 62%, transparent),
+    color-mix(in srgb, var(--cr-glow, #9a78ff) 24%, transparent) 60%,
+    transparent
+  );
+}
+.cr-cast img[data-character="mochi"] {
+  --cr-glow: #e27fa3;
+}
+.cr-cast img[data-character="atlas"] {
+  --cr-glow: #5ad1e6;
 }
 .cr-cast img:hover {
   transform: scale(1.03);

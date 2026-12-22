@@ -40,7 +40,7 @@ Each flagship implements a complete local sample workflow with coherent data. Ga
 
 ## Documentation
 
-Readable article column with searchable navigation, breadcrumb, in-page headings, code examples, and integration troubleshooting. Character identity appears in typography, framing, and restrained artwork. Do not run ambient 3D while reading long articles. Preserve registry/item URLs and provide migrations for breaking APIs.
+Readable article column with searchable navigation, breadcrumb, in-page headings, code examples, and integration troubleshooting. Character identity appears in typography, framing, and restrained artwork. Do not run ambient animation while reading long articles. Preserve registry/item URLs and provide migrations for breaking APIs.
 
 ## Verification evidence
 

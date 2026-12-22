@@ -4,13 +4,7 @@ import type { CSSProperties } from "react";
 import { designSystemKits } from "@/components/universe/design-system-kits";
 import { useUniverse } from "@/components/universe/universe-provider";
 import { WorldStage } from "@/components/worlds/world-stage";
-import {
-  directorCameras,
-  directorEasings,
-  directorEffects,
-  directorTriggers,
-  timelineTrackKinds,
-} from "@/lib/anuime/scenes";
+import { directorEasings, directorEffects, directorTriggers } from "@/lib/anuime/scenes";
 import type {
   CharacterDirectionV1,
   DirectorAction,
@@ -19,32 +13,27 @@ import type {
   SceneDocumentV1,
   SceneNode,
   TimelineKeyframe,
+  TimelineTrack,
 } from "@/lib/anuime/scenes";
 import {
   actionsFor,
   activeKeyframes,
   characterCanon,
   addKeyframe,
-  clipCategories,
-  clipInventory,
   createDirection,
   dialogue,
   directionWarnings,
   estimateLineMs,
+  hasRetiredSettings,
+  isRetiredAction,
+  isRetiredTrack,
   removeKeyframe,
   retargetDirection,
   setTimelineDuration,
   updateKeyframe,
 } from "@/lib/anuime/universe";
-import { characterCues, worldIds } from "@/lib/anuime/worlds";
-import type { CharacterCue } from "@/lib/anuime/worlds";
+import { worldIds } from "@/lib/anuime/worlds";
 
-const cameraFrame: Record<CharacterDirectionV1["camera"], { size: number; lift: number }> = {
-  wide: { size: 0.62, lift: 0 },
-  medium: { size: 0.86, lift: 0 },
-  close: { size: 1.3, lift: -0.18 },
-  "low-angle": { size: 1, lift: 0.08 },
-};
 const easingCss: Record<CharacterDirectionV1["easing"], string> = {
   linear: "linear",
   decisive: "cubic-bezier(.2,.9,.1,1)",
@@ -73,9 +62,6 @@ function componentNodes(scene: SceneDocumentV1) {
 
 const fxStyle = (index: number): CSSProperties & { "--i": number } => ({ "--i": index });
 
-const asCue = (runtimeClip: string): CharacterCue =>
-  characterCues.find((cue) => cue === runtimeClip) ?? "idle";
-
 let sequence = 0;
 const newId = (prefix: string) =>
   `${prefix}-${Date.now().toString(36)}${(sequence++).toString(36)}`;
@@ -94,8 +80,8 @@ export function CharacterDirector({
       <div className="director-empty">
         <h2>Character Director</h2>
         <p>
-          Add a character to direct their pose, clip, voice line, camera and reactions to what
-          happens in this scene.
+          Add a character to direct their position, voice line and reactions to what happens in this
+          scene.
         </p>
         <button
           type="button"
@@ -120,7 +106,6 @@ function DirectorWorkspace({
 }) {
   const { audio } = useUniverse();
   const character = direction.character;
-  const clips = clipInventory[character];
   const lines = dialogue[character];
   const language = audio.subtitles.ja && !audio.subtitles.en ? "ja" : "en";
   const nodes = useMemo(() => componentNodes(scene), [scene]);
@@ -128,28 +113,19 @@ function DirectorWorkspace({
   const Toast = designSystemKits[character].Toast;
 
   // Live preview state, driven either by rule tests or by timeline playback.
-  const [clipId, setClipId] = useState(direction.clip);
-  const [pulse, setPulse] = useState(0);
   const [subtitle, setSubtitle] = useState<string | null>(null);
   const [toast, setToast] = useState<{ tone: "info" | "success" | "error"; title: string } | null>(
     null,
   );
   const [effect, setEffect] = useState<{ name: string; key: number } | null>(null);
-  const [cameraOverride, setCameraOverride] = useState<CharacterDirectionV1["camera"] | null>(null);
   const [highlight, setHighlight] = useState<string | null>(null);
-  const [show3d, setShow3d] = useState(false);
   const timers = useRef<number[]>([]);
   const clearTimers = () => {
     timers.current.forEach((id) => window.clearTimeout(id));
     timers.current = [];
   };
   useEffect(() => clearTimers, []);
-  useEffect(() => setClipId(direction.clip), [direction.clip]);
 
-  const playClip = useCallback((id: string) => {
-    setClipId(id);
-    setPulse((value) => value + 1);
-  }, []);
   const lineText = useCallback(
     (id: string) => {
       const line = lines.find((item) => item.id === id);
@@ -158,44 +134,21 @@ function DirectorWorkspace({
     [lines, language],
   );
 
-  // Clips play in sequence; effects, toasts and lines start alongside the clip before them;
-  // return-idle waits until every clip and line has finished.
+  // Every action of a rule starts together; toasts and lines clear themselves.
   const run = (actions: DirectorAction[]) => {
     clearTimers();
-    let nextClipAt = 0;
-    let lastClipStart = 0;
-    let end = 0;
-    const at = (delay: number, fn: () => void) => {
-      if (delay <= 0) fn();
-      else timers.current.push(window.setTimeout(fn, delay));
-    };
+    const later = (delay: number, fn: () => void) =>
+      timers.current.push(window.setTimeout(fn, delay));
     for (const action of actions) {
-      if (action.type === "play-clip") {
-        const clip = clips.find((item) => item.id === action.clip);
-        const length = Math.round(((clip?.durationSeconds ?? 1.5) * 1000) / direction.speed);
-        const start = nextClipAt;
-        at(start, () => playClip(action.clip));
-        lastClipStart = start;
-        nextClipAt = start + length;
-        end = Math.max(end, nextClipAt);
-      } else if (action.type === "particles") {
-        at(lastClipStart, () => setEffect({ name: action.effect, key: Date.now() }));
-      } else if (action.type === "toast") {
-        at(lastClipStart, () => setToast({ tone: action.tone, title: action.title }));
-        at(lastClipStart + 2800, () => setToast(null));
-        end = Math.max(end, lastClipStart + 2800);
-      } else if (action.type === "voice") {
+      if (action.type === "particles") setEffect({ name: action.effect, key: Date.now() });
+      else if (action.type === "toast") {
+        setToast({ tone: action.tone, title: action.title });
+        later(2800, () => setToast(null));
+      } else if (action.type === "voice" && direction.subtitles) {
         const line = lineText(action.line);
-        if (line && direction.subtitles) {
-          at(lastClipStart, () => setSubtitle(line.text));
-          at(lastClipStart + line.ms, () => setSubtitle(null));
-        }
-        end = Math.max(end, lastClipStart + (line?.ms ?? 0));
-      } else if (action.type === "return-idle") {
-        at(end, () => {
-          if (!direction.loop)
-            playClip(clips.find((item) => item.category === "idle")?.id ?? direction.clip);
-        });
+        if (!line) continue;
+        setSubtitle(line.text);
+        later(line.ms, () => setSubtitle(null));
       }
     }
   };
@@ -228,8 +181,6 @@ function DirectorWorkspace({
   const timelineDriven = playing || time > 0;
   useEffect(() => {
     if (!timelineDriven) return;
-    if (active.character && active.character.value !== clipId) playClip(active.character.value);
-    setCameraOverride(directorCameras.find((camera) => camera === active.camera?.value) ?? null);
     setSubtitle(
       active.dialogue && direction.subtitles
         ? (lineText(active.dialogue.value)?.text ?? null)
@@ -237,13 +188,7 @@ function DirectorWorkspace({
     );
     setHighlight(active.components?.value ?? null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    active.character?.id,
-    active.camera?.id,
-    active.dialogue?.id,
-    active.components?.id,
-    timelineDriven,
-  ]);
+  }, [active.dialogue?.id, active.components?.id, timelineDriven]);
   const effectFrame = active.effects?.id;
   useEffect(() => {
     if (effectFrame && active.effects) setEffect({ name: active.effects.value, key: Date.now() });
@@ -251,18 +196,15 @@ function DirectorWorkspace({
   }, [effectFrame]);
 
   const update = (patch: Partial<CharacterDirectionV1>) => onChange({ ...direction, ...patch });
-  const camera = cameraOverride ?? direction.camera;
-  const frameSpec = cameraFrame[camera];
-  const size = Math.min(1.4, frameSpec.size * direction.scale);
+  const size = Math.min(1.4, 0.86 * direction.scale);
   const slotStyle: CSSProperties = {
     width: `${Math.round(size * 46)}%`,
     height: `${Math.round(size * 92)}%`,
     left: `${50 + direction.position.x * 30}%`,
-    bottom: `${(-direction.position.y * 20 + frameSpec.lift * 100) | 0}%`,
+    bottom: `${(-direction.position.y * 20) | 0}%`,
     transition: `all ${Math.round(420 / direction.speed)}ms ${easingCss[direction.easing]}`,
   };
-  const layoutKey = `${camera}:${direction.position.x}:${direction.position.y}:${direction.scale}`;
-  const clip = clips.find((item) => item.id === clipId);
+  const layoutKey = `${direction.position.x}:${direction.position.y}:${direction.scale}`;
 
   // Keyframe selection.
   const [selectedFrame, setSelectedFrame] = useState<{ track: string; frame: string } | null>(null);
@@ -274,16 +216,12 @@ function DirectorWorkspace({
   const selectedTrack = direction.timeline.tracks.find(
     (track) => track.id === selectedFrame?.track,
   );
-  const valuesFor = (kind: (typeof timelineTrackKinds)[number]) =>
-    kind === "character"
-      ? clips.map((item) => ({ value: item.id, label: `${item.category} · ${item.label}` }))
-      : kind === "dialogue"
-        ? lines.map((item) => ({ value: item.id, label: `${item.event} · ${item.text.en}` }))
-        : kind === "camera"
-          ? directorCameras.map((value) => ({ value, label: value }))
-          : kind === "effects"
-            ? directorEffects.map((value) => ({ value, label: value }))
-            : nodes.map((node) => ({ value: node.id, label: node.label }));
+  const valuesFor = (kind: TimelineTrack["kind"]) =>
+    kind === "dialogue"
+      ? lines.map((item) => ({ value: item.id, label: `${item.event} · ${item.text.en}` }))
+      : kind === "effects"
+        ? directorEffects.map((value) => ({ value, label: value }))
+        : nodes.map((node) => ({ value: node.id, label: node.label }));
 
   return (
     <div className="director" data-character={character}>
@@ -291,9 +229,6 @@ function DirectorWorkspace({
         <WorldStage
           worldId={character}
           theme={scene.lighting}
-          model={show3d}
-          cue={asCue(clip?.runtimeClip ?? "idle")}
-          pulse={pulse}
           layoutKey={layoutKey}
           className={`director-stage anuime-system-${character}${scene.lighting === "dark" ? " dark" : ""}`}
         >
@@ -325,25 +260,10 @@ function DirectorWorkspace({
                 {subtitle}
               </p>
             ) : null}
-            <p className="director-readout">
-              {clip ? `${clip.category} · ${clip.label}` : "idle"} · {camera}
-              {direction.weaponVisible ? "" : " · weapon hidden"}
-              {highlight ? ` · focus ${highlight}` : ""}
-            </p>
+            {highlight ? <p className="director-readout">focus {highlight}</p> : null}
           </div>
         </WorldStage>
         <div className="director-stage-actions">
-          <button
-            type="button"
-            className="motion-chip"
-            aria-pressed={show3d}
-            onClick={() => setShow3d((value) => !value)}
-          >
-            {show3d ? "Show illustration" : "View in 3D"}
-          </button>
-          <button type="button" className="motion-chip" onClick={() => playClip(direction.clip)}>
-            Play clip
-          </button>
           {direction.voiceLine ? (
             <button
               type="button"
@@ -357,6 +277,12 @@ function DirectorWorkspace({
             Remove character
           </button>
         </div>
+        {hasRetiredSettings(direction) ? (
+          <p className="director-hint">
+            This scene was saved with clip or camera settings. They stay in the file, but they no
+            longer change anything.
+          </p>
+        ) : null}
         {warnings.length ? (
           <ul className="director-warnings" role="status">
             {warnings.map((warning) => (
@@ -385,22 +311,6 @@ function DirectorWorkspace({
           </select>
         </label>
         <label>
-          Pose and clip
-          <select value={direction.clip} onChange={(event) => update({ clip: event.target.value })}>
-            {clipCategories.map((category) => (
-              <optgroup key={category} label={category}>
-                {clips
-                  .filter((item) => item.category === category)
-                  .map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.label}
-                    </option>
-                  ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-        <label>
           Voice line
           <select
             value={direction.voiceLine ?? ""}
@@ -421,14 +331,6 @@ function DirectorWorkspace({
             onChange={(event) => update({ subtitles: event.target.checked })}
           />
           Subtitles
-        </label>
-        <label className="director-check">
-          <input
-            type="checkbox"
-            checked={direction.weaponVisible}
-            onChange={(event) => update({ weaponVisible: event.target.checked })}
-          />
-          Weapon visible
         </label>
         <label>
           Horizontal position <output>{direction.position.x.toFixed(2)}</output>
@@ -466,21 +368,6 @@ function DirectorWorkspace({
             value={direction.scale}
             onChange={(event) => update({ scale: Number(event.target.value) })}
           />
-        </label>
-        <label>
-          Camera angle
-          <select
-            value={direction.camera}
-            onChange={(event) =>
-              update({
-                camera: directorCameras.find((value) => value === event.target.value) ?? "medium",
-              })
-            }
-          >
-            {directorCameras.map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
         </label>
         <label>
           Animation speed <output>{direction.speed.toFixed(2)}×</output>
@@ -548,7 +435,7 @@ function DirectorWorkspace({
                   {
                     id: newId("rule"),
                     when: { trigger: "error" },
-                    actions: [{ type: "return-idle" }],
+                    actions: [{ type: "toast", tone: "error", title: "Something went wrong" }],
                   },
                 ],
               })
@@ -620,61 +507,63 @@ function DirectorWorkspace({
           <output>{(time / 1000).toFixed(2)}s</output>
         </label>
         <div className="director-tracks">
-          {direction.timeline.tracks.map((track) => (
-            <div key={track.id} className="director-track" data-kind={track.kind}>
-              <div className="director-track-head">
-                <span>{track.kind}</span>
-                <button
-                  type="button"
-                  aria-label={`Add ${track.kind} keyframe at playhead`}
-                  disabled={valuesFor(track.kind).length === 0}
-                  onClick={() => {
-                    const value = valuesFor(track.kind)[0]?.value;
-                    if (!value) return;
-                    const id = newId("kf");
-                    onChange(
-                      addKeyframe(direction, track.id, {
-                        id,
-                        at: Math.round(time),
-                        duration: 1000,
-                        value,
-                      }),
-                    );
-                    setSelectedFrame({ track: track.id, frame: id });
-                  }}
-                >
-                  +
-                </button>
-              </div>
-              <div className="director-lane">
-                <span
-                  className="director-playhead"
-                  aria-hidden="true"
-                  style={{ left: `${(time / direction.timeline.duration) * 100}%` }}
-                />
-                {track.keyframes.map((item) => (
+          {direction.timeline.tracks
+            .filter((track) => !isRetiredTrack(track))
+            .map((track) => (
+              <div key={track.id} className="director-track" data-kind={track.kind}>
+                <div className="director-track-head">
+                  <span>{track.kind}</span>
                   <button
-                    key={item.id}
                     type="button"
-                    className="director-key"
-                    aria-pressed={selectedFrame?.frame === item.id}
-                    aria-label={`${track.kind} keyframe ${item.value} at ${(item.at / 1000).toFixed(1)} seconds`}
-                    style={{
-                      left: `${(item.at / direction.timeline.duration) * 100}%`,
-                      width: `${(item.duration / direction.timeline.duration) * 100}%`,
-                    }}
+                    aria-label={`Add ${track.kind} keyframe at playhead`}
+                    disabled={valuesFor(track.kind).length === 0}
                     onClick={() => {
-                      setSelectedFrame({ track: track.id, frame: item.id });
-                      setPlaying(false);
-                      setTime(item.at);
+                      const value = valuesFor(track.kind)[0]?.value;
+                      if (!value) return;
+                      const id = newId("kf");
+                      onChange(
+                        addKeyframe(direction, track.id, {
+                          id,
+                          at: Math.round(time),
+                          duration: 1000,
+                          value,
+                        }),
+                      );
+                      setSelectedFrame({ track: track.id, frame: id });
                     }}
                   >
-                    {item.value.split(".").slice(1).join(" ") || item.value}
+                    +
                   </button>
-                ))}
+                </div>
+                <div className="director-lane">
+                  <span
+                    className="director-playhead"
+                    aria-hidden="true"
+                    style={{ left: `${(time / direction.timeline.duration) * 100}%` }}
+                  />
+                  {track.keyframes.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="director-key"
+                      aria-pressed={selectedFrame?.frame === item.id}
+                      aria-label={`${track.kind} keyframe ${item.value} at ${(item.at / 1000).toFixed(1)} seconds`}
+                      style={{
+                        left: `${(item.at / direction.timeline.duration) * 100}%`,
+                        width: `${(item.duration / direction.timeline.duration) * 100}%`,
+                      }}
+                      onClick={() => {
+                        setSelectedFrame({ track: track.id, frame: item.id });
+                        setPlaying(false);
+                        setTime(item.at);
+                      }}
+                    >
+                      {item.value.split(".").slice(1).join(" ") || item.value}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
         {selected && selectedTrack ? (
           <KeyframeEditor
@@ -753,13 +642,7 @@ function KeyframeEditor({
   );
 }
 
-const actionTypes: DirectorAction["type"][] = [
-  "play-clip",
-  "particles",
-  "toast",
-  "voice",
-  "return-idle",
-];
+const actionTypes: DirectorAction["type"][] = ["particles", "toast", "voice"];
 
 function RuleEditor({
   rule,
@@ -774,18 +657,13 @@ function RuleEditor({
   onChange: (rule: DirectorRule | null) => void;
   onTest: () => void;
 }) {
-  const clips = clipInventory[character];
   const lines = dialogue[character];
   const defaultAction = (type: DirectorAction["type"]): DirectorAction =>
-    type === "play-clip"
-      ? { type, clip: clips[0].id }
-      : type === "particles"
-        ? { type, effect: "sparks" }
-        : type === "toast"
-          ? { type, tone: "success", title: "Done" }
-          : type === "voice"
-            ? { type, line: lines[0].id }
-            : { type: "return-idle" };
+    type === "particles"
+      ? { type, effect: "sparks" }
+      : type === "voice"
+        ? { type, line: lines[0].id }
+        : { type: "toast", tone: "success", title: "Done" };
   const setAction = (index: number, action: DirectorAction | null) =>
     onChange({
       ...rule,
@@ -844,100 +722,90 @@ function RuleEditor({
         </button>
       </div>
       <ol className="director-actions">
-        {rule.actions.map((action, index) => (
-          <li key={`${index}-${action.type}`} className="director-row">
-            <span aria-hidden="true">→</span>
-            <select
-              aria-label="Action"
-              value={action.type}
-              onChange={(event) => {
-                const type = actionTypes.find((value) => value === event.target.value);
-                if (type) setAction(index, defaultAction(type));
-              }}
-            >
-              {actionTypes.map((type) => (
-                <option key={type}>{type}</option>
-              ))}
-            </select>
-            {action.type === "play-clip" ? (
+        {rule.actions.map((action, index) =>
+          isRetiredAction(action) ? null : (
+            <li key={`${index}-${action.type}`} className="director-row">
+              <span aria-hidden="true">→</span>
               <select
-                aria-label="Clip"
-                value={action.clip}
-                onChange={(event) => setAction(index, { ...action, clip: event.target.value })}
+                aria-label="Action"
+                value={action.type}
+                onChange={(event) => {
+                  const type = actionTypes.find((value) => value === event.target.value);
+                  if (type) setAction(index, defaultAction(type));
+                }}
               >
-                {clips.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.category} · {item.label}
-                  </option>
+                {actionTypes.map((type) => (
+                  <option key={type}>{type}</option>
                 ))}
               </select>
-            ) : action.type === "particles" ? (
-              <select
-                aria-label="Effect"
-                value={action.effect}
-                onChange={(event) =>
-                  setAction(index, {
-                    ...action,
-                    effect:
-                      directorEffects.find((value) => value === event.target.value) ?? "sparks",
-                  })
-                }
-              >
-                {directorEffects.map((value) => (
-                  <option key={value}>{value}</option>
-                ))}
-              </select>
-            ) : action.type === "toast" ? (
-              <>
+              {action.type === "particles" ? (
                 <select
-                  aria-label="Tone"
-                  value={action.tone}
+                  aria-label="Effect"
+                  value={action.effect}
                   onChange={(event) =>
                     setAction(index, {
                       ...action,
-                      tone:
-                        event.target.value === "error"
-                          ? "error"
-                          : event.target.value === "info"
-                            ? "info"
-                            : "success",
+                      effect:
+                        directorEffects.find((value) => value === event.target.value) ?? "sparks",
                     })
                   }
                 >
-                  <option>success</option>
-                  <option>error</option>
-                  <option>info</option>
+                  {directorEffects.map((value) => (
+                    <option key={value}>{value}</option>
+                  ))}
                 </select>
-                <input
-                  aria-label="Toast title"
-                  value={action.title}
-                  maxLength={160}
-                  onChange={(event) => setAction(index, { ...action, title: event.target.value })}
-                />
-              </>
-            ) : action.type === "voice" ? (
-              <select
-                aria-label="Line"
-                value={action.line}
-                onChange={(event) => setAction(index, { ...action, line: event.target.value })}
+              ) : action.type === "toast" ? (
+                <>
+                  <select
+                    aria-label="Tone"
+                    value={action.tone}
+                    onChange={(event) =>
+                      setAction(index, {
+                        ...action,
+                        tone:
+                          event.target.value === "error"
+                            ? "error"
+                            : event.target.value === "info"
+                              ? "info"
+                              : "success",
+                      })
+                    }
+                  >
+                    <option>success</option>
+                    <option>error</option>
+                    <option>info</option>
+                  </select>
+                  <input
+                    aria-label="Toast title"
+                    value={action.title}
+                    maxLength={160}
+                    onChange={(event) => setAction(index, { ...action, title: event.target.value })}
+                  />
+                </>
+              ) : action.type === "voice" ? (
+                <select
+                  aria-label="Line"
+                  value={action.line}
+                  onChange={(event) => setAction(index, { ...action, line: event.target.value })}
+                >
+                  {lines.map((line) => (
+                    <option key={line.id} value={line.id}>
+                      {line.event}: {line.text.en.slice(0, 50)}
+                    </option>
+                  ))}
+                </select>
+              ) : null}
+              <button
+                type="button"
+                aria-label="Remove action"
+                disabled={rule.actions.length <= 1}
+                onClick={() => setAction(index, null)}
               >
-                {lines.map((line) => (
-                  <option key={line.id} value={line.id}>
-                    {line.event}: {line.text.en.slice(0, 50)}
-                  </option>
-                ))}
-              </select>
-            ) : null}
-            <button
-              type="button"
-              aria-label="Remove action"
-              disabled={rule.actions.length <= 1}
-              onClick={() => setAction(index, null)}
-            >
-              ×
-            </button>
-          </li>
-        ))}
+                ×
+              </button>
+            </li>
+          ),
+        )}
       </ol>
       <button
         type="button"
