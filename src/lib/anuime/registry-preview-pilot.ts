@@ -139,21 +139,21 @@ const registryPreviewCoreConstruction = {
   },
   "anuime-checkbox": {
     kira: {
-      headline: "Kira signs the state change with one sharp cyan hairpin.",
+      headline: "Kira signs the state change with one sharp violet hairpin.",
       provenance:
         "Law: kira.hairpin, carrier “checkbox check.” The 16px square uses the nodeOrCheck radius (3px), a foreground fill, and a 10×8 accent mitered chevron.",
       lawIds: ["kira.hairpin"],
     },
     mochi: {
-      headline: "A restrained rose state keeps the control gracious and clear.",
+      headline: "A restrained sakura state keeps the control gracious and clear.",
       provenance:
-        "Law: mochi.gracious-never-sweet. No artifact claims this checkbox; geometry and color role only. The 16px square uses the declared 5px checkbox radius and rose only as selected-state feedback.",
+        "Law: mochi.gracious-never-sweet. No artifact claims this checkbox; geometry and color role only. The 16px square uses the declared 5px checkbox radius and sakura only as selected-state feedback.",
       lawIds: ["mochi.gracious-never-sweet"],
     },
     atlas: {
-      headline: "A compact cobalt plate makes selection feel switched on and structural.",
+      headline: "A compact blue plate makes selection feel switched on and structural.",
       provenance:
-        "Law: atlas.load-bearing. No artifact claims this checkbox; geometry and color role only. The 16px structural square uses the 3px construction radius and cobalt only for the selected state.",
+        "Law: atlas.load-bearing. No artifact claims this checkbox; geometry and color role only. The 16px structural square uses the 3px construction radius and blue only for the selected state.",
       lawIds: ["atlas.load-bearing"],
     },
   },
@@ -167,13 +167,13 @@ const registryPreviewCoreConstruction = {
     mochi: {
       headline: "Gold trims the record while pearls carry every status.",
       provenance:
-        "Laws: mochi.ribbon + mochi.pearl. Carriers: “table header” and “status dots.” The header closes with the gold rule; 6px rose, gold, or destructive pearls carry row state.",
+        "Laws: mochi.ribbon + mochi.pearl. Carriers: “table header” and “status dots.” The header closes with the lavender rule; 6px sakura, lavender, or destructive pearls carry row state.",
       lawIds: ["mochi.ribbon", "mochi.pearl"],
     },
     atlas: {
       headline: "Survey diamonds hold status. Mono type keeps the record exact.",
       provenance:
-        "Law: atlas.grid, carrier “status points.” Rows use 6×6 cobalt or destructive survey diamonds rotated 45°; the header follows the approved mono uppercase title-block treatment.",
+        "Law: atlas.grid, carrier “status points.” Rows use 6×6 blue or destructive survey diamonds rotated 45°; the header follows the approved mono uppercase title-block treatment.",
       lawIds: ["atlas.grid"],
     },
   },
@@ -185,15 +185,15 @@ const registryPreviewCoreConstruction = {
       lawIds: ["kira.shard"],
     },
     mochi: {
-      headline: "A restrained gold signal brings warmth to status without turning ornamental.",
+      headline: "A restrained lavender signal brings warmth to status without turning ornamental.",
       provenance:
-        "Law: mochi.star, carrier “error marker.” No original or Extended board claims a standalone alert; this approved derived mapping limits the small gold state marker to the alert’s leading severity position.",
+        "Law: mochi.star, carrier “error marker.” No original or Extended board claims a standalone alert; this approved derived mapping limits the small lavender state marker to the alert’s leading severity position.",
       lawIds: ["mochi.star"],
     },
     atlas: {
       headline: "A vertical beam anchors the message like a measured system readout.",
       provenance:
-        "Law: atlas.beam. No original or Extended board claims a standalone alert; this approved derived mapping applies the narrow cobalt beam only as the leading severity marker, keeping the surface load-bearing rather than decorative.",
+        "Law: atlas.beam. No original or Extended board claims a standalone alert; this approved derived mapping applies the narrow blue beam only as the leading severity marker, keeping the surface load-bearing rather than decorative.",
       lawIds: ["atlas.beam", "atlas.load-bearing"],
     },
   },
@@ -207,7 +207,7 @@ const registryPreviewCoreConstruction = {
     mochi: {
       headline: "A tiny pearl makes status feel precious, measured, and unmistakable.",
       provenance:
-        "Law: mochi.pearl, carrier “status dots.” Geometry: 22px intentional capsule with 11px inline padding and a 6px gold pearl; this is the board-authored badge exception, not general pill geometry.",
+        "Law: mochi.pearl, carrier “status dots.” Geometry: 22px intentional capsule with 11px inline padding and a 6px lavender pearl; this is the board-authored badge exception, not general pill geometry.",
       lawIds: ["mochi.pearl"],
     },
     atlas: {
@@ -225,15 +225,15 @@ const registryPreviewCoreConstruction = {
       lawIds: ["kira.collar", "kira.circuit"],
     },
     mochi: {
-      headline: "The action settles into focus through a localized rose veil.",
+      headline: "The action settles into focus through a localized sakura veil.",
       provenance:
-        "Law: mochi.veil, carrier “bloom focus.” Geometry: 36px height, 10px corners, and a restrained rose focus veil extending 14px from the control; warmth remains feedback at the interaction point.",
+        "Law: mochi.veil, carrier “bloom focus.” Geometry: 36px height, 10px corners, and a restrained sakura focus veil extending 14px from the control; warmth remains feedback at the interaction point.",
       lawIds: ["mochi.veil", "mochi.warmth-as-feedback"],
     },
     atlas: {
       headline: "Four brackets dock around the action and make focus feel structural.",
       provenance:
-        "Law: atlas.panel, carrier “dock focus.” Geometry: 36px height, 7px corners, a cobalt focus ring, and four 9×9px brackets seated 7px outside the control.",
+        "Law: atlas.panel, carrier “dock focus.” Geometry: 36px height, 7px corners, a blue focus ring, and four 9×9px brackets seated 7px outside the control.",
       lawIds: ["atlas.panel", "atlas.selection-structural"],
     },
   },
@@ -245,15 +245,15 @@ const registryPreviewCoreConstruction = {
       lawIds: ["kira.fringe", "kira.directional-angle"],
     },
     mochi: {
-      headline: "A fine gold ribbon trims the surface with atelier restraint.",
+      headline: "A fine lavender ribbon trims the surface with atelier restraint.",
       provenance:
-        "Law: mochi.ribbon, carrier “card rule.” Geometry: 14px corners and a 1px gold rule inset 20px from both sides at restrained opacity.",
+        "Law: mochi.ribbon, carrier “card rule.” Geometry: 14px corners and a 1px lavender rule inset 20px from both sides at restrained opacity.",
       lawIds: ["mochi.ribbon", "mochi.gracious-never-sweet"],
     },
     atlas: {
       headline: "A fading survey grid turns the card into a calm blueprint field.",
       provenance:
-        "Law: atlas.grid, carrier “card grid.” Geometry: 9px corners with a 16px repeating cobalt grid confined to the top 64px and masked downward.",
+        "Law: atlas.grid, carrier “card grid.” Geometry: 9px corners with a 16px repeating blue grid confined to the top 64px and masked downward.",
       lawIds: ["atlas.grid", "atlas.load-bearing"],
     },
   },
@@ -265,15 +265,15 @@ const registryPreviewCoreConstruction = {
       lawIds: ["kira.fringe", "kira.directional-angle"],
     },
     mochi: {
-      headline: "A soft veil quiets the room while a gold ribbon holds the conversation.",
+      headline: "A soft veil quiets the room while a lavender ribbon holds the conversation.",
       provenance:
-        "Laws: mochi.veil + mochi.ribbon, carriers “dialog scrim” and structural gold rule. Geometry: 14px panel corners, 22px padding, a warm veil scrim, and a 1px top rule inset 20px.",
+        "Laws: mochi.veil + mochi.ribbon, carriers “dialog scrim” and structural lavender rule. Geometry: 14px panel corners, 22px padding, a warm veil scrim, and a 1px top rule inset 20px.",
       lawIds: ["mochi.veil", "mochi.ribbon"],
     },
     atlas: {
-      headline: "Cobalt brackets dock the dialog into place like a secured console.",
+      headline: "Blue brackets dock the dialog into place like a secured console.",
       provenance:
-        "Law: atlas.panel, carrier “dialog corners.” Geometry: 9px panel corners, 22px padding, and 2px cobalt brackets seated at the panel corners.",
+        "Law: atlas.panel, carrier “dialog corners.” Geometry: 9px panel corners, 22px padding, and 2px blue brackets seated at the panel corners.",
       lawIds: ["atlas.panel", "atlas.load-bearing"],
     },
   },
@@ -287,13 +287,13 @@ const registryPreviewCoreConstruction = {
     mochi: {
       headline: "A small crescent guides the eye through the menu with a gracious rhythm.",
       provenance:
-        "Law: mochi.crescent, carrier “menu marker.” Geometry: the 32px hovered row receives a leading 10×10px rose crescent inside a 12px menu surface.",
+        "Law: mochi.crescent, carrier “menu marker.” Geometry: the 32px hovered row receives a leading 10×10px sakura crescent inside a 12px menu surface.",
       lawIds: ["mochi.crescent"],
     },
     atlas: {
       headline: "A survey diamond makes the active command read like a plotted coordinate.",
       provenance:
-        "Law: atlas.grid, carrier “menu marker.” Geometry: the 32px hovered row receives a leading 6×6px cobalt survey diamond inside a 7px menu surface.",
+        "Law: atlas.grid, carrier “menu marker.” Geometry: the 32px hovered row receives a leading 6×6px blue survey diamond inside a 7px menu surface.",
       lawIds: ["atlas.grid"],
     },
   },
@@ -327,13 +327,13 @@ const registryPreviewCoreConstruction = {
     mochi: {
       headline: "Five strung pearls make progress feel calm, tactile, and complete.",
       provenance:
-        "Law: mochi.pearl, carrier “progress beads.” Geometry: a 2px gold track with five 8px beads; completed beads fill rose while pending beads retain a gold outline.",
+        "Law: mochi.pearl, carrier “progress beads.” Geometry: a 2px lavender track with five 8px beads; completed beads fill sakura while pending beads retain a lavender outline.",
       lawIds: ["mochi.pearl"],
     },
     atlas: {
       headline: "Ten strap segments measure progress with deliberate structural cadence.",
       provenance:
-        "Law: atlas.strap, carrier “progress segments.” Geometry: ten equal 5px segments with 3px gaps; completed segments fill cobalt and pending segments retain the border fill.",
+        "Law: atlas.strap, carrier “progress segments.” Geometry: ten equal 5px segments with 3px gaps; completed segments fill blue and pending segments retain the border fill.",
       lawIds: ["atlas.strap"],
     },
   },
@@ -365,15 +365,15 @@ const registryPreviewCoreConstruction = {
       lawIds: ["kira.earring"],
     },
     mochi: {
-      headline: "A gold-rimmed pearl carries the value with quiet tactile warmth.",
+      headline: "A lavender-rimmed pearl carries the value with quiet tactile warmth.",
       provenance:
-        "Law: mochi.pearl, carrier “slider thumb.” Geometry: a 14px circular surface thumb with a 1.5px gold rim over a 3px rose track.",
+        "Law: mochi.pearl, carrier “slider thumb.” Geometry: a 14px circular surface thumb with a 1.5px lavender rim over a 3px sakura track.",
       lawIds: ["mochi.pearl"],
     },
     atlas: {
       headline: "A powered core ring fixes the value to a clear structural point.",
       provenance:
-        "Law: atlas.core, carrier “slider thumb.” Geometry: a 14px circular thumb with a 2px cobalt rim and 4px centered core over a 3px track.",
+        "Law: atlas.core, carrier “slider thumb.” Geometry: a 14px circular thumb with a 2px blue rim and 4px centered core over a 3px track.",
       lawIds: ["atlas.core"],
     },
   },
@@ -385,9 +385,9 @@ const registryPreviewCoreConstruction = {
       lawIds: ["kira.strap", "kira.no-pills"],
     },
     mochi: {
-      headline: "A gold-rimmed pearl slides through the clasp with gracious clarity.",
+      headline: "A lavender-rimmed pearl slides through the clasp with gracious clarity.",
       provenance:
-        "Laws: mochi.clasp + mochi.pearl, carriers “switch” and pearl state. Geometry: a 40×22px soft-rectangular clasp track and a 16px circular thumb with a 1.5px gold rim.",
+        "Laws: mochi.clasp + mochi.pearl, carriers “switch” and pearl state. Geometry: a 40×22px soft-rectangular clasp track and a 16px circular thumb with a 1.5px lavender rim.",
       lawIds: ["mochi.clasp", "mochi.pearl"],
     },
     atlas: {
@@ -405,15 +405,15 @@ const registryPreviewCoreConstruction = {
       lawIds: ["kira.hairpin"],
     },
     mochi: {
-      headline: "A rose crescent rests beneath the active view with a softer cadence.",
+      headline: "A sakura crescent rests beneath the active view with a softer cadence.",
       provenance:
         "Law: mochi.crescent, carrier “tabs indicator.” Geometry: the active 30px trigger carries a 12×6px crescent curve centered 8px below.",
       lawIds: ["mochi.crescent"],
     },
     atlas: {
-      headline: "A cobalt strap seats the active view into the navigation structure.",
+      headline: "A blue strap seats the active view into the navigation structure.",
       provenance:
-        "Law: atlas.strap, carrier “tabs band.” Geometry: the active 36px trigger carries a 2px cobalt band inset 8px beneath it.",
+        "Law: atlas.strap, carrier “tabs band.” Geometry: the active 36px trigger carries a 2px blue band inset 8px beneath it.",
       lawIds: ["atlas.strap", "atlas.selection-structural"],
     },
   },
@@ -425,15 +425,15 @@ const registryPreviewCoreConstruction = {
       lawIds: ["kira.shard"],
     },
     mochi: {
-      headline: "One gold star makes the moment feel warm, clear, and earned.",
+      headline: "One lavender star makes the moment feel warm, clear, and earned.",
       provenance:
-        "Law: mochi.star, carrier “toast marker.” Geometry: one 12×12px gold four-point star leads the 340px notification; ornament remains limited to state.",
+        "Law: mochi.star, carrier “toast marker.” Geometry: one 12×12px lavender four-point star leads the 340px notification; ornament remains limited to state.",
       lawIds: ["mochi.star", "mochi.gracious-never-sweet"],
     },
     atlas: {
-      headline: "A vertical cobalt beam turns the notification into a precise readout.",
+      headline: "A vertical blue beam turns the notification into a precise readout.",
       provenance:
-        "Law: atlas.beam, carrier “toast marker.” Geometry: a 2.5×16px cobalt beam leads the 340px notification surface.",
+        "Law: atlas.beam, carrier “toast marker.” Geometry: a 2.5×16px blue beam leads the 340px notification surface.",
       lawIds: ["atlas.beam"],
     },
   },
@@ -445,9 +445,9 @@ const registryPreviewCoreConstruction = {
       lawIds: ["kira.strap", "kira.no-pills"],
     },
     mochi: {
-      headline: "A fine gold clasp holds the pressed state with quiet confidence.",
+      headline: "A fine lavender clasp holds the pressed state with quiet confidence.",
       provenance:
-        "Law: mochi.clasp, carrier “toggle group.” Geometry: a 32px control with 8px corners; pressed state receives the 1px gold clasp frame.",
+        "Law: mochi.clasp, carrier “toggle group.” Geometry: a 32px control with 8px corners; pressed state receives the 1px lavender clasp frame.",
       lawIds: ["mochi.clasp"],
     },
     atlas: {
@@ -485,7 +485,7 @@ const registryPreviewCoreConstruction = {
 const extendedHeadlines = {
   "anuime-radio-group": {
     kira: "Collar rings and circuit cores make every choice snap into focus.",
-    mochi: "Pearl choices settle into place with a fine gold clasp.",
+    mochi: "Pearl choices settle into place with a fine lavender clasp.",
     atlas: "Core rings and survey diamonds make selection exact.",
   },
   "anuime-select": {
@@ -494,7 +494,7 @@ const extendedHeadlines = {
     atlas: "A bracketed lens makes every selection feel instrument precise.",
   },
   "anuime-combobox": {
-    kira: "A cyan trace finds the match while a hairpin claims the active result.",
+    kira: "A violet trace finds the match while a hairpin claims the active result.",
     mochi: "Gold underlines the match and a crescent guides the active result.",
     atlas: "A measured lens plots matches like coordinates on a survey.",
   },
@@ -515,7 +515,7 @@ const extendedHeadlines = {
   },
   "anuime-date-control": {
     kira: "A faceted kite opens a date field built for fast precision.",
-    mochi: "A gold crescent gives date selection a softer point of entry.",
+    mochi: "A lavender crescent gives date selection a softer point of entry.",
     atlas: "A survey diamond turns the date field into a compact instrument.",
   },
   "anuime-calendar": {
@@ -530,43 +530,43 @@ const extendedHeadlines = {
   },
   "anuime-popover": {
     kira: "A faceted pointer pins the popover to its exact source.",
-    mochi: "A folded edge and gold rule make the popover feel gently placed.",
+    mochi: "A folded edge and lavender rule make the popover feel gently placed.",
     atlas: "Panel brackets seat the popover like a secured utility surface.",
   },
   "anuime-hover-card": {
     kira: "A 114° corner sweep gives the floating card immediate direction.",
-    mochi: "A quiet rose veil lets supporting detail arrive without interruption.",
+    mochi: "A quiet sakura veil lets supporting detail arrive without interruption.",
     atlas: "A fading blueprint grid turns context into a compact field note.",
   },
   "anuime-context-menu": {
     kira: "Hairpins and circuit rules make contextual actions fast to parse.",
-    mochi: "Crescents and gold dividers keep the menu gracious and clear.",
+    mochi: "Crescents and lavender dividers keep the menu gracious and clear.",
     atlas: "Survey markers organize every contextual action with measured weight.",
   },
   "anuime-menubar": {
     kira: "A connected strap makes the open command feel decisively owned.",
-    mochi: "A tailored clasp and gold underline hold the active menu in place.",
+    mochi: "A tailored clasp and lavender underline hold the active menu in place.",
     atlas: "A structural band makes the menubar read as one working system.",
   },
   "anuime-navigation-menu": {
     kira: "A hairpin leads into a viewport cut by Kira’s directional sweep.",
-    mochi: "A crescent opens a navigation surface finished with a gold rule.",
+    mochi: "A crescent opens a navigation surface finished with a lavender rule.",
     atlas: "A state band opens into a measured blueprint navigation field.",
   },
   "anuime-sidebar": {
     kira: "A live circuit rail turns navigation into a connected route.",
-    mochi: "A pearl strand and gold edge make navigation feel carefully composed.",
+    mochi: "A pearl strand and lavender edge make navigation feel carefully composed.",
     atlas: "Survey diamonds and a leading band make location unmistakable.",
   },
   "anuime-drawer": {
     kira: "A compact strap handle pulls the drawer in with decisive speed.",
-    mochi: "A gold clasp lets the drawer settle into view like a soft drape.",
+    mochi: "A lavender clasp lets the drawer settle into view like a soft drape.",
     atlas: "A segmented band handle gives the drawer deliberate mechanical weight.",
   },
   "anuime-sheet": {
     kira: "A directional fringe cuts the sheet cleanly from the viewport.",
-    mochi: "A warm veil and gold edge let the sheet arrive like a curtain.",
-    atlas: "A cobalt beam docks the sheet as a load-bearing panel.",
+    mochi: "A warm veil and lavender edge let the sheet arrive like a curtain.",
+    atlas: "A blue beam docks the sheet as a load-bearing panel.",
   },
   "anuime-alert-dialog": {
     kira: "One sharp shard gives the critical decision nowhere to hide.",
@@ -575,12 +575,12 @@ const extendedHeadlines = {
   },
   "anuime-command-palette": {
     kira: "A live input trace and hairpin marker make command search immediate.",
-    mochi: "A pearl caret and gold rule make command search feel composed.",
-    atlas: "A cobalt beam and survey marker turn commands into a precise console.",
+    mochi: "A pearl caret and lavender rule make command search feel composed.",
+    atlas: "A blue beam and survey marker turn commands into a precise console.",
   },
   "anuime-accordion": {
     kira: "Hairpins and circuit rules make every disclosure crisp and legible.",
-    mochi: "Crescents open along fine gold rules with an easy settling rhythm.",
+    mochi: "Crescents open along fine lavender rules with an easy settling rhythm.",
     atlas: "Bracket indicators and structural bands make depth explicit.",
   },
   "anuime-collapsible": {
@@ -610,7 +610,7 @@ const extendedHeadlines = {
   },
   "anuime-toolbar": {
     kira: "Connected plates and circuit dividers keep dense tools quick to scan.",
-    mochi: "Clasped controls and gold rules make the toolbar feel carefully tailored.",
+    mochi: "Clasped controls and lavender rules make the toolbar feel carefully tailored.",
     atlas: "Buckle plates and structural dividers organize every working tool.",
   },
   "anuime-spinner": {
@@ -635,12 +635,12 @@ const extendedHeadlines = {
   },
   "anuime-avatar": {
     kira: "A compact portrait plate and live circuit node make presence immediate.",
-    mochi: "A gold-rimmed pearl portrait makes presence feel personal and polished.",
+    mochi: "A lavender-rimmed pearl portrait makes presence feel personal and polished.",
     atlas: "A framed portrait plate and core ring make identity feel certified.",
   },
   "anuime-kbd": {
     kira: "A crisp key plate makes shortcuts feel fastened to the interface.",
-    mochi: "A fine gold clasp turns the keycap into a polished prompt.",
+    mochi: "A fine lavender clasp turns the keycap into a polished prompt.",
     atlas: "A mechanical key frame gives shortcuts tactile structural weight.",
   },
   "anuime-typography": {

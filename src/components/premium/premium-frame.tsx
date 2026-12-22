@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 
 import { CharacterThemeSurface } from "@/components/anuime-v2/system-preview";
+import { LiveControls } from "@/components/live-controls";
 import type { CharacterId } from "@/lib/anuime/characters";
 
 const widths = { desktop: "100%", tablet: "768px", phone: "390px" } as const;
@@ -58,7 +59,7 @@ export function PremiumFrame({
         style={{ maxWidth: widths[viewport] }}
       >
         <CharacterThemeSurface character={character} mode={mode} className="premium-app">
-          {children}
+          <LiveControls>{children}</LiveControls>
         </CharacterThemeSurface>
       </div>
     </section>

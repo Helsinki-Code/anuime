@@ -2,11 +2,12 @@
 name: anuime-theme-kira
 type: registry:theme
 title: "AnUIme Theme: Kira"
-description: "Kira’s incisive violet-and-cyan system. Written to :root and scoped to [data-character=\"kira\"] so characters can be mixed; dark values apply under .dark."
+description: "Kira’s incisive violet, black lacquer and silver system. Written to :root and scoped to [data-character=\"kira\"] so characters can be mixed; dark values apply under .dark."
 cssVars:
   theme:
-    font-sans: '"Space Grotesk", sans-serif'
+    font-sans: '"Inter", "Inter Variable", sans-serif'
     font-mono: '"JetBrains Mono", monospace'
+    anuime-heading-font: '"Inter", "Inter Variable", sans-serif'
     radius: "0.3125rem"
     anuime-control-height: "2.25rem"
     anuime-compact-control-height: "2rem"
@@ -16,71 +17,72 @@ cssVars:
     anuime-directional-axis: "114deg"
     anuime-transition-duration: "120ms"
   light:
-    background: "#f7f5fa"
-    foreground: "#241d31"
-    card: "#fdfcff"
-    card-foreground: "#241d31"
-    popover: "#fdfcff"
-    popover-foreground: "#241d31"
-    primary: "#241d31"
-    primary-foreground: "#f7f5fa"
-    secondary: "#ece8f4"
-    secondary-foreground: "#241d31"
-    muted: "#ece8f4"
-    muted-foreground: "#6b657c"
-    accent: "#0aa3c2"
-    accent-foreground: "#241d31"
-    destructive: "#c13851"
-    destructive-foreground: "#fdf5f6"
-    border: "#e4dfee"
-    input: "#d5cfe3"
-    ring: "#0aa3c2"
-    anuime-canvas: "#efecf5"
-    anuime-surface: "#fdfcff"
-    anuime-elevated: "#fdfcff"
-    anuime-subtle: "#ece8f4"
-    anuime-subtle-hover: "#e1dbee"
-    anuime-border-strong: "#d5cfe3"
-    anuime-accent: "#0aa3c2"
-    anuime-accent-foreground: "#07718f"
-    anuime-secondary-accent: "#d5cfe3"
-    anuime-secondary-accent-foreground: "#241d31"
-    anuime-destructive-hover: "#ad2f46"
+    background: "#eaeef6"
+    foreground: "#100e24"
+    card: "#ffffff"
+    card-foreground: "#100e24"
+    popover: "#ffffff"
+    popover-foreground: "#100e24"
+    primary: "#6d3fe0"
+    primary-foreground: "#ffffff"
+    secondary: "#f1f2f7"
+    secondary-foreground: "#100e24"
+    muted: "#f1f2f7"
+    muted-foreground: "#5b5a70"
+    accent: "#8b5cf6"
+    accent-foreground: "#0b0b14"
+    destructive: "#b02440"
+    destructive-foreground: "#ffffff"
+    border: "#c3c6d3"
+    input: "#777a8c"
+    ring: "#8b5cf6"
+    anuime-canvas: "#dfe2ec"
+    anuime-surface: "#ffffff"
+    anuime-elevated: "#ffffff"
+    anuime-subtle: "#f1f2f7"
+    anuime-subtle-hover: "#dfe2ec"
+    anuime-border-strong: "#777a8c"
+    anuime-accent: "#8b5cf6"
+    anuime-accent-foreground: "#6a35d9"
+    anuime-secondary-accent: "#8a8d9e"
+    anuime-secondary-accent-foreground: "#100e24"
+    anuime-destructive-hover: "#961c35"
   dark:
-    background: "#171226"
-    foreground: "#ece8f4"
-    card: "#1f1830"
-    card-foreground: "#ece8f4"
-    popover: "#292040"
-    popover-foreground: "#ece8f4"
-    primary: "#4fd8f0"
-    primary-foreground: "#171226"
-    secondary: "#292040"
-    secondary-foreground: "#ece8f4"
-    muted: "#292040"
-    muted-foreground: "#9a92ab"
-    accent: "#4fd8f0"
-    accent-foreground: "#171226"
-    destructive: "#e14b66"
-    destructive-foreground: "#ece8f4"
-    border: "#3a2f57"
-    input: "#453b58"
-    ring: "#4fd8f0"
-    anuime-canvas: "#0d0b12"
-    anuime-surface: "#1f1830"
-    anuime-elevated: "#292040"
-    anuime-subtle: "#292040"
-    anuime-subtle-hover: "#332b44"
-    anuime-border-strong: "#453b58"
-    anuime-accent: "#4fd8f0"
-    anuime-accent-foreground: "#4fd8f0"
-    anuime-secondary-accent: "#453b58"
-    anuime-secondary-accent-foreground: "#ece8f4"
-    anuime-destructive-hover: "#e9647c"
+    background: "#0b0b14"
+    foreground: "#ececf2"
+    card: "#101018"
+    card-foreground: "#ececf2"
+    popover: "#1c1c23"
+    popover-foreground: "#ececf2"
+    primary: "#7546ea"
+    primary-foreground: "#ffffff"
+    secondary: "#25252d"
+    secondary-foreground: "#ececf2"
+    muted: "#1c1c23"
+    muted-foreground: "#9695a6"
+    accent: "#8b5cf6"
+    accent-foreground: "#0b0b14"
+    destructive: "#ff6b81"
+    destructive-foreground: "#0b0b14"
+    border: "#3d3c47"
+    input: "#6d6f7c"
+    ring: "#8b5cf6"
+    anuime-canvas: "#08080f"
+    anuime-surface: "#101018"
+    anuime-elevated: "#1c1c23"
+    anuime-subtle: "#1c1c23"
+    anuime-subtle-hover: "#25252d"
+    anuime-border-strong: "#6d6f7c"
+    anuime-accent: "#8b5cf6"
+    anuime-accent-foreground: "#a78bfa"
+    anuime-secondary-accent: "#c9cbd6"
+    anuime-secondary-accent-foreground: "#ececf2"
+    anuime-destructive-hover: "#ff8597"
 ---
 
-Kira uses hard-soft rectangles, violet mass, and cyan only for hairlines and state. Geometry is
-identical in both modes; `.dark` changes the same lines from drawn ink to restrained emission.
+Kira is black lacquer with silver edges and one violet light: `#8b5cf6` for lines, focus and
+state, and a deeper violet (`--primary`) under white button text. By day the lacquer turns white.
+Geometry is identical in both modes.
 
 ## Scope
 
@@ -90,11 +92,11 @@ inside another character's project.
 
 ## Fonts
 
-The theme names Space Grotesk and JetBrains Mono but does not load them. Add the import once, above your Tailwind
+The theme names Inter and JetBrains Mono but does not load them. Add the import once, above your Tailwind
 import, or self-host the same families:
 
 ```css
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
 ```
 
 Without it, text falls back to the system sans-serif and monospace fonts.

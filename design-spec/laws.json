@@ -218,16 +218,13 @@
         {
           "id": "kira.directional-angle",
           "level": "must",
-          "rule": "114° is the only directional system axis.",
+          "rule": "One 17° cut is her main line. Light falls on lacquer and silver edges at 165° or 170°.",
           "enforcement": {
-            "allowedDirectionalAnglesDeg": [114],
-            "constructionTransformExceptionsDeg": [45, -18, -24],
-            "exceptionScope": {
-              "45": ["kite rotation"],
-              "-18": ["shard skew", "degraded marker skew"],
-              "-24": ["blade body skew"]
-            },
-            "interpretationStatus": "requires-signoff"
+            "cutAngleDeg": 17,
+            "lacquerGradientDeg": [165, 170],
+            "until": "114°, 45°, −18° and −24° stay valid for components built before the redesign, until phases 4 and 5 replace them.",
+            "allowedDirectionalAnglesDeg": [17, 114],
+            "constructionTransformExceptionsDeg": [45, -18, -24]
           },
           "sourceEvidence": [
             { "file": "Character Design Systems 3/Kira Light.dc.html", "lines": "210-214" },
@@ -240,7 +237,7 @@
         {
           "id": "kira.light-in-lines",
           "level": "must",
-          "rule": "Light lives in thin lines and seams, not broad decorative fills.",
+          "rule": "Violet light lives in seams, edges and state. A filled button uses the darker filled-button violet, never the accent.",
           "enforcement": {
             "accentUse": ["hairline", "state", "focus", "small motif"],
             "largeAccentSurface": "forbidden except transient expressive wash"
@@ -249,17 +246,31 @@
             { "file": "Character Design Systems 3/Kira Light.dc.html", "lines": "243" },
             { "file": "Character Design Systems 3/Kira Dark.dc.html", "lines": "32" }
           ]
+        },
+        {
+          "id": "kira.decisive-motion",
+          "level": "must",
+          "rule": "Controls answer within 240ms; a cut takes 250–500ms on cubic-bezier(.2,.8,.2,1). Nothing bounces.",
+          "enforcement": {
+            "controlMaxMs": 240,
+            "cutMs": [250, 500],
+            "cutTimingFunction": "cubic-bezier(.2,.8,.2,1)",
+            "overshoot": "forbidden"
+          },
+          "sourceEvidence": [
+            { "file": "approved kira design, 2026-12-22", "lines": "72-90, 225-240" }
+          ]
         }
       ],
       "boardCaptions": [
         {
           "id": "intro",
-          "light": "A blade in daylight. Violet-tinted paper, cyan withdrawn to hairlines and state — and seven artifacts from the artwork abstracted into pure geometry: chevron, kite, circuit node, strap-buckle, collar ring, fringe diagonal, light shard.",
+          "light": "A blade in daylight. Violet-tinted paper, violet withdrawn to hairlines and state — and seven artifacts from the artwork abstracted into pure geometry: chevron, kite, circuit node, strap-buckle, collar ring, fringe diagonal, light shard.",
           "dark": "Nocturne — the native condition. Dark violet mass, light living in thin emissive seams — carrying the same seven abstracted artifacts: chevron, kite, circuit node, strap-buckle, collar ring, fringe diagonal, light shard."
         },
         {
           "id": "focus",
-          "light": "Collar-ring focus: 1.5px cyan ring with a descending circuit stem — the collar's ring and chest seam.",
+          "light": "Collar-ring focus: 1.5px violet ring with a descending circuit stem — the collar's ring and chest seam.",
           "dark": "Collar-ring focus with descending circuit stem — emissive in the dark."
         },
         {
@@ -284,7 +295,7 @@
         },
         {
           "id": "signature",
-          "light": "On keyboard focus a 1px cyan line traces the perimeter in 240ms, then settles into the collar ring + stem. Light lives in lines.",
+          "light": "On keyboard focus a 1px violet line traces the perimeter in 240ms, then settles into the collar ring + stem. Light lives in lines.",
           "dark": "The 240ms perimeter trace, emissive in the dark, settling into the collar ring + stem. Geometry identical to light; only the light behaves differently."
         },
         {
@@ -297,7 +308,7 @@
         "elongated pill/capsule geometry",
         "directional system axes other than 114°",
         "off-token colors",
-        "broad cyan decoration on workhorse surfaces",
+        "broad violet decoration on workhorse surfaces",
         "blade-light power animation on non-waiting, non-transition workhorses",
         "dark-only geometry"
       ]
@@ -308,7 +319,7 @@
           "id": "mochi.clasp",
           "artifact": "clasp",
           "geometry": {
-            "name": "gold bar",
+            "name": "lavender bar",
             "prototype": "20×10 rounded rectangle frame, rx 3, with short centered side bars.",
             "qualities": ["framed", "jewelry-like", "restrained"]
           },
@@ -322,7 +333,7 @@
           "artifact": "pearl",
           "geometry": {
             "name": "bead",
-            "prototype": "3.5px rose beads strung on a 1.2px support line; pending bead is gold outline.",
+            "prototype": "3.5px sakura beads strung on a 1.2px support line; pending bead is lavender outline.",
             "qualities": ["circular", "strung", "graduated"]
           },
           "componentCarriers": ["slider thumb", "progress beads", "status dots"],
@@ -349,7 +360,7 @@
           "geometry": {
             "name": "sparkle",
             "prototype": "Four-point star with long vertical and horizontal tips.",
-            "qualities": ["small", "gold", "state marker"]
+            "qualities": ["small", "lavender", "state marker"]
           },
           "componentCarriers": ["toast marker", "error marker"],
           "sourceEvidence": [
@@ -360,8 +371,8 @@
           "id": "mochi.ribbon",
           "artifact": "ribbon",
           "geometry": {
-            "name": "gold rule",
-            "prototype": "Parallel horizontal rules: 1.4px gold primary plus 1.4px support line.",
+            "name": "lavender rule",
+            "prototype": "Parallel horizontal rules: 1.4px lavender primary plus 1.4px support line.",
             "qualities": ["horizontal", "fine", "trim-like"]
           },
           "componentCarriers": ["card rule", "table header", "separators"],
@@ -387,7 +398,7 @@
           "artifact": "veil",
           "geometry": {
             "name": "mist",
-            "prototype": "Concentric rose circles at 22% and 50% opacity, implemented as a restrained radial wash.",
+            "prototype": "Concentric sakura circles at 22% and 50% opacity, implemented as a restrained radial wash.",
             "qualities": ["soft", "translucent", "localized"]
           },
           "componentCarriers": ["dialog scrim", "bloom focus"],
@@ -400,7 +411,7 @@
         "id": "mochi.power",
         "name": "bloom-orbit",
         "tier": "expressive-only",
-        "geometry": "A thin gold orbit with rose pearls at graduated opacity, composed with a gold sparkle.",
+        "geometry": "A thin lavender orbit with sakura pearls at graduated opacity, composed with a lavender sparkle.",
         "componentCarriers": ["loader orbit", "word bloom", "success blossom"],
         "sourceEvidence": [
           { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "352" }
@@ -410,19 +421,19 @@
         {
           "id": "mochi.gracious-never-sweet",
           "level": "must",
-          "rule": "The system is gracious, never sweet.",
+          "rule": "Round and puffed, with a reason. Every pearl, moon or petal shows state or holds something.",
           "enforcement": {
             "allow": [
-              "restrained rose state",
-              "champagne/candlelit gold hairlines",
-              "ivory or plum mass",
-              "measured curves"
+              "sakura for what is on",
+              "lavender beside it",
+              "cream or indigo mass",
+              "full pills and puffed panels up to 30px"
             ],
             "reject": [
-              "candy saturation",
-              "cute mascot treatment",
-              "excess sparkles",
-              "ornament without state or structure"
+              "typed pink or purple",
+              "mascot treatment inside a control",
+              "repeated sparkles",
+              "hard corners and slanted cuts"
             ]
           },
           "sourceEvidence": [
@@ -432,11 +443,8 @@
         {
           "id": "mochi.dark-not-black",
           "level": "must-not",
-          "rule": "Mochi dark is derived from the artwork's mauve backdrop, not black.",
-          "enforcement": {
-            "blackSurface": "forbidden",
-            "requiredDarkFamily": "warm plum/mauve"
-          },
+          "rule": "Mochi's night is an indigo sky, not black.",
+          "enforcement": { "blackSurface": "forbidden", "requiredDarkFamily": "indigo" },
           "sourceEvidence": [
             { "file": "Character Design Systems 3/Mochi Dark.dc.html", "lines": "31" }
           ]
@@ -444,8 +452,11 @@
         {
           "id": "mochi.motion-never-brisk",
           "level": "must",
-          "rule": "Mochi workhorse shimmer and bloom motion eases like fabric settling; it is never brisk.",
+          "rule": "Springs overshoot and settle in 320–600ms on cubic-bezier(.34,1.7,.5,1). Nothing is faster than 250ms.",
           "enforcement": {
+            "minimumMs": 250,
+            "springMs": [320, 600],
+            "springTimingFunctions": ["cubic-bezier(.34,1.7,.5,1)", "cubic-bezier(.3,1.25,.5,1)"],
             "skeletonDurationMs": 2600,
             "skeletonTimingFunction": "ease-in-out",
             "fastLinearShimmer": "forbidden"
@@ -466,23 +477,30 @@
           "sourceEvidence": [
             { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "235-242" }
           ]
+        },
+        {
+          "id": "mochi.soft-edges",
+          "level": "must-not",
+          "rule": "No square corners and no slanted cuts.",
+          "enforcement": { "minimumRadiusPx": 4, "skew": "forbidden", "maximumPanelRadiusPx": 30 },
+          "sourceEvidence": [{ "file": "approved mochi design, 2026-12-22", "lines": "11-66" }]
         }
       ],
       "boardCaptions": [
         {
           "id": "intro",
-          "light": "Atelier daylight. Warm ivory paper, champagne-gold hairlines, rose held for state. Seven artifacts abstracted to geometry: clasp, pearl, crescent, star, ribbon, drape, veil. Gracious — never sweet.",
-          "dark": "Dusk salon — derived from the artwork's mauve backdrop, not from black. Deep warm plum surfaces; gold and rose turn candlelit. The same seven artifacts: clasp, pearl, crescent, star, ribbon, drape, veil."
+          "light": "Atelier daylight. Warm cream paper, lavender hairlines, sakura held for state. Seven artifacts abstracted to geometry: clasp, pearl, crescent, star, ribbon, drape, veil. Gracious — never sweet.",
+          "dark": "Dusk salon — derived from the artwork's mauve backdrop, not from black. Deep warm plum surfaces; lavender and sakura turn candlelit. The same seven artifacts: clasp, pearl, crescent, star, ribbon, drape, veil."
         },
         {
           "id": "focus",
-          "light": "Bloom focus: the ring arrives inside a soft rose veil that breathes, then settles.",
-          "dark": "The bloom warms by candlelight — rose veiled in gold."
+          "light": "Bloom focus: the ring arrives inside a soft sakura veil that breathes, then settles.",
+          "dark": "The bloom warms by candlelight — sakura veiled in lavender."
         },
         {
           "id": "switch-toggle",
-          "light": "Soft-rectangular clasp track; the pearl thumb wears a gold rim. Pressed toggles take the gold clasp frame.",
-          "dark": "The pearl thumb keeps its gold rim; by dusk the clasp glows faintly rose."
+          "light": "Soft-rectangular clasp track; the pearl thumb wears a lavender rim. Pressed toggles take the lavender clasp frame.",
+          "dark": "The pearl thumb keeps its lavender rim; by dusk the clasp glows faintly sakura."
         },
         {
           "id": "dropdown",
@@ -496,13 +514,13 @@
         },
         {
           "id": "data-table",
-          "light": "The header rule is gold — the ribbon trim; pearl dots carry status.",
-          "dark": "The gold header rule holds by candlelight; pearl dots glow softly."
+          "light": "The header rule is lavender — the ribbon trim; pearl dots carry status.",
+          "dark": "The lavender header rule holds by candlelight; pearl dots glow softly."
         },
         {
           "id": "signature",
           "light": "Focus and selection bloom — a soft radial wash rises from the interaction point and settles, like the artwork's drifting sparkle. Warmth as feedback, applied with restraint.",
-          "dark": "By dusk the bloom is candlelit — rose wrapped in a gold undertone, rising from the interaction point and settling. Same geometry as daylight; warmer air."
+          "dark": "By dusk the bloom is candlelit — sakura wrapped in a lavender undertone, rising from the interaction point and settling. Same geometry as daylight; warmer air."
         },
         {
           "id": "two-tier",
@@ -514,7 +532,7 @@
         "black or neutral-charcoal dark surfaces",
         "candy saturation or saccharine/cute styling",
         "brisk linear shimmer",
-        "unrestrained full-surface rose or gold glow",
+        "unrestrained full-surface sakura or lavender glow",
         "off-token colors",
         "bloom-magic animation on non-waiting, non-transition workhorses",
         "dark-only geometry"
@@ -553,7 +571,7 @@
           "artifact": "panel bracket",
           "geometry": {
             "name": "bracket",
-            "prototype": "Four independent 90° corner brackets with 2px cobalt stroke.",
+            "prototype": "Four independent 90° corner brackets with 2px blue stroke.",
             "qualities": ["docking", "structural", "corner-seated"]
           },
           "componentCarriers": ["dock focus", "dialog corners"],
@@ -628,10 +646,10 @@
         {
           "id": "atlas.load-bearing",
           "level": "must",
-          "rule": "Atlas construction must read as load-bearing, not decorative.",
+          "rule": "Clipped corners, joints and bolts must read as load-bearing, not decorative.",
           "enforcement": {
             "ornamentWithoutStructuralCarrier": "forbidden",
-            "preferredQualities": ["framed", "segmented", "inset", "surveyed", "docked"]
+            "preferredQualities": ["framed", "segmented", "clipped", "bolted", "jointed", "docked"]
           },
           "sourceEvidence": [
             { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "88-102" }
@@ -641,10 +659,7 @@
           "id": "atlas.beam-angle",
           "level": "must",
           "rule": "Atlas beam shimmer uses the deliberate 76° near-vertical pitch.",
-          "enforcement": {
-            "beamDirectionalAnglesDeg": [76],
-            "diamondConstructionRotationDeg": 45
-          },
+          "enforcement": { "beamDirectionalAnglesDeg": [76], "diamondConstructionRotationDeg": 45 },
           "sourceEvidence": [
             { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "216-222" }
           ]
@@ -654,7 +669,7 @@
           "level": "must",
           "rule": "Selection is a structural docking event.",
           "enforcement": {
-            "focusMechanism": "four panel brackets converge and seat around the control",
+            "focusMechanism": "four panel brackets seat around the control, or a solid 2 to 3px outline in --ring",
             "focusDurationMs": 180,
             "genericSoftHaloOnly": "forbidden"
           },
@@ -665,7 +680,7 @@
         {
           "id": "atlas.dark-emitted-data",
           "level": "must",
-          "rule": "In dark mode cobalt reads as emitted data radiating from structure, not as broad decorative fill.",
+          "rule": "At night the signal colour reads as data emitted from bolts, joints and seams, not as a broad decorative fill.",
           "enforcement": {
             "cobaltUse": ["linework", "survey state", "focus bracket", "small emission"],
             "broadCobaltSurface": "forbidden"
@@ -673,13 +688,26 @@
           "sourceEvidence": [
             { "file": "Character Design Systems 3/Atlas Dark.dc.html", "lines": "35" }
           ]
+        },
+        {
+          "id": "atlas.deliberate-motion",
+          "level": "must",
+          "rule": "Dock in 180ms, or drop on cubic-bezier(.6,0,.9,.5) and lock on cubic-bezier(.2,1.45,.5,1) in 280–500ms.",
+          "enforcement": {
+            "dockMs": 180,
+            "dockMaxMs": 360,
+            "lockMs": [280, 500],
+            "snapTimingFunction": "cubic-bezier(.2,1.45,.5,1)",
+            "dropTimingFunction": "cubic-bezier(.6,0,.9,.5)"
+          },
+          "sourceEvidence": [{ "file": "approved atlas design, 2026-12-22", "lines": "5-124" }]
         }
       ],
       "boardCaptions": [
         {
           "id": "intro",
-          "light": "Engineering drawing. Cool paper, cobalt linework, gunmetal text — structural and calm. Seven artifacts abstracted to geometry: buckle, strap band, panel bracket, diamond grid, lens bezel, light beam, core ring.",
-          "dark": "Blueprint luminescence — the native condition. Ink-navy volume; cobalt reads as emitted data, radiating from structure. The same seven artifacts: buckle, strap band, panel bracket, diamond grid, lens bezel, light beam, core ring."
+          "light": "Engineering drawing. Cool paper, blue linework, gunmetal text — structural and calm. Seven artifacts abstracted to geometry: buckle, strap band, panel bracket, diamond grid, lens bezel, light beam, core ring.",
+          "dark": "Blueprint luminescence — the native condition. Ink-navy volume; blue reads as emitted data, radiating from structure. The same seven artifacts: buckle, strap band, panel bracket, diamond grid, lens bezel, light beam, core ring."
         },
         {
           "id": "focus",
@@ -713,7 +741,7 @@
         },
         {
           "id": "two-tier",
-          "light": "Two-tier rule: workhorse components stay strictly abstract. Only waiting & transition states channel Atlas's HUD-power — same geometry, drawn as cobalt linework in daylight.",
+          "light": "Two-tier rule: workhorse components stay strictly abstract. Only waiting & transition states channel Atlas's HUD-power — same geometry, drawn as blue linework in daylight.",
           "dark": "Two-tier rule: workhorse components stay strictly abstract. Only waiting & transition states channel Atlas's HUD-power — same geometry, emitted as holographic light in the dark."
         }
       ],
@@ -721,7 +749,7 @@
         "ornament without structural function",
         "beam directions other than 76°",
         "generic halo-only focus in place of docking brackets",
-        "broad cobalt decorative fills",
+        "broad blue decorative fills",
         "off-token colors",
         "HUD-power animation on non-waiting, non-transition workhorses",
         "dark-only geometry"

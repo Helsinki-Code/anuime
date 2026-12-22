@@ -1,0 +1,37 @@
+import type { ComponentProps } from "react";
+
+const styles = `
+.atlas-lock{--lock-snap:cubic-bezier(.2,1.45,.5,1);--lock-drop:cubic-bezier(.6,0,.9,.5);position:relative;width:176px;height:64px;overflow:hidden;border:0;background:var(--anuime-subtle);color:var(--foreground);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.atlas-lock__bar{position:absolute;inset:18% auto 18% 5px;width:62%;border-radius:0 5px 5px 0;background:var(--anuime-border-strong);transition:transform .28s var(--lock-snap)}
+.atlas-lock[aria-checked="true"] .atlas-lock__bar{transform:translateX(57%)}
+.atlas-lock__bolt{position:absolute;top:22%;left:14%;width:18px;height:18px;border-radius:50%;background:var(--anuime-surface);transition:transform .5s var(--lock-drop)}
+.atlas-lock__joint{position:absolute;inset-block:0;right:26%;width:3px;background:var(--anuime-accent)}
+.atlas-lock:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.atlas-lock:disabled{opacity:.5}
+@media (prefers-reduced-motion: reduce){.atlas-lock__bar,.atlas-lock__bolt{transition:none}}
+`;
+
+type Props = Omit<ComponentProps<"button">, "onChange"> & {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+};
+
+/** Atlas's failsafe switch: a bolted bar that drops across and locks in its socket. */
+export function AtlasFailsafe({ checked, onChange, ...props }: Props) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      className="atlas-lock"
+      onClick={() => onChange(!checked)}
+      {...props}
+    >
+      <style>{styles}</style>
+      <span className="atlas-lock__joint" aria-hidden="true" />
+      <span className="atlas-lock__bar" aria-hidden="true">
+        <span className="atlas-lock__bolt" />
+      </span>
+    </button>
+  );
+}

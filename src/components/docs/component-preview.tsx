@@ -57,6 +57,7 @@ export function ComponentPreview({ preview, itemName }: ComponentPreviewProps) {
           </div>
         </div>
         <div
+          data-component-specimen
           className={`anuime-system anuime-system-${character} grid min-h-72 place-items-center bg-[radial-gradient(circle_at_50%_0%,color-mix(in_oklab,var(--anuime-accent,var(--accent))_8%,transparent),transparent_42%)] p-5 sm:p-8`}
         >
           <div className="w-full max-w-3xl">

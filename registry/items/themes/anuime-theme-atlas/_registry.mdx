@@ -2,11 +2,12 @@
 name: anuime-theme-atlas
 type: registry:theme
 title: "AnUIme Theme: Atlas"
-description: "Atlas’s engineered cool-paper and cobalt system. Written to :root and scoped to [data-character=\"atlas\"] so characters can be mixed; dark values apply under .dark."
+description: "Atlas’s engineered graphite, steel and blue system. Written to :root and scoped to [data-character=\"atlas\"] so characters can be mixed; dark values apply under .dark."
 cssVars:
   theme:
-    font-sans: '"Archivo", sans-serif'
+    font-sans: '"Barlow", sans-serif'
     font-mono: '"JetBrains Mono", monospace'
+    anuime-heading-font: '"Barlow Condensed", "Barlow", sans-serif'
     radius: "0.4375rem"
     anuime-control-height: "2.25rem"
     anuime-compact-control-height: "2rem"
@@ -16,71 +17,72 @@ cssVars:
     anuime-directional-axis: "76deg"
     anuime-transition-duration: "180ms"
   light:
-    background: "#f4f6f9"
-    foreground: "#2a3340"
-    card: "#fcfdfe"
-    card-foreground: "#2a3340"
-    popover: "#fcfdfe"
-    popover-foreground: "#2a3340"
-    primary: "#2a3340"
-    primary-foreground: "#f4f6f9"
-    secondary: "#e8edf4"
-    secondary-foreground: "#2a3340"
-    muted: "#e8edf4"
-    muted-foreground: "#606b79"
-    accent: "#2458c5"
-    accent-foreground: "#f4f6f9"
-    destructive: "#c03d47"
-    destructive-foreground: "#fdf5f5"
-    border: "#d9e0ea"
-    input: "#c8d2e0"
-    ring: "#2458c5"
-    anuime-canvas: "#e9edf3"
-    anuime-surface: "#fcfdfe"
-    anuime-elevated: "#fcfdfe"
-    anuime-subtle: "#e8edf4"
-    anuime-subtle-hover: "#dde5ef"
-    anuime-border-strong: "#c8d2e0"
-    anuime-accent: "#2458c5"
-    anuime-accent-foreground: "#2458c5"
-    anuime-secondary-accent: "#c8d2e0"
-    anuime-secondary-accent-foreground: "#2a3340"
-    anuime-destructive-hover: "#aa353e"
+    background: "#aebfca"
+    foreground: "#17202b"
+    card: "#eaf0f3"
+    card-foreground: "#17202b"
+    popover: "#eaf0f3"
+    popover-foreground: "#17202b"
+    primary: "#215db5"
+    primary-foreground: "#ffffff"
+    secondary: "#d7e1e7"
+    secondary-foreground: "#17202b"
+    muted: "#d7e1e7"
+    muted-foreground: "#3c4d5b"
+    accent: "#215db5"
+    accent-foreground: "#ffffff"
+    destructive: "#8f211a"
+    destructive-foreground: "#ffffff"
+    border: "#92a7b5"
+    input: "#476478"
+    ring: "#0d6879"
+    anuime-canvas: "#b9c9d3"
+    anuime-surface: "#eaf0f3"
+    anuime-elevated: "#eaf0f3"
+    anuime-subtle: "#d7e1e7"
+    anuime-subtle-hover: "#c3d0d9"
+    anuime-border-strong: "#476478"
+    anuime-accent: "#215db5"
+    anuime-accent-foreground: "#1a4a92"
+    anuime-secondary-accent: "#5ad1e6"
+    anuime-secondary-accent-foreground: "#0a5362"
+    anuime-destructive-hover: "#781a14"
   dark:
-    background: "#0e1420"
-    foreground: "#e7edf6"
-    card: "#151d2d"
-    card-foreground: "#e7edf6"
-    popover: "#1c2536"
-    popover-foreground: "#e7edf6"
-    primary: "#e7edf6"
-    primary-foreground: "#0e1420"
-    secondary: "#1c2536"
-    secondary-foreground: "#e7edf6"
-    muted: "#1c2536"
-    muted-foreground: "#8fa0b8"
-    accent: "#5b8cff"
-    accent-foreground: "#0e1420"
-    destructive: "#e0596a"
-    destructive-foreground: "#e7edf6"
-    border: "#263349"
-    input: "#3a4b6b"
-    ring: "#5b8cff"
-    anuime-canvas: "#0a0f18"
-    anuime-surface: "#151d2d"
-    anuime-elevated: "#1c2536"
-    anuime-subtle: "#1c2536"
-    anuime-subtle-hover: "#26324a"
-    anuime-border-strong: "#3a4b6b"
-    anuime-accent: "#5b8cff"
-    anuime-accent-foreground: "#5b8cff"
-    anuime-secondary-accent: "#3a4b6b"
-    anuime-secondary-accent-foreground: "#e7edf6"
-    anuime-destructive-hover: "#e87482"
+    background: "#12181f"
+    foreground: "#e6eef3"
+    card: "#1f2733"
+    card-foreground: "#e6eef3"
+    popover: "#2a3543"
+    popover-foreground: "#e6eef3"
+    primary: "#215db5"
+    primary-foreground: "#ffffff"
+    secondary: "#2a3543"
+    secondary-foreground: "#e6eef3"
+    muted: "#2a3543"
+    muted-foreground: "#a3b5c3"
+    accent: "#215db5"
+    accent-foreground: "#ffffff"
+    destructive: "#ff8f84"
+    destructive-foreground: "#12181f"
+    border: "#435262"
+    input: "#7f93a3"
+    ring: "#5ad1e6"
+    anuime-canvas: "#0b1016"
+    anuime-surface: "#1f2733"
+    anuime-elevated: "#2a3543"
+    anuime-subtle: "#2a3543"
+    anuime-subtle-hover: "#36434f"
+    anuime-border-strong: "#7f93a3"
+    anuime-accent: "#7fb0f2"
+    anuime-accent-foreground: "#7fb0f2"
+    anuime-secondary-accent: "#5ad1e6"
+    anuime-secondary-accent-foreground: "#5ad1e6"
+    anuime-destructive-hover: "#ffa59c"
 ---
 
-Atlas uses structural rectangles, cool paper and ink, and cobalt linework. Geometry is identical
-in both modes; `.dark` lets the same drafted lines emit a restrained holographic signal.
+Atlas is graphite plates at night and pale steel by day, with a blue fill (`#215db5`) and a cyan
+signal (`#5ad1e6`). `--anuime-accent` is the blue that is safe for lines on each background.
+Geometry is identical in both modes.
 
 ## Scope
 
@@ -90,11 +92,11 @@ inside another character's project.
 
 ## Fonts
 
-The theme names Archivo and JetBrains Mono but does not load them. Add the import once, above your Tailwind
+The theme names Barlow, Barlow Condensed (for headings) and JetBrains Mono but does not load them. Add the import once, above your Tailwind
 import, or self-host the same families:
 
 ```css
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
 ```
 
 Without it, text falls back to the system sans-serif and monospace fonts.

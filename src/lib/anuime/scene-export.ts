@@ -129,8 +129,9 @@ export function exportSceneSource(input: SceneDocumentV1): SceneSourceExport {
     : pageMarkup[0];
   if (multiPage) addImport("react", "useState");
   if (hasAction) addImport("react", "useState");
-  const fonts = worlds[scene.recipe.colorSystem].typography.packages;
-  fonts.forEach((name) => packages.add(`${name}@5.3.0`));
+  const { packages: fontPackages, stylesheets: fonts } =
+    worlds[scene.recipe.colorSystem].typography;
+  fontPackages.forEach((name) => packages.add(`${name}@5.3.0`));
   const functionsSource = [...functions]
     .map(([id, name]) => {
       const preview = previewMap[id];

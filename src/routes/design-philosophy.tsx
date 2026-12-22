@@ -113,9 +113,8 @@ function DesignPhilosophyPage() {
         <div>
           <h2 className="text-3xl font-semibold">Dark mode changes light, not identity.</h2>
           <p className="mt-4 leading-7 text-muted-foreground">
-            Geometry stays identical in both modes. Kira’s cyan line, Mochi’s candlelit rose and
-            gold, and Atlas’s cobalt data can emit in darkness, but they cannot introduce a new
-            shape or carrier.
+            Geometry stays identical in both modes. Kira’s violet edge, Mochi’s pearls and Atlas’s
+            cyan signal can glow at night, but they cannot introduce a new shape or carrier.
           </p>
         </div>
         <div>

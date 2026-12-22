@@ -2,12 +2,13 @@
 name: anuime-theme-mochi
 type: registry:theme
 title: "AnUIme Theme: Mochi"
-description: "Mochi’s tender ivory, rose, and champagne system. Written to :root and scoped to [data-character=\"mochi\"] so characters can be mixed; dark values apply under .dark."
+description: "Mochi’s soft sakura, cream and lavender system. Written to :root and scoped to [data-character=\"mochi\"] so characters can be mixed; dark values apply under .dark."
 cssVars:
   theme:
-    font-sans: '"Karla", sans-serif'
-    font-serif: '"Cormorant Garamond", serif'
+    font-sans: '"Zen Maru Gothic", sans-serif'
+    font-serif: '"Zen Maru Gothic", sans-serif'
     font-mono: '"JetBrains Mono", monospace'
+    anuime-heading-font: '"Zen Maru Gothic", sans-serif'
     radius: "0.625rem"
     anuime-control-height: "2.25rem"
     anuime-compact-control-height: "2rem"
@@ -16,71 +17,72 @@ cssVars:
     anuime-panel-radius: "0.875rem"
     anuime-transition-duration: "250ms"
   light:
-    background: "#faf6f1"
-    foreground: "#3d2e33"
+    background: "#fff4e9"
+    foreground: "#4a2a44"
     card: "#fffdfa"
-    card-foreground: "#3d2e33"
+    card-foreground: "#4a2a44"
     popover: "#fffdfa"
-    popover-foreground: "#3d2e33"
-    primary: "#3d2e33"
-    primary-foreground: "#faf6f1"
-    secondary: "#f3ebdf"
-    secondary-foreground: "#3d2e33"
-    muted: "#f3ebdf"
-    muted-foreground: "#79646a"
-    accent: "#c2708a"
-    accent-foreground: "#3d2e33"
-    destructive: "#a83e50"
-    destructive-foreground: "#fdf6f5"
-    border: "#e8dcc8"
-    input: "#ddd0bb"
-    ring: "#c2708a"
-    anuime-canvas: "#f2ece4"
+    popover-foreground: "#4a2a44"
+    primary: "#4a2a44"
+    primary-foreground: "#fff4e9"
+    secondary: "#e4dcf6"
+    secondary-foreground: "#4a2a44"
+    muted: "#ffeae8"
+    muted-foreground: "#76556f"
+    accent: "#f2afc5"
+    accent-foreground: "#4a2a44"
+    destructive: "#a82f50"
+    destructive-foreground: "#ffffff"
+    border: "#f1d9d3"
+    input: "#94748c"
+    ring: "#a23a68"
+    anuime-canvas: "#fbe8cd"
     anuime-surface: "#fffdfa"
     anuime-elevated: "#fffdfa"
-    anuime-subtle: "#f3ebdf"
-    anuime-subtle-hover: "#ece2d2"
-    anuime-border-strong: "#ddd0bb"
-    anuime-accent: "#c2708a"
-    anuime-accent-foreground: "#98556c"
-    anuime-secondary-accent: "#b08d57"
-    anuime-secondary-accent-foreground: "#826439"
-    anuime-destructive-hover: "#953646"
+    anuime-subtle: "#ffeae8"
+    anuime-subtle-hover: "#fbdce6"
+    anuime-border-strong: "#94748c"
+    anuime-accent: "#c05c86"
+    anuime-accent-foreground: "#a23a68"
+    anuime-secondary-accent: "#c7b8ea"
+    anuime-secondary-accent-foreground: "#4a2a44"
+    anuime-destructive-hover: "#8f2542"
   dark:
-    background: "#241a22"
-    foreground: "#f3e9e6"
-    card: "#2e222c"
-    card-foreground: "#f3e9e6"
-    popover: "#332631"
-    popover-foreground: "#f3e9e6"
-    primary: "#f3e9e6"
-    primary-foreground: "#241a22"
-    secondary: "#332631"
-    secondary-foreground: "#f3e9e6"
-    muted: "#332631"
-    muted-foreground: "#a8929e"
-    accent: "#e0899f"
-    accent-foreground: "#241a22"
-    destructive: "#d96a7c"
-    destructive-foreground: "#fffaf7"
-    border: "#443340"
-    input: "#4f3c4a"
-    ring: "#e0899f"
-    anuime-canvas: "#1c141b"
-    anuime-surface: "#2e222c"
-    anuime-elevated: "#332631"
-    anuime-subtle: "#332631"
-    anuime-subtle-hover: "#41313e"
-    anuime-border-strong: "#4f3c4a"
-    anuime-accent: "#e0899f"
-    anuime-accent-foreground: "#e0899f"
-    anuime-secondary-accent: "#d4ad72"
-    anuime-secondary-accent-foreground: "#d4ad72"
-    anuime-destructive-hover: "#e07f8f"
+    background: "#1c1b3f"
+    foreground: "#fff4e9"
+    card: "#2d2a61"
+    card-foreground: "#fff4e9"
+    popover: "#39356f"
+    popover-foreground: "#fff4e9"
+    primary: "#fff4e9"
+    primary-foreground: "#1c1b3f"
+    secondary: "#3d2a55"
+    secondary-foreground: "#fff4e9"
+    muted: "#39356f"
+    muted-foreground: "#c5b9de"
+    accent: "#f2afc5"
+    accent-foreground: "#4a2a44"
+    destructive: "#ff9db4"
+    destructive-foreground: "#1c1b3f"
+    border: "#4a4686"
+    input: "#968fb2"
+    ring: "#f2afc5"
+    anuime-canvas: "#161536"
+    anuime-surface: "#2d2a61"
+    anuime-elevated: "#39356f"
+    anuime-subtle: "#39356f"
+    anuime-subtle-hover: "#413d7b"
+    anuime-border-strong: "#968fb2"
+    anuime-accent: "#f2afc5"
+    anuime-accent-foreground: "#f9b9cf"
+    anuime-secondary-accent: "#c7b8ea"
+    anuime-secondary-accent-foreground: "#c7b8ea"
+    anuime-destructive-hover: "#ffb3c5"
 ---
 
-Mochi uses soft rectangles, intentional pearls, rose state, and champagne-gold rims. Geometry is
-identical in both modes; `.dark` gives the same construction restrained candlelit warmth.
+Mochi is sakura pink (`#f2afc5`), cream and lavender, over an indigo sky at night. Her pink is a
+fill that always carries dark plum text; `--anuime-accent-foreground` is the pink that is safe to
+use as text. Geometry is identical in both modes.
 
 ## Scope
 
@@ -90,11 +92,11 @@ inside another character's project.
 
 ## Fonts
 
-The theme names Karla, Cormorant Garamond and JetBrains Mono but does not load them. Add the import once, above your Tailwind
+The theme names Zen Maru Gothic and JetBrains Mono but does not load them. Add the import once, above your Tailwind
 import, or self-host the same families:
 
 ```css
-@import url("https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap");
 ```
 
 Without it, text falls back to the system sans-serif and monospace fonts.

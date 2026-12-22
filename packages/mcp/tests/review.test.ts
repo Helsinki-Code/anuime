@@ -207,8 +207,8 @@ describe("anuime_review", () => {
     ["atlas", '<section className="rounded-full p-6">Panel</section>'],
     ["atlas", '<section className="rounded-2xl p-6">Panel</section>'],
     ["atlas", ".panel { border-radius: 16px; }"],
-    ["mochi", '<section className="rounded-[20px]">Salon</section>'],
-    ["mochi", '<button className="rounded-full px-6">Save</button>'],
+    ["mochi", '<section className="rounded-[44px]">Salon</section>'],
+    ["mochi", ".panel { border-radius: 3rem; }"],
     ["kira", '<section className="rounded-3xl">Panel</section>'],
   ] as const)("flags radii beyond the %s radius ladder", (character, code) => {
     const ruleIds = reviewCode(character, code).violations.map((violation) => violation.ruleId);
@@ -221,6 +221,9 @@ describe("anuime_review", () => {
     ["atlas", ".panel { border-radius: 9px; }"],
     ["mochi", '<section className="rounded-[14px]">Salon</section>'],
     ["mochi", '<img className="avatar rounded-full" />'],
+    // Round and puffed: panels up to 30px and pill controls are Mochi's own shapes.
+    ["mochi", '<section className="rounded-[20px]">Salon</section>'],
+    ["mochi", '<button className="rounded-full px-6">Save</button>'],
   ] as const)("accepts radii on the %s radius ladder", (character, code) => {
     const ruleIds = reviewCode(character, code).violations.map((violation) => violation.ruleId);
     expect(ruleIds).not.toContain(`${character}.radius-ladder`);

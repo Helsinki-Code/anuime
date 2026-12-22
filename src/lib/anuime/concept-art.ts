@@ -145,7 +145,7 @@ export function characterCutout(character: CharacterId): string {
   return `/characters/cast/${character}1.webp`;
 }
 
-/** The fixed world colours from the bibles, for surfaces that show all three worlds at once. */
+/** Fixed character colours, matching the themes, for surfaces that show all three worlds at once. */
 export const worldInk: Record<
   CharacterId,
   {
@@ -161,30 +161,30 @@ export const worldInk: Record<
   }
 > = {
   kira: {
-    bg: "#100e24",
-    surface: "#1a1736",
+    bg: "#0b0b14",
+    surface: "#16161f",
     accent: "#8b5cf6",
-    accentText: "#b9a2ff",
-    onAccent: "#07060f",
-    text: "#ecebf5",
-    muted: "#c9cbd6",
+    accentText: "#a78bfa",
+    onAccent: "#0b0b14",
+    text: "#ececf2",
+    muted: "#9695a6",
   },
   mochi: {
     bg: "#fff4e9",
-    surface: "#fffaf4",
-    accent: "#e27fa3",
-    accentText: "#a63d66",
-    onAccent: "#3b2a33",
-    text: "#3b2a33",
-    muted: "#6f5562",
+    surface: "#fffdfa",
+    accent: "#f2afc5",
+    accentText: "#a23a68",
+    onAccent: "#4a2a44",
+    text: "#4a2a44",
+    muted: "#76556f",
   },
   atlas: {
-    bg: "#1f2733",
-    surface: "#273243",
+    bg: "#12181f",
+    surface: "#1f2733",
     accent: "#5ad1e6",
     accentText: "#5ad1e6",
-    onAccent: "#1f2733",
-    text: "#e6eef5",
-    muted: "#a9c3d4",
+    onAccent: "#12181f",
+    text: "#e6eef3",
+    muted: "#a3b5c3",
   },
 };

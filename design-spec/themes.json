@@ -1,18 +1,18 @@
 {
   "specVersion": "2.0.0-phase-0",
   "tokenPolicy": {
-    "declaredTokens": "Names and values are copied verbatim from each board's palette array.",
-    "roleLadder": "Additional values repeatedly used by board components are normalized to stable roles. Values are copied; only the role names are normalized.",
-    "sourceColorInventory": "Every distinct hex color present in the board source. This prevents supporting hover, inset, scrim, shimmer, and glow values from being lost.",
+    "declaredTokens": "Names come from the first boards and stay stable. Values are the approved palette in registry/items/themes; src/lib/anuime/theme-contrast.test.ts keeps the two the same.",
+    "roleLadder": "Every role a component may use, with the value its theme token holds.",
+    "sourceColorInventory": "Every distinct colour in the theme.",
     "darkActivation": ".dark class",
-    "contrastPolicy": "Do not alter a board value silently. Record any WCAG AA failure and propose the smallest value adjustment for approval."
+    "contrastPolicy": "Text on any fill or surface reaches 4.5:1. Control edges, focus rings and accent lines reach 3:1. Change a token rather than ship a failing pair."
   },
   "characters": {
     "kira": {
       "characterAdjective": "incisive",
       "typography": {
         "sans": {
-          "family": "Space Grotesk",
+          "family": "Inter",
           "weights": [400, 500, 600, 700],
           "usage": "body, controls, titles"
         },
@@ -38,9 +38,13 @@
           "shardSkew": -18,
           "bladeSkew": -24
         },
-        "transitionStyle": "fast, decisive, ease-out",
+        "transitionStyle": "still, then one clean cut that settles",
         "generalTransitionMs": 120,
-        "focusTraceMs": 240
+        "focusTraceMs": 240,
+        "cutAngleDeg": 17,
+        "lacquerGradientDeg": [165, 170],
+        "cutTransitionMs": [250, 500],
+        "cutTimingFunction": "cubic-bezier(.2,.8,.2,1)"
       },
       "themes": {
         "light": {
@@ -48,258 +52,250 @@
             "file": "Character Design Systems 3/Kira Light.dc.html",
             "paletteLines": "324-328"
           },
-          "boardDescription": "A blade in daylight. Violet-tinted paper, cyan withdrawn to hairlines and state — and seven artifacts from the artwork abstracted into pure geometry: chevron, kite, circuit node, strap-buckle, collar ring, fringe diagonal, light shard.",
+          "boardDescription": "Silver paper and white lacquer. One violet seam at 17° opens the surface; everything else stays still.",
           "declaredTokens": [
-            { "name": "--background", "value": "#f7f5fa", "status": "declared" },
-            { "name": "--surface", "value": "#fdfcff", "status": "declared" },
-            { "name": "--border", "value": "#e4dfee", "status": "declared" },
-            { "name": "--foreground", "value": "#241d31", "status": "declared" },
-            { "name": "--muted-fg", "value": "#6b657c", "status": "declared" },
-            { "name": "--primary", "value": "#241d31", "status": "declared" },
-            { "name": "--accent-edge", "value": "#0aa3c2", "status": "declared" },
-            { "name": "--destructive", "value": "#c13851", "status": "declared" }
+            { "name": "--background", "value": "#eaeef6", "status": "declared" },
+            { "name": "--surface", "value": "#ffffff", "status": "declared" },
+            { "name": "--border", "value": "#c3c6d3", "status": "declared" },
+            { "name": "--foreground", "value": "#100e24", "status": "declared" },
+            { "name": "--muted-fg", "value": "#5b5a70", "status": "declared" },
+            { "name": "--primary", "value": "#6d3fe0", "status": "declared" },
+            { "name": "--accent-edge", "value": "#8b5cf6", "status": "declared" },
+            { "name": "--destructive", "value": "#b02440", "status": "declared" }
           ],
           "roleLadder": [
             {
               "name": "canvas",
-              "value": "#efecf5",
+              "value": "#dfe2ec",
               "status": "normalized",
-              "usage": "outer board canvas"
+              "usage": "outer page canvas"
             },
             {
               "name": "background",
-              "value": "#f7f5fa",
+              "value": "#eaeef6",
               "status": "normalized",
               "usage": "system page and inverse control text"
             },
             {
               "name": "surface",
-              "value": "#fdfcff",
+              "value": "#ffffff",
               "status": "normalized",
               "usage": "inputs, cards, dialogs, menus"
             },
             {
               "name": "subtle",
-              "value": "#ece8f4",
+              "value": "#f1f2f7",
               "status": "normalized",
               "usage": "secondary controls, active rows, skeleton body"
             },
             {
               "name": "subtleHover",
-              "value": "#e1dbee",
+              "value": "#dfe2ec",
               "status": "normalized",
               "usage": "secondary hover"
             },
             {
               "name": "border",
-              "value": "#e4dfee",
+              "value": "#c3c6d3",
               "status": "normalized",
               "usage": "surface perimeter and separators"
             },
             {
               "name": "borderStrong",
-              "value": "#d5cfe3",
+              "value": "#777a8c",
               "status": "normalized",
               "usage": "control border and motif line"
             },
             {
               "name": "foreground",
-              "value": "#241d31",
+              "value": "#100e24",
               "status": "normalized",
-              "usage": "primary text and primary control fill"
+              "usage": "primary text"
             },
             {
               "name": "mutedForeground",
-              "value": "#6b657c",
+              "value": "#5b5a70",
               "status": "normalized",
               "usage": "secondary text"
             },
             {
               "name": "accent",
-              "value": "#0aa3c2",
+              "value": "#8b5cf6",
               "status": "normalized",
               "usage": "geometry, active fill, focus"
             },
             {
               "name": "accentForeground",
-              "value": "#07718f",
+              "value": "#6a35d9",
               "status": "normalized",
-              "usage": "accent text that needs stronger contrast"
+              "usage": "accent text on any surface"
             },
             {
               "name": "destructive",
-              "value": "#c13851",
+              "value": "#b02440",
               "status": "normalized",
               "usage": "destructive and error state"
             },
             {
               "name": "destructiveHover",
-              "value": "#ad2f46",
+              "value": "#961c35",
               "status": "normalized",
               "usage": "destructive hover"
             },
             {
               "name": "destructiveForeground",
-              "value": "#fdf5f6",
+              "value": "#ffffff",
               "status": "normalized",
               "usage": "text on destructive"
             }
           ],
           "sourceColorInventory": [
-            "#07718f",
-            "#0aa3c2",
-            "#241d31",
-            "#372d49",
-            "#6b657c",
-            "#ad2f46",
-            "#c13851",
-            "#c9c2d6",
-            "#d5cfe3",
-            "#e1dbee",
-            "#e4dfee",
-            "#ece8f4",
-            "#efecf5",
-            "#f4f1f9",
-            "#f7f4fb",
-            "#f7f5fa",
-            "#fdf5f6",
-            "#fdfcff"
+            "#0b0b14",
+            "#100e24",
+            "#5b5a70",
+            "#6a35d9",
+            "#6d3fe0",
+            "#777a8c",
+            "#8a8d9e",
+            "#8b5cf6",
+            "#961c35",
+            "#b02440",
+            "#c3c6d3",
+            "#dfe2ec",
+            "#eaeef6",
+            "#f1f2f7",
+            "#ffffff"
           ],
-          "lightBehavior": "Cyan is withdrawn to hairlines and state; power geometry is drawn as linework."
+          "lightBehavior": "Violet is kept to the seam, focus and state. Silver edges carry the light."
         },
         "dark": {
           "source": {
             "file": "Character Design Systems 3/Kira Dark.dc.html",
             "paletteLines": "328-333"
           },
-          "boardDescription": "Nocturne — the native condition. Dark violet mass, light living in thin emissive seams — carrying the same seven abstracted artifacts: chevron, kite, circuit node, strap-buckle, collar ring, fringe diagonal, light shard.",
+          "boardDescription": "Black lacquer with silver edges, the native condition. One violet seam at 17° opens the surface.",
           "declaredTokens": [
-            { "name": "--background", "value": "#171226", "status": "declared" },
-            { "name": "--surface", "value": "#1f1830", "status": "declared" },
-            { "name": "--elevated", "value": "#292040", "status": "declared" },
-            { "name": "--border", "value": "#3a2f57", "status": "declared" },
-            { "name": "--foreground", "value": "#ece8f4", "status": "declared" },
-            { "name": "--muted-fg", "value": "#9a92ab", "status": "declared" },
-            { "name": "--primary", "value": "#4fd8f0", "status": "declared" },
-            { "name": "--accent-edge", "value": "#4fd8f0", "status": "declared" },
-            { "name": "--destructive", "value": "#e14b66", "status": "declared" }
+            { "name": "--background", "value": "#0b0b14", "status": "declared" },
+            { "name": "--surface", "value": "#101018", "status": "declared" },
+            { "name": "--elevated", "value": "#1c1c23", "status": "declared" },
+            { "name": "--border", "value": "#3d3c47", "status": "declared" },
+            { "name": "--foreground", "value": "#ececf2", "status": "declared" },
+            { "name": "--muted-fg", "value": "#9695a6", "status": "declared" },
+            { "name": "--primary", "value": "#7546ea", "status": "declared" },
+            { "name": "--accent-edge", "value": "#8b5cf6", "status": "declared" },
+            { "name": "--destructive", "value": "#ff6b81", "status": "declared" }
           ],
           "roleLadder": [
             {
               "name": "canvas",
-              "value": "#0d0b12",
+              "value": "#08080f",
               "status": "normalized",
-              "usage": "outer board canvas"
+              "usage": "outer page canvas"
             },
             {
               "name": "background",
-              "value": "#171226",
+              "value": "#0b0b14",
               "status": "normalized",
               "usage": "system page"
             },
             {
               "name": "surface",
-              "value": "#1f1830",
+              "value": "#101018",
               "status": "normalized",
               "usage": "inputs, cards, dialogs, menus"
             },
             {
               "name": "elevated",
-              "value": "#292040",
+              "value": "#1c1c23",
               "status": "normalized",
               "usage": "secondary controls, active rows, skeleton body"
             },
             {
               "name": "elevatedHighlight",
-              "value": "#332b44",
+              "value": "#25252d",
               "status": "normalized",
               "usage": "skeleton shimmer highlight"
             },
             {
               "name": "border",
-              "value": "#3a2f57",
+              "value": "#3d3c47",
               "status": "normalized",
               "usage": "surface perimeter and separators"
             },
             {
               "name": "borderStrong",
-              "value": "#453b58",
+              "value": "#6d6f7c",
               "status": "normalized",
               "usage": "supporting motif line"
             },
             {
               "name": "foreground",
-              "value": "#ece8f4",
+              "value": "#ececf2",
               "status": "normalized",
               "usage": "primary text"
             },
             {
               "name": "mutedForeground",
-              "value": "#9a92ab",
+              "value": "#9695a6",
               "status": "normalized",
               "usage": "secondary text"
             },
             {
               "name": "accent",
-              "value": "#4fd8f0",
+              "value": "#8b5cf6",
               "status": "normalized",
               "usage": "emissive geometry, active state, focus"
             },
             {
               "name": "accentHover",
-              "value": "#7ce4f6",
+              "value": "#a78bfa",
               "status": "normalized",
               "usage": "link hover"
             },
             {
               "name": "accentForeground",
-              "value": "#4fd8f0",
+              "value": "#a78bfa",
               "status": "normalized",
-              "usage": "dark text where cyan is a fill"
+              "usage": "accent text on any surface"
             },
             {
               "name": "destructive",
-              "value": "#e14b66",
+              "value": "#ff6b81",
               "status": "normalized",
               "usage": "destructive and error state"
             },
             {
               "name": "destructiveHover",
-              "value": "#e9647c",
+              "value": "#ff8597",
               "status": "normalized",
               "usage": "destructive hover"
             },
             {
               "name": "destructiveDeep",
-              "value": "#1c0e13",
+              "value": "#0b0b14",
               "status": "normalized",
-              "usage": "destructive dark backing"
+              "usage": "text on destructive"
             }
           ],
           "sourceColorInventory": [
-            "#0d0b12",
-            "#0e1420",
-            "#4fd8f0",
-            "#171226",
-            "#1c0e13",
-            "#1f1830",
-            "#221d2c",
-            "#292040",
-            "#302842",
-            "#332b44",
-            "#362e45",
-            "#3a2f57",
-            "#453b58",
-            "#4a4358",
-            "#4fd8f0",
-            "#6fe0f2",
-            "#7ce4f6",
-            "#9a92ab",
-            "#e14b66",
-            "#e9647c",
-            "#ece8f4"
+            "#08080f",
+            "#0b0b14",
+            "#101018",
+            "#1c1c23",
+            "#25252d",
+            "#3d3c47",
+            "#6d6f7c",
+            "#7546ea",
+            "#8b5cf6",
+            "#9695a6",
+            "#a78bfa",
+            "#c9cbd6",
+            "#ececf2",
+            "#ff6b81",
+            "#ff8597",
+            "#ffffff"
           ],
-          "darkBehavior": "Light lives in thin emissive cyan seams. Geometry remains identical to light; only glow, emission, and dark-surface values change."
+          "darkBehavior": "Light lives in the violet seam and silver edges. Geometry stays identical to day; only glow and surface values change."
         }
       }
     },
@@ -307,13 +303,13 @@
       "characterAdjective": "gracious",
       "typography": {
         "display": {
-          "family": "Cormorant Garamond",
-          "weights": [500, 600, 700],
+          "family": "Zen Maru Gothic",
+          "weights": [700, 900],
           "usage": "display titles, card and dialog titles"
         },
         "sans": {
-          "family": "Karla",
-          "weights": [400, 500, 600],
+          "family": "Zen Maru Gothic",
+          "weights": [500, 700],
           "usage": "body and controls"
         },
         "mono": {
@@ -330,7 +326,9 @@
           "compact": 8,
           "control": 10,
           "menuOrToast": 12,
-          "surface": 14
+          "surface": 14,
+          "puffedPanel": 30,
+          "controlPill": 99
         },
         "intentionalCircularGeometry": [
           "pearl thumb",
@@ -339,9 +337,11 @@
           "badge capsule"
         ],
         "skeletonDirectionalAxisDeg": 100,
-        "transitionStyle": "gentle, settling, never brisk",
+        "transitionStyle": "springs past its size, then settles; never brisk",
         "generalTransitionMs": 250,
-        "bloomAmbientMs": 2600
+        "bloomAmbientMs": 2600,
+        "springTransitionMs": [320, 600],
+        "springTimingFunctions": ["cubic-bezier(.34,1.7,.5,1)", "cubic-bezier(.3,1.25,.5,1)"]
       },
       "themes": {
         "light": {
@@ -349,32 +349,32 @@
             "file": "Character Design Systems 3/Mochi Light.dc.html",
             "paletteLines": "329-333"
           },
-          "boardDescription": "Atelier daylight. Warm ivory paper, champagne-gold hairlines, rose held for state. Seven artifacts abstracted to geometry: clasp, pearl, crescent, star, ribbon, drape, veil. Gracious — never sweet.",
+          "boardDescription": "Morning cream. Round, puffed shapes in sakura and lavender, with dark plum text.",
           "declaredTokens": [
-            { "name": "--background", "value": "#faf6f1", "status": "declared" },
+            { "name": "--background", "value": "#fff4e9", "status": "declared" },
             { "name": "--surface", "value": "#fffdfa", "status": "declared" },
-            { "name": "--border-gold", "value": "#e8dcc8", "status": "declared" },
-            { "name": "--foreground", "value": "#3d2e33", "status": "declared" },
+            { "name": "--border-gold", "value": "#f1d9d3", "status": "declared" },
+            { "name": "--foreground", "value": "#4a2a44", "status": "declared" },
             {
               "name": "--muted-fg",
-              "value": "#79646a",
+              "value": "#76556f",
               "status": "approved-contrast-adjustment",
               "originalBoardValue": "#8a7a80"
             },
-            { "name": "--rose", "value": "#c2708a", "status": "declared" },
-            { "name": "--gold", "value": "#b08d57", "status": "declared" },
-            { "name": "--destructive", "value": "#a83e50", "status": "declared" }
+            { "name": "--rose", "value": "#c05c86", "status": "declared" },
+            { "name": "--gold", "value": "#c7b8ea", "status": "declared" },
+            { "name": "--destructive", "value": "#a82f50", "status": "declared" }
           ],
           "roleLadder": [
             {
               "name": "canvas",
-              "value": "#f2ece4",
+              "value": "#fbe8cd",
               "status": "normalized",
-              "usage": "outer board canvas"
+              "usage": "outer page canvas"
             },
             {
               "name": "background",
-              "value": "#faf6f1",
+              "value": "#fff4e9",
               "status": "normalized",
               "usage": "system page and inverse control text"
             },
@@ -386,248 +386,243 @@
             },
             {
               "name": "subtle",
-              "value": "#f3ebdf",
+              "value": "#ffeae8",
               "status": "normalized",
               "usage": "secondary controls and selected rows"
             },
             {
               "name": "subtleHover",
-              "value": "#ece2d2",
+              "value": "#fbdce6",
               "status": "normalized",
               "usage": "secondary hover"
             },
             {
               "name": "border",
-              "value": "#e8dcc8",
+              "value": "#f1d9d3",
               "status": "normalized",
-              "usage": "surface perimeter and gold-warm separators"
+              "usage": "surface perimeter and lavender-warm separators"
             },
             {
               "name": "borderStrong",
-              "value": "#ddd0bb",
+              "value": "#94748c",
               "status": "normalized",
               "usage": "control border and pearl string"
             },
             {
               "name": "foreground",
-              "value": "#3d2e33",
+              "value": "#4a2a44",
               "status": "normalized",
               "usage": "primary text and primary fill"
             },
             {
               "name": "mutedForeground",
-              "value": "#79646a",
+              "value": "#76556f",
               "status": "approved-contrast-adjustment",
               "usage": "secondary text"
             },
             {
               "name": "rose",
-              "value": "#c2708a",
+              "value": "#c05c86",
               "status": "normalized",
               "usage": "state, pearls, crescent, bloom"
             },
             {
               "name": "roseForeground",
-              "value": "#98556c",
+              "value": "#a23a68",
               "status": "normalized",
-              "usage": "rose text that needs stronger contrast"
+              "usage": "sakura text that needs stronger contrast"
             },
             {
               "name": "gold",
-              "value": "#b08d57",
+              "value": "#c7b8ea",
               "status": "normalized",
               "usage": "hairlines, clasps, stars, pearl rims"
             },
             {
               "name": "goldForeground",
-              "value": "#826439",
+              "value": "#4a2a44",
               "status": "normalized",
-              "usage": "gold status text"
+              "usage": "lavender status text"
             },
             {
               "name": "destructive",
-              "value": "#a83e50",
+              "value": "#a82f50",
               "status": "normalized",
               "usage": "destructive and error state"
             },
             {
               "name": "destructiveHover",
-              "value": "#953646",
+              "value": "#8f2542",
               "status": "normalized",
               "usage": "destructive hover"
             },
             {
               "name": "destructiveForeground",
-              "value": "#fdf6f5",
+              "value": "#ffffff",
               "status": "normalized",
               "usage": "text on destructive"
             }
           ],
           "sourceColorInventory": [
-            "#3d2e33",
-            "#54424a",
-            "#826439",
-            "#8a7a80",
-            "#953646",
-            "#98556c",
-            "#a83e50",
-            "#b08d57",
-            "#c2708a",
-            "#ddd0bb",
-            "#e8dcc8",
-            "#ece2d2",
-            "#f0e8db",
-            "#f2ece4",
-            "#f3ebdf",
-            "#f7f1e8",
-            "#f8f2e9",
-            "#faf6f1",
-            "#fdf6f5",
-            "#fffdfa"
+            "#4a2a44",
+            "#76556f",
+            "#8f2542",
+            "#94748c",
+            "#a23a68",
+            "#a82f50",
+            "#c05c86",
+            "#c7b8ea",
+            "#e4dcf6",
+            "#f1d9d3",
+            "#f2afc5",
+            "#fbdce6",
+            "#fbe8cd",
+            "#ffeae8",
+            "#fff4e9",
+            "#fffdfa",
+            "#ffffff"
           ],
-          "lightBehavior": "Warm ivory paper, champagne-gold hairlines, and rose reserved for state; expressive power is drawn as linework."
+          "lightBehavior": "Cream paper and soft puffs. Sakura marks what is on; lavender sits beside it."
         },
         "dark": {
           "source": {
             "file": "Character Design Systems 3/Mochi Dark.dc.html",
             "paletteLines": "332-336"
           },
-          "boardDescription": "Dusk salon — derived from the artwork's mauve backdrop, not from black. Deep warm plum surfaces; gold and rose turn candlelit. The same seven artifacts: clasp, pearl, crescent, star, ribbon, drape, veil.",
+          "boardDescription": "An indigo night sky, never black. The same round shapes, lit in sakura and lavender like a moon.",
           "declaredTokens": [
-            { "name": "--background", "value": "#241a22", "status": "declared" },
-            { "name": "--surface", "value": "#2e222c", "status": "declared" },
-            { "name": "--border", "value": "#443340", "status": "declared" },
-            { "name": "--foreground", "value": "#f3e9e6", "status": "declared" },
-            { "name": "--muted-fg", "value": "#a8929e", "status": "declared" },
-            { "name": "--rose", "value": "#e0899f", "status": "declared" },
-            { "name": "--gold", "value": "#d4ad72", "status": "declared" },
-            { "name": "--destructive", "value": "#d96a7c", "status": "declared" }
+            { "name": "--background", "value": "#1c1b3f", "status": "declared" },
+            { "name": "--surface", "value": "#2d2a61", "status": "declared" },
+            { "name": "--border", "value": "#4a4686", "status": "declared" },
+            { "name": "--foreground", "value": "#fff4e9", "status": "declared" },
+            { "name": "--muted-fg", "value": "#c5b9de", "status": "declared" },
+            { "name": "--rose", "value": "#f2afc5", "status": "declared" },
+            { "name": "--gold", "value": "#c7b8ea", "status": "declared" },
+            { "name": "--destructive", "value": "#ff9db4", "status": "declared" }
           ],
           "roleLadder": [
             {
               "name": "canvas",
-              "value": "#1c141b",
+              "value": "#161536",
               "status": "normalized",
-              "usage": "outer board canvas; explicitly mauve-derived, not black"
+              "usage": "outer page canvas"
             },
             {
               "name": "background",
-              "value": "#241a22",
+              "value": "#1c1b3f",
               "status": "normalized",
               "usage": "system page"
             },
             {
               "name": "surface",
-              "value": "#2e222c",
+              "value": "#2d2a61",
               "status": "normalized",
               "usage": "inputs, cards, dialogs, menus"
             },
             {
               "name": "subtle",
-              "value": "#332631",
+              "value": "#39356f",
               "status": "normalized",
               "usage": "secondary controls, selected rows, skeleton body"
             },
             {
               "name": "subtleHighlight",
-              "value": "#41313e",
+              "value": "#413d7b",
               "status": "normalized",
               "usage": "skeleton shimmer highlight"
             },
             {
               "name": "border",
-              "value": "#443340",
+              "value": "#4a4686",
               "status": "normalized",
               "usage": "surface perimeter and separators"
             },
             {
               "name": "borderStrong",
-              "value": "#4f3c4a",
+              "value": "#968fb2",
               "status": "normalized",
               "usage": "control border and pearl string"
             },
             {
               "name": "foreground",
-              "value": "#f3e9e6",
+              "value": "#fff4e9",
               "status": "normalized",
               "usage": "primary text"
             },
             {
               "name": "mutedForeground",
-              "value": "#a8929e",
+              "value": "#c5b9de",
               "status": "normalized",
               "usage": "secondary text"
             },
             {
               "name": "rose",
-              "value": "#e0899f",
+              "value": "#f2afc5",
               "status": "normalized",
               "usage": "state, pearls, crescent, bloom"
             },
             {
               "name": "gold",
-              "value": "#d4ad72",
+              "value": "#c7b8ea",
               "status": "normalized",
               "usage": "hairlines, clasps, stars, pearl rims"
             },
             {
               "name": "destructive",
-              "value": "#d96a7c",
+              "value": "#ff9db4",
               "status": "normalized",
               "usage": "destructive and error state"
             },
             {
               "name": "destructiveHover",
-              "value": "#e07f8f",
+              "value": "#ffb3c5",
               "status": "normalized",
               "usage": "destructive hover"
             },
             {
               "name": "destructiveDeep",
-              "value": "#2b1216",
+              "value": "#1c1b3f",
               "status": "normalized",
-              "usage": "destructive dark backing"
+              "usage": "text on destructive"
             },
             {
               "name": "inverseForeground",
-              "value": "#fffaf7",
+              "value": "#fff4e9",
               "status": "normalized",
-              "usage": "high-contrast text on dark fills"
+              "usage": "high-contrast text on dark surfaces"
             }
           ],
           "sourceColorInventory": [
-            "#1c141b",
-            "#241a22",
-            "#2a1f28",
-            "#2b1216",
-            "#2b1f29",
-            "#2e222c",
-            "#332631",
-            "#3d2e3b",
-            "#41313e",
-            "#443340",
-            "#4f3c4a",
-            "#a8929e",
-            "#d4ad72",
-            "#d96a7c",
-            "#e07f8f",
-            "#e0899f",
-            "#e3c18a",
-            "#f3e9e6",
-            "#fffaf7"
+            "#161536",
+            "#1c1b3f",
+            "#2d2a61",
+            "#39356f",
+            "#3d2a55",
+            "#413d7b",
+            "#4a2a44",
+            "#4a4686",
+            "#968fb2",
+            "#c5b9de",
+            "#c7b8ea",
+            "#f2afc5",
+            "#f9b9cf",
+            "#ff9db4",
+            "#ffb3c5",
+            "#fff4e9"
           ],
-          "darkBehavior": "Use deep warm plum, never black. Rose and gold become candlelit with restrained glow; geometry stays identical to daylight."
+          "darkBehavior": "Use the indigo sky, never black. Sakura and lavender glow softly; geometry stays identical to day."
         }
       }
     },
     "atlas": {
       "characterAdjective": "monumental",
       "typography": {
-        "sans": {
-          "family": "Archivo",
-          "weights": [400, 500, 600, 700],
-          "usage": "body, controls, titles"
+        "display": {
+          "family": "Barlow Condensed",
+          "weights": [600, 700],
+          "usage": "headings and plate labels"
         },
+        "sans": { "family": "Barlow", "weights": [500, 600, 700], "usage": "body and controls" },
         "mono": {
           "family": "JetBrains Mono",
           "weights": [400, 500],
@@ -647,9 +642,12 @@
         },
         "beamDirectionalAxisDeg": 76,
         "surveyDiamondRotationDeg": 45,
-        "transitionStyle": "deliberate, linear, structural",
+        "transitionStyle": "drops, then locks",
         "generalTransitionMs": 180,
-        "dockFocusMs": 180
+        "dockFocusMs": 180,
+        "clippedCornerPx": 10,
+        "lockTransitionMs": [280, 500],
+        "lockTimingFunctions": ["cubic-bezier(.2,1.45,.5,1)", "cubic-bezier(.6,0,.9,.5)"]
       },
       "themes": {
         "light": {
@@ -657,440 +655,2834 @@
             "file": "Character Design Systems 3/Atlas Light.dc.html",
             "paletteLines": "349-353"
           },
-          "boardDescription": "Engineering drawing. Cool paper, cobalt linework, gunmetal text — structural and calm. Seven artifacts abstracted to geometry: buckle, strap band, panel bracket, diamond grid, lens bezel, light beam, core ring.",
+          "boardDescription": "The hangar in daylight. Steel-blue floor, pale plates, blue controls, cyan for what is live.",
           "declaredTokens": [
-            { "name": "--background", "value": "#f4f6f9", "status": "declared" },
-            { "name": "--surface", "value": "#fcfdfe", "status": "declared" },
-            { "name": "--border", "value": "#d9e0ea", "status": "declared" },
-            { "name": "--foreground", "value": "#2a3340", "status": "declared" },
+            { "name": "--background", "value": "#aebfca", "status": "declared" },
+            { "name": "--surface", "value": "#eaf0f3", "status": "declared" },
+            { "name": "--border", "value": "#92a7b5", "status": "declared" },
+            { "name": "--foreground", "value": "#17202b", "status": "declared" },
             {
               "name": "--muted-fg",
-              "value": "#606b79",
+              "value": "#3c4d5b",
               "status": "approved-contrast-adjustment",
               "originalBoardValue": "#6b7686"
             },
-            { "name": "--primary", "value": "#2a3340", "status": "declared" },
-            { "name": "--cobalt-line", "value": "#2458c5", "status": "declared" },
-            { "name": "--destructive", "value": "#c03d47", "status": "declared" }
+            { "name": "--primary", "value": "#215db5", "status": "declared" },
+            { "name": "--cobalt-line", "value": "#215db5", "status": "declared" },
+            { "name": "--destructive", "value": "#8f211a", "status": "declared" }
           ],
           "roleLadder": [
             {
               "name": "canvas",
-              "value": "#e9edf3",
+              "value": "#b9c9d3",
               "status": "normalized",
-              "usage": "outer board canvas"
+              "usage": "outer page canvas"
             },
             {
               "name": "background",
-              "value": "#f4f6f9",
+              "value": "#aebfca",
               "status": "normalized",
               "usage": "system page and inverse control text"
             },
             {
               "name": "surface",
-              "value": "#fcfdfe",
+              "value": "#eaf0f3",
               "status": "normalized",
               "usage": "inputs, cards, dialogs, menus"
             },
             {
               "name": "subtle",
-              "value": "#e8edf4",
+              "value": "#d7e1e7",
               "status": "normalized",
               "usage": "secondary controls and selected rows"
             },
             {
               "name": "subtleHover",
-              "value": "#dde5ef",
+              "value": "#c3d0d9",
               "status": "normalized",
               "usage": "secondary hover"
             },
             {
               "name": "border",
-              "value": "#d9e0ea",
+              "value": "#92a7b5",
               "status": "normalized",
               "usage": "surface perimeter and separators"
             },
             {
               "name": "borderStrong",
-              "value": "#c8d2e0",
+              "value": "#476478",
               "status": "normalized",
               "usage": "control border and bezel inset"
             },
             {
               "name": "foreground",
-              "value": "#2a3340",
+              "value": "#17202b",
               "status": "normalized",
-              "usage": "primary text and primary fill"
+              "usage": "primary text"
             },
             {
               "name": "mutedForeground",
-              "value": "#606b79",
+              "value": "#3c4d5b",
               "status": "approved-contrast-adjustment",
               "usage": "secondary text"
             },
             {
               "name": "cobalt",
-              "value": "#2458c5",
+              "value": "#215db5",
               "status": "normalized",
               "usage": "linework, focus, structural state"
             },
             {
               "name": "cobaltHover",
-              "value": "#1a46a3",
+              "value": "#1a4a92",
               "status": "normalized",
               "usage": "link hover"
             },
             {
               "name": "destructive",
-              "value": "#c03d47",
+              "value": "#8f211a",
               "status": "normalized",
               "usage": "destructive and error state"
             },
             {
               "name": "destructiveHover",
-              "value": "#aa353e",
+              "value": "#781a14",
               "status": "normalized",
               "usage": "destructive hover"
             },
             {
               "name": "destructiveForeground",
-              "value": "#fdf5f5",
+              "value": "#ffffff",
               "status": "normalized",
               "usage": "text on destructive"
             }
           ],
           "sourceColorInventory": [
-            "#1a46a3",
-            "#2458c5",
-            "#2a3340",
-            "#3a4759",
-            "#6b7686",
-            "#aa353e",
-            "#aab4c4",
-            "#c03d47",
-            "#c8d2e0",
-            "#d9e0ea",
-            "#dde5ef",
-            "#e4e9f1",
-            "#e8edf4",
-            "#e9edf3",
-            "#edf1f6",
-            "#eef2f7",
-            "#f0f4f9",
-            "#f4f6f9",
-            "#fcfdfe",
-            "#fdf5f5"
+            "#0a5362",
+            "#0d6879",
+            "#17202b",
+            "#1a4a92",
+            "#215db5",
+            "#3c4d5b",
+            "#476478",
+            "#5ad1e6",
+            "#781a14",
+            "#8f211a",
+            "#92a7b5",
+            "#aebfca",
+            "#b9c9d3",
+            "#c3d0d9",
+            "#d7e1e7",
+            "#eaf0f3",
+            "#ffffff"
           ],
-          "lightBehavior": "Cool paper with cobalt drawn linework and gunmetal mass; structural and calm."
+          "lightBehavior": "Small text sits on the plate, not on the floor. Blue marks structure; cyan marks live parts."
         },
         "dark": {
           "source": {
             "file": "Character Design Systems 3/Atlas Dark.dc.html",
             "paletteLines": "349-353"
           },
-          "boardDescription": "Blueprint luminescence — the native condition. Ink-navy volume; cobalt reads as emitted data, radiating from structure. The same seven artifacts: buckle, strap band, panel bracket, diamond grid, lens bezel, light beam, core ring.",
+          "boardDescription": "The hangar at night. Dark steel plates with clipped corners, bolts and joints; blue controls and cyan live parts.",
           "declaredTokens": [
-            { "name": "--background", "value": "#0e1420", "status": "declared" },
-            { "name": "--surface", "value": "#151d2d", "status": "declared" },
-            { "name": "--border", "value": "#263349", "status": "declared" },
-            { "name": "--foreground", "value": "#e7edf6", "status": "declared" },
-            { "name": "--muted-fg", "value": "#8fa0b8", "status": "declared" },
-            { "name": "--primary", "value": "#e7edf6", "status": "declared" },
-            { "name": "--cobalt-line", "value": "#5b8cff", "status": "declared" },
-            { "name": "--destructive", "value": "#e0596a", "status": "declared" }
+            { "name": "--background", "value": "#12181f", "status": "declared" },
+            { "name": "--surface", "value": "#1f2733", "status": "declared" },
+            { "name": "--border", "value": "#435262", "status": "declared" },
+            { "name": "--foreground", "value": "#e6eef3", "status": "declared" },
+            { "name": "--muted-fg", "value": "#a3b5c3", "status": "declared" },
+            { "name": "--primary", "value": "#215db5", "status": "declared" },
+            { "name": "--cobalt-line", "value": "#7fb0f2", "status": "declared" },
+            { "name": "--destructive", "value": "#ff8f84", "status": "declared" }
           ],
           "roleLadder": [
             {
               "name": "canvas",
-              "value": "#0a0f18",
+              "value": "#0b1016",
               "status": "normalized",
-              "usage": "outer board canvas"
+              "usage": "outer page canvas"
             },
             {
               "name": "background",
-              "value": "#0e1420",
+              "value": "#12181f",
               "status": "normalized",
               "usage": "system page"
             },
             {
               "name": "surface",
-              "value": "#151d2d",
+              "value": "#1f2733",
               "status": "normalized",
               "usage": "inputs, cards, dialogs, menus"
             },
             {
               "name": "subtle",
-              "value": "#1c2536",
+              "value": "#2a3543",
               "status": "normalized",
               "usage": "secondary controls, selected rows, skeleton body"
             },
             {
               "name": "subtleHighlight",
-              "value": "#26324a",
+              "value": "#36434f",
               "status": "normalized",
               "usage": "skeleton shimmer highlight"
             },
             {
               "name": "border",
-              "value": "#263349",
+              "value": "#435262",
               "status": "normalized",
               "usage": "surface perimeter and separators"
             },
             {
               "name": "borderStrong",
-              "value": "#3a4b6b",
+              "value": "#7f93a3",
               "status": "normalized",
               "usage": "bezel inset and support line"
             },
             {
               "name": "foreground",
-              "value": "#e7edf6",
+              "value": "#e6eef3",
               "status": "normalized",
-              "usage": "primary text and primary fill"
+              "usage": "primary text"
             },
             {
               "name": "mutedForeground",
-              "value": "#8fa0b8",
+              "value": "#a3b5c3",
               "status": "normalized",
               "usage": "secondary text"
             },
             {
               "name": "cobalt",
-              "value": "#5b8cff",
+              "value": "#7fb0f2",
               "status": "normalized",
               "usage": "emitted data, focus, structural state"
             },
             {
               "name": "cobaltHover",
-              "value": "#84a9ff",
+              "value": "#7fb0f2",
               "status": "normalized",
               "usage": "link hover"
             },
             {
               "name": "destructive",
-              "value": "#e0596a",
+              "value": "#ff8f84",
               "status": "normalized",
               "usage": "destructive and error state"
             },
             {
               "name": "destructiveHover",
-              "value": "#e87482",
+              "value": "#ffa59c",
               "status": "normalized",
               "usage": "destructive hover"
             },
             {
               "name": "destructiveDeep",
-              "value": "#1f0e12",
+              "value": "#12181f",
               "status": "normalized",
-              "usage": "destructive dark backing"
+              "usage": "text on destructive"
             }
           ],
           "sourceColorInventory": [
-            "#0a0f18",
-            "#0e1420",
-            "#131b2a",
-            "#151d2d",
-            "#1a2334",
-            "#1c2536",
-            "#1f0e12",
-            "#232e42",
-            "#26324a",
-            "#263349",
-            "#2f3d57",
-            "#3a4b6b",
-            "#4a5a75",
-            "#5b8cff",
-            "#84a9ff",
-            "#8fa0b8",
-            "#e0596a",
-            "#e7edf6",
-            "#e87482",
+            "#0b1016",
+            "#12181f",
+            "#1f2733",
+            "#215db5",
+            "#2a3543",
+            "#36434f",
+            "#435262",
+            "#5ad1e6",
+            "#7f93a3",
+            "#7fb0f2",
+            "#a3b5c3",
+            "#e6eef3",
+            "#ff8f84",
+            "#ffa59c",
             "#ffffff"
           ],
-          "darkBehavior": "Ink-navy volume with cobalt emitted as data. Geometry stays identical to daylight and gains controlled holographic glow."
+          "darkBehavior": "Cyan reads as emitted data from bolts, joints and seams. Geometry stays identical to day."
         }
       }
     }
   },
   "contrastAudit": {
-    "status": "computed-with-approved-adjustments-applied",
+    "status": "computed",
     "standard": "WCAG 2.2 relative luminance and contrast ratio",
-    "scope": "Every canonical declared text foreground token (--foreground and --muted-fg) paired with its theme's declared --background across all six character/theme variants.",
-    "thresholds": {
-      "bodyTextAA": 4.5,
-      "largeTextAndUiComponent": 3
-    },
+    "scope": "Body, muted, accent and error text on all five surfaces; control edges, focus rings and accent lines on the same surfaces; and text on each filled control. All three characters, night and day.",
+    "thresholds": { "bodyTextAA": 4.5, "largeTextAndUiComponent": 3 },
     "results": [
       {
         "character": "kira",
         "theme": "light",
         "foregroundToken": "--foreground",
-        "foregroundValue": "#241d31",
+        "foregroundValue": "#100e24",
         "backgroundToken": "--background",
-        "backgroundValue": "#f7f5fa",
-        "ratio": 14.9765,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#eaeef6",
+        "ratio": 16.2647,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "kira",
         "theme": "light",
-        "foregroundToken": "--muted-fg",
-        "foregroundValue": "#6b657c",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#5b5a70",
         "backgroundToken": "--background",
-        "backgroundValue": "#f7f5fa",
-        "ratio": 5.1344,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#eaeef6",
+        "ratio": 5.749,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#6a35d9",
+        "backgroundToken": "--background",
+        "backgroundValue": "#eaeef6",
+        "ratio": 5.7807,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#b02440",
+        "backgroundToken": "--background",
+        "backgroundValue": "#eaeef6",
+        "ratio": 5.6925,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#777a8c",
+        "backgroundToken": "--background",
+        "backgroundValue": "#eaeef6",
+        "ratio": 3.6506,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--background",
+        "backgroundValue": "#eaeef6",
+        "ratio": 3.6414,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--background",
+        "backgroundValue": "#eaeef6",
+        "ratio": 3.6414,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#100e24",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#dfe2ec",
+        "ratio": 14.615,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#5b5a70",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#dfe2ec",
+        "ratio": 5.1659,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#6a35d9",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#dfe2ec",
+        "ratio": 5.1944,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#b02440",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#dfe2ec",
+        "ratio": 5.1152,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#777a8c",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#dfe2ec",
+        "ratio": 3.2803,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#dfe2ec",
+        "ratio": 3.272,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#dfe2ec",
+        "ratio": 3.272,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#100e24",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#ffffff",
+        "ratio": 18.9134,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#5b5a70",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#ffffff",
+        "ratio": 6.6852,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#6a35d9",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#ffffff",
+        "ratio": 6.7221,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#b02440",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#ffffff",
+        "ratio": 6.6196,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#777a8c",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#ffffff",
+        "ratio": 4.2451,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#ffffff",
+        "ratio": 4.2344,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#ffffff",
+        "ratio": 4.2344,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#100e24",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#ffffff",
+        "ratio": 18.9134,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#5b5a70",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#ffffff",
+        "ratio": 6.6852,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#6a35d9",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#ffffff",
+        "ratio": 6.7221,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#b02440",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#ffffff",
+        "ratio": 6.6196,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#777a8c",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#ffffff",
+        "ratio": 4.2451,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#ffffff",
+        "ratio": 4.2344,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#ffffff",
+        "ratio": 4.2344,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#100e24",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#f1f2f7",
+        "ratio": 16.9177,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#5b5a70",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#f1f2f7",
+        "ratio": 5.9798,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#6a35d9",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#f1f2f7",
+        "ratio": 6.0128,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#b02440",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#f1f2f7",
+        "ratio": 5.9211,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#777a8c",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#f1f2f7",
+        "ratio": 3.7971,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#f1f2f7",
+        "ratio": 3.7876,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#f1f2f7",
+        "ratio": 3.7876,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--primary-foreground",
+        "foregroundValue": "#ffffff",
+        "backgroundToken": "--primary",
+        "backgroundValue": "#6d3fe0",
+        "ratio": 6.1089,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--secondary-foreground",
+        "foregroundValue": "#100e24",
+        "backgroundToken": "--secondary",
+        "backgroundValue": "#f1f2f7",
+        "ratio": 16.9177,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--accent-foreground",
+        "foregroundValue": "#0b0b14",
+        "backgroundToken": "--accent",
+        "backgroundValue": "#8b5cf6",
+        "ratio": 4.6255,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "light",
+        "foregroundToken": "--destructive-foreground",
+        "foregroundValue": "#ffffff",
+        "backgroundToken": "--destructive",
+        "backgroundValue": "#b02440",
+        "ratio": 6.6196,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "kira",
         "theme": "dark",
         "foregroundToken": "--foreground",
-        "foregroundValue": "#ece8f4",
+        "foregroundValue": "#ececf2",
         "backgroundToken": "--background",
-        "backgroundValue": "#171226",
-        "ratio": 15.1316,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#0b0b14",
+        "ratio": 16.6451,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "kira",
         "theme": "dark",
-        "foregroundToken": "--muted-fg",
-        "foregroundValue": "#9a92ab",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#9695a6",
         "backgroundToken": "--background",
-        "backgroundValue": "#171226",
-        "ratio": 6.1459,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#0b0b14",
+        "ratio": 6.6652,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#a78bfa",
+        "backgroundToken": "--background",
+        "backgroundValue": "#0b0b14",
+        "ratio": 7.197,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff6b81",
+        "backgroundToken": "--background",
+        "backgroundValue": "#0b0b14",
+        "ratio": 7.1555,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#6d6f7c",
+        "backgroundToken": "--background",
+        "backgroundValue": "#0b0b14",
+        "ratio": 3.9312,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--background",
+        "backgroundValue": "#0b0b14",
+        "ratio": 4.6255,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--background",
+        "backgroundValue": "#0b0b14",
+        "ratio": 4.6255,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#ececf2",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#08080f",
+        "ratio": 16.9655,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#9695a6",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#08080f",
+        "ratio": 6.7935,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#a78bfa",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#08080f",
+        "ratio": 7.3355,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff6b81",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#08080f",
+        "ratio": 7.2932,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#6d6f7c",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#08080f",
+        "ratio": 4.0069,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#08080f",
+        "ratio": 4.7145,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#08080f",
+        "ratio": 4.7145,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#ececf2",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#101018",
+        "ratio": 16.0879,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#9695a6",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#101018",
+        "ratio": 6.4421,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#a78bfa",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#101018",
+        "ratio": 6.956,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff6b81",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#101018",
+        "ratio": 6.9159,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#6d6f7c",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#101018",
+        "ratio": 3.7996,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#101018",
+        "ratio": 4.4706,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#101018",
+        "ratio": 4.4706,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#ececf2",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#1c1c23",
+        "ratio": 14.3956,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#9695a6",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#1c1c23",
+        "ratio": 5.7644,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#a78bfa",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#1c1c23",
+        "ratio": 6.2243,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff6b81",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#1c1c23",
+        "ratio": 6.1884,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#6d6f7c",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#1c1c23",
+        "ratio": 3.3999,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#1c1c23",
+        "ratio": 4.0003,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#1c1c23",
+        "ratio": 4.0003,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#ececf2",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#1c1c23",
+        "ratio": 14.3956,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#9695a6",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#1c1c23",
+        "ratio": 5.7644,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#a78bfa",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#1c1c23",
+        "ratio": 6.2243,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff6b81",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#1c1c23",
+        "ratio": 6.1884,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#6d6f7c",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#1c1c23",
+        "ratio": 3.3999,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#1c1c23",
+        "ratio": 4.0003,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#8b5cf6",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#1c1c23",
+        "ratio": 4.0003,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--primary-foreground",
+        "foregroundValue": "#ffffff",
+        "backgroundToken": "--primary",
+        "backgroundValue": "#7546ea",
+        "ratio": 5.4966,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--secondary-foreground",
+        "foregroundValue": "#ececf2",
+        "backgroundToken": "--secondary",
+        "backgroundValue": "#25252d",
+        "ratio": 12.9215,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--accent-foreground",
+        "foregroundValue": "#0b0b14",
+        "backgroundToken": "--accent",
+        "backgroundValue": "#8b5cf6",
+        "ratio": 4.6255,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "kira",
+        "theme": "dark",
+        "foregroundToken": "--destructive-foreground",
+        "foregroundValue": "#0b0b14",
+        "backgroundToken": "--destructive",
+        "backgroundValue": "#ff6b81",
+        "ratio": 7.1555,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "mochi",
         "theme": "light",
         "foregroundToken": "--foreground",
-        "foregroundValue": "#3d2e33",
+        "foregroundValue": "#4a2a44",
         "backgroundToken": "--background",
-        "backgroundValue": "#faf6f1",
-        "ratio": 11.9224,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#fff4e9",
+        "ratio": 11.3546,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "mochi",
         "theme": "light",
-        "foregroundToken": "--muted-fg",
-        "foregroundValue": "#79646a",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#76556f",
         "backgroundToken": "--background",
-        "backgroundValue": "#faf6f1",
-        "ratio": 5.0774,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#fff4e9",
+        "ratio": 5.8707,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#a23a68",
+        "backgroundToken": "--background",
+        "backgroundValue": "#fff4e9",
+        "ratio": 5.7967,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#a82f50",
+        "backgroundToken": "--background",
+        "backgroundValue": "#fff4e9",
+        "ratio": 6.0767,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#94748c",
+        "backgroundToken": "--background",
+        "backgroundValue": "#fff4e9",
+        "ratio": 3.7712,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#a23a68",
+        "backgroundToken": "--background",
+        "backgroundValue": "#fff4e9",
+        "ratio": 5.7967,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#c05c86",
+        "backgroundToken": "--background",
+        "backgroundValue": "#fff4e9",
+        "ratio": 3.7857,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#4a2a44",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#fbe8cd",
+        "ratio": 10.2742,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#76556f",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#fbe8cd",
+        "ratio": 5.3121,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#a23a68",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#fbe8cd",
+        "ratio": 5.2451,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#a82f50",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#fbe8cd",
+        "ratio": 5.4985,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#94748c",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#fbe8cd",
+        "ratio": 3.4124,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#a23a68",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#fbe8cd",
+        "ratio": 5.2451,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#c05c86",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#fbe8cd",
+        "ratio": 3.4255,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#4a2a44",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#fffdfa",
+        "ratio": 12.1246,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#76556f",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#fffdfa",
+        "ratio": 6.2689,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#a23a68",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#fffdfa",
+        "ratio": 6.1898,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#a82f50",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#fffdfa",
+        "ratio": 6.4888,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#94748c",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#fffdfa",
+        "ratio": 4.027,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#a23a68",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#fffdfa",
+        "ratio": 6.1898,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#c05c86",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#fffdfa",
+        "ratio": 4.0424,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#4a2a44",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#fffdfa",
+        "ratio": 12.1246,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#76556f",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#fffdfa",
+        "ratio": 6.2689,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#a23a68",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#fffdfa",
+        "ratio": 6.1898,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#a82f50",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#fffdfa",
+        "ratio": 6.4888,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#94748c",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#fffdfa",
+        "ratio": 4.027,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#a23a68",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#fffdfa",
+        "ratio": 6.1898,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#c05c86",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#fffdfa",
+        "ratio": 4.0424,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#4a2a44",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#ffeae8",
+        "ratio": 10.6613,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#76556f",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#ffeae8",
+        "ratio": 5.5123,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#a23a68",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#ffeae8",
+        "ratio": 5.4427,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#a82f50",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#ffeae8",
+        "ratio": 5.7057,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#94748c",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#ffeae8",
+        "ratio": 3.5409,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#a23a68",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#ffeae8",
+        "ratio": 5.4427,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#c05c86",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#ffeae8",
+        "ratio": 3.5545,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--primary-foreground",
+        "foregroundValue": "#fff4e9",
+        "backgroundToken": "--primary",
+        "backgroundValue": "#4a2a44",
+        "ratio": 11.3546,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--secondary-foreground",
+        "foregroundValue": "#4a2a44",
+        "backgroundToken": "--secondary",
+        "backgroundValue": "#e4dcf6",
+        "ratio": 9.3016,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--accent-foreground",
+        "foregroundValue": "#4a2a44",
+        "backgroundToken": "--accent",
+        "backgroundValue": "#f2afc5",
+        "ratio": 6.8669,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "light",
+        "foregroundToken": "--destructive-foreground",
+        "foregroundValue": "#ffffff",
+        "backgroundToken": "--destructive",
+        "backgroundValue": "#a82f50",
+        "ratio": 6.5884,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "mochi",
         "theme": "dark",
         "foregroundToken": "--foreground",
-        "foregroundValue": "#f3e9e6",
+        "foregroundValue": "#fff4e9",
         "backgroundToken": "--background",
-        "backgroundValue": "#241a22",
-        "ratio": 14.134,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#1c1b3f",
+        "ratio": 15.1565,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "mochi",
         "theme": "dark",
-        "foregroundToken": "--muted-fg",
-        "foregroundValue": "#a8929e",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#c5b9de",
         "backgroundToken": "--background",
-        "backgroundValue": "#241a22",
-        "ratio": 5.8355,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#1c1b3f",
+        "ratio": 8.896,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#f9b9cf",
+        "backgroundToken": "--background",
+        "backgroundValue": "#1c1b3f",
+        "ratio": 10.0699,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff9db4",
+        "backgroundToken": "--background",
+        "backgroundValue": "#1c1b3f",
+        "ratio": 8.3994,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#968fb2",
+        "backgroundToken": "--background",
+        "backgroundValue": "#1c1b3f",
+        "ratio": 5.3749,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#f2afc5",
+        "backgroundToken": "--background",
+        "backgroundValue": "#1c1b3f",
+        "ratio": 9.1662,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#f2afc5",
+        "backgroundToken": "--background",
+        "backgroundValue": "#1c1b3f",
+        "ratio": 9.1662,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#fff4e9",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#161536",
+        "ratio": 16.2131,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#c5b9de",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#161536",
+        "ratio": 9.5161,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#f9b9cf",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#161536",
+        "ratio": 10.7718,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff9db4",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#161536",
+        "ratio": 8.9849,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#968fb2",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#161536",
+        "ratio": 5.7495,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#f2afc5",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#161536",
+        "ratio": 9.8051,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#f2afc5",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#161536",
+        "ratio": 9.8051,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#fff4e9",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#2d2a61",
+        "ratio": 11.9903,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#c5b9de",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#2d2a61",
+        "ratio": 7.0376,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#f9b9cf",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#2d2a61",
+        "ratio": 7.9663,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff9db4",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#2d2a61",
+        "ratio": 6.6448,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#968fb2",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#2d2a61",
+        "ratio": 4.252,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#f2afc5",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#2d2a61",
+        "ratio": 7.2514,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#f2afc5",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#2d2a61",
+        "ratio": 7.2514,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#fff4e9",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#39356f",
+        "ratio": 10.1262,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#c5b9de",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#39356f",
+        "ratio": 5.9435,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#f9b9cf",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#39356f",
+        "ratio": 6.7278,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff9db4",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#39356f",
+        "ratio": 5.6117,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#968fb2",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#39356f",
+        "ratio": 3.591,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#f2afc5",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#39356f",
+        "ratio": 6.124,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#f2afc5",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#39356f",
+        "ratio": 6.124,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#fff4e9",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#39356f",
+        "ratio": 10.1262,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#c5b9de",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#39356f",
+        "ratio": 5.9435,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#f9b9cf",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#39356f",
+        "ratio": 6.7278,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff9db4",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#39356f",
+        "ratio": 5.6117,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#968fb2",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#39356f",
+        "ratio": 3.591,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#f2afc5",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#39356f",
+        "ratio": 6.124,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#f2afc5",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#39356f",
+        "ratio": 6.124,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--primary-foreground",
+        "foregroundValue": "#1c1b3f",
+        "backgroundToken": "--primary",
+        "backgroundValue": "#fff4e9",
+        "ratio": 15.1565,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--secondary-foreground",
+        "foregroundValue": "#fff4e9",
+        "backgroundToken": "--secondary",
+        "backgroundValue": "#3d2a55",
+        "ratio": 11.6625,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--accent-foreground",
+        "foregroundValue": "#4a2a44",
+        "backgroundToken": "--accent",
+        "backgroundValue": "#f2afc5",
+        "ratio": 6.8669,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "mochi",
+        "theme": "dark",
+        "foregroundToken": "--destructive-foreground",
+        "foregroundValue": "#1c1b3f",
+        "backgroundToken": "--destructive",
+        "backgroundValue": "#ff9db4",
+        "ratio": 8.3994,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "atlas",
         "theme": "light",
         "foregroundToken": "--foreground",
-        "foregroundValue": "#2a3340",
+        "foregroundValue": "#17202b",
         "backgroundToken": "--background",
-        "backgroundValue": "#f4f6f9",
-        "ratio": 11.7841,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#aebfca",
+        "ratio": 8.6898,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "atlas",
         "theme": "light",
-        "foregroundToken": "--muted-fg",
-        "foregroundValue": "#606b79",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#3c4d5b",
         "backgroundToken": "--background",
-        "backgroundValue": "#f4f6f9",
-        "ratio": 5.0037,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#aebfca",
+        "ratio": 4.6179,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#1a4a92",
+        "backgroundToken": "--background",
+        "backgroundValue": "#aebfca",
+        "ratio": 4.554,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#8f211a",
+        "backgroundToken": "--background",
+        "backgroundValue": "#aebfca",
+        "ratio": 4.6263,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#476478",
+        "backgroundToken": "--background",
+        "backgroundValue": "#aebfca",
+        "ratio": 3.3031,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#0d6879",
+        "backgroundToken": "--background",
+        "backgroundValue": "#aebfca",
+        "ratio": 3.3925,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#215db5",
+        "backgroundToken": "--background",
+        "backgroundValue": "#aebfca",
+        "ratio": 3.3675,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#17202b",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#b9c9d3",
+        "ratio": 9.6705,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#3c4d5b",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#b9c9d3",
+        "ratio": 5.1391,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#1a4a92",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#b9c9d3",
+        "ratio": 5.0679,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#8f211a",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#b9c9d3",
+        "ratio": 5.1484,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#476478",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#b9c9d3",
+        "ratio": 3.6758,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#0d6879",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#b9c9d3",
+        "ratio": 3.7754,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#215db5",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#b9c9d3",
+        "ratio": 3.7476,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#17202b",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 14.2863,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#3c4d5b",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 7.592,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#1a4a92",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 7.4869,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#8f211a",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 7.6057,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#476478",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 5.4303,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#0d6879",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 5.5774,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#215db5",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 5.5363,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#17202b",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 14.2863,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#3c4d5b",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 7.592,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#1a4a92",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 7.4869,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#8f211a",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 7.6057,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#476478",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 5.4303,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#0d6879",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 5.5774,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#215db5",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#eaf0f3",
+        "ratio": 5.5363,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#17202b",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#d7e1e7",
+        "ratio": 12.3743,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#3c4d5b",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#d7e1e7",
+        "ratio": 6.5759,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#1a4a92",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#d7e1e7",
+        "ratio": 6.4849,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#8f211a",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#d7e1e7",
+        "ratio": 6.5879,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--input",
+        "foregroundValue": "#476478",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#d7e1e7",
+        "ratio": 4.7036,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#0d6879",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#d7e1e7",
+        "ratio": 4.831,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#215db5",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#d7e1e7",
+        "ratio": 4.7954,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--primary-foreground",
+        "foregroundValue": "#ffffff",
+        "backgroundToken": "--primary",
+        "backgroundValue": "#215db5",
+        "ratio": 6.3682,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--secondary-foreground",
+        "foregroundValue": "#17202b",
+        "backgroundToken": "--secondary",
+        "backgroundValue": "#d7e1e7",
+        "ratio": 12.3743,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--accent-foreground",
+        "foregroundValue": "#ffffff",
+        "backgroundToken": "--accent",
+        "backgroundValue": "#215db5",
+        "ratio": 6.3682,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "light",
+        "foregroundToken": "--destructive-foreground",
+        "foregroundValue": "#ffffff",
+        "backgroundToken": "--destructive",
+        "backgroundValue": "#8f211a",
+        "ratio": 8.7486,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "atlas",
         "theme": "dark",
         "foregroundToken": "--foreground",
-        "foregroundValue": "#e7edf6",
+        "foregroundValue": "#e6eef3",
         "backgroundToken": "--background",
-        "backgroundValue": "#0e1420",
-        "ratio": 15.6567,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#12181f",
+        "ratio": 15.2094,
+        "required": 4.5,
+        "pass": true
       },
       {
         "character": "atlas",
         "theme": "dark",
-        "foregroundToken": "--muted-fg",
-        "foregroundValue": "#8fa0b8",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#a3b5c3",
         "backgroundToken": "--background",
-        "backgroundValue": "#0e1420",
-        "ratio": 6.9221,
-        "bodyTextAAPass": true,
-        "largeTextAndUiComponentPass": true
+        "backgroundValue": "#12181f",
+        "ratio": 8.4639,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#7fb0f2",
+        "backgroundToken": "--background",
+        "backgroundValue": "#12181f",
+        "ratio": 7.9876,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff8f84",
+        "backgroundToken": "--background",
+        "backgroundValue": "#12181f",
+        "ratio": 8.0892,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#7f93a3",
+        "backgroundToken": "--background",
+        "backgroundValue": "#12181f",
+        "ratio": 5.6155,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#5ad1e6",
+        "backgroundToken": "--background",
+        "backgroundValue": "#12181f",
+        "ratio": 9.9456,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#7fb0f2",
+        "backgroundToken": "--background",
+        "backgroundValue": "#12181f",
+        "ratio": 7.9876,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#e6eef3",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#0b1016",
+        "ratio": 16.2634,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#a3b5c3",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#0b1016",
+        "ratio": 9.0505,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#7fb0f2",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#0b1016",
+        "ratio": 8.5412,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff8f84",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#0b1016",
+        "ratio": 8.6498,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#7f93a3",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#0b1016",
+        "ratio": 6.0047,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#5ad1e6",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#0b1016",
+        "ratio": 10.6348,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#7fb0f2",
+        "backgroundToken": "--anuime-canvas",
+        "backgroundValue": "#0b1016",
+        "ratio": 8.5412,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#e6eef3",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#1f2733",
+        "ratio": 12.8117,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#a3b5c3",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#1f2733",
+        "ratio": 7.1296,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#7fb0f2",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#1f2733",
+        "ratio": 6.7284,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff8f84",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#1f2733",
+        "ratio": 6.814,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#7f93a3",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#1f2733",
+        "ratio": 4.7303,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#5ad1e6",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#1f2733",
+        "ratio": 8.3777,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#7fb0f2",
+        "backgroundToken": "--anuime-surface",
+        "backgroundValue": "#1f2733",
+        "ratio": 6.7284,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#e6eef3",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#2a3543",
+        "ratio": 10.5929,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#a3b5c3",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#2a3543",
+        "ratio": 5.8949,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#7fb0f2",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#2a3543",
+        "ratio": 5.5631,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff8f84",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#2a3543",
+        "ratio": 5.6339,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#7f93a3",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#2a3543",
+        "ratio": 3.9111,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#5ad1e6",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#2a3543",
+        "ratio": 6.9268,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#7fb0f2",
+        "backgroundToken": "--anuime-elevated",
+        "backgroundValue": "#2a3543",
+        "ratio": 5.5631,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--foreground",
+        "foregroundValue": "#e6eef3",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#2a3543",
+        "ratio": 10.5929,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--muted-foreground",
+        "foregroundValue": "#a3b5c3",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#2a3543",
+        "ratio": 5.8949,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent-foreground",
+        "foregroundValue": "#7fb0f2",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#2a3543",
+        "ratio": 5.5631,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--destructive",
+        "foregroundValue": "#ff8f84",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#2a3543",
+        "ratio": 5.6339,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--input",
+        "foregroundValue": "#7f93a3",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#2a3543",
+        "ratio": 3.9111,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--ring",
+        "foregroundValue": "#5ad1e6",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#2a3543",
+        "ratio": 6.9268,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--anuime-accent",
+        "foregroundValue": "#7fb0f2",
+        "backgroundToken": "--anuime-subtle",
+        "backgroundValue": "#2a3543",
+        "ratio": 5.5631,
+        "required": 3,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--primary-foreground",
+        "foregroundValue": "#ffffff",
+        "backgroundToken": "--primary",
+        "backgroundValue": "#215db5",
+        "ratio": 6.3682,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--secondary-foreground",
+        "foregroundValue": "#e6eef3",
+        "backgroundToken": "--secondary",
+        "backgroundValue": "#2a3543",
+        "ratio": 10.5929,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--accent-foreground",
+        "foregroundValue": "#ffffff",
+        "backgroundToken": "--accent",
+        "backgroundValue": "#215db5",
+        "ratio": 6.3682,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "character": "atlas",
+        "theme": "dark",
+        "foregroundToken": "--destructive-foreground",
+        "foregroundValue": "#12181f",
+        "backgroundToken": "--destructive",
+        "backgroundValue": "#ff8f84",
+        "ratio": 8.0892,
+        "required": 4.5,
+        "pass": true
       }
     ],
-    "failures": [],
-    "appliedAdjustments": [
-      {
-        "character": "mochi",
-        "theme": "light",
-        "foregroundToken": "--muted-fg",
-        "currentValue": "#8a7a80",
-        "currentRatio": 3.7706,
-        "proposedValue": "#826c72",
-        "proposedRatio": 4.5,
-        "proposalApplied": true,
-        "approvedByUser": true,
-        "adjustmentMethod": "Closest 8-bit sRGB color by OKLab distance that produces a computed ratio >= 4.5 while keeping --background fixed."
-      },
-      {
-        "character": "atlas",
-        "theme": "light",
-        "foregroundToken": "--muted-fg",
-        "currentValue": "#6b7686",
-        "currentRatio": 4.253,
-        "proposedValue": "#677282",
-        "proposedRatio": 4.5046,
-        "proposalApplied": true,
-        "approvedByUser": true,
-        "adjustmentMethod": "Closest 8-bit sRGB color by OKLab distance that produces a computed ratio >= 4.5 while keeping --background fixed."
-      }
-    ],
-    "proposalSearch": {
-      "candidateSpace": "All 16,777,216 8-bit sRGB colors",
-      "distanceMetric": "Euclidean distance in OKLab",
-      "fixedTokens": [
-        "--background",
-        "--foreground",
-        "all declared tokens except the proposed --muted-fg"
-      ],
-      "declaredTokenValuesChanged": true,
-      "changedDeclaredTokens": ["mochi.light.--muted-fg", "atlas.light.--muted-fg"]
-    }
+    "failures": []
   }
 }

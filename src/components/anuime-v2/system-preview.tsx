@@ -70,7 +70,7 @@ export function SignatureControl({
         recipe={recipe}
         defaultChecked
         label={compact ? "Pearl clasp" : "Settle the pearl clasp"}
-        description={compact ? undefined : "A pearl thumb with a restrained champagne-gold rim."}
+        description={compact ? undefined : "A pearl thumb with a restrained lavender rim."}
       />
     );
   }

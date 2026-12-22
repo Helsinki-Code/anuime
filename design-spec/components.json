@@ -3,14 +3,14 @@
   "interpretation": {
     "themeGeometry": "All construction below is theme-invariant by board law.",
     "lightTreatment": {
-      "kira": "Use Kira light tokens; cyan is hairline/state with no persistent glow.",
-      "mochi": "Use Mochi light tokens; rose is state and gold is hairline/rim.",
-      "atlas": "Use Atlas light tokens; cobalt is drawn linework."
+      "kira": "Use Kira light tokens; violet is hairline/state with no persistent glow.",
+      "mochi": "Use Mochi light tokens; sakura is state and lavender is hairline/rim.",
+      "atlas": "Use Atlas light tokens; blue is drawn linework."
     },
     "darkTreatment": {
-      "kira": "Use Kira dark tokens; the same cyan lines may emit a restrained cyan glow.",
-      "mochi": "Use Mochi dark tokens; the same rose/gold geometry may gain restrained candlelit warmth.",
-      "atlas": "Use Atlas dark tokens; the same cobalt lines may emit a restrained holographic glow."
+      "kira": "Use Kira dark tokens; the same violet lines may emit a restrained violet glow.",
+      "mochi": "Use Mochi dark tokens; the same sakura/lavender geometry may gain restrained candlelit warmth.",
+      "atlas": "Use Atlas dark tokens; the same blue lines may emit a restrained holographic glow."
     },
     "anatomyPolicy": "Preserve current shadcn anatomy and prop APIs. This file specifies visual construction only.",
     "extendedSetPolicy": "The 34 Extended Set mappings below are documentation for review only. Light and dark boards have identical construction; theme tokens alone change. POWER remains excluded from every workhorse component.",
@@ -103,13 +103,13 @@
       },
       "mochi": {
         "motifIds": ["mochi.ribbon", "mochi.crescent"],
-        "geometry": "Unframed stack with gold open-item rule and neutral closed-item rule; crescent rotates 90° over 250ms.",
+        "geometry": "Unframed stack with lavender open-item rule and neutral closed-item rule; crescent rotates 90° over 250ms.",
         "carrier": "Item rules carry ribbon; disclosure indicator carries crescent.",
         "source": { "boardPair": "extended.mochi", "lines": "353-356" }
       },
       "atlas": {
         "motifIds": ["atlas.panel", "atlas.strap"],
-        "geometry": "Unframed stack divided by 1px bands; one bracket corner rotates 90° in 180ms linear and turns cobalt when open.",
+        "geometry": "Unframed stack divided by 1px bands; one bracket corner rotates 90° in 180ms linear and turns blue when open.",
         "carrier": "Disclosure indicator carries panel bracket; item rules carry strap/band.",
         "source": { "boardPair": "extended.atlas", "lines": "367-370" }
       }
@@ -143,7 +143,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.ribbon", "mochi.pearl"],
-        "geometry": "Ordinary 1px border or consequential gold rule at 55%; labelled variant may break for a pearl or mono caption at 0.12em.",
+        "geometry": "Ordinary 1px border or consequential lavender rule at 55%; labelled variant may break for a pearl or mono caption at 0.12em.",
         "carrier": "The divider carries ribbon; the optional label marker carries pearl.",
         "source": { "boardPair": "extended.mochi", "lines": "380-383" }
       },
@@ -183,7 +183,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.drape", "mochi.pearl"],
-        "geometry": "5px fully rounded cord-and-bead track; thumb warms to gold over 250ms without widening.",
+        "geometry": "5px fully rounded cord-and-bead track; thumb warms to lavender over 250ms without widening.",
         "carrier": "The radius profile carries drape; the thumb carries pearl.",
         "source": { "boardPair": "extended.mochi", "lines": "407-410" }
       },
@@ -203,7 +203,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.clasp"],
-        "geometry": "Single group with 10px outer corners, square interior joints and gold hairline seams; selected segment lifts to elevated fill.",
+        "geometry": "Single group with 10px outer corners, square interior joints and lavender hairline seams; selected segment lifts to elevated fill.",
         "carrier": "The group shell and seams carry clasp.",
         "source": { "boardPair": "extended.mochi", "lines": "423-426" }
       },
@@ -223,7 +223,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.clasp", "mochi.ribbon"],
-        "geometry": "36px clasp bar with 24px plates at 8px radius; groups are divided by a 16px gold rule.",
+        "geometry": "36px clasp bar with 24px plates at 8px radius; groups are divided by a 16px lavender rule.",
         "carrier": "Toolbar shell/plates carry clasp; group divider carries ribbon.",
         "source": { "boardPair": "extended.mochi", "lines": "440-443" }
       },
@@ -303,7 +303,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.pearl", "mochi.crescent"],
-        "geometry": "Pages are rose-current, gold-visited and hollow-pending pearls; previous/next use crescents; numeric mode uses 32px plates.",
+        "geometry": "Pages are sakura-current, lavender-visited and hollow-pending pearls; previous/next use crescents; numeric mode uses 32px plates.",
         "carrier": "Page state carries pearl; navigation arrows carry crescent.",
         "source": { "boardPair": "extended.mochi", "lines": "514-517" }
       },
@@ -323,7 +323,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.ribbon", "mochi.pearl", "mochi.crescent"],
-        "geometry": "Gold rule below header, neutral 1px row rules, surface zebra, pearl status and 8px crescent sort marker.",
+        "geometry": "Lavender rule below header, neutral 1px row rules, surface zebra, pearl status and 8px crescent sort marker.",
         "carrier": "Header carries ribbon, status carries pearl, and sort carries crescent.",
         "source": { "boardPair": "extended.mochi", "lines": "532-535" }
       },
@@ -343,8 +343,8 @@
       },
       "mochi": {
         "motifIds": ["mochi.pearl", "mochi.clasp"],
-        "geometry": "Fully round portrait with a 1px gold rim; presence is a rose bead; stacks overlap 9px with a 1.5px surface cut.",
-        "carrier": "Portrait and presence carry pearl; rim carries clasp's gold trim.",
+        "geometry": "Fully round portrait with a 1px lavender rim; presence is a sakura bead; stacks overlap 9px with a 1.5px surface cut.",
+        "carrier": "Portrait and presence carry pearl; rim carries clasp's lavender trim.",
         "source": { "boardPair": "extended.mochi", "lines": "545-548" }
       },
       "atlas": {
@@ -363,7 +363,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.clasp"],
-        "geometry": "22px keycap at 8px radius with a full gold hairline border; mono, never bold.",
+        "geometry": "22px keycap at 8px radius with a full lavender hairline border; mono, never bold.",
         "carrier": "The keycap plate carries clasp.",
         "source": { "boardPair": "extended.mochi", "lines": "558-561" }
       },
@@ -377,19 +377,19 @@
     "typography": {
       "kira": {
         "motifIds": [],
-        "geometry": "Space Grotesk 700 at −0.02em for headings, 400/500 for body, and JetBrains Mono at 0.1em for data; ornamented headings are prohibited.",
+        "geometry": "Inter 700 at −0.02em for headings, 400/500 for body, and JetBrains Mono at 0.1em for data; ornamented headings are prohibited.",
         "carrier": "no artifact claims this, geometry only",
         "source": { "boardPair": "extended.kira", "lines": "569-572" }
       },
       "mochi": {
         "motifIds": [],
-        "geometry": "Cormorant Garamond 600 for titles, Karla 400/600 for body and labels, and JetBrains Mono at 0.12em for data; swashes and ornaments are prohibited.",
+        "geometry": "Zen Maru Gothic 600 for titles, Zen Maru Gothic 400/600 for body and labels, and JetBrains Mono at 0.12em for data; swashes and ornaments are prohibited.",
         "carrier": "no artifact claims this, geometry only",
         "source": { "boardPair": "extended.mochi", "lines": "572-575" }
       },
       "atlas": {
         "motifIds": [],
-        "geometry": "Archivo 700 at −0.01em for headings, 400/500 for body, and JetBrains Mono uppercase at 0.12em for every measured value.",
+        "geometry": "Barlow 700 at −0.01em for headings, 400/500 for body, and JetBrains Mono uppercase at 0.12em for every measured value.",
         "carrier": "no artifact claims this, geometry only",
         "source": { "boardPair": "extended.atlas", "lines": "583-586" }
       }
@@ -403,8 +403,8 @@
       },
       "mochi": {
         "motifIds": ["mochi.pearl", "mochi.clasp"],
-        "geometry": "16px pearl with a 1.5px gold rim and an 8px rose bead when selected; unselected uses a 1px perimeter; selection fades over 250ms.",
-        "carrier": "The radio core carries pearl; the selected perimeter carries the clasp's gold trim.",
+        "geometry": "16px pearl with a 1.5px lavender rim and an 8px sakura bead when selected; unselected uses a 1px perimeter; selection fades over 250ms.",
+        "carrier": "The radio core carries pearl; the selected perimeter carries the clasp's lavender trim.",
         "source": { "boardPair": "extended.mochi", "lines": "56-59" }
       },
       "atlas": {
@@ -437,19 +437,19 @@
     "combobox": {
       "kira": {
         "motifIds": ["kira.circuit", "kira.hairpin"],
-        "geometry": "Matched text receives a 1px cyan underline; the active row receives the mitered hairpin marker rather than a block highlight.",
+        "geometry": "Matched text receives a 1px violet underline; the active row receives the mitered hairpin marker rather than a block highlight.",
         "carrier": "The match underline carries circuit; the active-row marker carries hairpin.",
         "source": { "boardPair": "extended.kira", "lines": "83-86" }
       },
       "mochi": {
         "motifIds": ["mochi.ribbon", "mochi.crescent"],
-        "geometry": "Matched text receives a gold hairline underline; the active row receives the crescent marker.",
+        "geometry": "Matched text receives a lavender hairline underline; the active row receives the crescent marker.",
         "carrier": "The match underline carries ribbon; the active-row marker carries crescent.",
         "source": { "boardPair": "extended.mochi", "lines": "83-86" }
       },
       "atlas": {
         "motifIds": ["atlas.grid", "atlas.lens"],
-        "geometry": "Matched characters receive a 2px cobalt dimension line; the active row receives a 6px survey diamond and the query uses mono type.",
+        "geometry": "Matched characters receive a 2px blue dimension line; the active row receives a 6px survey diamond and the query uses mono type.",
         "carrier": "The field carries lens; the active-row marker carries grid/diamond.",
         "source": { "boardPair": "extended.atlas", "lines": "82-85" }
       }
@@ -463,7 +463,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.pearl", "mochi.veil"],
-        "geometry": "Four 10px-radius cells at 8px gaps form a bead string; the cursor cell places a bloom veil behind its rose ring.",
+        "geometry": "Four 10px-radius cells at 8px gaps form a bead string; the cursor cell places a bloom veil behind its sakura ring.",
         "carrier": "The cell string carries pearl; the active cell carries veil.",
         "source": { "boardPair": "extended.mochi", "lines": "98-101" }
       },
@@ -483,7 +483,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.clasp", "mochi.ribbon"],
-        "geometry": "One 10px-radius outer clasp with square interior joints; gold ribbon hairlines mark every joint.",
+        "geometry": "One 10px-radius outer clasp with square interior joints; lavender ribbon hairlines mark every joint.",
         "carrier": "The group shell carries clasp; interior seams carry ribbon.",
         "source": { "boardPair": "extended.mochi", "lines": "114-117" }
       },
@@ -503,7 +503,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.ribbon", "mochi.star"],
-        "geometry": "Label, control and message use a 6px ruled rhythm; every message begins with a star, rose for correction.",
+        "geometry": "Label, control and message use a 6px ruled rhythm; every message begins with a star, sakura for correction.",
         "carrier": "The stack rhythm carries ribbon; the message lead carries star.",
         "source": { "boardPair": "extended.mochi", "lines": "128-131" }
       },
@@ -523,7 +523,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.crescent", "mochi.clasp"],
-        "geometry": "36px clasp field with mono numerals divided by middots; trigger glyph is a gold crescent.",
+        "geometry": "36px clasp field with mono numerals divided by middots; trigger glyph is a lavender crescent.",
         "carrier": "The field carries clasp; the trigger glyph carries crescent.",
         "source": { "boardPair": "extended.mochi", "lines": "140-143" }
       },
@@ -543,13 +543,13 @@
       },
       "mochi": {
         "motifIds": ["mochi.crescent", "mochi.pearl"],
-        "geometry": "Crescent month arrows, 3px event pearls, and an 8px-radius selected day with rose fill and 1px gold rim.",
+        "geometry": "Crescent month arrows, 3px event pearls, and an 8px-radius selected day with sakura fill and 1px lavender rim.",
         "carrier": "Navigation carries crescent; event and selected-day state carry pearl.",
         "source": { "boardPair": "extended.mochi", "lines": "157-160" }
       },
       "atlas": {
         "motifIds": ["atlas.panel", "atlas.grid", "atlas.beam"],
-        "geometry": "Bracket-corner month arrows, a solid cobalt selected cell at 3px radius, 2px event ticks, mono numerals and 3px gaps.",
+        "geometry": "Bracket-corner month arrows, a solid blue selected cell at 3px radius, 2px event ticks, mono numerals and 3px gaps.",
         "carrier": "Navigation carries panel bracket, selection carries grid/diamond, and event state carries beam.",
         "source": { "boardPair": "extended.atlas", "lines": "164-167" }
       }
@@ -583,7 +583,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.ribbon", "mochi.drape"],
-        "geometry": "12px-radius menu shell with a gold rule inset 14px; pointer uses a 2px softened folded-paper corner.",
+        "geometry": "12px-radius menu shell with a lavender rule inset 14px; pointer uses a 2px softened folded-paper corner.",
         "carrier": "The shell rule carries ribbon; the folded pointer carries drape.",
         "source": { "boardPair": "extended.mochi", "lines": "186-189" }
       },
@@ -603,7 +603,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.veil"],
-        "geometry": "14px-radius floating card with a soft upper-left rose mist, no pointer, and a 250ms entrance.",
+        "geometry": "14px-radius floating card with a soft upper-left sakura mist, no pointer, and a 250ms entrance.",
         "carrier": "The floating card surface carries veil.",
         "source": { "boardPair": "extended.mochi", "lines": "202-205" }
       },
@@ -623,7 +623,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.crescent", "mochi.ribbon"],
-        "geometry": "32px rows at 8px radius, active-row crescent marker and group divider in gold at 45% opacity.",
+        "geometry": "32px rows at 8px radius, active-row crescent marker and group divider in lavender at 45% opacity.",
         "carrier": "Active row carries crescent; group divider carries ribbon.",
         "source": { "boardPair": "extended.mochi", "lines": "219-222" }
       },
@@ -643,13 +643,13 @@
       },
       "mochi": {
         "motifIds": ["mochi.clasp", "mochi.ribbon"],
-        "geometry": "36px clasp bar with 28px plates at 8px radius; open item receives a gold hairline underline.",
+        "geometry": "36px clasp bar with 28px plates at 8px radius; open item receives a lavender hairline underline.",
         "carrier": "The bar carries clasp; open-state ownership carries ribbon.",
         "source": { "boardPair": "extended.mochi", "lines": "235-238" }
       },
       "atlas": {
         "motifIds": ["atlas.strap"],
-        "geometry": "Items sit on a 1px band; open state receives a 2px cobalt underline inset 6px, with no pills or filled plates.",
+        "geometry": "Items sit on a 1px band; open state receives a 2px blue underline inset 6px, with no pills or filled plates.",
         "carrier": "The bar and open-state edge carry strap/band.",
         "source": { "boardPair": "extended.atlas", "lines": "247-250" }
       }
@@ -663,7 +663,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.crescent", "mochi.ribbon"],
-        "geometry": "Active trigger uses the crescent indicator; the dropped viewport is headed by a gold rule.",
+        "geometry": "Active trigger uses the crescent indicator; the dropped viewport is headed by a lavender rule.",
         "carrier": "Trigger state carries crescent; viewport surface carries ribbon.",
         "source": { "boardPair": "extended.mochi", "lines": "251-254" }
       },
@@ -683,7 +683,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.pearl", "mochi.ribbon"],
-        "geometry": "A vertical strand uses filled rose active pearls and 1px hollow inactive pearls; the outer rail closes with a gold edge.",
+        "geometry": "A vertical strand uses filled sakura active pearls and 1px hollow inactive pearls; the outer rail closes with a lavender edge.",
         "carrier": "Item states carry pearl; the rail edge carries ribbon.",
         "source": { "boardPair": "extended.mochi", "lines": "270-273" }
       },
@@ -703,7 +703,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.clasp", "mochi.drape"],
-        "geometry": "36×4 fully rounded gold handle, 14px leading corners, and a 250ms settling entrance.",
+        "geometry": "36×4 fully rounded lavender handle, 14px leading corners, and a 250ms settling entrance.",
         "carrier": "The grab handle carries clasp; the panel entrance and edge carry drape.",
         "source": { "boardPair": "extended.mochi", "lines": "286-289" }
       },
@@ -723,7 +723,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.veil", "mochi.ribbon"],
-        "geometry": "A square docked curtain panel with low-strength interior mist and a gold leading edge.",
+        "geometry": "A square docked curtain panel with low-strength interior mist and a lavender leading edge.",
         "carrier": "The panel interior carries veil; the leading edge carries ribbon.",
         "source": { "boardPair": "extended.mochi", "lines": "304-307" }
       },
@@ -743,7 +743,7 @@
       },
       "mochi": {
         "motifIds": ["mochi.star"],
-        "geometry": "Dialog anatomy with the gold ribbon removed; one rose-destructive star leads the title.",
+        "geometry": "Dialog anatomy with the lavender ribbon removed; one sakura-destructive star leads the title.",
         "carrier": "The title lead carries star; no additional decorative carrier is claimed.",
         "source": { "boardPair": "extended.mochi", "lines": "319-322" }
       },
@@ -763,13 +763,13 @@
       },
       "mochi": {
         "motifIds": ["mochi.pearl", "mochi.ribbon"],
-        "geometry": "Single rose pearl caret, full-bleed gold input rule, and 8px-radius rows.",
+        "geometry": "Single sakura pearl caret, full-bleed lavender input rule, and 8px-radius rows.",
         "carrier": "Input caret carries pearl; input rule carries ribbon.",
         "source": { "boardPair": "extended.mochi", "lines": "337-340" }
       },
       "atlas": {
         "motifIds": ["atlas.beam", "atlas.grid"],
-        "geometry": "2px cobalt input rule, mono uppercase query, 3px-radius rows, and survey diamond on the active row.",
+        "geometry": "2px blue input rule, mono uppercase query, 3px-radius rows, and survey diamond on the active row.",
         "carrier": "Input rule carries beam; active row carries grid/diamond.",
         "source": { "boardPair": "extended.atlas", "lines": "351-354" }
       }
@@ -777,7 +777,7 @@
     "button": {
       "kira": {
         "dimensions": { "heightPx": 36, "paddingInlinePx": 18, "radiusPx": 5 },
-        "type": { "family": "Space Grotesk", "sizePx": 13.5, "weight": 500 },
+        "type": { "family": "Inter", "sizePx": 13.5, "weight": 500 },
         "transition": { "property": "background", "durationMs": 120, "timing": "ease-out" },
         "variants": {
           "primary": "foreground fill with background text",
@@ -791,7 +791,7 @@
       },
       "mochi": {
         "dimensions": { "heightPx": 36, "paddingInlinePx": 20, "radiusPx": 10 },
-        "type": { "family": "Karla", "sizePx": 13.5, "weight": 600 },
+        "type": { "family": "Zen Maru Gothic", "sizePx": 13.5, "weight": 600 },
         "transition": { "property": "background", "durationMs": 250, "timing": "ease" },
         "variants": {
           "primary": "foreground fill with background text",
@@ -799,13 +799,13 @@
           "ghost": "transparent; subtle on hover",
           "destructive": "destructive fill with destructiveForeground text"
         },
-        "focus": "2px background separation ring plus 1.5px rose ring inside a localized rose veil extending 14px from the control; the veil breathes then settles.",
+        "focus": "2px background separation ring plus 1.5px sakura ring inside a localized sakura veil extending 14px from the control; the veil breathes then settles.",
         "motifs": ["veil", "bloom focus"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "48-62" }
       },
       "atlas": {
         "dimensions": { "heightPx": 36, "paddingInlinePx": 18, "radiusPx": 7 },
-        "type": { "family": "Archivo", "sizePx": 13.5, "weight": 500 },
+        "type": { "family": "Barlow", "sizePx": 13.5, "weight": 500 },
         "transition": { "property": "background", "durationMs": 180, "timing": "linear" },
         "variants": {
           "primary": "foreground fill with background text",
@@ -813,7 +813,7 @@
           "ghost": "transparent; subtle on hover",
           "destructive": "destructive fill with destructiveForeground text"
         },
-        "focus": "2px background separation ring plus 1.5px cobalt ring and four 9×9, 2px corner brackets positioned 7px outside the control.",
+        "focus": "2px background separation ring plus 1.5px blue ring and four 9×9, 2px corner brackets positioned 7px outside the control.",
         "motifs": ["panel bracket", "dock focus"],
         "source": { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "52-71" }
       }
@@ -821,7 +821,7 @@
     "input": {
       "kira": {
         "dimensions": { "heightPx": 36, "paddingInlinePx": 12, "radiusPx": 5, "borderPx": 1 },
-        "type": { "family": "Space Grotesk", "sizePx": 13.5 },
+        "type": { "family": "Inter", "sizePx": 13.5 },
         "default": "surface fill, borderStrong perimeter, no native outline",
         "invalid": "destructive border plus 3px 10%-alpha destructive ring; error message begins with a 4×8 shard skewed −18°.",
         "motifs": ["shard error marker"],
@@ -829,7 +829,7 @@
       },
       "mochi": {
         "dimensions": { "heightPx": 36, "paddingInlinePx": 14, "radiusPx": 10, "borderPx": 1 },
-        "type": { "family": "Karla", "sizePx": 13.5 },
+        "type": { "family": "Zen Maru Gothic", "sizePx": 13.5 },
         "default": "surface fill, borderStrong perimeter, no native outline",
         "invalid": "destructive border plus 3px 8%-alpha destructive ring; error message begins with a small four-point destructive star.",
         "motifs": ["star error marker"],
@@ -837,7 +837,7 @@
       },
       "atlas": {
         "dimensions": { "heightPx": 36, "paddingInlinePx": 12, "radiusPx": 7, "borderPx": 1 },
-        "type": { "family": "Archivo", "sizePx": 13.5 },
+        "type": { "family": "Barlow", "sizePx": 13.5 },
         "default": "surface fill, borderStrong perimeter, inset 0 1px 2px 6%-alpha foreground shadow",
         "invalid": "destructive border plus existing inset and 3px 8%-alpha destructive ring; error message begins with a 2.5×11 vertical beam.",
         "motifs": ["lens bezel", "beam error marker"],
@@ -868,7 +868,7 @@
           "activeLeftPx": 21,
           "inactiveLeftPx": 2
         },
-        "active": "rose track; surface pearl thumb with inset 1.5px gold rim",
+        "active": "sakura track; surface pearl thumb with inset 1.5px lavender rim",
         "inactive": "transparent bordered track; subtle pearl thumb with borderStrong rim",
         "motifs": ["clasp", "pearl"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "78-87" }
@@ -882,7 +882,7 @@
           "activeLeftPx": 21,
           "inactiveLeftPx": 2
         },
-        "active": "cobalt track; surface plate thumb containing a centered 1.5×8 cobalt prong slot",
+        "active": "blue track; surface plate thumb containing a centered 1.5×8 blue prong slot",
         "inactive": "transparent bordered track; subtle plate thumb containing a borderStrong prong slot",
         "motifs": ["buckle frame"],
         "source": { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "87-96" }
@@ -898,9 +898,9 @@
       },
       "mochi": {
         "dimensions": { "heightPx": 32, "paddingInlinePx": 16, "radiusPx": 8 },
-        "pressed": "subtle fill with 1px gold clasp frame",
+        "pressed": "subtle fill with 1px lavender clasp frame",
         "unpressed": "transparent border and mutedForeground",
-        "motifs": ["gold clasp"],
+        "motifs": ["lavender clasp"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "88-93" }
       },
       "atlas": {
@@ -922,15 +922,15 @@
       "mochi": {
         "dimensions": { "paddingPx": 20, "radiusPx": 14, "borderPx": 1 },
         "surface": "surface fill with border and restrained 0 2px 10px shadow",
-        "signatureLayer": "1px gold ribbon rule at the top, inset 20px from each side, 55% opacity",
-        "title": "Cormorant Garamond 19px/600",
+        "signatureLayer": "1px lavender ribbon rule at the top, inset 20px from each side, 55% opacity",
+        "title": "Zen Maru Gothic 19px/600",
         "motifs": ["ribbon rule"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "96-110" }
       },
       "atlas": {
         "dimensions": { "paddingPx": 20, "radiusPx": 9, "borderPx": 1 },
         "surface": "surface fill with border and restrained 0 1px 2px shadow",
-        "signatureLayer": "top 64px blueprint field: 16px repeating horizontal and vertical 1px cobalt grid at 6% alpha, masked to transparent downward",
+        "signatureLayer": "top 64px blueprint field: 16px repeating horizontal and vertical 1px blue grid at 6% alpha, masked to transparent downward",
         "motifs": ["diamond grid"],
         "source": { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "105-119" }
       }
@@ -948,8 +948,8 @@
         "scrim": "30%-alpha foreground veil over the underlying context, radius 14 in the specimen",
         "panel": { "maxWidthPx": 320, "paddingPx": 22, "radiusPx": 14, "borderPx": 1 },
         "shadow": "0 18px 44px 18%-alpha foreground",
-        "signatureLayer": "1px gold ribbon rule at the top, inset 20px from each side, 55% opacity",
-        "title": "Cormorant Garamond 19px/600",
+        "signatureLayer": "1px lavender ribbon rule at the top, inset 20px from each side, 55% opacity",
+        "title": "Zen Maru Gothic 19px/600",
         "motifs": ["veil scrim", "ribbon rule"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "113-125" }
       },
@@ -957,7 +957,7 @@
         "scrim": "30%-alpha foreground over the underlying context, radius 9 in the specimen",
         "panel": { "maxWidthPx": 320, "paddingPx": 22, "radiusPx": 9, "borderPx": 1 },
         "shadow": "0 12px 32px 18%-alpha foreground",
-        "signatureLayer": "2px cobalt panel brackets seated at panel corners; board specimen visibly emphasizes the two top brackets",
+        "signatureLayer": "2px blue panel brackets seated at panel corners; board specimen visibly emphasizes the two top brackets",
         "motifs": ["panel bracket"],
         "source": { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "122-135" }
       }
@@ -988,7 +988,7 @@
           "rowPaddingInlinePx": 11
         },
         "surface": "surface fill, border, 0 8px 24px shadow",
-        "hoveredRow": "subtle fill; leading 10×10 rose crescent",
+        "hoveredRow": "subtle fill; leading 10×10 sakura crescent",
         "separator": "1px border line inset 8px",
         "motifs": ["crescent"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "128-137" }
@@ -1003,7 +1003,7 @@
           "rowPaddingInlinePx": 10
         },
         "surface": "surface fill, border, 0 6px 20px shadow",
-        "hoveredRow": "subtle fill; leading 6×6 cobalt survey diamond",
+        "hoveredRow": "subtle fill; leading 6×6 blue survey diamond",
         "separator": "1px border line inset 6px",
         "motifs": ["survey diamond"],
         "source": { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "138-147" }
@@ -1032,14 +1032,14 @@
           "fill": "subtle"
         },
         "trigger": { "heightPx": 30, "paddingInlinePx": 16, "radiusPx": 8 },
-        "active": "surface fill, restrained shadow, 12×6 rose crescent curve centered 8px below",
+        "active": "surface fill, restrained shadow, 12×6 sakura crescent curve centered 8px below",
         "motifs": ["crescent"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "140-146" }
       },
       "atlas": {
         "list": { "display": "flex", "gapPx": 4, "borderBottomPx": 1 },
         "trigger": { "heightPx": 36, "paddingInlinePx": 16, "radiusPx": 0 },
-        "active": "foreground text at weight 600; 2px cobalt strap band inset 8px under the trigger",
+        "active": "foreground text at weight 600; 2px blue strap band inset 8px under the trigger",
         "motifs": ["strap band"],
         "source": { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "150-156" }
       }
@@ -1054,14 +1054,14 @@
       },
       "mochi": {
         "dimensions": { "widthPx": 16, "heightPx": 16, "radiusPx": 5 },
-        "checked": "rose fill containing a 10×8 white rounded check",
+        "checked": "sakura fill containing a 10×8 white rounded check",
         "unchecked": "surface fill with borderStrong perimeter",
         "motifs": ["soft drape profile"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "147-152" }
       },
       "atlas": {
         "dimensions": { "widthPx": 16, "heightPx": 16, "radiusPx": 3 },
-        "checked": "cobalt fill containing a 10×8 white mitered check",
+        "checked": "blue fill containing a 10×8 white mitered check",
         "unchecked": "surface fill with borderStrong perimeter",
         "motifs": ["buckle-scale structural square"],
         "source": { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "157-162" }
@@ -1082,26 +1082,26 @@
         "source": { "file": "Character Design Systems 3/Kira Light.dc.html", "lines": "157-165" }
       },
       "mochi": {
-        "track": { "heightPx": 3, "radiusPx": 2, "inactive": "border", "active": "rose" },
+        "track": { "heightPx": 3, "radiusPx": 2, "inactive": "border", "active": "sakura" },
         "thumb": {
           "widthPx": 14,
           "heightPx": 14,
           "radius": "circle",
           "fill": "surface",
-          "border": "1.5px gold",
+          "border": "1.5px lavender",
           "shadow": "0 1px 3px 15%-alpha foreground"
         },
         "motifs": ["pearl"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "156-164" }
       },
       "atlas": {
-        "track": { "heightPx": 3, "radiusPx": 2, "inactive": "border", "active": "cobalt" },
+        "track": { "heightPx": 3, "radiusPx": 2, "inactive": "border", "active": "blue" },
         "thumb": {
           "widthPx": 14,
           "heightPx": 14,
           "radius": "circle",
           "fill": "surface",
-          "border": "2px cobalt",
+          "border": "2px blue",
           "coreDiameterPx": 4
         },
         "motifs": ["core ring"],
@@ -1126,15 +1126,15 @@
         }
       },
       "mochi": {
-        "track": { "heightPx": 2, "radiusPx": 2, "active": "gold", "inactive": "border" },
+        "track": { "heightPx": 2, "radiusPx": 2, "active": "lavender", "inactive": "border" },
         "nodes": {
           "count": 5,
           "positionsPercent": [0, 25, 50, 75, 100],
           "diameterPx": 8,
           "borderPx": 1.5
         },
-        "completedNode": "rose fill and border",
-        "pendingNode": "surface fill with gold border",
+        "completedNode": "sakura fill and border",
+        "pendingNode": "surface fill with lavender border",
         "motifs": ["strung pearls"],
         "source": {
           "file": "Character Design Systems 3/Mochi Light.dc.html",
@@ -1144,7 +1144,7 @@
       "atlas": {
         "track": { "display": "10 equal flex segments", "gapPx": 3 },
         "segment": { "heightPx": 5, "radiusPx": 1.5 },
-        "completedSegment": "cobalt fill",
+        "completedSegment": "blue fill",
         "pendingSegment": "border fill",
         "motifs": ["strap segments"],
         "source": {
@@ -1203,14 +1203,14 @@
       "mochi": {
         "dimensions": { "heightPx": 22, "paddingInlinePx": 11, "radius": "pill" },
         "type": { "sizePx": 12, "weight": 600 },
-        "status": "12%-alpha gold fill, 40%-alpha gold border, goldForeground text, 6px gold pearl",
+        "status": "12%-alpha lavender fill, 40%-alpha lavender border, goldForeground text, 6px lavender pearl",
         "motifs": ["pearl", "intentional capsule exception"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "184-193" }
       },
       "atlas": {
         "dimensions": { "heightPx": 22, "paddingInlinePx": 9, "radiusPx": 4 },
         "type": { "sizePx": 12, "weight": 500 },
-        "status": "8%-alpha cobalt fill, 30%-alpha cobalt border, cobalt text, 7px outlined core",
+        "status": "8%-alpha blue fill, 30%-alpha blue border, blue text, 7px outlined core",
         "motifs": ["core ring"],
         "source": { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "193-202" }
       }
@@ -1239,7 +1239,7 @@
           "gapPx": 12
         },
         "surface": "surface fill, border, 0 10px 28px shadow",
-        "marker": "12×12 gold four-point star",
+        "marker": "12×12 lavender four-point star",
         "action": { "heightPx": 28, "paddingInlinePx": 13, "radiusPx": 8 },
         "motifs": ["star"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "195-204" }
@@ -1253,7 +1253,7 @@
           "gapPx": 12
         },
         "surface": "surface fill, border, 0 8px 24px shadow",
-        "marker": "2.5×16 vertical cobalt beam",
+        "marker": "2.5×16 vertical blue beam",
         "action": { "heightPx": 28, "paddingInlinePx": 12, "radiusPx": 5 },
         "motifs": ["beam"],
         "source": { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "204-213" }
@@ -1321,7 +1321,7 @@
           "paddingInlinePx": 18,
           "sizePx": 12,
           "weight": 600,
-          "borderBottom": "gold"
+          "borderBottom": "lavender"
         },
         "row": {
           "heightPx": 46,
@@ -1329,7 +1329,7 @@
           "sizePx": 13,
           "borderBottom": "skeletonBase"
         },
-        "status": "6px rose/gold/destructive pearl dots",
+        "status": "6px sakura/lavender/destructive pearl dots",
         "motifs": ["ribbon rule", "pearl"],
         "source": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "217-232" }
       },
@@ -1351,7 +1351,7 @@
           "sizePx": 13,
           "borderBottom": "rowDivider"
         },
-        "status": "6×6 cobalt/destructive survey diamonds rotated 45°",
+        "status": "6×6 blue/destructive survey diamonds rotated 45°",
         "motifs": ["blueprint title block", "survey diamond"],
         "source": { "file": "Character Design Systems 3/Atlas Light.dc.html", "lines": "226-241" }
       }
@@ -1361,11 +1361,11 @@
     "kira": {
       "name": "Trace focus",
       "trigger": "keyboard focus",
-      "construction": "A 1px cyan perimeter line traces for 240ms then resolves to the collar ring plus descending circuit stem.",
+      "construction": "A 1px violet perimeter line traces for 240ms then resolves to the collar ring plus descending circuit stem.",
       "specimenLoop": "kiratrace 2.2s linear infinite is demonstration-only; production focus transition duration is 240ms.",
       "themeBehavior": {
-        "light": "drawn cyan hairline",
-        "dark": "same line and geometry with restrained cyan emission"
+        "light": "drawn violet hairline",
+        "dark": "same line and geometry with restrained violet emission"
       },
       "source": {
         "light": { "file": "Character Design Systems 3/Kira Light.dc.html", "lines": "236-243" },
@@ -1375,11 +1375,11 @@
     "mochi": {
       "name": "Bloom focus",
       "trigger": "focus or selection",
-      "construction": "A localized soft radial rose wash extends 18px from the control, rises from the interaction point, and settles; the button retains a 2px surface separation plus 1.5px rose ring.",
+      "construction": "A localized soft radial sakura wash extends 18px from the control, rises from the interaction point, and settles; the button retains a 2px surface separation plus 1.5px sakura ring.",
       "specimenLoop": "mochibloom 2.6s ease-in-out infinite is demonstration-only; production feedback must settle rather than loop indefinitely.",
       "themeBehavior": {
-        "light": "rose wash with 10%-alpha gold undertone",
-        "dark": "same geometry with candlelit rose and gold glow"
+        "light": "sakura wash with 10%-alpha lavender undertone",
+        "dark": "same geometry with candlelit sakura and lavender glow"
       },
       "source": {
         "light": { "file": "Character Design Systems 3/Mochi Light.dc.html", "lines": "235-242" },
@@ -1389,10 +1389,10 @@
     "atlas": {
       "name": "Dock focus",
       "trigger": "focus or selection",
-      "construction": "Four 10×10, 2px cobalt panel brackets begin 8px outside the control, converge, and seat in 180ms.",
+      "construction": "Four 10×10, 2px blue panel brackets begin 8px outside the control, converge, and seat in 180ms.",
       "specimenLoop": "atlasdock 2s ease-in-out infinite is demonstration-only; production docking duration is 180ms.",
       "themeBehavior": {
-        "light": "drawn cobalt brackets",
+        "light": "drawn blue brackets",
         "dark": "same brackets with restrained holographic emission"
       },
       "source": {

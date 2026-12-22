@@ -153,7 +153,7 @@ export const anuimeExtendedConstructionMap: Record<AnuimeExtendedComponentName, 
   {
     "radio-group": {
       kira: ["collar ring", "circuit node"],
-      mochi: ["pearl", "gold rim"],
+      mochi: ["pearl", "lavender rim"],
       atlas: ["core ring", "survey diamond"],
     },
     select: {
@@ -162,9 +162,9 @@ export const anuimeExtendedConstructionMap: Record<AnuimeExtendedComponentName, 
       atlas: ["lens bezel", "panel bracket"],
     },
     combobox: {
-      kira: ["cyan match underline", "hairpin chevron"],
-      mochi: ["gold match underline", "crescent"],
-      atlas: ["cobalt scan line", "survey diamond"],
+      kira: ["violet match underline", "hairpin chevron"],
+      mochi: ["lavender match underline", "crescent"],
+      atlas: ["blue scan line", "survey diamond"],
     },
     "input-otp": {
       kira: ["shard cells", "collar focus"],
@@ -173,7 +173,7 @@ export const anuimeExtendedConstructionMap: Record<AnuimeExtendedComponentName, 
     },
     "input-group": {
       kira: ["continuous strap", "circuit seams"],
-      mochi: ["clasp", "gold seams"],
+      mochi: ["clasp", "lavender seams"],
       atlas: ["banded bezel", "buckle plates"],
     },
     field: {
@@ -183,12 +183,12 @@ export const anuimeExtendedConstructionMap: Record<AnuimeExtendedComponentName, 
     },
     "date-control": {
       kira: ["kite"],
-      mochi: ["gold crescent"],
+      mochi: ["lavender crescent"],
       atlas: ["hollow survey diamond"],
     },
     calendar: {
       kira: ["hairpin navigation", "circuit nodes", "kite selection"],
-      mochi: ["crescent navigation", "pearls", "gold-rim selection"],
+      mochi: ["crescent navigation", "pearls", "lavender-rim selection"],
       atlas: ["panel brackets", "survey diamonds", "blueprint grid"],
     },
     textarea: {
@@ -208,7 +208,7 @@ export const anuimeExtendedConstructionMap: Record<AnuimeExtendedComponentName, 
     },
     "context-menu": {
       kira: ["hairpin active row", "circuit divider"],
-      mochi: ["crescent active row", "gold divider"],
+      mochi: ["crescent active row", "lavender divider"],
       atlas: ["survey diamond", "state bands"],
     },
     menubar: {
@@ -223,17 +223,17 @@ export const anuimeExtendedConstructionMap: Record<AnuimeExtendedComponentName, 
     },
     sidebar: {
       kira: ["vertical circuit run", "filled and hollow nodes"],
-      mochi: ["pearl rail", "gold edge"],
+      mochi: ["pearl rail", "lavender edge"],
       atlas: ["survey stations", "leading state band"],
     },
     drawer: {
       kira: ["strap handle"],
-      mochi: ["gold handle", "drape edge"],
+      mochi: ["lavender handle", "drape edge"],
       atlas: ["segmented band handle"],
     },
     sheet: {
       kira: ["114-degree fringe beam", "shard fragment"],
-      mochi: ["veil", "gold leading edge"],
+      mochi: ["veil", "lavender leading edge"],
       atlas: ["76-degree beam", "square dock"],
     },
     "alert-dialog": {
@@ -243,7 +243,7 @@ export const anuimeExtendedConstructionMap: Record<AnuimeExtendedComponentName, 
     },
     "command-palette": {
       kira: ["circuit caret", "hairpin active row"],
-      mochi: ["pearl caret", "gold rule"],
+      mochi: ["pearl caret", "lavender rule"],
       atlas: ["scan rule", "survey diamond"],
     },
     accordion: {
@@ -258,18 +258,18 @@ export const anuimeExtendedConstructionMap: Record<AnuimeExtendedComponentName, 
     },
     separator: {
       kira: ["circuit trace", "optional node"],
-      mochi: ["gold ribbon rule", "optional pearl"],
+      mochi: ["lavender ribbon rule", "optional pearl"],
       atlas: ["survey rule", "optional title band"],
     },
     "aspect-ratio": { kira: [], mochi: [], atlas: [] },
     "scroll-area": {
       kira: ["fixed-gauge strap"],
-      mochi: ["gold-rim track"],
+      mochi: ["lavender-rim track"],
       atlas: ["segmented strap"],
     },
     "button-group": {
       kira: ["continuous strap", "square joints"],
-      mochi: ["gold clasp seams", "square joints"],
+      mochi: ["lavender clasp seams", "square joints"],
       atlas: ["banded buckle", "square joints"],
     },
     toolbar: {
@@ -299,17 +299,17 @@ export const anuimeExtendedConstructionMap: Record<AnuimeExtendedComponentName, 
     },
     table: {
       kira: ["circuit nodes", "shard sort"],
-      mochi: ["gold header rule", "pearl rows", "crescent sort"],
+      mochi: ["lavender header rule", "pearl rows", "crescent sort"],
       atlas: ["title-block header", "survey diamonds", "state bands"],
     },
     avatar: {
       kira: ["square buckle", "circuit presence"],
-      mochi: ["gold-rim pearl", "rose presence"],
+      mochi: ["lavender-rim pearl", "sakura presence"],
       atlas: ["square lens", "core-ring presence"],
     },
     kbd: {
       kira: ["buckle keycap", "inset top edge"],
-      mochi: ["gold clasp keycap"],
+      mochi: ["lavender clasp keycap"],
       atlas: ["lens keycap", "inset bottom edge"],
     },
     typography: { kira: [], mochi: [], atlas: [] },
