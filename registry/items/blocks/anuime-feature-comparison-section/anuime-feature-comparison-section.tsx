@@ -4,9 +4,23 @@ import { AnuimeBadge } from "@/components/ui/anuime-badge";
 import { AnuimeButton } from "@/components/ui/anuime-button";
 import { AnuimeChartCallout } from "@/components/ui/anuime-chart-callout";
 import { AnuimeComparisonCard } from "@/components/ui/anuime-comparison-card";
-import { AnuimeTable } from "@/components/ui/anuime-table";
+import {
+  AnuimeTable,
+  AnuimeTableBody,
+  AnuimeTableCell,
+  AnuimeTableHead,
+  AnuimeTableHeader,
+  AnuimeTableRow,
+} from "@/components/ui/anuime-table";
 import { AnuimeTabs } from "@/components/ui/anuime-tabs";
 import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
+
+const columns = ["Behavior", "Option A", "Option B"];
+const rows = [
+  ["Works with a keyboard", "Yes", "Partly"],
+  ["Stops for reduced motion", "Yes", "No"],
+  ["Code lives in your project", "Yes", "Yes"],
+];
 
 export type AnuimeFeatureComparisonSectionProps = {
   character?: AnuimeCharacter;
@@ -59,7 +73,24 @@ export function AnuimeFeatureComparisonSection({
             />
           </div>
           <div className="min-w-0 lg:col-span-2" data-composes="anuime-table">
-            <AnuimeTable character={character} />
+            <AnuimeTable character={character}>
+              <AnuimeTableHeader>
+                <AnuimeTableRow>
+                  {columns.map((column) => (
+                    <AnuimeTableHead key={column}>{column}</AnuimeTableHead>
+                  ))}
+                </AnuimeTableRow>
+              </AnuimeTableHeader>
+              <AnuimeTableBody>
+                {rows.map((row) => (
+                  <AnuimeTableRow key={row.join()}>
+                    {row.map((cell, index) => (
+                      <AnuimeTableCell key={columns[index]}>{cell}</AnuimeTableCell>
+                    ))}
+                  </AnuimeTableRow>
+                ))}
+              </AnuimeTableBody>
+            </AnuimeTable>
           </div>
           <div className="min-w-0" data-composes="anuime-badge">
             <AnuimeBadge character={character}>Feature Comparison</AnuimeBadge>

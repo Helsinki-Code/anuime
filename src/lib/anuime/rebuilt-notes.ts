@@ -482,6 +482,132 @@ export const rebuiltNotes = {
       build: "Square 46px plates, 2px apart, under a steel search bar.",
     },
   },
+  "anuime-table": {
+    kira: {
+      headline: "A lacquer panel ruled with hairlines.",
+      build: "8px corners and a flat line beside each level.",
+    },
+    mochi: {
+      headline: "A soft card ruled with dots, and levels counted in pearls.",
+      build: "30px corners and five pearls a row.",
+    },
+    atlas: {
+      headline: "Rows are steel plates, stacked with a gap.",
+      build: "Square plates 3px apart, with a wear bar beside each level.",
+    },
+  },
+  "anuime-data-table": {
+    kira: {
+      headline: "A lacquer panel ruled with hairlines, sorted from its headings.",
+      build: "8px corners and 48px headings you can press.",
+    },
+    mochi: {
+      headline: "A soft card ruled with dots, sorted from its headings.",
+      build: "30px corners and 48px headings you can press.",
+    },
+    atlas: {
+      headline: "Steel plates that restack when you sort.",
+      build: "Square plates 3px apart and 48px headings.",
+    },
+  },
+  "anuime-progress": {
+    kira: {
+      headline: "The line is a cut, with a slanted end.",
+      build: "A 6px line, or a dial of 40 marks.",
+    },
+    mochi: {
+      headline: "Pearls light up one by one, or the moon fills.",
+      build: "Ten pearls in two colors, or a drawn moon.",
+    },
+    atlas: {
+      headline: "Ten plates lock in, or a needle climbs a gauge.",
+      build: "Plates 3px apart, or a gauge with 21 ticks.",
+    },
+  },
+  "anuime-avatar": {
+    kira: {
+      headline: "A round picture with a bright metal edge.",
+      build: "A circle with a 2px edge, overlapping in groups.",
+    },
+    mochi: {
+      headline: "A round picture set in a soft white ring.",
+      build: "A circle with a 4px ring, overlapping in groups.",
+    },
+    atlas: {
+      headline: "A square picture, bolted side by side.",
+      build: "Square plates 3px apart. They never overlap.",
+    },
+  },
+  "anuime-bar-chart": {
+    kira: {
+      headline: "Bars with slanted tops, and violet on the one you are on.",
+      build: "A clean cut across each bar.",
+    },
+    mochi: {
+      headline: "Stacks of pearls, pink on the day you are on.",
+      build: "Up to eight pearls a stack.",
+    },
+    atlas: {
+      headline: "Stacks of blocks, with a dashed limit to stay under.",
+      build: "Ten blocks a stack, amber above the limit.",
+    },
+  },
+  "anuime-profile-card": {
+    kira: {
+      headline: "A lacquer card with a bright metal edge.",
+      build: "8px corners and a full-width button.",
+    },
+    mochi: {
+      headline: "A pillow card with a round button.",
+      build: "30px corners on a pink wash.",
+    },
+    atlas: {
+      headline: "A steel plate with a large condensed name.",
+      build: "Square corners and a plate button.",
+    },
+  },
+  "anuime-carousel": {
+    kira: {
+      headline: "Each card has a cut near its edge that opens when you point at it.",
+      build: "8px corners and a 17 degree cut.",
+    },
+    mochi: {
+      headline: "Pillow cards, each with a pearl that hops when you point at it.",
+      build: "30px corners and one pearl a card.",
+    },
+    atlas: {
+      headline: "Steel plates in a row, with a bar that lights when you point at one.",
+      build: "Square plates 3px apart.",
+    },
+  },
+  "anuime-metric-card": {
+    kira: {
+      headline: "A lacquer card with a sharp line along the bottom.",
+      build: "8px corners and one 2px line.",
+    },
+    mochi: {
+      headline: "A pillow card, with the days strung like pearls.",
+      build: "30px corners and a soft curve with a pearl for each number.",
+    },
+    atlas: {
+      headline: "A steel plate with a big number over a row of blocks.",
+      build: "A 58px condensed number, and the newest block lit.",
+    },
+  },
+  "anuime-timeline-flow": {
+    kira: {
+      headline: "Each step is a short cut on a thin line.",
+      build: "17 degree marks, violet once they are done.",
+    },
+    mochi: {
+      headline: "A page from a notebook, with a pearl for each line.",
+      build: "Ruled lines, a lavender spine, and round pearls.",
+    },
+    atlas: {
+      headline: "Bolts on a rail, turned once they are done.",
+      build: "A 6px rail with a bolt for each step.",
+    },
+  },
 } as const satisfies Record<string, Record<"kira" | "mochi" | "atlas", Note>>;
 
 export function isRebuilt(item: string): item is keyof typeof rebuiltNotes {

@@ -2,13 +2,15 @@
 name: anuime-progress
 type: registry:ui
 title: "AnUIme Progress"
-description: "Recipe-aware progress led by Atlas’s ten drafted strap segments."
+description: "How far along something is, as a line or a ring."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-Atlas’s default treatment uses ten equal 5px strap segments with 3px gaps. Determinate and static
-indeterminate states retain the existing progress API and accessible value semantics.
+How far along something is. Leave `value` out while you do not know, and it says it is working. Set
+`shape` to `ring` for Kira's dial, Mochi's moon or Atlas's gauge.
 
 ```tsx
 import { AnuimeProgress } from "@/components/ui/anuime-progress";

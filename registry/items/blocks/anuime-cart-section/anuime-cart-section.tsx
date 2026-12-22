@@ -6,8 +6,22 @@ import { AnuimeLoadingButton } from "@/components/ui/anuime-loading-button";
 import { AnuimeNumberTicker } from "@/components/ui/anuime-number-ticker";
 import { AnuimeSeparator } from "@/components/ui/anuime-separator";
 import { AnuimeSheet } from "@/components/ui/anuime-sheet";
-import { AnuimeTable } from "@/components/ui/anuime-table";
+import {
+  AnuimeTable,
+  AnuimeTableBody,
+  AnuimeTableCell,
+  AnuimeTableHead,
+  AnuimeTableHeader,
+  AnuimeTableRow,
+} from "@/components/ui/anuime-table";
 import { anuimeCharacter, type AnuimeCharacter } from "@/lib/anuime-recipe";
+
+const columns = ["Item", "Quantity", "Total"];
+const rows = [
+  ["Desk lamp", "1", "$48.00"],
+  ["Notebook, A5", "3", "$27.00"],
+  ["Delivery", "", "$6.00"],
+];
 
 export type AnuimeCartSectionProps = {
   character?: AnuimeCharacter;
@@ -45,7 +59,24 @@ export function AnuimeCartSection({
             <AnuimeSheet character={character} />
           </div>
           <div className="min-w-0 lg:col-span-2" data-composes="anuime-table">
-            <AnuimeTable character={character} />
+            <AnuimeTable character={character}>
+              <AnuimeTableHeader>
+                <AnuimeTableRow>
+                  {columns.map((column) => (
+                    <AnuimeTableHead key={column}>{column}</AnuimeTableHead>
+                  ))}
+                </AnuimeTableRow>
+              </AnuimeTableHeader>
+              <AnuimeTableBody>
+                {rows.map((row) => (
+                  <AnuimeTableRow key={row.join()}>
+                    {row.map((cell, index) => (
+                      <AnuimeTableCell key={columns[index]}>{cell}</AnuimeTableCell>
+                    ))}
+                  </AnuimeTableRow>
+                ))}
+              </AnuimeTableBody>
+            </AnuimeTable>
           </div>
           <div className="min-w-0" data-composes="anuime-input">
             <AnuimeInput
@@ -65,7 +96,7 @@ export function AnuimeCartSection({
             <AnuimeNumberTicker
               character={character}
               from={0}
-              value={2418}
+              value={81}
               className="text-3xl font-bold"
             />
           </div>

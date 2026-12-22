@@ -66,6 +66,9 @@ export const registryPreviewAddedItems = [
   "anuime-tag-input",
   "anuime-rating",
   "anuime-stepper",
+  "anuime-bar-chart",
+  "anuime-profile-card",
+  "anuime-carousel",
 ] as const;
 
 export const registryPreviewItems = [

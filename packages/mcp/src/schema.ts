@@ -38,7 +38,7 @@ export const PersonaPackSchema = z.object({
   componentCli: z.object({
     commandTemplate: z.string(),
     themeItem: z.string(),
-    workhorseItems: z.array(z.string()).length(57),
+    workhorseItems: z.array(z.string()).length(60),
     expressiveItems: z.array(z.string()).length(4),
     nativeItems: z.array(z.string()).length(8),
   }),

@@ -191,6 +191,38 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "bar-chart": {
+    "name": "anuime-bar-chart",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeBarChart\n      character={character}\n      label=\"Orders each day this week\"\n      unit=\"orders\"\n      limit={character === \"atlas\" ? 8 : undefined}\n      bars={[\n        { label: \"Mon\", value: 5 },\n        { label: \"Tue\", value: 7 },\n        { label: \"Wed\", value: 4 },\n        { label: \"Thu\", value: 10 },\n        { label: \"Fri\", value: 6 },\n        { label: \"Sat\", value: 9 },\n        { label: \"Sun\", value: 1 },\n      ]}\n    />\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-bar-chart",
+        "names": ["AnuimeBarChart"]
+      }
+    ],
+    "registry": ["anuime-bar-chart"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "carousel": {
+    "name": "anuime-carousel",
+    "category": "ui",
+    "fixed": "",
+    "body": "const slides = [\n  { id: \"plan\", title: \"Plan the week\", detail: \"Drag a task onto a day.\" },\n  { id: \"share\", title: \"Share a page\", detail: \"Anyone with the link can read it.\" },\n  { id: \"search\", title: \"Search everything\", detail: \"Press Ctrl K from any page.\" },\n  { id: \"offline\", title: \"Work offline\", detail: \"It catches up when you are back.\" },\n  { id: \"export\", title: \"Take it with you\", detail: \"Export any page as a PDF.\" },\n];\nconst character=recipe.structureSystem;\n\n  return (\n    <div className=\"w-full max-w-2xl min-w-0\">\n      <AnuimeCarousel character={character} label=\"What you can do\" slides={slides} />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-carousel",
+        "names": ["AnuimeCarousel"]
+      }
+    ],
+    "registry": ["anuime-carousel"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
   "file-drop": {
     "name": "anuime-file-drop",
     "category": "ui",
@@ -627,6 +659,22 @@
     "usesRecipe": true,
     "usesState": false
   },
+  "profile-card": {
+    "name": "anuime-profile-card",
+    "category": "ui",
+    "fixed": "",
+    "body": "const people = {\n  kira: {\n    name: \"Kira Tsukishiro\",\n    detail: \"Blade of Silence\",\n    src: \"/characters/cast/kira1.webp\",\n    alt: \"Kira kneeling in a black coat, her katana Hikari at her side\",\n  },\n  mochi: {\n    name: \"Mochi\",\n    detail: \"Weaver of Dreams\",\n    src: \"/characters/cast/mochi1.webp\",\n    alt: \"Mochi walking with the crescent-moon staff Luminelle\",\n  },\n  atlas: {\n    name: \"Atlas Rennick\",\n    detail: \"Architect of Tomorrow\",\n    src: \"/characters/cast/atlas1.webp\",\n    alt: \"Atlas swinging the Gridforge hammer over his shoulder\",\n  },\n} as const;\nconst character=recipe.structureSystem;\n\n  return <AnuimeProfileCard character={character} fit=\"contain\" {...people[character]} />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-profile-card",
+        "names": ["AnuimeProfileCard"]
+      }
+    ],
+    "registry": ["anuime-profile-card"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
   "rating": {
     "name": "anuime-rating",
     "category": "ui",
@@ -995,7 +1043,7 @@
     "name": "anuime-metric-card",
     "category": "ui",
     "fixed": "",
-    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeMetricCard\n      character={character}\n      label=\"Active recipes\"\n      value=\"2,418\"\n      delta=\"+12.8%\"\n      direction=\"up\"\n    />\n  );",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <div className=\"grid w-full max-w-xl gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))]\">\n      <AnuimeMetricCard\n        character={character}\n        label=\"New sign-ups\"\n        value=\"1,284\"\n        delta=\"18% from last week\"\n        direction=\"up\"\n        tone=\"success\"\n        points={[22, 30, 26, 38, 44, 40, 58, 66, 74]}\n      />\n      <AnuimeMetricCard\n        character={character}\n        label=\"Open tickets\"\n        value=\"12\"\n        delta=\"3 fewer than Monday\"\n        direction=\"down\"\n      />\n    </div>\n  );",
     "imports": [
       {
         "module": "@/components/ui/anuime-metric-card",
@@ -1303,7 +1351,7 @@
     "name": "anuime-timeline-flow",
     "category": "ui",
     "fixed": "",
-    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeTimelineFlow\n      character={character}\n      currentId=\"build\"\n      items={[\n        { id: \"map\", title: \"Map\", detail: \"Character laws resolved\" },\n        { id: \"build\", title: \"Build\", detail: \"Atomic construction active\" },\n        { id: \"ship\", title: \"Ship\", detail: \"Awaiting approval\" },\n      ]}\n    />\n  );",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <AnuimeTimelineFlow\n      character={character}\n      currentId=\"sent\"\n      className=\"max-w-md\"\n      items={[\n        { id: \"paid\", time: \"09:10\", title: \"Paid\", detail: \"The receipt is in your inbox.\" },\n        { id: \"packed\", time: \"11:40\", title: \"Packed\", detail: \"One box, 2 kg.\" },\n        { id: \"sent\", time: \"14:05\", title: \"Sent\", detail: \"On its way to you.\" },\n        { id: \"arrives\", time: \"Next\", title: \"Arrives\", detail: \"Friday, before noon.\" },\n      ]}\n    />\n  );",
     "imports": [
       {
         "module": "@/components/ui/anuime-timeline-flow",

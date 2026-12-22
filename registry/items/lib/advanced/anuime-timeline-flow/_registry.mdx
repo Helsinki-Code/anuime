@@ -2,15 +2,18 @@
 name: anuime-timeline-flow
 type: registry:ui
 title: "AnUIme Timeline Flow"
-description: "A character-aware event timeline with an explicit current station."
+description: "What happened, in order."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 files:
   - path: anuime-timeline-flow.tsx
     type: registry:ui
 ---
 
-Workhorse tier. Construction maps to `kira.circuit`/`kira.hairpin`, `mochi.ribbon`/`mochi.pearl`, and `atlas.strap`/`atlas.grid`.
+What happened, in order. Set `currentId` to the item you are on, and everything after it is shown as
+still to come.
 
 ```tsx
 import { AnuimeTimelineFlow } from "@/components/ui/anuime-timeline-flow";

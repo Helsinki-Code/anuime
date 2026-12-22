@@ -1,3 +1,5 @@
+"use client";
+
 import { useId, type HTMLAttributes, type ReactNode } from "react";
 
 import { AnuimeBloom, AnuimeFormStyle } from "@/lib/anuime-form-parts";

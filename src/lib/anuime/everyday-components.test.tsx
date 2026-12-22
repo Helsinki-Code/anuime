@@ -57,6 +57,14 @@ const files = [
   "components/anuime-badge/anuime-badge.tsx",
   "components/anuime-empty-state/anuime-empty-state.tsx",
   "components/anuime-command-palette/anuime-command-palette.tsx",
+  "components/anuime-table/anuime-table.tsx",
+  "components/anuime-progress/anuime-progress.tsx",
+  "components/anuime-avatar/anuime-avatar.tsx",
+  "components/anuime-bar-chart/anuime-bar-chart.tsx",
+  "components/anuime-profile-card/anuime-profile-card.tsx",
+  "components/anuime-carousel/anuime-carousel.tsx",
+  "lib/advanced/anuime-metric-card/anuime-metric-card.tsx",
+  "lib/advanced/anuime-timeline-flow/anuime-timeline-flow.tsx",
   "lib/advanced/anuime-copy-button/anuime-copy-button.tsx",
 ];
 

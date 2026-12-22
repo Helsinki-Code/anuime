@@ -17,11 +17,13 @@ import { Preview as AlertPreview } from "../../../registry/items/components/anui
 import { Preview as AspectRatioPreview } from "../../../registry/items/components/anuime-aspect-ratio/_preview";
 import { Preview as AvatarPreview } from "../../../registry/items/components/anuime-avatar/_preview";
 import { Preview as BadgePreview } from "../../../registry/items/components/anuime-badge/_preview";
+import { Preview as BarChartPreview } from "../../../registry/items/components/anuime-bar-chart/_preview";
 import { Preview as BreadcrumbPreview } from "../../../registry/items/components/anuime-breadcrumb/_preview";
 import { Preview as ButtonGroupPreview } from "../../../registry/items/components/anuime-button-group/_preview";
 import { Preview as ButtonPreview } from "../../../registry/items/components/anuime-button/_preview";
 import { Preview as CalendarPreview } from "../../../registry/items/components/anuime-calendar/_preview";
 import { Preview as CardPreview } from "../../../registry/items/components/anuime-card/_preview";
+import { Preview as CarouselPreview } from "../../../registry/items/components/anuime-carousel/_preview";
 import { Preview as CheckboxPreview } from "../../../registry/items/components/anuime-checkbox/_preview";
 import { Preview as CollapsiblePreview } from "../../../registry/items/components/anuime-collapsible/_preview";
 import { Preview as ComboboxPreview } from "../../../registry/items/components/anuime-combobox/_preview";
@@ -46,6 +48,7 @@ import { Preview as NavigationMenuPreview } from "../../../registry/items/compon
 import { Preview as NumberStepperPreview } from "../../../registry/items/components/anuime-number-stepper/_preview";
 import { Preview as PaginationPreview } from "../../../registry/items/components/anuime-pagination/_preview";
 import { Preview as PopoverPreview } from "../../../registry/items/components/anuime-popover/_preview";
+import { Preview as ProfileCardPreview } from "../../../registry/items/components/anuime-profile-card/_preview";
 import { Preview as ProgressPreview } from "../../../registry/items/components/anuime-progress/_preview";
 import { Preview as RadioGroupPreview } from "../../../registry/items/components/anuime-radio-group/_preview";
 import { Preview as RatingPreview } from "../../../registry/items/components/anuime-rating/_preview";
@@ -257,6 +260,9 @@ function CharacterSpecimen({
   if (itemName === "anuime-tag-input") return <TagInputPreview character={character} />;
   if (itemName === "anuime-rating") return <RatingPreview character={character} />;
   if (itemName === "anuime-stepper") return <StepperPreview character={character} />;
+  if (itemName === "anuime-bar-chart") return <BarChartPreview character={character} />;
+  if (itemName === "anuime-profile-card") return <ProfileCardPreview character={character} />;
+  if (itemName === "anuime-carousel") return <CarouselPreview character={character} />;
   if (itemName === "anuime-icon-button") return <IconButtonPreview character={character} />;
   if (itemName === "anuime-input") return <InputPreview character={character} />;
   if (itemName === "anuime-kbd") return <KbdPreview character={character} />;

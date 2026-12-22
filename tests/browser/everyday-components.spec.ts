@@ -298,10 +298,7 @@ for (const character of characters) {
       await note.hover();
       await page.waitForTimeout(6000);
       await expect(note).toBeVisible();
-      await page
-        .getByRole("button", { name: /Dismiss|Close/u })
-        .last()
-        .click();
+      await page.getByRole("button", { name: "Dismiss: Upload failed" }).click();
       await expect(note).toHaveCount(0);
     });
 
@@ -383,15 +380,82 @@ for (const character of characters) {
       const stage = await open(page, "anuime-command-palette", character);
       await stage.getByRole("button", { name: "Open command palette" }).click();
       const input = page.getByRole("combobox", { name: "Search commands" });
+      const commands = page.getByRole("listbox", { name: "Commands" });
       await expect(input).toBeFocused();
       await page.keyboard.press("ArrowDown");
-      await expect(page.getByRole("option", { selected: true })).toContainText("Find a page");
+      await expect(commands.getByRole("option", { selected: true })).toContainText("Find a page");
       await input.fill("zzz");
-      await expect(page.getByRole("option")).toHaveCount(0);
+      await expect(commands.getByRole("option")).toHaveCount(0);
       await input.fill("invite");
       await page.keyboard.press("Enter");
       await expect(input).toBeHidden();
       await expect(stage.getByText("Invite someone.")).toBeVisible();
+    });
+  });
+
+  test.describe(`${character} data`, () => {
+    test("a table sorts from its heading and says which way", async ({ page }) => {
+      const stage = await open(page, "anuime-data-table", character);
+      const first = stage.locator("tbody tr").first();
+      await expect(first).toContainText("South server");
+      const heading = stage.getByRole("columnheader", { name: "Load" });
+      await expect(heading).toHaveAttribute("aria-sort", "descending");
+      await heading.getByRole("button").press("Enter");
+      await expect(heading).toHaveAttribute("aria-sort", "ascending");
+      await expect(first).toContainText("East server");
+    });
+
+    test("bar chart is one stop, then the arrow keys", async ({ page }) => {
+      const stage = await open(page, "anuime-bar-chart", character);
+      const chart = stage.getByRole("group", { name: "Orders each day this week" });
+      await chart.locator("button[tabindex='0']").focus();
+      await expect(chart.getByRole("button", { name: "Thu, 10 orders" })).toBeFocused();
+      await page.keyboard.press("ArrowRight");
+      await expect(chart.getByRole("button", { name: "Fri, 6 orders" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await expect(chart.locator("p")).toContainText("6");
+    });
+
+    test("progress says how far along it is", async ({ page }) => {
+      const stage = await open(page, "anuime-progress", character);
+      await expect(stage.getByRole("progressbar", { name: "Uploading photos" })).toHaveAttribute(
+        "aria-valuenow",
+        "68",
+      );
+      await stage.getByRole("button", { name: "Add more" }).click();
+      await expect(stage.getByRole("progressbar", { name: "Storage used" })).toHaveAttribute(
+        "aria-valuenow",
+        "84",
+      );
+    });
+
+    test("profile card shows its whole picture and stays pressed", async ({ page }) => {
+      const stage = await open(page, "anuime-profile-card", character);
+      const picture = stage.locator("article img");
+      await expect(picture).toHaveCSS("object-fit", "contain");
+      await expect
+        .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
+        .toBeGreaterThan(100);
+      const follow = stage.getByRole("button", { name: /^Follow /u });
+      await follow.click();
+      await expect(follow).toHaveAttribute("aria-pressed", "true");
+      await expect(follow).toContainText("Following");
+    });
+
+    test("carousel moves with its buttons and arrow keys, and stops at the ends", async ({
+      page,
+    }) => {
+      const stage = await open(page, "anuime-carousel", character);
+      const previous = stage.getByRole("button", { name: "Previous" });
+      await expect(previous).toHaveAttribute("aria-disabled", "true");
+      await stage.getByRole("button", { name: "Next" }).click();
+      await expect(stage.getByText("2 of 5")).toBeVisible();
+      await expect(previous).toHaveAttribute("aria-disabled", "false");
+      await stage.getByRole("list").focus();
+      await page.keyboard.press("ArrowLeft");
+      await expect(stage.getByText("1 of 5")).toBeVisible();
     });
   });
 }

@@ -2,12 +2,14 @@
 name: anuime-avatar
 type: registry:ui
 title: "AnUIme Avatar"
-description: "An avatar and grouped identity primitive."
+description: "A picture of someone, or their initials."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-An avatar and grouped identity primitive.
+A picture of someone. Their initials (`fallback`) show when there is no picture, or it fails to load.
+`AnuimeAvatarGroup` lines several up.
 
 ```tsx
 import { AnuimeAvatar } from "@/components/ui/anuime-avatar";

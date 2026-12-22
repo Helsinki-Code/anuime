@@ -105,7 +105,7 @@ describe("AnUIme advanced atomic batch 3", () => {
       "anuime-particle-field",
       "anuime-confetti-field",
     ] as const) {
-      expect(readSource(item)).toContain("w-full");
+      expect(readSource(item)).toMatch(/w-full|\.anuime-timeline\{width:100%/u);
     }
     expect(readPreview("anuime-scroll-stack")).toContain('minHeight: "32rem"');
   });
@@ -124,9 +124,9 @@ describe("AnUIme advanced atomic batch 3", () => {
     const timeline = forCharacters((character) => (
       <AnuimeTimelineFlow character={character} currentId="a" items={[{ id: "a", title: "A" }]} />
     ));
-    expect(timeline.kira).toContain("border-r-2 border-b-2");
-    expect(timeline.mochi).toContain("rounded-full");
-    expect(timeline.atlas).toContain("before:w-1");
+    expect(timeline.kira).not.toContain('class="anuime-timeline__mark"');
+    expect(timeline.mochi).toContain('class="anuime-mark-pearl"');
+    expect(timeline.atlas).toContain('class="anuime-mark anuime-mark-bolt"');
 
     const callout = forCharacters((character) => (
       <AnuimeChartCallout character={character} label="Value" value="42" />

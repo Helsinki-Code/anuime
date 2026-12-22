@@ -1,3 +1,5 @@
+"use client";
+
 import type { HTMLAttributes } from "react";
 
 import { AnuimeStyle, anuimePart } from "@/lib/anuime-parts";

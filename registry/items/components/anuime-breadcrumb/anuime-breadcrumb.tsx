@@ -1,3 +1,5 @@
+"use client";
+
 import { type AnchorHTMLAttributes, type HTMLAttributes } from "react";
 
 import { AnuimeFormStyle, AnuimeMoon } from "@/lib/anuime-form-parts";

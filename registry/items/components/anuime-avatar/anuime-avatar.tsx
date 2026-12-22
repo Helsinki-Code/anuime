@@ -1,5 +1,8 @@
-import type { HTMLAttributes, ImgHTMLAttributes, ReactNode } from "react";
+"use client";
 
+import { useState, type HTMLAttributes, type ImgHTMLAttributes, type ReactNode } from "react";
+
+import { AnuimeStyle, anuimePart } from "@/lib/anuime-parts";
 import {
   anuimeCharacter,
   resolveAnuimeRecipe,
@@ -11,19 +14,37 @@ export type AnuimeAvatarProps = HTMLAttributes<HTMLSpanElement> & {
   character?: AnuimeCharacter;
   recipe?: AnuimeRecipeV2;
   src?: string;
+  /** Who it is. Leave it empty when the name is written beside it. */
   alt?: string;
+  /** Shown when there is no picture, or it fails to load. */
   fallback?: ReactNode;
   size?: "sm" | "md" | "lg";
   status?: "online" | "busy" | "offline";
 };
 
-const sizes = { sm: "size-8 text-xs", md: "size-10 text-sm", lg: "size-14 text-base" } as const;
-const statuses = {
-  online: "bg-[var(--anuime-accent,var(--accent))]",
-  busy: "bg-[var(--anuime-secondary-accent,var(--accent))]",
-  offline: "bg-muted-foreground",
-} as const;
+const css = `
+.anuime-person{--across:48px;position:relative;display:inline-flex;width:var(--across);height:var(--across);flex:none;color:var(--foreground);font-size:calc(var(--across)*.36);font-weight:600;line-height:1;transition:transform var(--part-time) var(--part-ease)}
+.anuime-person[data-size="sm"]{--across:34px}
+.anuime-person[data-size="lg"]{--across:72px}
+.anuime-person__face{display:grid;width:100%;height:100%;overflow:hidden;place-items:center;border-radius:var(--part-round);background:var(--part-face)}
+.anuime-person__face img{display:block;width:100%;height:100%;object-fit:cover}
+.anuime-person[data-character="kira"] .anuime-person__face{border:2px solid transparent;background:var(--part-face) padding-box,var(--part-pipe) border-box}
+.anuime-person[data-character="mochi"] .anuime-person__face{box-shadow:0 0 0 4px var(--popover),var(--part-soft)}
+.anuime-person[data-character="mochi"]:not(:has(img)) .anuime-person__face{background:color-mix(in oklab,var(--accent) 34%,var(--popover))}
+.anuime-person[data-character="mochi"]{font-weight:700}
+.anuime-person[data-character="atlas"]{font-weight:700}
+.anuime-person[data-character="atlas"] .anuime-person__face{box-shadow:inset 0 0 0 1.5px var(--input)}
+.anuime-person__status{position:absolute;right:-1px;bottom:-1px;width:max(11px,calc(var(--across)*.24));height:max(11px,calc(var(--across)*.24));border:2px solid var(--background);border-radius:var(--part-round);background:var(--part-ok)}
+.anuime-person__status[data-status="busy"]{background:var(--part-warn)}
+.anuime-person__status[data-status="offline"]{background:var(--part-mute)}
+.anuime-people{display:flex;align-items:center}
+.anuime-people .anuime-person{margin-inline-start:-12px}
+.anuime-people .anuime-person:first-child{margin-inline-start:0}
+.anuime-people .anuime-person[data-character="atlas"]:not(:first-child){margin-inline-start:3px}
+.anuime-people .anuime-person:hover{z-index:1;transform:translateY(-6px)}
+`;
 
+/** One person: a picture, or their initials. Kira edges it, Mochi pillows it, Atlas frames it. */
 export function AnuimeAvatar({
   character = anuimeCharacter("kira"),
   recipe,
@@ -35,30 +56,35 @@ export function AnuimeAvatar({
   className = "",
   ...props
 }: AnuimeAvatarProps) {
-  const styles = resolveAnuimeRecipe(recipe, character, "avatar");
-  const system = styles.recipe.structureSystem;
+  const [broken, setBroken] = useState<string>();
+  const { recipe: resolved } = resolveAnuimeRecipe(recipe, character, "avatar");
   return (
-    <span
-      data-character={system}
-      data-anuime-component="avatar"
-      className={`relative inline-flex shrink-0 ${className}`}
-      {...props}
-    >
+    <>
+      <AnuimeStyle name="avatar" css={css} />
       <span
-        className={`${sizes[size]} ${styles.shapeControl} ${styles.surface} inline-flex items-center justify-center overflow-hidden font-bold ${system === "mochi" ? "border-[var(--anuime-secondary-accent,var(--border))] font-serif" : ""}`}
+        {...anuimePart(resolved)}
+        data-anuime-component="avatar"
+        data-size={size}
+        className={`anuime-part anuime-person ${className}`}
+        {...props}
       >
-        {src ? <img src={src} alt={alt} className="size-full object-cover" /> : fallback}
-      </span>
-      {status ? (
-        <span
-          className={`absolute right-0 bottom-0 size-3 border-2 border-background ${
-            system === "atlas" ? "rotate-45 rounded-[1px]" : "rounded-full"
-          } ${statuses[status]}`}
-        >
-          <span className="sr-only">{status}</span>
+        <span className="anuime-person__face">
+          {src && src !== broken ? (
+            <img src={src} alt={alt} onError={() => setBroken(src)} />
+          ) : (
+            <>
+              <span aria-hidden={alt ? true : undefined}>{fallback}</span>
+              {alt ? <span className="sr-only">{alt}</span> : null}
+            </>
+          )}
         </span>
-      ) : null}
-    </span>
+        {status ? (
+          <span data-status={status} className="anuime-person__status">
+            <span className="sr-only">{status}</span>
+          </span>
+        ) : null}
+      </span>
+    </>
   );
 }
 
@@ -69,12 +95,7 @@ export function AnuimeAvatarGroup({
   ...props
 }: HTMLAttributes<HTMLDivElement> & { children: ReactNode; label?: string }) {
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className={`flex -space-x-2 [&>span]:ring-2 [&>span]:ring-background ${className}`}
-      {...props}
-    >
+    <div role="group" aria-label={label} className={`anuime-people ${className}`} {...props}>
       {children}
     </div>
   );

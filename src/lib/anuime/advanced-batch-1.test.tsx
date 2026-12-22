@@ -68,7 +68,8 @@ describe("AnUIme advanced atomic batch 1", () => {
         </div>,
       );
 
-      expect(markup.match(new RegExp(`data-character="${character}"`, "gu"))).toHaveLength(14);
+      const elements = markup.replace(/<style[\s\S]*?<\/style>/gu, "");
+      expect(elements.match(new RegExp(`data-character="${character}"`, "gu"))).toHaveLength(14);
       for (const item of batchItemNames) {
         expect(markup).toContain(`data-anuime-component="${item.replace("anuime-", "")}"`);
       }

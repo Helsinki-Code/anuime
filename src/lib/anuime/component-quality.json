@@ -42,7 +42,7 @@
     }
   ],
   "summary": {
-    "Ready": 159,
+    "Ready": 162,
     "Needs polish": 22,
     "Rebuild": 0,
     "Experimental": 24
@@ -427,6 +427,27 @@
       "note": ""
     },
     {
+      "name": "anuime-bar-chart",
+      "id": "bar-chart",
+      "kind": "Component",
+      "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": false,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": ["states"],
+      "status": "Needs polish",
+      "note": "Automated checks flag: states."
+    },
+    {
       "name": "anuime-breadcrumb",
       "id": "breadcrumb",
       "kind": "Component",
@@ -513,6 +534,27 @@
     {
       "name": "anuime-card",
       "id": "card",
+      "kind": "Component",
+      "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Ready",
+      "note": ""
+    },
+    {
+      "name": "anuime-carousel",
+      "id": "carousel",
       "kind": "Component",
       "characters": ["kira", "mochi", "atlas"],
       "checks": {
@@ -1540,6 +1582,27 @@
       "note": "Automated checks flag: states."
     },
     {
+      "name": "anuime-profile-card",
+      "id": "profile-card",
+      "kind": "Component",
+      "characters": ["kira", "mochi", "atlas"],
+      "checks": {
+        "functional": true,
+        "character": true,
+        "accessibility": true,
+        "responsive": true,
+        "states": true,
+        "themes": true,
+        "reducedMotion": true,
+        "install": true,
+        "studio": true,
+        "export": true
+      },
+      "failing": [],
+      "status": "Ready",
+      "note": ""
+    },
+    {
       "name": "anuime-progress",
       "id": "progress",
       "kind": "Component",
@@ -1551,14 +1614,14 @@
         "responsive": true,
         "states": true,
         "themes": true,
-        "reducedMotion": false,
+        "reducedMotion": true,
         "install": true,
         "studio": true,
         "export": true
       },
-      "failing": ["reducedMotion"],
-      "status": "Needs polish",
-      "note": "Automated checks flag: reducedMotion."
+      "failing": [],
+      "status": "Ready",
+      "note": ""
     },
     {
       "name": "anuime-radio-group",
@@ -4354,5 +4417,5 @@
       "note": ""
     }
   ],
-  "implementations": 525
+  "implementations": 534
 }
