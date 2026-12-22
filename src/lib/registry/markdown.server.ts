@@ -12,6 +12,7 @@ import { getCanonicalDocsUrl, getCanonicalRegistryItemUrl, getCliAddCommand } fr
 import { getRegistryCatalogWithItems, getRegistryItem, registryItems } from "./catalog";
 import type { RegistryCatalogItem } from "./catalog-builder";
 import { getRegistryDisplaySource } from "./display-source.server";
+import { heldLabel, heldSentence } from "./held-items";
 import { registryCatalog } from "./item-types";
 import {
   getRegistryItemRoutePath,
@@ -135,6 +136,16 @@ export function getRegistryItemMarkdown(itemName: string): string | null {
 }
 
 export function createRegistryItemMarkdown(itemWithSources: RegistryItemMarkdownItem): string {
+  const held = heldLabel(itemWithSources.name);
+
+  if (held) {
+    return joinMarkdownBlocks([
+      `# ${itemWithSources.title}`,
+      itemWithSources.description,
+      heldSentence(held),
+    ]);
+  }
+
   const sourceBlocks = itemWithSources.sourceFiles.map((file) =>
     joinMarkdownBlocks([
       `### ${file.path}`,

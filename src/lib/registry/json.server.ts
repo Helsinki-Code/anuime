@@ -6,6 +6,7 @@ import {
 import { getRegistryItem, registryItems } from "./catalog";
 import type { RegistryCatalogItem } from "./catalog-builder";
 import { getRegistryDisplaySource } from "./display-source.server";
+import { heldLabel, heldSentence, isFreeItem } from "./held-items";
 import {
   registryConfig,
   registryItemSchema,
@@ -82,6 +83,18 @@ export function getRegistryIndexJsonResponse(): Response {
 }
 
 export function getRegistryItemJsonResponse(name: string): Response {
+  const held = heldLabel(name);
+
+  if (held) {
+    return Response.json(
+      { error: heldSentence(held) },
+      {
+        headers: registryJsonResponseHeaders,
+        status: 403,
+      },
+    );
+  }
+
   const item = getRegistryItemJson(name);
 
   if (!item) {
@@ -102,14 +115,14 @@ export function getRegistryItemJsonResponse(name: string): Response {
 export function getRegistryIndexJson(): RegistryIndexJson {
   return {
     ...registryConfig,
-    items: registryItems.map(toRegistryItemDefinition),
+    items: registryItems.filter(isFreeItem).map(toRegistryItemDefinition),
   };
 }
 
 export function getRegistryItemJson(name: string): RegistryItemJson | null {
   const item = getRegistryItem(name);
 
-  return item ? toRegistryItemJson(item) : null;
+  return item && isFreeItem(item) ? toRegistryItemJson(item) : null;
 }
 
 export function getRegistryValidationErrors(): string[] {

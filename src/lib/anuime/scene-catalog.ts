@@ -1,4 +1,5 @@
 import { anuimeExtendedComponentNames } from "../../../registry/items/lib/anuime-recipe/anuime-recipe";
+import { heldLabel } from "../registry/held-items";
 import type { AnuimeCharacter } from "./recipe";
 import { createScene, createSection } from "./scenes";
 import type { ComponentDefinition, SceneCatalog, SceneComponentNode } from "./scenes";
@@ -110,6 +111,10 @@ for (const [id, adapter] of Object.entries(adapters)) {
 }
 
 export const sceneCatalog: SceneCatalog = catalog;
+/** What the Studio can place and export: everything whose code is free. */
+export const studioSceneCatalog: SceneCatalog = Object.fromEntries(
+  Object.entries(catalog).filter(([, definition]) => !heldLabel(definition.registryName)),
+);
 export function createSceneComponent(component: string, id: string): SceneComponentNode {
   const definition = sceneCatalog[component];
   if (!definition) throw new Error("Unknown scene component");

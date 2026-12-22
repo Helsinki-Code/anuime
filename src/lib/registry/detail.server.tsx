@@ -7,9 +7,11 @@ import {
 } from "@/components/docs/mdx-content.server";
 
 import { normalizeGlobFiles } from "../glob";
+import { accessibilityNotes, type AccessibilityNote } from "./accessibility-notes";
 import { getRegistryItem } from "./catalog";
 import type { RegistryItemDetailInput } from "./detail.types";
 import { getRegistryDisplaySource } from "./display-source.server";
+import { heldLabel, type HeldLabel } from "./held-items";
 import { highlightCodeToHtml } from "./highlight.server";
 import {
   getRegistryItemWithSources,
@@ -48,6 +50,9 @@ export type RegistryItemDetail = Omit<
   "hasUsage" | "previewSourceFile" | "registryMdxFilePath" | "sourceFiles" | "usageSource"
 > & {
   preview?: RenderedPreview;
+  /** Set when the code isn't free. The detail then carries no code at all. */
+  held?: HeldLabel;
+  accessibility: AccessibilityNote[];
   previewSourceFile: HighlightedRegistryPreviewSourceFile;
   sourceFiles: HighlightedRegistrySourceFile[];
   usage?: RenderedUsage;
@@ -73,6 +78,26 @@ async function highlightRegistryItem(
   item: RegistryCatalogItemWithSources,
 ): Promise<RegistryItemDetail> {
   const { hasPreview, hasUsage, usageSource: _usageSource, ...itemWithoutUsageFlag } = item;
+  const accessibility = item.name.startsWith("anuime")
+    ? accessibilityNotes(item.sourceFiles.map((file) => file.source))
+    : [];
+  const held = heldLabel(item.name);
+
+  if (held) {
+    const preview = hasPreview ? await renderPreview(item.previewSourceFile.path) : null;
+
+    return {
+      ...itemWithoutUsageFlag,
+      hasPreview,
+      held,
+      accessibility,
+      ...(preview ? { preview } : {}),
+      files: [],
+      previewSourceFile: { ...item.previewSourceFile, source: "", highlightedHtml: "" },
+      sourceFiles: [],
+    };
+  }
+
   const [preview, previewSourceFile, sourceFiles, usage] = await Promise.all([
     hasPreview ? renderPreview(item.previewSourceFile.path) : null,
     highlightPreviewSourceFile(item, item.previewSourceFile),
@@ -83,6 +108,7 @@ async function highlightRegistryItem(
   return {
     ...itemWithoutUsageFlag,
     hasPreview,
+    accessibility,
     ...(preview ? { preview } : {}),
     previewSourceFile,
     sourceFiles,

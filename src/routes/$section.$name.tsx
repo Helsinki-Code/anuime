@@ -62,7 +62,7 @@ export const Route = createFileRoute("/$section/$name")({
       title: item.title,
       description: item.description,
       sectionTitle: section.title,
-      installCommand: getCliAddCommand(item.name),
+      installCommand: item.held ? undefined : getCliAddCommand(item.name),
     });
 
     return getSeoHead({

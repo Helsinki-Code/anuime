@@ -111,11 +111,8 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
     .map((item) => item.name)
     .filter((name) => !owned.has(name))
     .map(shortName);
-  // Eight specials and eight signature components belong to this character, and three to all.
+  // The signature components and the powers aren't free, so the pack doesn't offer them.
   const expressiveItems = own.specials[character].map(shortName);
-  const signatureItems = [...own.signature[character], ...(own.signature.all ?? [])].map(shortName);
-  // Six powers belong to this character, and three to all of them.
-  const powerItems = [...own.powers[character], ...(own.powers.all ?? [])].map(shortName);
   const moments = motion.characters[character].expressiveMoments;
   const preliminary = {
     schemaVersion: "anuime.persona.v2" as const,
@@ -145,8 +142,6 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
       itemPrefix,
       workhorseItems,
       expressiveItems,
-      signatureItems,
-      powerItems,
     },
     expressiveMoments: {
       allowedOnlyFor: ["waiting", "transition", "success", "empty/waiting ambient"],

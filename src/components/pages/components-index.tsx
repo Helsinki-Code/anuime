@@ -9,6 +9,7 @@ import { characterIds, type CharacterId } from "../../lib/anuime/characters";
 import qualityData from "../../lib/anuime/component-quality.json";
 import { conceptArt } from "../../lib/anuime/concept-art";
 import { characterCanon } from "../../lib/anuime/universe";
+import { heldLabel } from "../../lib/registry/held-items";
 import { getRegistrySectionIdForType, type RegistryRouteItem } from "../../lib/registry/sections";
 import { getCliAddCommand } from "../../lib/site-config";
 import { useUniverse } from "../universe/universe-provider";
@@ -120,7 +121,7 @@ export function ComponentsIndex({ items }: { items: CatalogCard[] }) {
   const filtered = mood ? items.filter((item) => itemMood(item) === mood) : items;
   const savedItems = satchel.saved
     .map((name) => items.find((item) => item.name === name))
-    .filter((item) => item !== undefined);
+    .filter((item) => item !== undefined && !heldLabel(item.name)) as CatalogCard[];
 
   return (
     <div className="components-page" data-character={character} style={inkStyle(character)}>
@@ -215,6 +216,7 @@ function TradingCard({
   onToggle: () => void;
   beta: boolean;
 }) {
+  const held = heldLabel(item.name);
   return (
     <article className="trading-card" data-mood={itemMood(item)}>
       <div className="trading-card-art">
@@ -223,7 +225,7 @@ function TradingCard({
       <div className="trading-card-body">
         <div className="trading-card-meta">
           <span>{itemMood(item)}</span>
-          <span>{beta ? "Beta" : "Stable"}</span>
+          <span>{held ?? (beta ? "Beta" : "Stable")}</span>
         </div>
         <h2>
           <Link
@@ -243,17 +245,19 @@ function TradingCard({
           ))}
         </ul>
       </div>
-      <button
-        type="button"
-        className="trading-card-save"
-        aria-pressed={saved}
-        aria-label={
-          saved ? `Remove ${item.title} from the Satchel` : `Save ${item.title} to the Satchel`
-        }
-        onClick={onToggle}
-      >
-        {saved ? <IconBookmarkFilled className="size-4" /> : <IconBookmark className="size-4" />}
-      </button>
+      {held ? null : (
+        <button
+          type="button"
+          className="trading-card-save"
+          aria-pressed={saved}
+          aria-label={
+            saved ? `Remove ${item.title} from the Satchel` : `Save ${item.title} to the Satchel`
+          }
+          onClick={onToggle}
+        >
+          {saved ? <IconBookmarkFilled className="size-4" /> : <IconBookmark className="size-4" />}
+        </button>
+      )}
     </article>
   );
 }
@@ -433,8 +437,11 @@ function AskPalette({
         <div className="ask-palette-reply" aria-live="polite">
           {pick ? (
             <>
-              <p>You want the {pick.title}. Here’s the install.</p>
-              <code>{getCliAddCommand(pick.name)}</code>
+              <p>
+                You want the {pick.title}.{" "}
+                {heldLabel(pick.name) ? `${heldLabel(pick.name)}.` : "Here’s the install."}
+              </p>
+              {heldLabel(pick.name) ? null : <code>{getCliAddCommand(pick.name)}</code>}
             </>
           ) : (
             <p>
