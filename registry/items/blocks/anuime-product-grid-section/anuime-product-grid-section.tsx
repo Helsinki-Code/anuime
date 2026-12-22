@@ -89,7 +89,7 @@ export function AnuimeProductGridSection({
           </div>
           <div className="min-w-0" data-composes="anuime-loading-button">
             <AnuimeLoadingButton character={character} loading={false}>
-              Browse products
+              New arrivals
             </AnuimeLoadingButton>
           </div>
         </div>

@@ -51,7 +51,10 @@ export function AnuimeCareerDetailSection({
             />
           </div>
           <div className="min-w-0" data-composes="anuime-typography">
-            <AnuimeTypography character={character} />
+            <AnuimeTypography character={character} heading="What you will do here">
+              You will own one part of the product from the first sketch to the release notes, with
+              two people to review your work.
+            </AnuimeTypography>
           </div>
           <div className="min-w-0" data-composes="anuime-button">
             <AnuimeButton character={character}>Apply for this role</AnuimeButton>
@@ -87,9 +90,7 @@ export function AnuimeCareerDetailSection({
             />
           </div>
           <div className="min-w-0" data-composes="anuime-border-trace-button">
-            <AnuimeBorderTraceButton character={character}>
-              Apply for this role
-            </AnuimeBorderTraceButton>
+            <AnuimeBorderTraceButton character={character}>Save this role</AnuimeBorderTraceButton>
           </div>
         </div>
       </div>

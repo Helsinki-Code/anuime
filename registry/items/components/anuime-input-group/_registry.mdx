@@ -2,12 +2,14 @@
 name: anuime-input-group
 type: registry:ui
 title: "AnUIme Input Group"
-description: "An input with leading and trailing controls."
+description: "A text box with something fixed at one or both ends."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-An input with leading and trailing controls.
+A text box with something fixed at one or both ends: an icon, a currency sign, a unit or a button. `leading` is decoration, so put anything important in the `label`.
 
 ```tsx
 import { AnuimeInputGroup } from "@/components/ui/anuime-input-group";

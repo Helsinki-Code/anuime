@@ -2,12 +2,13 @@
 name: anuime-navigation-menu
 type: registry:ui
 title: "AnUIme Navigation Menu"
-description: "A responsive character-driven navigation menu."
+description: "A site's top bar, with links that fold away."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-A responsive character-driven navigation menu.
+A site's top bar. Mark the page the visitor is on with `current`. When the bar itself is narrower than 640px, the links fold behind a menu button.
 
 ```tsx
 import { AnuimeNavigationMenu } from "@/components/ui/anuime-navigation-menu";

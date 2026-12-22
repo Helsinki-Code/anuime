@@ -53,8 +53,8 @@ export function AnuimeWaitlistFormSection({
             <div className="min-w-0" data-composes="anuime-field">
               <AnuimeField
                 character={character}
-                label="Work email"
-                description="Used only for this request."
+                label="What will you build first?"
+                description="One line is enough. It helps us choose who to invite."
               />
             </div>
             <div className="min-w-0" data-composes="anuime-input">
@@ -73,7 +73,7 @@ export function AnuimeWaitlistFormSection({
             </div>
             <div className="min-w-0" data-composes="anuime-loading-button">
               <AnuimeLoadingButton character={character} loading={false}>
-                Join early access
+                Invite a friend
               </AnuimeLoadingButton>
             </div>
           </div>

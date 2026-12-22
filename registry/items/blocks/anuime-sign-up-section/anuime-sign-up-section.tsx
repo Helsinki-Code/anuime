@@ -55,8 +55,8 @@ export function AnuimeSignUpSection({
             <div className="min-w-0" data-composes="anuime-field">
               <AnuimeField
                 character={character}
-                label="Work email"
-                description="Used only for this request."
+                label="Workspace name"
+                description="Your team sees this in the sidebar."
               />
             </div>
             <div className="min-w-0" data-composes="anuime-input">
@@ -68,7 +68,12 @@ export function AnuimeSignUpSection({
               />
             </div>
             <div className="min-w-0" data-composes="anuime-input-group">
-              <AnuimeInputGroup character={character} />
+              <AnuimeInputGroup
+                character={character}
+                label="Workspace address"
+                leading="app.example.com/"
+                placeholder="your-team"
+              />
             </div>
             <div className="min-w-0" data-composes="anuime-checkbox">
               <AnuimeCheckbox
@@ -86,7 +91,7 @@ export function AnuimeSignUpSection({
             </div>
             <div className="min-w-0" data-composes="anuime-loading-button">
               <AnuimeLoadingButton character={character} loading={false}>
-                Create workspace
+                Sign in instead
               </AnuimeLoadingButton>
             </div>
           </div>

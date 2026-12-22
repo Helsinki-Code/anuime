@@ -50,7 +50,9 @@ export function AnuimeHeroTerminalSection({
               <AnuimeButton character={character}>Copy install command</AnuimeButton>
             </div>
             <div className="min-w-0" data-composes="anuime-typography">
-              <AnuimeTypography character={character} />
+              <AnuimeTypography character={character} heading="One command, then your code">
+                The files land in your own project. Read them, change them, and ship them.
+              </AnuimeTypography>
             </div>
             <div className="min-w-0 lg:col-span-2" data-composes="anuime-terminal-window">
               <AnuimeTerminalWindow

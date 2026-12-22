@@ -2,12 +2,13 @@
 name: anuime-separator
 type: registry:ui
 title: "AnUIme Separator"
-description: "A semantic visual separator."
+description: "A line between two things."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
 ---
 
-A semantic visual separator.
+A line between two things, across or down. Set `decorative={false}` when a screen reader should hear the break.
 
 ```tsx
 import { AnuimeSeparator } from "@/components/ui/anuime-separator";

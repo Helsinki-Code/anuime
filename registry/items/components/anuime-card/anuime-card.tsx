@@ -1,5 +1,8 @@
+"use client";
+
 import type { HTMLAttributes, ReactNode } from "react";
 
+import { AnuimeStyle, anuimePart } from "@/lib/anuime-parts";
 import {
   anuimeCharacter,
   resolveAnuimeRecipe,
@@ -16,6 +19,22 @@ export type AnuimeCardProps = HTMLAttributes<HTMLElement> & {
   action?: ReactNode;
 };
 
+const css = `
+.anuime-card{position:relative;width:100%;max-width:28rem;padding:24px;overflow:hidden}
+.anuime-card__eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--part-ink);font-size:14px;font-weight:var(--part-weight)}
+.anuime-card__eyebrow::before{content:"";flex:none}
+.anuime-card__title{margin:0;font-family:var(--anuime-heading-font,inherit);font-size:22px;font-weight:650;line-height:1.25;text-wrap:balance}
+.anuime-card__text{margin:10px 0 0;color:var(--part-mute);font-size:16px;line-height:1.6;text-wrap:pretty}
+.anuime-card__action{margin-top:22px}
+.anuime-card[data-character="kira"] .anuime-card__eyebrow::before{width:3px;height:16px;background:var(--accent);transform:skewX(-17deg)}
+.anuime-card[data-character="mochi"]{padding:28px 30px}
+.anuime-card[data-character="mochi"] .anuime-card__eyebrow::before{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 38% 32%,white,var(--accent) 62%)}
+.anuime-card[data-character="mochi"] .anuime-card__title{font-weight:700}
+.anuime-card[data-character="atlas"]{--part-notch:14px;--bolt:color-mix(in oklab,var(--foreground) 34%,transparent);padding:26px 28px;background:radial-gradient(circle at 12px 12px,var(--bolt) 2px,transparent 2.6px),radial-gradient(circle at 12px calc(100% - 12px),var(--bolt) 2px,transparent 2.6px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),var(--bolt) 2px,transparent 2.6px),var(--part-face);clip-path:var(--part-clip)}
+.anuime-card[data-character="atlas"] .anuime-card__eyebrow::before{width:12px;height:4px;background:var(--part-live)}
+.anuime-card[data-character="atlas"] .anuime-card__title{font-size:26px;font-weight:700;line-height:1.15}
+`;
+
 export function AnuimeCard({
   character = anuimeCharacter("kira"),
   recipe,
@@ -26,34 +45,21 @@ export function AnuimeCard({
   className = "",
   ...props
 }: AnuimeCardProps) {
-  const styles = resolveAnuimeRecipe(recipe, character, "card");
-  const system = styles.recipe.structureSystem;
-  const signatureLayer = {
-    kira: "bg-[linear-gradient(114deg,color-mix(in_oklab,var(--anuime-accent,var(--accent))_7%,transparent)_0%,transparent_34%)]",
-    mochi: "",
-    atlas:
-      "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--anuime-accent,var(--accent))_6%,transparent),transparent_64px),repeating-linear-gradient(0deg,transparent_0_15px,color-mix(in_oklab,var(--anuime-accent,var(--accent))_6%,transparent)_15px_16px),repeating-linear-gradient(90deg,transparent_0_15px,color-mix(in_oklab,var(--anuime-accent,var(--accent))_6%,transparent)_15px_16px)]",
-  }[system];
+  const { recipe: resolved } = resolveAnuimeRecipe(recipe, character, "card");
   return (
-    <article
-      data-character={system}
-      className={`w-full max-w-md overflow-hidden p-5 shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_8%,transparent)] ${signatureLayer} ${styles.surface} ${className}`}
-      {...props}
-    >
-      {eyebrow ? (
-        <p className={`font-mono text-xs tracking-[0.2em] uppercase ${styles.accent}`}>{eyebrow}</p>
-      ) : null}
-      <h3
-        className={`mt-3 font-semibold tracking-tight ${
-          system === "mochi" ? "font-serif text-[19px]" : "text-xl"
-        }`}
+    <>
+      <AnuimeStyle name="card" css={css} />
+      <article
+        {...props}
+        {...anuimePart(resolved)}
+        data-anuime-component="card"
+        className={`anuime-part anuime-panel anuime-card ${className}`}
       >
-        {title}
-      </h3>
-      {description ? (
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p>
-      ) : null}
-      {action ? <div className="mt-6">{action}</div> : null}
-    </article>
+        {eyebrow ? <p className="anuime-card__eyebrow">{eyebrow}</p> : null}
+        <h3 className="anuime-card__title">{title}</h3>
+        {description ? <p className="anuime-card__text">{description}</p> : null}
+        {action ? <div className="anuime-card__action">{action}</div> : null}
+      </article>
+    </>
   );
 }

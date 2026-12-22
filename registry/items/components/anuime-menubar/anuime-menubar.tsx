@@ -1,8 +1,16 @@
 "use client";
 
-import type { HTMLAttributes } from "react";
-import type { ReactNode } from "react";
+import {
+  useId,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 
+import { AnuimeMenuSheet, type AnuimeDropdownItem } from "@/components/ui/anuime-dropdown-menu";
+import { AnuimeStyle, anuimePart, useAnuimePopup } from "@/lib/anuime-parts";
 import {
   anuimeCharacter,
   resolveAnuimeRecipe,
@@ -13,7 +21,7 @@ import {
 export type AnuimeMenubarItem = {
   id: string;
   label: string;
-  items: { id: string; label: string; shortcut?: string; onSelect?: () => void }[];
+  items: AnuimeDropdownItem[];
 };
 type AnuimeMenubarOwnProps = {
   character?: AnuimeCharacter;
@@ -27,6 +35,18 @@ type AnuimeMenubarOwnProps = {
 export type AnuimeMenubarProps = AnuimeMenubarOwnProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AnuimeMenubarOwnProps>;
 
+const css = `
+.anuime-bar{display:flex;width:100%;min-height:52px;flex-wrap:wrap;align-items:center;gap:8px;padding:4px}
+.anuime-bar__menus{display:flex;flex-wrap:wrap;gap:2px}
+.anuime-bar__name{min-height:44px;border:0;border-radius:var(--part-r-row);padding:0 16px;background:none;color:var(--foreground);font:inherit;font-size:16px;font-weight:var(--part-weight);cursor:pointer}
+.anuime-bar__name:is(:hover,[aria-expanded="true"]){background:var(--part-hover);color:var(--part-hover-ink)}
+.anuime-part .anuime-bar__name:focus-visible{outline-offset:-3px}
+.anuime-bar__end{margin-inline:auto 10px}
+.anuime-bar[data-character="mochi"]{padding:6px 8px}
+.anuime-bar[data-character="atlas"]{padding:3px}
+`;
+
+/** Menus in a row. Left and right move along it, and an open menu follows you. */
 export function AnuimeMenubar({
   character = anuimeCharacter("atlas"),
   recipe,
@@ -46,46 +66,96 @@ export function AnuimeMenubar({
   className = "",
   ...props
 }: AnuimeMenubarProps) {
-  const styles = resolveAnuimeRecipe(recipe, character, "menubar");
+  const { recipe: resolved } = resolveAnuimeRecipe(recipe, character, "menubar");
+  const { open, setOpen, close, rootRef, triggerRef } = useAnuimePopup<
+    HTMLDivElement,
+    HTMLButtonElement
+  >();
+  const [current, setCurrent] = useState(0);
+  const names = useRef<(HTMLButtonElement | null)[]>([]);
+  const menuId = useId();
+
+  const goTo = (index: number) => {
+    setCurrent(index);
+    triggerRef.current = names.current[index] ?? null;
+    triggerRef.current?.focus();
+  };
+  const alongBar = (event: KeyboardEvent<HTMLElement>) => {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (step === 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    goTo((current + step + items.length) % items.length);
+  };
+
   return (
-    <nav
-      {...props}
-      aria-label={label}
-      data-character={styles.recipe.structureSystem}
-      data-anuime-component="menubar"
-      className={`${styles.surface} flex items-center gap-1 p-1 ${styles.typography} ${className}`}
-    >
-      {items.map((menu) => (
-        <details key={menu.id} className="group relative">
-          <summary
-            className={`${styles.shapeControl} cursor-pointer list-none px-3 py-2 text-sm font-semibold marker:hidden hover:bg-secondary`}
-          >
-            <span className="flex items-center gap-2">
-              <span aria-hidden="true" className={styles.hollowNode} />
-              {menu.label}
-            </span>
-          </summary>
-          <div
-            role="menu"
-            className={`${styles.surface} absolute left-0 z-40 mt-1 min-w-52 p-1 shadow-xl`}
-          >
-            {menu.items.map((item) => (
-              <button
-                key={item.id}
-                role="menuitem"
-                className="flex w-full items-center justify-between gap-5 px-3 py-2 text-left text-sm hover:bg-secondary focus-visible:ring-2"
-                onClick={item.onSelect}
+    <>
+      <AnuimeStyle name="menubar" css={css} />
+      <div
+        {...props}
+        ref={rootRef}
+        {...anuimePart(resolved)}
+        data-anuime-component="menubar"
+        className={`anuime-part anuime-panel anuime-bar ${className}`}
+      >
+        <div
+          role="menubar"
+          tabIndex={-1}
+          aria-label={label}
+          className="anuime-bar__menus"
+          onKeyDownCapture={alongBar}
+        >
+          {items.map((menu, index) => {
+            const shown = open && index === current;
+            return (
+              <div
+                key={menu.id}
+                role="none"
+                data-character={resolved.structureSystem}
+                className="anuime-menu"
               >
-                <span>{item.label}</span>
-                {item.shortcut ? (
-                  <span className="font-mono text-xs text-muted-foreground">{item.shortcut}</span>
+                <button
+                  ref={(element) => {
+                    names.current[index] = element;
+                  }}
+                  type="button"
+                  role="menuitem"
+                  tabIndex={index === current ? 0 : -1}
+                  aria-haspopup="menu"
+                  aria-expanded={shown}
+                  aria-controls={shown ? menuId : undefined}
+                  className="anuime-bar__name"
+                  onClick={() => {
+                    goTo(index);
+                    setOpen(!shown);
+                  }}
+                  onPointerEnter={() => {
+                    if (open && index !== current) goTo(index);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key !== "ArrowDown") return;
+                    event.preventDefault();
+                    goTo(index);
+                    setOpen(true);
+                  }}
+                >
+                  {menu.label}
+                </button>
+                {shown ? (
+                  <AnuimeMenuSheet
+                    id={menuId}
+                    label={menu.label}
+                    items={menu.items}
+                    data-align="start"
+                    onClose={(chosen) => (chosen ? close() : setOpen(false))}
+                  />
                 ) : null}
-              </button>
-            ))}
-          </div>
-        </details>
-      ))}
-      {endContent ? <div className="ml-auto">{endContent}</div> : null}
-    </nav>
+              </div>
+            );
+          })}
+        </div>
+        {endContent ? <div className="anuime-bar__end">{endContent}</div> : null}
+      </div>
+    </>
   );
 }

@@ -2,12 +2,14 @@
 name: anuime-field
 type: registry:ui
 title: "AnUIme Field"
-description: "Labels, fields, validation, and fieldsets."
+description: "The label, note and error around any control."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-Labels, fields, validation, and fieldsets.
+The label, note and error around any control, tied to it for screen readers. `AnuimeFieldset` groups several fields under one name. With nothing inside, a field draws a plain text box.
 
 ```tsx
 import { AnuimeField } from "@/components/ui/anuime-field";

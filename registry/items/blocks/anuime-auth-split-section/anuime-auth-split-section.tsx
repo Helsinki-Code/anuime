@@ -55,7 +55,7 @@ export function AnuimeAuthSplitSection({
               <AnuimeField
                 character={character}
                 label="Work email"
-                description="Used only for this request."
+                description="The one you signed up with."
               />
             </div>
             <div className="min-w-0" data-composes="anuime-input">
@@ -70,7 +70,9 @@ export function AnuimeAuthSplitSection({
               <AnuimeButton character={character}>Continue to AnUIme</AnuimeButton>
             </div>
             <div className="min-w-0" data-composes="anuime-typography">
-              <AnuimeTypography character={character} />
+              <AnuimeTypography character={character} heading="Your work is where you left it">
+                Sign in and the last project you opened is the first thing you see.
+              </AnuimeTypography>
             </div>
             <div className="min-w-0" data-composes="anuime-trace-card">
               <AnuimeTraceCard
@@ -82,7 +84,7 @@ export function AnuimeAuthSplitSection({
             </div>
             <div className="min-w-0" data-composes="anuime-border-trace-button">
               <AnuimeBorderTraceButton character={character}>
-                Continue to AnUIme
+                Create an account
               </AnuimeBorderTraceButton>
             </div>
           </div>

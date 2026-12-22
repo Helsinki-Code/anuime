@@ -25,6 +25,8 @@ export type AnuimeDropdownItem = {
   danger?: boolean;
   /** Draws a line above this item. */
   separated?: boolean;
+  /** The keys that do the same thing, shown at the end of the row. */
+  shortcut?: string;
   disabled?: boolean;
   onSelect?: () => void;
 };
@@ -70,9 +72,77 @@ const css = `
 .anuime-menu__item[data-danger="true"]:is(:hover,:focus-visible):not(:disabled){color:var(--part-bad)}
 .anuime-menu[data-character="atlas"] .anuime-menu__item[data-danger="true"]:is(:hover,:focus-visible):not(:disabled){background:var(--destructive);color:var(--destructive-foreground)}
 .anuime-menu__item:disabled{opacity:.42;cursor:not-allowed}
+.anuime-menu__keys{margin-inline-start:auto;padding-inline-start:20px;opacity:.72;font-size:14px}
 .anuime-menu__rule{margin:6px;border:0;border-top:1px solid var(--part-line)}
 .anuime-menu[data-character="atlas"] .anuime-menu__rule{margin:2px 0}
 `;
+
+/**
+ * The list a menu opens, with focus on its first row. The dropdown menu, context menu and menubar
+ * all use it.
+ */
+export function AnuimeMenuSheet({
+  items,
+  label,
+  startAtEnd = false,
+  onClose,
+  className = "",
+  ...props
+}: {
+  items: AnuimeDropdownItem[];
+  label: string;
+  /** Put focus on the last row instead of the first. */
+  startAtEnd?: boolean;
+  /** `chosen` is false when the visitor tabbed away. */
+  onClose: (chosen: boolean) => void;
+} & Omit<HTMLAttributes<HTMLDivElement>, "onSelect">) {
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const rows = menuRef.current?.querySelectorAll<HTMLElement>("[role=menuitem]:not(:disabled)");
+    rows?.[startAtEnd ? rows.length - 1 : 0]?.focus();
+  }, [startAtEnd]);
+
+  return (
+    <>
+      <AnuimeStyle name="dropdown-menu" css={css} />
+      <div
+        {...props}
+        ref={menuRef}
+        role="menu"
+        tabIndex={-1}
+        aria-label={label}
+        className={`anuime-menu__sheet ${className}`}
+        onKeyDown={(event) => {
+          if (event.key === "Tab") onClose(false);
+          else moveFocus(event, "[role=menuitem]");
+        }}
+      >
+        {items.map((item) => (
+          <Fragment key={item.id}>
+            {item.separated ? <hr className="anuime-menu__rule" /> : null}
+            <button
+              type="button"
+              role="menuitem"
+              tabIndex={-1}
+              disabled={item.disabled}
+              data-danger={item.danger || undefined}
+              className="anuime-menu__item"
+              onClick={() => {
+                onClose(true);
+                item.onSelect?.();
+              }}
+            >
+              {item.icon ? <AnuimeIcon name={item.icon} /> : null}
+              {item.label}
+              {item.shortcut ? <span className="anuime-menu__keys">{item.shortcut}</span> : null}
+            </button>
+          </Fragment>
+        ))}
+      </div>
+    </>
+  );
+}
 
 export function AnuimeDropdownMenu({
   character = anuimeCharacter("kira"),
@@ -93,16 +163,8 @@ export function AnuimeDropdownMenu({
     HTMLDivElement,
     HTMLButtonElement
   >();
-  const menuRef = useRef<HTMLDivElement>(null);
   const openAtEnd = useRef(false);
   const menuId = useId();
-
-  useEffect(() => {
-    if (!open) return;
-    const rows = menuRef.current?.querySelectorAll<HTMLElement>("[role=menuitem]:not(:disabled)");
-    rows?.[openAtEnd.current ? rows.length - 1 : 0]?.focus();
-    openAtEnd.current = false;
-  }, [open]);
 
   return (
     <>
@@ -121,7 +183,10 @@ export function AnuimeDropdownMenu({
           aria-expanded={open}
           aria-controls={open ? menuId : undefined}
           className="anuime-menu__trigger"
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            openAtEnd.current = false;
+            setOpen(!open);
+          }}
           onKeyDown={(event) => {
             if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
             event.preventDefault();
@@ -133,40 +198,14 @@ export function AnuimeDropdownMenu({
           <AnuimeIcon name="down" />
         </button>
         {open ? (
-          <div
-            ref={menuRef}
+          <AnuimeMenuSheet
             id={menuId}
-            role="menu"
-            tabIndex={-1}
-            aria-label={label}
+            label={label}
+            items={items}
             data-align={align}
-            className="anuime-menu__sheet"
-            onKeyDown={(event) => {
-              if (event.key === "Tab") setOpen(false);
-              else moveFocus(event, "[role=menuitem]");
-            }}
-          >
-            {items.map((item) => (
-              <Fragment key={item.id}>
-                {item.separated ? <hr className="anuime-menu__rule" /> : null}
-                <button
-                  type="button"
-                  role="menuitem"
-                  tabIndex={-1}
-                  disabled={item.disabled}
-                  data-danger={item.danger || undefined}
-                  className="anuime-menu__item"
-                  onClick={() => {
-                    close();
-                    item.onSelect?.();
-                  }}
-                >
-                  {item.icon ? <AnuimeIcon name={item.icon} /> : null}
-                  {item.label}
-                </button>
-              </Fragment>
-            ))}
-          </div>
+            startAtEnd={openAtEnd.current}
+            onClose={(chosen) => (chosen ? close() : setOpen(false))}
+          />
         ) : null}
       </div>
     </>

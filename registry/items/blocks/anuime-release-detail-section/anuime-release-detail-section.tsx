@@ -46,7 +46,10 @@ export function AnuimeReleaseDetailSection({
             <AnuimeBadge character={character}>Release Detail</AnuimeBadge>
           </div>
           <div className="min-w-0" data-composes="anuime-typography">
-            <AnuimeTypography character={character} />
+            <AnuimeTypography character={character} heading="What changed in this release">
+              Menus now return focus to the button that opened them. Tables sort from their
+              headings. One option was renamed, and the command below updates it.
+            </AnuimeTypography>
           </div>
           <div className="min-w-0" data-composes="anuime-button">
             <AnuimeButton character={character}>Copy migration command</AnuimeButton>

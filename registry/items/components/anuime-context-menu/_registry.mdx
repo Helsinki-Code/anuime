@@ -2,12 +2,14 @@
 name: anuime-context-menu
 type: registry:ui
 title: "AnUIme Context Menu"
-description: "A keyboard-accessible contextual action menu."
+description: "Actions for the thing you right-click."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-dropdown-menu
 ---
 
-A keyboard-accessible contextual action menu.
+Actions for the thing you right-click. It opens at the pointer, and also from a click or tap, the menu key and Shift + F10. Arrow keys move through the list and Escape goes back.
 
 ```tsx
 import { AnuimeContextMenu } from "@/components/ui/anuime-context-menu";

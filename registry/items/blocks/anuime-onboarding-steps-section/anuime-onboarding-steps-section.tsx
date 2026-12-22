@@ -58,8 +58,8 @@ export function AnuimeOnboardingStepsSection({
           <div className="min-w-0" data-composes="anuime-field">
             <AnuimeField
               character={character}
-              label="Work email"
-              description="Used only for this request."
+              label="Workspace name"
+              description="You can change it later in settings."
             />
           </div>
           <div className="min-w-0" data-composes="anuime-input">
@@ -83,7 +83,7 @@ export function AnuimeOnboardingStepsSection({
           </div>
           <div className="min-w-0" data-composes="anuime-loading-button">
             <AnuimeLoadingButton character={character} loading={false}>
-              Continue setup
+              Finish later
             </AnuimeLoadingButton>
           </div>
         </div>
