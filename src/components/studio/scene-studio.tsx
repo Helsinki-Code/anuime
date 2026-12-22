@@ -14,7 +14,7 @@ import { WorldStage } from "@/components/worlds/world-stage";
 import { characterCutout } from "@/lib/anuime/concept-art";
 import { createAnuimeRecipe } from "@/lib/anuime/recipe";
 import {
-  sceneCatalog,
+  studioSceneCatalog,
   createSceneComponent,
   createStarterScene,
   supportsCharacter,
@@ -146,7 +146,7 @@ export function SceneStudio({
     if (initialScene) return { past: [], present: initialScene, future: [] };
     const migrated = sceneFromLegacy(
       { recipe: initial.recipe, component: initial.componentId, state: initial.previewState },
-      sceneCatalog,
+      studioSceneCatalog,
       "unsaved-scene",
     );
     return {
@@ -185,7 +185,7 @@ export function SceneStudio({
       try {
         const value = location.hash.slice(7);
         if (value.length > 24000) throw Error();
-        const result = importScene(decodeURIComponent(value), sceneCatalog);
+        const result = importScene(decodeURIComponent(value), studioSceneCatalog);
         if (!result.document) throw Error();
         const copy = { ...result.document, id: newId() };
         setHistory({ past: [], present: copy, future: [] });
@@ -234,11 +234,11 @@ export function SceneStudio({
     !selectedRow?.slot
       ? parentNode.layout.columns
       : undefined;
-  const validation = validateScene(scene, sceneCatalog);
+  const validation = validateScene(scene, studioSceneCatalog);
 
   const refreshProjects = useCallback(async () => {
     try {
-      const result = await listLocalProjects(sceneCatalog);
+      const result = await listLocalProjects(studioSceneCatalog);
       setProjects(result.projects);
       if (result.corruptIds.length)
         setNotice(
@@ -270,7 +270,7 @@ export function SceneStudio({
     [commitProject, activePage],
   );
   const apply = (edit: SceneEdit) => {
-    const result = editScene(scene, edit, sceneCatalog);
+    const result = editScene(scene, edit, studioSceneCatalog);
     if (result.changed) {
       commit(result.document);
       setNotice("Scene updated.");
@@ -308,7 +308,7 @@ export function SceneStudio({
         if (currentId.current === project.id) setSaveState("Saving…");
         const saved = await saveLocalProject(
           project,
-          sceneCatalog,
+          studioSceneCatalog,
           revisions.current.get(project.id) ?? 0,
         );
         revisions.current.set(saved.id, saved.revision);
@@ -344,7 +344,7 @@ export function SceneStudio({
   const loadProject = async (id: string) => {
     try {
       await saveQueue.current;
-      const stored = await readLocalProject(id, sceneCatalog);
+      const stored = await readLocalProject(id, studioSceneCatalog);
       revisions.current.set(id, stored.revision);
       openScene(stored.scene, true);
       setNotice(`Opened ${stored.name}.`);
@@ -369,7 +369,7 @@ export function SceneStudio({
       return;
     }
     try {
-      const result = importScene(await file.text(), sceneCatalog);
+      const result = importScene(await file.text(), studioSceneCatalog);
       if (!result.document) {
         setNotice(result.errors.map((error) => error.message).join(" "));
         return;
@@ -385,7 +385,7 @@ export function SceneStudio({
       await saveQueue.current;
       await deleteLocalProject(
         stored.id,
-        sceneCatalog,
+        studioSceneCatalog,
         revisions.current.get(stored.id) ?? stored.revision,
       );
       await refreshProjects();
@@ -589,17 +589,17 @@ export function SceneStudio({
                   const q = e.target.value;
                   search(q);
                   setComponent(
-                    Object.keys(sceneCatalog).find(
+                    Object.keys(studioSceneCatalog).find(
                       (k) =>
                         supportsCharacter(k, scene.world) &&
-                        sceneCatalog[k].title.toLowerCase().includes(q.toLowerCase()),
+                        studioSceneCatalog[k].title.toLowerCase().includes(q.toLowerCase()),
                     ) ?? "",
                   );
                 }}
               />
               <Select
                 label="Component"
-                options={Object.entries(sceneCatalog)
+                options={Object.entries(studioSceneCatalog)
                   .filter(
                     ([id, d]) =>
                       supportsCharacter(id, scene.world) &&
@@ -700,7 +700,7 @@ export function SceneStudio({
                       }}
                     >
                       {row.node.kind === "component"
-                        ? sceneCatalog[row.node.component].title
+                        ? studioSceneCatalog[row.node.component].title
                         : row.node.label || row.node.kind}
                     </Button>
                   </li>
@@ -947,7 +947,9 @@ export function SceneStudio({
               {node ? (
                 <>
                   <p>
-                    {node.kind === "component" ? sceneCatalog[node.component].title : node.label}
+                    {node.kind === "component"
+                      ? studioSceneCatalog[node.component].title
+                      : node.label}
                   </p>
                   {node.kind === "component" ? (
                     <>
@@ -959,12 +961,12 @@ export function SceneStudio({
                             apply({ type: "state", id: node.id, state: event.target.value })
                           }
                         >
-                          {sceneCatalog[node.component].states.map((state) => (
+                          {studioSceneCatalog[node.component].states.map((state) => (
                             <option key={state}>{state}</option>
                           ))}
                         </select>
                       </label>
-                      {Object.entries(sceneCatalog[node.component].props).map(
+                      {Object.entries(studioSceneCatalog[node.component].props).map(
                         ([key, definition]) => {
                           const current = node.props[key];
                           const setProp = (value: string | number) =>
@@ -1017,7 +1019,7 @@ export function SceneStudio({
                           );
                         },
                       )}
-                      {!Object.keys(sceneCatalog[node.component].props).length && (
+                      {!Object.keys(studioSceneCatalog[node.component].props).length && (
                         <p className="text-xs">
                           This component currently uses its sample-data preview. Editable data
                           adapters are still being added.

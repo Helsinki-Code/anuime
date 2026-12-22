@@ -124,7 +124,24 @@ export function listRegistryItems(repositoryRoot?: string): RegistryItem[] {
     }
   }
 
-  return items.toSorted((left, right) => left.name.localeCompare(right.name));
+  const held = heldItemNames(root);
+  return items
+    .filter((item) => !held.has(item.name))
+    .toSorted((left, right) => left.name.localeCompare(right.name));
+}
+
+/** The signature components, the powers and the kit the powers are drawn with aren't free. */
+function heldItemNames(root: string): Set<string> {
+  const own = readDesignSpec<Record<"signature" | "powers", Record<string, string[]>>>(
+    "character-items.json",
+    root,
+  );
+  return new Set([
+    ...[own.signature, own.powers].flatMap((group) => Object.values(group).flat()),
+    "anuime-power",
+    "anuime-power-pen",
+    "anuime-power-sound",
+  ]);
 }
 
 export function listComponentItems(repositoryRoot?: string): RegistryItem[] {

@@ -434,7 +434,8 @@ export function getRegistryItemSeo({
   title: string;
   description: string;
   sectionTitle: string;
-  installCommand: string;
+  /** Left out for an item whose code isn't free. */
+  installCommand: string | undefined;
 }): { title: string; description: string } {
   const baseTitle = title.replace(/^AnUIme\s+/u, "").trim() || title;
   const noun = registryItemTypeNouns[sectionTitle] ?? "React Component";
@@ -443,7 +444,7 @@ export function getRegistryItemSeo({
   const themes = /kira|mochi|atlas/iu.test(sentence)
     ? " Accessible React + TypeScript source."
     : " React + TypeScript with Kira, Mochi and Atlas themes.";
-  const suffix = `${themes} Install: ${installCommand}.`;
+  const suffix = installCommand ? `${themes} Install: ${installCommand}.` : "";
   const seoDescription = truncateAtWord(`${sentence}${suffix}`, 160);
 
   return { title: seoTitle, description: seoDescription };

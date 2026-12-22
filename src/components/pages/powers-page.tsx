@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
-import { InstallCommand } from "@/components/docs/install-command";
 import { useUniverse } from "@/components/universe/universe-provider";
 import { useExperience } from "@/components/worlds/experience-provider";
 import { AnuimePower, type AnuimePowerHandle, type AnuimePowerSpeed } from "@/lib/anuime-power";
@@ -117,11 +116,7 @@ export function PowersPage({ picked, onPick }: { picked: Picked; onPick: (next: 
           </>
         )}
         <div className="powers-install">
-          <InstallCommand
-            item={{
-              name: move ? `anuime-${picked}-move` : "anuime-weapon-select",
-            }}
-          />
+          <span>Sold separately</span>
           <Link
             to="/$section/$name"
             params={{
@@ -129,7 +124,7 @@ export function PowersPage({ picked, onPick }: { picked: Picked; onPick: (next: 
               name: move ? `anuime-${picked}-move` : "anuime-weapon-select",
             }}
           >
-            Props and code
+            About this piece
           </Link>
         </div>
       </div>

@@ -1,10 +1,10 @@
 import { IconAppWindow, IconCode, IconFiles, IconTerminal } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 
-import { accessibilityNotes } from "../../lib/registry/accessibility-notes";
 import { registryNavigationItems } from "../../lib/registry/catalog-navigation";
 import { characterItem } from "../../lib/registry/character-items";
 import type { RegistryItemDetail } from "../../lib/registry/detail.server";
+import { heldSentence } from "../../lib/registry/held-items";
 import { relatedItems } from "../../lib/registry/related-items";
 import { getRegistryItemRoutePath, getRegistrySectionForType } from "../../lib/registry/sections";
 import { ComponentTriptych } from "../pages/component-triptych";
@@ -31,9 +31,7 @@ type RegistryItemDocProps = {
 export function RegistryItemDoc({ item }: RegistryItemDocProps) {
   const section = getRegistrySectionForType(item.type);
   const pagePath = getRegistryItemRoutePath(item);
-  const notes = item.name.startsWith("anuime")
-    ? accessibilityNotes(item.sourceFiles.map((file) => file.source))
-    : [];
+  const notes = item.accessibility;
   const related = relatedItems(item, registryNavigationItems);
 
   return (
@@ -56,7 +54,7 @@ export function RegistryItemDoc({ item }: RegistryItemDocProps) {
         title={item.title}
         description={item.description}
         pagePath={pagePath}
-        registryItemName={item.name}
+        registryItemName={item.held ? undefined : item.name}
       />
 
       {/* A component made for one character has nothing to compare side by side. */}
@@ -68,7 +66,18 @@ export function RegistryItemDoc({ item }: RegistryItemDocProps) {
         />
       )}
 
-      {item.hasPreview ? (
+      {item.held ? (
+        <p className="flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3 text-sm">
+          <strong className="rounded-full border px-2.5 py-1 text-xs">{item.held}</strong>
+          <span className="text-muted-foreground">{heldSentence(item.held)}</span>
+        </p>
+      ) : null}
+
+      {item.held && item.hasPreview ? (
+        <ComponentPreview preview={item.preview ?? null} itemName={item.name} />
+      ) : null}
+
+      {!item.held && item.hasPreview ? (
         <Tabs key={`${item.name}:preview`} defaultValue="preview" className="gap-4">
           <TabsList variant="line">
             <TabsTrigger value="preview">
@@ -98,33 +107,35 @@ export function RegistryItemDoc({ item }: RegistryItemDocProps) {
 
       {characterItem(item.name) ? null : <ComponentPlayground itemName={item.name} />}
 
-      <section className="flex flex-col gap-4">
-        <h2 className="font-heading text-xl font-semibold tracking-tight">Installation</h2>
-        <Tabs key={`${item.name}:installation`} defaultValue="cli" className="gap-4">
-          <TabsList variant="line">
-            <TabsTrigger value="cli">
-              <IconTerminal data-icon="inline-start" />
-              CLI
-            </TabsTrigger>
-            <TabsTrigger value="manual">
-              <IconFiles data-icon="inline-start" />
-              Manual
-            </TabsTrigger>
-          </TabsList>
-          <TabsContent value="cli">
-            <InstallCommand item={{ name: item.name }} />
-          </TabsContent>
-          <TabsContent value="manual">
-            <ManualInstallation
-              item={{
-                dependencies: item.dependencies,
-                devDependencies: item.devDependencies,
-                sourceFiles: item.sourceFiles,
-              }}
-            />
-          </TabsContent>
-        </Tabs>
-      </section>
+      {item.held ? null : (
+        <section className="flex flex-col gap-4">
+          <h2 className="font-heading text-xl font-semibold tracking-tight">Installation</h2>
+          <Tabs key={`${item.name}:installation`} defaultValue="cli" className="gap-4">
+            <TabsList variant="line">
+              <TabsTrigger value="cli">
+                <IconTerminal data-icon="inline-start" />
+                CLI
+              </TabsTrigger>
+              <TabsTrigger value="manual">
+                <IconFiles data-icon="inline-start" />
+                Manual
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="cli">
+              <InstallCommand item={{ name: item.name }} />
+            </TabsContent>
+            <TabsContent value="manual">
+              <ManualInstallation
+                item={{
+                  dependencies: item.dependencies,
+                  devDependencies: item.devDependencies,
+                  sourceFiles: item.sourceFiles,
+                }}
+              />
+            </TabsContent>
+          </Tabs>
+        </section>
+      )}
 
       {item.usage ? (
         <section className="flex flex-col gap-4">

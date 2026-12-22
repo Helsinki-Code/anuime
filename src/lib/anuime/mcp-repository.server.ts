@@ -9,6 +9,7 @@ import {
 } from "../../../packages/mcp/src/repository";
 import { registryItems } from "../registry/catalog";
 import type { RegistryCatalogItem } from "../registry/catalog-builder";
+import { isFreeItem } from "../registry/held-items";
 import { getRegistryItemWithSources } from "../registry/source.server";
 
 const registryKinds = ["components", "themes", "blocks", "lib", "bases"] as const;
@@ -21,7 +22,7 @@ export const productionMcpRepository = createStaticRepository({
     "motion.json": JSON.parse(motionSource) as unknown,
     "themes.json": JSON.parse(themesSource) as unknown,
   },
-  registryItems: registryItems.map(toMcpRegistryItem),
+  registryItems: registryItems.filter(isFreeItem).map(toMcpRegistryItem),
 });
 
 function toMcpRegistryItem(item: RegistryCatalogItem): RegistryItem {
