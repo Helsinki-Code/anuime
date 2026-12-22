@@ -213,8 +213,8 @@ export function CharacterOpening() {
                     <img
                       src={worlds[id].assets.portrait}
                       alt=""
-                      width="1003"
-                      height="1568"
+                      width="620"
+                      height="731"
                       loading="eager"
                     />
                     <span className="universe-card-name">{canon.name}</span>
@@ -350,8 +350,8 @@ function RealtimeCinematic({
         className="universe-cinematic-art"
         src={worlds[character].assets.portrait}
         alt=""
-        width="1003"
-        height="1568"
+        width="620"
+        height="731"
       />
       <div className="universe-cinematic-copy">
         <p className="universe-cinematic-setting">{scene.setting}</p>

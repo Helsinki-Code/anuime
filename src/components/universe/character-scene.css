@@ -1,0 +1,42 @@
+.character-scene {
+  --scene-day: #eef0f8;
+  --scene-night: #0a0a12;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--scene-day);
+}
+.dark .character-scene {
+  background: var(--scene-night);
+}
+.character-scene img {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: var(--scene-crop);
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+/* Kira's painting starts at the top of her head, so it always reaches the top of the panel. */
+.character-scene[data-character="kira"] img {
+  height: 100%;
+}
+.character-scene[data-character="mochi"] {
+  --scene-day: #faf1e4;
+  --scene-night: #1d2145;
+  --scene-crop: 1 / 1;
+}
+.character-scene[data-character="atlas"] {
+  --scene-day: #587584;
+  --scene-night: #0c141b;
+  --scene-crop: 0.86 / 1;
+}
+.character-scene:not([data-character="kira"]) img {
+  object-position: 100% 100%;
+  mask-image: linear-gradient(transparent, black 6%);
+}
+.dark .character-scene-day,
+html:not(.dark) .character-scene-night {
+  display: none;
+}

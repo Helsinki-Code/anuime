@@ -10,6 +10,7 @@ import { AnuimeInput as Input } from "@/components/ui/anuime-input";
 import { AnuimeSelect as Select } from "@/components/ui/anuime-select";
 import { ExperienceControls } from "@/components/worlds/experience-provider";
 import { WorldStage } from "@/components/worlds/world-stage";
+import { characterCutout } from "@/lib/anuime/concept-art";
 import { createAnuimeRecipe } from "@/lib/anuime/recipe";
 import {
   sceneCatalog,
@@ -454,7 +455,7 @@ export function SceneStudio({
                   className="starter-art"
                   onClick={() => openScene(createStarterScene(id, newId()))}
                 >
-                  <img alt="" src={"/characters/" + id + "-key-art.webp"} />
+                  <img alt="" src={characterCutout(id)} />
                   <span>
                     {worlds[id].character}
                     <small>{worlds[id].flagship.name} ↗</small>

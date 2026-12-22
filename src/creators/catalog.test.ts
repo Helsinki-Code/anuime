@@ -107,13 +107,13 @@ describe("page fields", () => {
       tagline: "  A courier who outruns storms \u0007",
       accent: "#F2A65A",
       hero: "javascript:alert(1)",
-      gallery: ["/characters/kira-key-art.webp", "https://evil.example/x.png", "//evil.example/y"],
+      gallery: ["/characters/cast/kira1.webp", "https://evil.example/x.png", "//evil.example/y"],
       includes: "Kit\n\nTheme",
     });
     expect(page.tagline).toBe("A courier who outruns storms");
     expect(page.accent).toBe("#f2a65a");
     expect(page.hero).toBeUndefined();
-    expect(page.gallery).toEqual(["/characters/kira-key-art.webp"]);
+    expect(page.gallery).toEqual(["/characters/cast/kira1.webp"]);
     expect(page.includes).toEqual(["Kit", "Theme"]);
     expect(cleanPage({ accent: "red" }).accent).toBeUndefined();
   });

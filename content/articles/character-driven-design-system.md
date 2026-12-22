@@ -45,11 +45,11 @@ The process has three steps:
 2. **Geometry.** The artifact is abstracted into a repeatable shape: an open chevron, a strung bead, a segmented band, a dock bracket.
 3. **Carrier.** The shape receives a component job: a check mark, a progress indicator, a focus ring, a status badge, a structural divider.
 
-Here is a concrete example. Kira wears a sharp hairpin. Abstracted, it becomes a narrow open chevron. That chevron then becomes the check mark in Kira's [Checkbox](/components/anuime-checkbox). Mochi's pearls become round beads, which work naturally as progress dots and toggle thumbs. Atlas's engineering panels become brackets that frame focus and structure.
+Here is a concrete example. Kira's first design wore a sharp hairpin. Abstracted, it became a narrow open chevron. That chevron is still the check mark in Kira's [Checkbox](/components/anuime-checkbox). Mochi's pearls become round beads, which work naturally as progress dots and toggle thumbs. Atlas's engineering panels become brackets that frame focus and structure.
 
-![The AnUIme Checkbox shown in Kira, Mochi and Atlas styles side by side](/articles/character-driven-design-system/checkbox.webp "The same Checkbox in three characters. Kira's check mark is built from the shape of her hairpin.")
+![The AnUIme Checkbox shown in Kira, Mochi and Atlas styles side by side](/articles/character-driven-design-system/checkbox.webp "The same Checkbox in three characters. Kira's check mark is built from the hairpin in her first design.")
 
-The benefit is coherence. Users may never notice that a check mark is a hairpin, but they feel that everything belongs together, because it all comes from one source.
+The benefit is coherence. Users may never notice that a check mark began as a hairpin, but they feel that everything belongs together, because it all comes from one source.
 
 ## Step 1: write the character brief
 

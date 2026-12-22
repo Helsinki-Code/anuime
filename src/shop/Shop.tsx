@@ -4,6 +4,7 @@ import { AnuimeInput as Input } from "@/components/ui/anuime-input";
 import { AnuimeSelect as Select } from "@/components/ui/anuime-select";
 import { AnuimeTextarea as Textarea } from "@/components/ui/anuime-textarea";
 import type { CharacterId } from "@/lib/anuime/characters";
+import { characterCutout } from "@/lib/anuime/concept-art";
 
 import { TemplatePreview } from "./TemplatePreview";
 function characterFor(id: string | undefined): CharacterId {
@@ -116,7 +117,7 @@ function Card({ id }: { id: SKU }) {
   const p = products[id];
   return (
     <article className={"anuime-system anuime-system-" + characterFor(id)}>
-      {!annual(id) && <img loading="lazy" src={"/characters/" + id + "-key-art.webp"} alt="" />}
+      {!annual(id) && <img loading="lazy" src={characterCutout(characterFor(id))} alt="" />}
       <small>{annual(id) ? "Annual membership" : id + " / Template"}</small>
       <h2>{p.name}</h2>
       <p>{p.summary}</p>
@@ -203,7 +204,7 @@ function Demo({
         />
       </div>
       <div className="scene" style={{ maxWidth: width }}>
-        <img src={"/characters/" + theme + "-key-art.webp"} alt="" />
+        <img src={characterCutout(theme)} alt="" />
         <section>
           <small>
             {theme} · {step + 1} / {screens.length}

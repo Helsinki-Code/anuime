@@ -15,6 +15,8 @@ import {
 } from "@/creators/catalog";
 import type { PublicCreatorCharacter } from "@/creators/public.server";
 import { rememberVisit } from "@/creators/visit";
+import { characterIds, characterSystems } from "@/lib/anuime/characters";
+import { characterCutout, conceptArt } from "@/lib/anuime/concept-art";
 
 import { CreatorCard } from "./card";
 
@@ -71,9 +73,9 @@ export function CreatorsOffer({
             </div>
           </div>
           <div className="cr-cast">
-            <img src="/characters/kira-key-art.webp" alt="Kira, an AnUIme character" />
-            <img src="/characters/mochi-key-art.webp" alt="Mochi, an AnUIme character" />
-            <img src="/characters/atlas-key-art.webp" alt="Atlas, an AnUIme character" />
+            {characterIds.map((id) => (
+              <img key={id} src={characterCutout(id)} alt={characterSystems[id].keyArt.alt} />
+            ))}
           </div>
         </section>
 
@@ -89,8 +91,10 @@ export function CreatorsOffer({
           </div>
           <div className="cr-sheet">
             <img
-              src="/characters/kira-signal-cut-sheet.webp"
-              alt="Kira's signature move reference sheet"
+              src={conceptArt.kira.scene.night}
+              alt="Kira at night, facing forward in her black high-collared coat"
+              width={1376}
+              height={576}
               loading="lazy"
             />
           </div>

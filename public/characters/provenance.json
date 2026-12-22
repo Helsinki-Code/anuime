@@ -1,60 +1,326 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-07-21",
-  "generator": "OpenAI built-in image generation",
-  "artDirection": "Original AnUIme cast; polished 2D concept illustration; no named franchise or copyrighted-character references",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-22",
+  "artDirection": "Original AnUIme cast; no named franchise or copyrighted-character references",
   "reviewStatus": "pending-human-cleanup-legal-and-originality-review",
   "licenseStatus": "project-use-pending-final-approval",
+  "groups": {
+    "cast": {
+      "generator": "Google Gemini image model Nano Banana 2.1 (gemini-nano-banana-2-1), through the owner's Neon AI Gateway",
+      "generatedAt": "2026-12-22, between 04:00 and 06:45 IST",
+      "aiGenerated": true,
+      "reference": "The owner's concept sheets",
+      "contentCredentials": "The original files carry Google's Made with Google AI tag",
+      "processing": "Cut out and resized after generation; files marked correctedByHand were also corrected by hand"
+    },
+    "concepts": {
+      "generator": "to-be-confirmed-by-owner",
+      "generatedAt": "to-be-confirmed-by-owner",
+      "aiGenerated": true,
+      "reference": "Cut from the owner's concept sheets",
+      "contentCredentials": "The concept sheets carry Google's Made with Google AI tag"
+    }
+  },
   "assets": [
     {
-      "character": "kira",
-      "source": "kira-key-art.png",
-      "delivery": "kira-key-art.webp",
-      "sha256": "29000f1d4f69b2e367667a09c21258d8df6d508b10447a8cbb0457075cca08cd"
-    },
-    {
-      "character": "mochi",
-      "source": "mochi-key-art.png",
-      "delivery": "mochi-key-art.webp",
-      "sha256": "96e5f9489f0b4762d6b63cfe3cb57dc72435d0f8110c8cb0121299660c0a537b"
-    },
-    {
       "character": "atlas",
-      "source": "atlas-key-art.png",
-      "delivery": "atlas-key-art.webp",
-      "sha256": "fbe61bab8c735ddcfa20c7810a31bbf7720b82586594a0f6c0395eb9021ae33d"
+      "file": "cast/atlas1.webp",
+      "purpose": "Full-figure cutout",
+      "sha256": "8f43f0467612036eb320c34a029eb6fbcbf6ea03b8938fc57ca023b398f4f300",
+      "group": "cast"
     },
     {
       "character": "kira",
-      "purpose": "Signal Cut turnaround, silhouette, expressions, and power demonstration",
-      "source": "kira-signal-cut-sheet.png",
-      "delivery": ["kira-signal-cut-sheet.webp", "kira-signal-cut-sheet.avif"],
-      "sha256": {
-        "webp": "ff49c4fadb9cfbfd087fc88a9dc80c23fb31c2cdaf7c4ac6b445e1192779de1f",
-        "avif": "1b3e33545860a4e21d1ee112e7a2b3a0a0b4da5f0459a9b40868e4fc4b5dcb47"
-      }
+      "file": "cast/kira1.webp",
+      "purpose": "Full-figure cutout",
+      "sha256": "65f401fae15eadb70598955bc561a8c4df8ec2585ebd5c7d56575a4d7d8889af",
+      "group": "cast",
+      "correctedByHand": "Left hand returned to skin"
     },
     {
       "character": "mochi",
-      "purpose": "Dream Cache turnaround, silhouette, expressions, and power demonstration",
-      "source": "mochi-dream-cache-sheet.png",
-      "delivery": ["mochi-dream-cache-sheet.webp", "mochi-dream-cache-sheet.avif"],
-      "sha256": {
-        "webp": "faae469c92123b3adc1ce8e346433c348f75e0a3b1a3b66f28763c3d27545d0e",
-        "avif": "5b371e55535e1cd4998eab26e1b5c51ef179627a6c792ad2cd4a1d59e7b9df80"
-      }
+      "file": "cast/mochi1.webp",
+      "purpose": "Full-figure cutout",
+      "sha256": "59d391bd5bba651c4c6a384d12fc568364ce08df51173ab026bc936b5b1986e3",
+      "group": "cast"
     },
     {
       "character": "atlas",
-      "purpose": "Gridforge turnaround, silhouette, expressions, and power demonstration",
-      "source": "atlas-gridforge-sheet.png",
-      "delivery": ["atlas-gridforge-sheet.webp", "atlas-gridforge-sheet.avif"],
-      "sha256": {
-        "webp": "9911de1be1321c885c053e293b3e1ecc2c1571cbfa13b520b5c621d60d9b541b",
-        "avif": "1a901a1b979ae1146354ed62a9ee33f683ccc9e56ee2397881e9201b9278d8c0"
-      }
+      "file": "scenes/atlas-day.webp",
+      "purpose": "Daytime scene",
+      "sha256": "ed421b50f854170e5653bcd215707f43dfd567893d1f77f710cc81345d1f520e",
+      "group": "cast"
+    },
+    {
+      "character": "atlas",
+      "file": "scenes/atlas-night.webp",
+      "purpose": "Night-time scene",
+      "sha256": "4be29a990957dca1fb8e47e9a3cecda83a8fb86f311e4b63bd73e3d806de283a",
+      "group": "cast"
+    },
+    {
+      "character": "kira",
+      "file": "scenes/kira-day.webp",
+      "purpose": "Daytime scene",
+      "sha256": "686fb4556ea6c18fd3265ee5acb555db384d94e07dc633fd3d8155e7acfecddf",
+      "group": "cast"
+    },
+    {
+      "character": "kira",
+      "file": "scenes/kira-night.webp",
+      "purpose": "Night-time scene",
+      "sha256": "7fff58ac2b042b4181ee38fff224d530a66064f81abcf03f350bd987b1ae24ad",
+      "group": "cast"
+    },
+    {
+      "character": "mochi",
+      "file": "scenes/mochi-day.webp",
+      "purpose": "Daytime scene",
+      "sha256": "2b7de365c70b44206d4bab50fb3d93b460ea90d8d0d4c70e00f66d650a45c63b",
+      "group": "cast",
+      "correctedByHand": "Missing hand restored"
+    },
+    {
+      "character": "mochi",
+      "file": "scenes/mochi-night.webp",
+      "purpose": "Night-time scene",
+      "sha256": "4ff4d69c290fdc9689da8b8d8b0d6ca07b7dfb966db2036f474532de626e66b4",
+      "group": "cast"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-face-controlled-anger.webp",
+      "sha256": "af049f7097ea75be6222795c270f3b7444e42f5112b3d5a6ba48baa52b955268",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-face-exhausted.webp",
+      "sha256": "aaf129530916f5449530495df03e1c27e53682c1780ab825b15d2054951ff225",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-face-guilty.webp",
+      "sha256": "5ed6f6a2e4556f763ffe9ba935aab5c9fd154512ecb9c3c19deba18887632451",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-face-half-smile.webp",
+      "sha256": "56270a917c679976ef3edca9f959b6d61e00214af1e1851764a136c22c16fd75",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-face-raised-eyebrow.webp",
+      "sha256": "5f94ba75f5c279b5ab6a9db3deec2258b49c3919b355c77bb1b534db96869ea3",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-face-reassuring.webp",
+      "sha256": "bb64000d148a238451d776f6dd3a5894063e2ad4e73027ddb34bb8216a69f512",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-hero-scene.webp",
+      "sha256": "2fc2dbd302c87daf73b3d695e6508285bf0c8d7097d81e7273d2df7e3c543f0c",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-outfit-hangar-shift.webp",
+      "sha256": "337430e6292e93a06859f3c8148c5cda96e35fbd576cf01e1f3bc6c16dff382c",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-outfit-lattice-era.webp",
+      "sha256": "3f08a1c006f00cc95eb49103228111e29818e6669cf7a9fc6a9c03fb53aece42",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-outfit-rig.webp",
+      "sha256": "b83d4a71733f1af434ebbdc902127741ac273ece8d8948448eee6346f49ecc72",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-outfit-three-keys.webp",
+      "sha256": "c90ddad0e5ef0c6d0ecc0cc65b55e10c3ea4b01bb054167cfc20d6a048e209dd",
+      "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "concepts/atlas-weapon-sheet.webp",
+      "sha256": "4598de7c5cfdc149a7c541c35973da1386ca567766f219f652f20b5e01066cf7",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-face-calm.webp",
+      "sha256": "5e3f40e41335c533ffecb396e55ac7e01daade439e801b38ef66640fb7211e78",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-face-cold-anger.webp",
+      "sha256": "d7943b92ca4a3b5aa22eafbc1be1b29dfe14bd96020ee1f342a8e9b3db79ceea",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-face-determined.webp",
+      "sha256": "751c7487f5a5d5f138f88804620179b06338804a2b4e33d4c06bf909efab4bdf",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-face-focused.webp",
+      "sha256": "163629934f21834bb2fa3d446d31250f0063521dad50eafd1d38234ee93c9065",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-face-holding-back-tears.webp",
+      "sha256": "92b414baf57ba732c8b6fe40fadb773cd99306a15b45b1a96fb3ae2f32fd507b",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-face-soft-smile.webp",
+      "sha256": "1d87e2410037352006229313f3b81451f2b84e70b648301a4e525ed15ea23252",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-hero-scene.webp",
+      "sha256": "c2b6cdc276be24d6e8359f9c96a331b88ba195154fa08a798259351a467ae977",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-outfit-formal.webp",
+      "sha256": "9696528a7ef491729341fbcc170536a6196a684af829e090848baf4b539783df",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-outfit-off-duty.webp",
+      "sha256": "4a764ae738b2a913951e3974a621c27d3cdeaaa267410566b45182e1051bd47a",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-outfit-signal-guard.webp",
+      "sha256": "320198024d04a031dde34cb91e9c107530946594e626c6775e7acf7b9670c20c",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-outfit-signal-stitch.webp",
+      "sha256": "3d76d574468e2e51dc4d204fb7d2bb4959313c41fca753f2d6e82d3c572e5ccf",
+      "group": "concepts"
+    },
+    {
+      "character": "kira",
+      "file": "concepts/kira-weapon-sheet.webp",
+      "sha256": "b59c79e9fe63fad8e357bc353155a1f55972a06c28391ae140dbcf7162eda437",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-face-curious.webp",
+      "sha256": "a90e19873a238484bc2e47a1b4b9e0357ceee80da489119416dec6f353a67390",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-face-excited.webp",
+      "sha256": "2c1a98ebd8560d08e16339a51f011ee9dba6fbccb52116d3b3251c089e0a6be8",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-face-hurt.webp",
+      "sha256": "e4acd68e432c0d7648e11477b42293a994d0c9d5e402dcb6e8d3e0f1f074432a",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-face-pout.webp",
+      "sha256": "debcde630eea2820f3dd40da32c6f03a9d5de71cb1f319e1e4eeadd23a488e0e",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-face-relief.webp",
+      "sha256": "196deba2b59a0190b4183a1a404b3b963282eefff7cfac23a627ec152e14eab9",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-face-wink.webp",
+      "sha256": "da95fcbd1ec462027cec7092b72fe49990eac9933f2910c958f6ff0c4bb1a1c2",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-hero-scene.webp",
+      "sha256": "83421605dfff29e1f322e8700305d835f86db3f08243f629475ebc6d8d5bdb2d",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-outfit-everyones-dream.webp",
+      "sha256": "69a295813259f9930ff9e3ba693aceeb0f3efe07e35d6d13ff9deb0d2c05184f",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-outfit-night-market.webp",
+      "sha256": "e66c6b182b28c18aadc0b5b843d208e48c416c8c60c1243b993569b907cd3c4f",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-outfit-pyjamas.webp",
+      "sha256": "831390838bf8fa4fcec2c64f1a9c34cf4585a05de06cf608e88045824722a46e",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-outfit-weaver.webp",
+      "sha256": "c2124358d83fb619e660c50704a35245034375b31cd447194eb015fb80aa93b5",
+      "group": "concepts"
+    },
+    {
+      "character": "mochi",
+      "file": "concepts/mochi-weapon-sheet.webp",
+      "sha256": "8248f8702c2d40e42c4d20221357849fc5d579f95dd28e38e460a7a524571842",
+      "group": "concepts"
     }
   ],
+  "composites": {
+    "description": "Layouts made from the cast, scene and concept files above with added text and backgrounds. No character was redrawn.",
+    "files": [
+      "public/articles/og/aceternity-ui-alternatives.jpg",
+      "public/articles/og/anime-ui-design.jpg",
+      "public/articles/og/anuime-vs-shadcn-ui.jpg",
+      "public/articles/og/character-driven-design-system.jpg",
+      "public/articles/og/magic-ui-alternatives.jpg",
+      "public/articles/og/mcp-ui-components-claude-code-cursor.jpg",
+      "public/articles/og/template-atlas.jpg",
+      "public/articles/og/template-kira.jpg",
+      "public/articles/og/template-mochi.jpg",
+      "public/articles/anime-ui-design/atlas-sheet.webp",
+      "public/articles/anime-ui-design/kira-sheet.webp",
+      "public/articles/anime-ui-design/mochi-sheet.webp"
+    ]
+  },
   "requiredBeforeProduction": [
     "Human anatomy and costume cleanup",
     "Similarity review against recognizable third-party characters",

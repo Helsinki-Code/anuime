@@ -14,7 +14,7 @@ The world selector names the character and place. Switching it changes the palet
 
 A rooftop command station overlooks a city arranged in layered silhouettes. Railings and antenna structures frame the distant skyline. Wet surfaces reflect cyan signal traces and restrained violet light. Day is overcast lavender with warm light near the horizon; night uses deeper violet buildings and isolated cyan windows. No animated flashing lights.
 
-Preserve Kira's asymmetric dark hair, violet technical coat, cyan costume accents, and angular silhouette from the supplied reference sheet and GLB. Keep the longer coat panels readable against the architecture. Character framing should reveal her full silhouette on entry, then settle outside the main task panel.
+Kira has chin-length black hair with a low tail, a black coat with violet and silver edges, one cybernetic forearm (the right) and one sword, Hikari. Keep the longer coat panels readable against the architecture. Character framing should reveal her full silhouette on entry, then settle outside the main task panel.
 
 The interface uses Space Grotesk, clipped or angular accents, compact status instrumentation, and clear cyan focus indicators. Mission Control includes project selection, command search, a deployment queue, and a release confirmation. Deploy changes visible local sample state and adds a timestamped activity entry. Retry appears on a simulated failed release; it is not decorative text.
 
@@ -24,7 +24,7 @@ Props: rooftop rails, antenna modules, control terminal, roof vents, city blocks
 
 An open studio leads through an arch into a moon garden. Folded fabric, a worktable, shelves, and suspended keepsakes create a lived-in creative space. Day uses ivory, champagne, and soft rose light. Night uses plum shadow, pearl highlights, and moonlit garden silhouettes.
 
-Preserve Mochi's light hair with rounded buns, pink/ivory layered clothing, cape, keepsakes, and open guiding gesture. The thin floating ornament structures in the source GLB need inspection during simplification and rigging; do not erase them merely to meet a polygon target.
+Mochi has pink-to-lavender hair in two buns with crescent hairpins, a cream and sakura robe with a lavender bow, and the crescent-moon staff Luminelle. The thin floating ornament structures in the source GLB need inspection during simplification and rigging; do not erase them merely to meet a polygon target.
 
 Karla carries controls and body copy. Cormorant Garamond is reserved for display titles. Rounded folded panels open from a stable anchor. Creative Sanctuary guides a user through naming a collection, adding an idea, organizing a project, and publishing a local sample collection. Completion changes the collection's state and provides an editable summary.
 
@@ -34,7 +34,7 @@ Props: worktable, fabric panels, shelves, garden arch, moon disc, keepsakes. Eff
 
 An observation deck opens onto modular workshop machinery. Repeated structural bays and drafting displays convey order. Day uses cool paper surfaces and daylight from high windows. Night uses ink navy, cobalt instrumentation, and selective machinery lighting.
 
-Preserve Atlas's blue hair, glasses, long structured coat, utility details, and tablet. The tablet is an independent future prop constraint: rigging must maintain the hand contact and avoid deformation through its flat surface.
+Atlas has short dark hair with a grey streak, a short beard, a graphite and blue work suit, and the Gridforge, a gauntlet that unfolds into a hammer. His drone Rivet stays close.
 
 Archivo carries the interface. Docked panels use ruled structure, segmented controls, and crisp borders. Operations Deck includes service metrics, a searchable/sortable task queue, task detail, and resolution. Resolving a task updates queue counts, metrics, and the activity record together.
 
@@ -58,7 +58,7 @@ The current GLBs are high-detail, textured, static sources. Keep them unchanged.
 
 Deliver each character with idle, greeting, attention, confirmation, and recovery clips; neutral, focused, pleased, and concerned expressions; and editable rig/texture sources. Inspect hands, face, coat folds, accessory contacts, and deformation in every clip. Export at consistent world scale and origin with documented forward direction. Preserve material/texture color-space settings.
 
-Each environment needs modular source assets, authored day/night lighting, desktop/mobile variants, and desktop/tablet/mobile poster crops. Current key art is a temporary fallback only; it does not satisfy environment-poster acceptance.
+Each environment needs modular source assets, authored day/night lighting, desktop/mobile variants, and desktop/tablet/mobile poster crops. The current character pictures are a temporary fallback only; they do not satisfy environment-poster acceptance.
 
 Record source, generation/edit history, licenses, hashes, reviewer, and approval date. A model becomes `approved` in the canonical world contract only after optimization, visual/deformation review, and runtime checks. No source asset is automatically selected as a production runtime variant.
 

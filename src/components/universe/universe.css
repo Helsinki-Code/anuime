@@ -190,8 +190,8 @@
   width: 100%;
   max-height: min(46svh, 520px);
   aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: 50% 8%;
+  object-fit: contain;
+  object-position: 50% 100%;
   filter: saturate(0.85) brightness(0.8);
   transition: filter 0.25s;
 }
