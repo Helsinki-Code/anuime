@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
-import { AnuimeKiraBladeButton } from "../../../registry/items/components/anuime-kira-blade-button/anuime-kira-blade-button";
-import { AnuimeKiraBladeReveal } from "../../../registry/items/components/anuime-kira-blade-reveal/anuime-kira-blade-reveal";
-import { AnuimeKiraEmptyState } from "../../../registry/items/components/anuime-kira-empty-state/anuime-kira-empty-state";
-import { AnuimeKiraKatanaDivider } from "../../../registry/items/components/anuime-kira-katana-divider/anuime-kira-katana-divider";
-import { AnuimeKiraSignalInput } from "../../../registry/items/components/anuime-kira-signal-input/anuime-kira-signal-input";
-import { AnuimeKiraSignalToast } from "../../../registry/items/components/anuime-kira-signal-toast/anuime-kira-signal-toast";
-import { AnuimeKiraSlashNavigation } from "../../../registry/items/components/anuime-kira-slash-navigation/anuime-kira-slash-navigation";
-import { AnuimeKiraTextReveal } from "../../../registry/items/components/anuime-kira-text-reveal/anuime-kira-text-reveal";
+import { AnuimeKiraBladeButton } from "./legacy/kira-blade-button";
+import { AnuimeKiraBladeReveal } from "./legacy/kira-blade-reveal";
+import { AnuimeKiraEmptyState } from "./legacy/kira-empty-state";
+import { AnuimeKiraKatanaDivider } from "./legacy/kira-katana-divider";
+import { AnuimeKiraSignalInput } from "./legacy/kira-signal-input";
+import { AnuimeKiraSignalToast } from "./legacy/kira-signal-toast";
+import { AnuimeKiraSlashNavigation } from "./legacy/kira-slash-navigation";
+import { AnuimeKiraTextReveal } from "./legacy/kira-text-reveal";
 import { cssVars, oneOf, PremiumFrame, useToast } from "./premium-frame";
 
 export interface PortfolioProject {

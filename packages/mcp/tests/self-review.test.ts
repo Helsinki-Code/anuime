@@ -1,28 +1,38 @@
 import { describe, expect, it } from "vitest";
 
-import { listRegistryItems } from "../src/repository.js";
+import { listRegistryItems, readDesignSpec } from "../src/repository.js";
 import { reviewCode } from "../src/review.js";
 import type { CharacterId } from "../src/schema.js";
 
-// Waiting and transition states are the only places a character's power may
-// animate (design-spec/laws.json, global.two-tier). Everything else is a workhorse.
-const expressiveName = /(?:loader|reveal|success|empty-state)/u;
+// The items made for one character, by their names in design-spec/character-items.json, plus the
+// blocks and helpers that carry a character's name.
+const own =
+  readDesignSpec<Record<"specials" | "signature", Record<string, string[]>>>(
+    "character-items.json",
+  );
+const owners = new Map(
+  Object.values(own).flatMap((group) =>
+    Object.entries(group).flatMap(([owner, names]) => names.map((name) => [name, owner] as const)),
+  ),
+);
 const characterName = /(?:^|-)(kira|mochi|atlas)(?:-|$)/u;
 
 const characterItems = listRegistryItems().flatMap((item) => {
-  const character = characterName.exec(item.name)?.[1] as CharacterId | undefined;
-  return character && item.type !== "registry:theme" ? [{ item, character }] : [];
+  const character = owners.get(item.name) ?? characterName.exec(item.name)?.[1];
+  return character && character !== "all" && item.type !== "registry:theme"
+    ? [{ item, character: character as CharacterId }]
+    : [];
 });
 
 describe("AnUIme's own character components pass anuime_review", () => {
-  it("finds the character-native set", () => {
-    expect(characterItems.length).toBeGreaterThanOrEqual(45);
+  it("finds the 48 made for one character, and more", () => {
+    expect(characterItems.length).toBeGreaterThanOrEqual(57);
   });
 
   it.each(characterItems.map(({ item, character }) => [item.name, item, character] as const))(
     "%s",
     (_name, item, character) => {
-      const context = expressiveName.test(item.name) ? "expressive" : "workhorse";
+      const context = owners.has(item.name) ? "expressive" : "workhorse";
       const violations = item.files.flatMap((file) =>
         reviewCode(character, file.content, context, character).violations.map(
           (violation) =>

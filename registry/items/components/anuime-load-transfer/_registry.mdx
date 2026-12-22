@@ -1,0 +1,17 @@
+---
+name: anuime-load-transfer
+type: registry:ui
+title: "AnUIme Load Transfer"
+description: "Offline mode as a bridge. When the cloud drops out, your work shifts to the other support."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-special-parts
+---
+
+It only draws what you tell it. Keep unsent edits in `pending`, and take each one out as it goes across.
+
+```tsx
+import { AnuimeLoadTransfer } from "@/components/ui/anuime-load-transfer";
+
+<AnuimeLoadTransfer online={navigator.onLine} pending={queue} sent={sent} />
+```

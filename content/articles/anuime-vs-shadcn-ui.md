@@ -109,7 +109,7 @@ This is the biggest practical difference. shadcn/ui ships almost no motion beyon
 AnUIme splits its library into two tiers:
 
 - **Workhorse components** like [Button](/components/anuime-button), [Checkbox](/components/anuime-checkbox), [Dialog](/components/anuime-dialog) and [Data Table](/components/anuime-data-table). These behave like any good component library: predictable, accessible, quiet.
-- **Expressive components** like the [Kira Blade Button](/components/anuime-kira-blade-button), the [Mochi Pearl Button](/components/anuime-mochi-pearl-button) and the [Atlas Assembly Reveal](/components/anuime-atlas-assembly-reveal). These carry the character's signature move and are meant for moments, not for every screen.
+- **Expressive components** like the [Cut Button](/components/anuime-cut-button), the [Wish Button](/components/anuime-wish-button) and the [Build Button](/components/anuime-build-button). These carry the character's signature move and are meant for moments, not for every screen.
 
 ![The Kira Blade Button expressive component mid-animation, with a violet light trail across the button](/articles/anuime-vs-shadcn-ui/blade.webp "The Kira Blade Button performs Kira's Signal Cut on press. All expressive motion turns off under prefers-reduced-motion.")
 

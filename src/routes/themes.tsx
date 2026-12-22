@@ -1,11 +1,15 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-import { CharacterThemeSurface } from "@/components/anuime-v2/system-preview";
+import {
+  CharacterThemeSurface,
+  SpecialLoader,
+  SpecialMeter,
+} from "@/components/anuime-v2/system-preview";
 import {
   cardShape,
   designSystemElements,
-  designSystemKits,
+  WorldButton,
   motionSpec,
   typeSample,
 } from "@/components/universe/design-system-kits";
@@ -15,6 +19,10 @@ import type { CharacterId } from "@/lib/anuime/universe";
 import { characterCanon } from "@/lib/anuime/universe";
 import { worldIds as characterIds } from "@/lib/anuime/worlds";
 
+import { AnuimeDialog } from "../../registry/items/components/anuime-dialog/anuime-dialog";
+import { AnuimeInput } from "../../registry/items/components/anuime-input/anuime-input";
+import { AnuimeTabs } from "../../registry/items/components/anuime-tabs/anuime-tabs";
+import { AnuimeToast } from "../../registry/items/components/anuime-toast/anuime-toast";
 import { getSeoHead } from "../lib/seo";
 
 export const Route = createFileRoute("/themes")({
@@ -28,10 +36,9 @@ export const Route = createFileRoute("/themes")({
   component: ThemesPage,
 });
 
-const navItems = [
-  { value: "overview", label: "Overview" },
-  { value: "usage", label: "Usage" },
-  { value: "billing", label: "Billing" },
+const navTabs = [
+  { id: "overview", label: "Overview", content: "Three projects are open." },
+  { id: "usage", label: "Usage", content: "62 of 100 builds used." },
 ];
 
 function ElementDemo({
@@ -43,10 +50,9 @@ function ElementDemo({
   element: DesignSystemElement;
   replay: number;
 }) {
-  const kit = designSystemKits[character];
   switch (element) {
     case "Buttons":
-      return <kit.Button>Continue</kit.Button>;
+      return <WorldButton character={character}>Continue</WorldButton>;
     case "Cards":
       return (
         <div
@@ -57,47 +63,46 @@ function ElementDemo({
         </div>
       );
     case "Inputs":
-      return <kit.Input label="Workspace" placeholder="Focus me" />;
+      return <AnuimeInput character={character} label="Workspace" placeholder="Focus me" />;
     case "Navigation":
       return (
-        <kit.Navigation
+        <AnuimeTabs
+          character={character}
           aria-label={`${character} navigation sample`}
-          items={navItems}
-          defaultValue="usage"
+          tabs={navTabs}
+          defaultTab="usage"
         />
       );
     case "Loading":
-      return <kit.Loader label="Loading" />;
+      return <SpecialLoader character={character} />;
     case "Success":
       return (
-        <kit.Toast
+        <AnuimeToast
           key={replay}
-          tone="success"
+          character={character}
+          status="success"
           title="Saved"
           description="Everything is in place."
         />
       );
     case "Error":
       return (
-        <kit.Toast
+        <AnuimeToast
           key={replay}
-          tone="error"
+          character={character}
+          status="error"
           title="Couldn't save"
           description="Check the connection."
         />
       );
     case "Dialogs":
       return (
-        <kit.Reveal key={replay}>
-          <div
-            role="group"
-            aria-label="Dialog sample"
-            className={`w-full max-w-64 bg-[var(--anuime-surface,var(--background))] p-4 ${cardShape[character]}`}
-          >
-            <p className="text-sm font-semibold">Delete project?</p>
-            <p className="mt-1 text-xs text-muted-foreground">This can be undone for 30 days.</p>
-          </div>
-        </kit.Reveal>
+        <AnuimeDialog
+          character={character}
+          triggerLabel="Delete project"
+          title="Delete project?"
+          description="This can be undone for 30 days."
+        />
       );
     case "Typography":
       return <p className={typeSample[character].className}>{typeSample[character].text}</p>;
@@ -251,29 +256,26 @@ function ThemesPage() {
       </div>
 
       <section className="mt-16 grid gap-6 lg:grid-cols-3">
-        {characterIds.map((id) => {
-          const Signature = designSystemKits[id].Signature;
-          return (
-            <CharacterThemeSurface
-              key={id}
-              character={id}
-              mode={mode}
-              className="grid gap-4 border bg-background p-5 text-foreground"
+        {characterIds.map((id) => (
+          <CharacterThemeSurface
+            key={id}
+            character={id}
+            mode={mode}
+            className="grid gap-4 border bg-background p-5 text-foreground"
+          >
+            <p className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+              {characterCanon[id].name} power meter
+            </p>
+            <SpecialMeter character={id} />
+            <Link
+              to="/characters/$character"
+              params={{ character: id }}
+              className="text-sm font-semibold underline underline-offset-4"
             >
-              <p className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
-                {characterCanon[id].name} signature component
-              </p>
-              <Signature />
-              <Link
-                to="/characters/$character"
-                params={{ character: id }}
-                className="text-sm font-semibold underline underline-offset-4"
-              >
-                Explore the {characterCanon[id].name} system
-              </Link>
-            </CharacterThemeSurface>
-          );
-        })}
+              Explore the {characterCanon[id].name} system
+            </Link>
+          </CharacterThemeSurface>
+        ))}
       </section>
     </main>
   );

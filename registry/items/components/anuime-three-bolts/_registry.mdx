@@ -1,0 +1,18 @@
+---
+name: anuime-three-bolts
+type: registry:ui
+title: "AnUIme Three Bolts"
+description: "Save status. One bolt turns home for each copy, so you know when it's safe to close."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+Tell it how many copies are `saved` so far. Rename the `places` to match where yours are kept.
+
+```tsx
+import { AnuimeThreeBolts } from "@/components/ui/anuime-three-bolts";
+
+<AnuimeThreeBolts saved={copies} />
+```

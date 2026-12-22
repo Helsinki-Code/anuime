@@ -1,0 +1,17 @@
+---
+name: anuime-rivets-rounds
+type: registry:ui
+title: "AnUIme Rivet's Rounds"
+description: "Live status. Rivet walks the line and welds whatever he finds broken."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-special-parts
+---
+
+He never stops walking unless someone lets him rest. `onRepair` runs when he has finished welding, so restart the service there.
+
+```tsx
+import { AnuimeRivetsRounds } from "@/components/ui/anuime-rivets-rounds";
+
+<AnuimeRivetsRounds label="Status" services={[{ name: "Website", state: "working" }]} />
+```

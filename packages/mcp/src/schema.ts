@@ -38,16 +38,17 @@ export const PersonaPackSchema = z.object({
   componentCli: z.object({
     commandTemplate: z.string(),
     themeItem: z.string(),
+    itemPrefix: z.string(),
     workhorseItems: z.array(z.string()).length(60),
-    expressiveItems: z.array(z.string()).length(4),
-    nativeItems: z.array(z.string()).length(8),
+    expressiveItems: z.array(z.string()).length(8),
+    signatureItems: z.array(z.string()).length(11),
   }),
   expressiveMoments: z.object({
     allowedOnlyFor: z.array(z.string()),
     reducedMotionRule: z.string(),
     items: z.array(
       z.object({
-        kind: z.enum(["loader", "text-reveal", "success", "empty-state"]),
+        kind: z.enum(["loader", "success", "empty-state"]),
         registryItem: z.string(),
         usage: z.string(),
       }),

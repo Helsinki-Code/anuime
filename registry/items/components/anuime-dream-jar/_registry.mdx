@@ -1,0 +1,19 @@
+---
+name: anuime-dream-jar
+type: registry:ui
+title: "AnUIme Dream Jar"
+description: "Saved things in a jar. Shake it, and one you had forgotten falls out."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-button
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+It goes through everything once before it repeats. Give an item an `href` to make it a link.
+
+```tsx
+import { AnuimeDreamJar } from "@/components/ui/anuime-dream-jar";
+
+<AnuimeDreamJar items={[{ title: "A recipe for plum jam", note: "Saved 14 months ago" }]} />
+```

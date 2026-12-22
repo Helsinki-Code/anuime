@@ -1,0 +1,17 @@
+---
+name: anuime-bridge-loader
+type: registry:ui
+title: "AnUIme Bridge Loader"
+description: "Progress as a bridge that goes up piece by piece, with Rivet riding the newest."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-special-parts
+---
+
+For long work with a known end. The two pictures of Rivet come from anuime.com unless you pass your own.
+
+```tsx
+import { AnuimeBridgeLoader } from "@/components/ui/anuime-bridge-loader";
+
+<AnuimeBridgeLoader value={64} label="Building the site" />
+```

@@ -1,0 +1,18 @@
+---
+name: anuime-give
+type: registry:ui
+title: "AnUIme Give"
+description: "A range input. Set your target, and how far it can bend."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+Pass `options` to draw each one on the scale and count what fits. It also says when bending a little more would help.
+
+```tsx
+import { AnuimeGive } from "@/components/ui/anuime-give";
+
+<AnuimeGive label="Rent" min={600} max={1800} options={prices} />
+```

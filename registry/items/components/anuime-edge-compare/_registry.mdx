@@ -1,0 +1,18 @@
+---
+name: anuime-edge-compare
+type: registry:ui
+title: "AnUIme Edge Compare"
+description: "Plans side by side. One press, and every row that is identical falls away."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-button
+  - anuime-special-parts
+---
+
+Give every plan one value for each row, in the same order. With more than two plans, people pick which pair to see.
+
+```tsx
+import { AnuimeEdgeCompare } from "@/components/ui/anuime-edge-compare";
+
+<AnuimeEdgeCompare label="Plans" rows={["People", "Storage"]} plans={plans} />
+```

@@ -184,9 +184,9 @@ MCP is the most structured option, but AnUIme also publishes plain-text context 
 
 Here is what a typical run looks like once the server is connected. The prompt was: "Add an empty state and a loading state to the projects page, in Kira."
 
-1. **Discovery.** The agent calls `list_components` and finds the [Kira Empty State](/components/anuime-kira-empty-state) and [Kira Energy Loader](/components/anuime-kira-energy-loader). It does not write its own.
+1. **Discovery.** The agent calls `list_components` and finds the [Empty State](/components/anuime-empty-state) and [Cut Loader](/components/anuime-cut-loader). It does not write its own.
 2. **Rules.** It calls `kira` to load the persona pack. It learns that loaders and empty states are expressive moments where Kira's full motion is allowed, while the surrounding [Button](/components/anuime-button) and [Card](/components/anuime-card) must stay workhorse-calm.
-3. **Install.** It calls `get_install_command` and runs `npx anuime add kira-empty-state kira-energy-loader` in your terminal, which you approve.
+3. **Install.** It calls `get_install_command` and runs `npx anuime add empty-state cut-loader` in your terminal, which you approve.
 4. **Build.** It wires the two components into the page, reading the props from `get_component` rather than guessing them.
 5. **Review.** It runs `anuime_review` on the changed file. The first pass flags a hard-coded hex color in the page wrapper. The agent swaps it for a token, runs the review again and gets a clean result.
 

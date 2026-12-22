@@ -1,0 +1,17 @@
+---
+name: anuime-pearl-palette
+type: registry:ui
+title: "AnUIme Pearl Palette"
+description: "Drop in a picture, and its five colours roll out as pearls."
+localRegistryDependencies:
+  - anuime-theme-mochi
+  - anuime-special-parts
+---
+
+The picture is read in the browser and never sent anywhere. `onColorsChange` gives you the five hex codes, lightest first.
+
+```tsx
+import { AnuimePearlPalette } from "@/components/ui/anuime-pearl-palette";
+
+<AnuimePearlPalette pictures={[{ src: "/garden.webp", alt: "The garden" }]} />
+```

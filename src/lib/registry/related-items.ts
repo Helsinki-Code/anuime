@@ -1,13 +1,14 @@
-const characterPrefix = /^anuime-(kira|mochi|atlas)-/;
+import { characterItem } from "./character-items";
 
-/** The character a native item belongs to, if any. */
+/** The character an item is made for, if it is one character's own. */
 export function itemCharacter(name: string) {
-  return characterPrefix.exec(name)?.[1];
+  const owner = characterItem(name)?.character;
+  return owner === "all" ? undefined : owner;
 }
 
-/** The role an item plays, with the namespace and character removed: "blade-button" -> "button". */
+/** The role an item plays, with the namespace removed: "cut-button" -> "button". */
 export function itemRole(name: string) {
-  const bare = name.replace(characterPrefix, "").replace(/^anuime-/, "");
+  const bare = name.replace(/^anuime-/, "");
   // An icon button is a different control from a button, so it is not "the same role".
   if (bare.endsWith("icon-button")) return "icon-button";
   return bare.split("-").at(-1) ?? bare;
@@ -27,7 +28,12 @@ export function relatedItems<T extends Named>(item: Named, items: readonly T[], 
     (other) =>
       other.name !== item.name && other.type === item.type && other.name.startsWith("anuime-"),
   );
-  const sameRole = candidates.filter((other) => itemRole(other.name) === role);
+  // One character's own item leads to the other characters' own before the shared ones.
+  const sameRole = candidates
+    .filter((other) => itemRole(other.name) === role)
+    .toSorted((a, b) =>
+      character ? Number(!itemCharacter(a.name)) - Number(!itemCharacter(b.name)) : 0,
+    );
   const sameCharacter = character
     ? candidates.filter(
         (other) => itemCharacter(other.name) === character && !sameRole.includes(other),

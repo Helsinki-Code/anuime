@@ -135,17 +135,17 @@ Ask what you are actually buying:
 
 If you decide to switch, you do not need to rebuild everything at once. Both libraries put plain source in your repo, so you can replace components one by one. Here are the closest AnUIme equivalents for common Aceternity-style effects:
 
-| Effect you may be using       | Closest AnUIme component                                                                                                                                  | Notes                              |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Spotlight or beam backgrounds | [Beam Background](/components/anuime-beam-background), [Radial Field Background](/components/anuime-radial-field-background)                              | Colors follow the active character |
-| Particle or star fields       | [Particle Field](/components/anuime-particle-field), [Node Field Background](/components/anuime-node-field-background)                                    | Pauses under reduced motion        |
-| Animated or generated text    | [Scramble Text](/components/anuime-scramble-text), [Line Reveal](/components/anuime-line-reveal), [Kira Text Reveal](/components/anuime-kira-text-reveal) | Timing changes per character       |
-| Floating dock navigation      | [Floating Dock](/components/anuime-floating-dock), [Atlas Dock Navigation](/components/anuime-atlas-dock-navigation)                                      | Keyboard accessible                |
-| Sticky scroll sections        | [Sticky Reveal](/components/anuime-sticky-reveal), [Scroll Stack](/components/anuime-scroll-stack)                                                        |                                    |
-| Parallax layers               | [Parallax Layer](/components/anuime-parallax-layer)                                                                                                       |                                    |
-| Timelines                     | [Timeline Flow](/components/anuime-timeline-flow)                                                                                                         |                                    |
-| Terminal or code windows      | [Terminal Window](/components/anuime-terminal-window), [Code Window](/components/anuime-code-window)                                                      |                                    |
-| Bento grids                   | [Bento Card](/components/anuime-bento-card), [Hero Bento Section](/blocks/anuime-hero-bento-section)                                                      |                                    |
+| Effect you may be using       | Closest AnUIme component                                                                                                     | Notes                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Spotlight or beam backgrounds | [Beam Background](/components/anuime-beam-background), [Radial Field Background](/components/anuime-radial-field-background) | Colors follow the active character |
+| Particle or star fields       | [Particle Field](/components/anuime-particle-field), [Node Field Background](/components/anuime-node-field-background)       | Pauses under reduced motion        |
+| Animated or generated text    | [Scramble Text](/components/anuime-scramble-text), [Line Reveal](/components/anuime-line-reveal)                             | Timing changes per character       |
+| Floating dock navigation      | [Floating Dock](/components/anuime-floating-dock), [Sidebar](/components/anuime-sidebar)                                     | Keyboard accessible                |
+| Sticky scroll sections        | [Sticky Reveal](/components/anuime-sticky-reveal), [Scroll Stack](/components/anuime-scroll-stack)                           |                                    |
+| Parallax layers               | [Parallax Layer](/components/anuime-parallax-layer)                                                                          |                                    |
+| Timelines                     | [Timeline Flow](/components/anuime-timeline-flow)                                                                            |                                    |
+| Terminal or code windows      | [Terminal Window](/components/anuime-terminal-window), [Code Window](/components/anuime-code-window)                         |                                    |
+| Bento grids                   | [Bento Card](/components/anuime-bento-card), [Hero Bento Section](/blocks/anuime-hero-bento-section)                         |                                    |
 
 A sensible order is to install an AnUIme theme first with `npx anuime init --theme atlas` (or `kira`, or `mochi`), then replace the workhorse components such as buttons, inputs and dialogs, and finally swap the effects. That way the new effects land in a page that already shares their tokens. The [CLI reference](/docs/cli) covers `add`, `view` and `--dry-run`, which is handy for checking what each install will write before it touches your files.
 

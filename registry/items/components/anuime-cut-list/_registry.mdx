@@ -1,0 +1,17 @@
+---
+name: anuime-cut-list
+type: registry:ui
+title: "AnUIme Cut List"
+description: "A ranking you drag into order. The row you lift is cut open under your hand."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-special-parts
+---
+
+Drag the handle, or focus it and use the arrow keys. Each name must be different.
+
+```tsx
+import { AnuimeCutList } from "@/components/ui/anuime-cut-list";
+
+<AnuimeCutList label="Coffee, best first" defaultValue={["Black", "Midnight Roast", "Milk"]} />
+```

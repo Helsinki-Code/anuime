@@ -1,0 +1,17 @@
+---
+name: anuime-best-of-seven
+type: registry:ui
+title: "AnUIme Best of Seven"
+description: "A ranking made two at a time, until one is left standing."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-special-parts
+---
+
+Works with any number of names. `onDecide` gets the whole order, winner first.
+
+```tsx
+import { AnuimeBestOfSeven } from "@/components/ui/anuime-best-of-seven";
+
+<AnuimeBestOfSeven label="Best coffee" items={coffees} onDecide={save} />
+```

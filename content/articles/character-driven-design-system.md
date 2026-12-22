@@ -99,9 +99,9 @@ Why this matters: an interface where every button performs a sword strike become
 
 Examples of tier 2 components:
 
-- Loading: [Kira Energy Loader](/components/anuime-kira-energy-loader), [Mochi Dream Loader](/components/anuime-mochi-dream-loader), [Atlas Grid Loader](/components/anuime-atlas-grid-loader)
-- Success: [Kira Success](/components/anuime-kira-success), [Mochi Success](/components/anuime-mochi-success), [Atlas Success](/components/anuime-atlas-success)
-- Empty states: [Kira Empty State](/components/anuime-kira-empty-state), [Mochi Empty State](/components/anuime-mochi-empty-state), [Atlas Empty State](/components/anuime-atlas-empty-state)
+- Loading: [Cut Loader](/components/anuime-cut-loader) for Kira, [Orbit Loader](/components/anuime-orbit-loader) for Mochi, [Bridge Loader](/components/anuime-bridge-loader) for Atlas
+- The main action: [Cut Button](/components/anuime-cut-button), [Wish Button](/components/anuime-wish-button), [Build Button](/components/anuime-build-button)
+- Empty states: one [Empty State](/components/anuime-empty-state), drawn three ways
 
 ## Step 4: one owner per scope
 
@@ -187,7 +187,7 @@ You can try the approach in a few minutes with AnUIme:
 
 ```sh
 npx anuime init --theme kira
-npx anuime add button checkbox input kira-energy-loader kira-success
+npx anuime add button checkbox input cut-loader cut-button
 ```
 
 Build one screen with workhorse components, add one expressive loader and one success state, then run `npx anuime add atlas` to switch the theme and compare. The [installation guide](/docs/installation) and [theming docs](/docs/theming) cover the details, and the [Studio](/studio) lets you compose screens visually.

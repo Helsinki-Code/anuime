@@ -1,0 +1,17 @@
+---
+name: anuime-build-button
+type: registry:ui
+title: "AnUIme Build Button"
+description: "Atlas's main action. It opens into six panels, then each one locks home."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-special-parts
+---
+
+For the heavy action on a page. It takes every prop a button does. `hot` keeps it in the tab order while it can't run.
+
+```tsx
+import { AnuimeBuildButton } from "@/components/ui/anuime-build-button";
+
+<AnuimeBuildButton onClick={build}>Build it</AnuimeBuildButton>
+```

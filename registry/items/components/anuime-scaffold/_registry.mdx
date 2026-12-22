@@ -1,0 +1,19 @@
+---
+name: anuime-scaffold
+type: registry:ui
+title: "AnUIme Scaffold"
+description: "A product tour with no tour. Use the new thing once, and its scaffolding comes down."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-button
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+`onUse` does the real work. Save the `used` ids, so nobody sees the scaffolding twice.
+
+```tsx
+import { AnuimeScaffold } from "@/components/ui/anuime-scaffold";
+
+<AnuimeScaffold title="Orders" features={features} onUse={run} />
+```

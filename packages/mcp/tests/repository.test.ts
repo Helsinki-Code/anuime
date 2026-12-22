@@ -1,21 +1,26 @@
 import { describe, expect, it } from "vitest";
 
-import { getInstallCommand, getRegistryItem, listComponentItems } from "../src/repository.js";
+import {
+  getInstallCommand,
+  getRegistryItem,
+  listComponentItems,
+  readDesignSpec,
+} from "../src/repository.js";
 
 describe("AnUIme MCP registry access", () => {
-  it("exposes 60 workhorses, 12 Expressive Moments and 24 character-native components", () => {
-    const components = listComponentItems();
-    const expressive = components.filter((item) =>
-      /^anuime-(?:kira|mochi|atlas)-(?:loader|text-reveal|success|empty-state)$/u.test(item.name),
-    );
+  it("exposes 60 workhorses, 24 specials and 27 signature components", () => {
+    const names = new Set(listComponentItems().map((item) => item.name));
+    const own =
+      readDesignSpec<Record<"specials" | "signature", Record<string, string[]>>>(
+        "character-items.json",
+      );
+    const specials = Object.values(own.specials).flat();
+    const signature = Object.values(own.signature).flat();
 
-    const native = components.filter(
-      (item) => /^anuime-(?:kira|mochi|atlas)-/u.test(item.name) && !expressive.includes(item),
-    );
-
-    expect(components).toHaveLength(96);
-    expect(expressive).toHaveLength(12);
-    expect(native).toHaveLength(24);
+    expect(specials).toHaveLength(24);
+    expect(signature).toHaveLength(27);
+    expect([...specials, ...signature].filter((name) => !names.has(name))).toEqual([]);
+    expect(names.size).toBe(60 + 24 + 27);
   });
 
   it("returns exact authored source for a registry component", () => {

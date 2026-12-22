@@ -1,0 +1,20 @@
+---
+name: anuime-weak-joint
+type: registry:ui
+title: "AnUIme Weak Joint"
+description: "A form check that finds the first failure before you send anything."
+localRegistryDependencies:
+  - anuime-theme-atlas
+  - anuime-button
+  - anuime-form-parts
+  - anuime-recipe
+  - anuime-special-parts
+---
+
+Each field brings its own `check`, which returns what's wrong or nothing at all. `onPass` runs once they all hold.
+
+```tsx
+import { AnuimeWeakJoint } from "@/components/ui/anuime-weak-joint";
+
+<AnuimeWeakJoint label="Delivery" fields={fields} onPass={send} />
+```

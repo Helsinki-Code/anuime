@@ -62,7 +62,7 @@ That last part is what separates it from most Magic UI alternatives. In AnUIme, 
 What you get:
 
 - 87 components, 70 blocks and 45 utilities, from workhorse parts like [Select](/components/anuime-select) and [Data Table](/components/anuime-data-table) to effects like [Particle Field](/components/anuime-particle-field), [Number Ticker](/components/anuime-number-ticker) and [Beam Background](/components/anuime-beam-background).
-- Expressive signature components per character, such as the [Mochi Magical Reveal](/components/anuime-mochi-magical-reveal) and the [Atlas Grid Loader](/components/anuime-atlas-grid-loader).
+- Expressive signature components per character, such as the [Memory Moon](/components/anuime-memory-moon) and the [Bridge Loader](/components/anuime-bridge-loader).
 - Reduced-motion fallbacks on every animation and a WCAG 2.2 AA target, tracked on the [Quality](/quality) page.
 - Its own CLI: `npx anuime add scramble-text`.
 - A remote [MCP server](/docs/mcp) that lets agents fetch components and review their output against each character's rules.

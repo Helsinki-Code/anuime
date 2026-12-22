@@ -1,0 +1,18 @@
+---
+name: anuime-one-breath
+type: registry:ui
+title: "AnUIme One Breath"
+description: "Undo. A deleted row hangs mid-cut for four seconds, and one press closes it again."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-button
+  - anuime-special-parts
+---
+
+`onDelete` runs once the breath is over, so nothing has gone until then. Pass `onRestore` if you can bring things back later too.
+
+```tsx
+import { AnuimeOneBreath } from "@/components/ui/anuime-one-breath";
+
+<AnuimeOneBreath label="Files" items={files} onDelete={(id) => remove(id)} />
+```

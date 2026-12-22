@@ -1,0 +1,23 @@
+---
+name: anuime-special-parts
+type: registry:lib
+title: "AnUIme Special Parts"
+description: "Kira's cut, the static texture, and the drag, order and timing hooks the special components share."
+localRegistryDependencies:
+  - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
+files:
+  - path: anuime-special-parts.tsx
+    type: registry:lib
+---
+
+What the components that belong to one character are built from: Kira's 17 degree cut, the static
+that eats lost things, and hooks for dragging a line, putting a list in order and stepping through
+a control's phases.
+
+You do not need to import it yourself. Installing a special component installs it too.
+
+```tsx
+import { AnuimeCut } from "@/lib/anuime-special-parts";
+```

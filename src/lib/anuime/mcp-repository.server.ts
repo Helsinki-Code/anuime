@@ -1,3 +1,4 @@
+import characterItemsSource from "../../../design-spec/character-items.json?raw";
 import lawsSource from "../../../design-spec/laws.json?raw";
 import motionSource from "../../../design-spec/motion.json?raw";
 import themesSource from "../../../design-spec/themes.json?raw";
@@ -15,6 +16,7 @@ type RegistryKind = (typeof registryKinds)[number];
 
 export const productionMcpRepository = createStaticRepository({
   designSpecs: {
+    "character-items.json": JSON.parse(characterItemsSource) as unknown,
     "laws.json": JSON.parse(lawsSource) as unknown,
     "motion.json": JSON.parse(motionSource) as unknown,
     "themes.json": JSON.parse(themesSource) as unknown,

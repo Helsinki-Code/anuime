@@ -1,0 +1,18 @@
+---
+name: anuime-sheathe
+type: registry:ui
+title: "AnUIme Sheathe"
+description: "Focus mode. Slide the blade home, and everything but your work goes dark."
+localRegistryDependencies:
+  - anuime-theme-kira
+  - anuime-form-parts
+  - anuime-special-parts
+---
+
+`children` is what stays. Put the bars and the rest of the page in `top`, `side`, `before` and `after`. Once dark, they can't be tabbed into.
+
+```tsx
+import { AnuimeSheathe } from "@/components/ui/anuime-sheathe";
+
+<AnuimeSheathe top={<Toolbar />} before={<EarlierText />}>{line}</AnuimeSheathe>
+```
