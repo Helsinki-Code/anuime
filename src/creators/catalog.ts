@@ -137,7 +137,8 @@ export const REVIEW_CHECKS = {
   nameClear: "Name and trademark search found no conflict",
   content: "Fits the content rules (extra care for characters who are minors)",
   sheets: "The 8 reference sheets are consistent",
-  rig: "Rig and model pass framing and size checks",
+  // The key is stored with past reviews. Creators who paid before 2026-12-22 still get a 3D model.
+  rig: "Poses and powers pass framing and size checks (so does the 3D model, for orders paid before 22 December 2026)",
   components: "Components pass accessibility and theme checks",
   ownership: "Creator confirmed they own any art they supplied and accepted the agreement",
 } as const;
@@ -271,7 +272,7 @@ export function cleanPage(input: unknown): CreatorPage {
 /** What the $999 buys, shown on /creators and as a page default. */
 export const INCLUDED = [
   "Full character design with an 8-sheet reference pack: silhouette, expressions, outfits, signature moves",
-  "A rigged 3D model with motion clips",
+  "Full-body drawn poses and a set of powers: motion and sound built around your character's weapon",
   "A complete component kit with its own theme",
   "Backstory, personality, mannerisms and voice direction",
   "A dedicated character page and homepage promotion at launch",

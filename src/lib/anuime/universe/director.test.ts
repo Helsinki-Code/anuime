@@ -1,14 +1,18 @@
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import { sceneCatalog } from "../scene-catalog";
 import { exportSceneSource } from "../scene-export";
-import { createScene, validateScene } from "../scenes";
+import { createScene, importScene, validateScene } from "../scenes";
+import type { CharacterDirectionV1 } from "../scenes";
 import {
   actionsFor,
   activeKeyframes,
   addKeyframe,
   createDirection,
   directionWarnings,
+  hasRetiredSettings,
   removeKeyframe,
   retargetDirection,
   setTimelineDuration,
@@ -21,7 +25,7 @@ describe("Character Director", () => {
       const direction = createDirection(character);
       expect(directionWarnings(direction)).toEqual([]);
       const actions = actionsFor(direction, "success").map((action) => action.type);
-      expect(actions).toEqual(["play-clip", "particles", "toast", "voice", "return-idle"]);
+      expect(actions).toEqual(["particles", "toast", "voice"]);
       expect(actionsFor(direction, "error")).toEqual([]);
     }
   });
@@ -54,7 +58,7 @@ describe("Character Director", () => {
     direction = updateKeyframe(direction, "track-effects", "kf-fx", { at: 1000, duration: 500 });
     expect(activeKeyframes(direction, 1200).effects?.id).toBe("kf-fx");
     expect(activeKeyframes(direction, 1600).effects).toBeNull();
-    expect(activeKeyframes(direction, 100).character?.id).toBe("kf-greet");
+    expect(activeKeyframes(direction, 500).dialogue?.id).toBe("kf-line");
     direction = setTimelineDuration(direction, 1200);
     for (const track of direction.timeline.tracks)
       for (const frame of track.keyframes)
@@ -63,11 +67,34 @@ describe("Character Director", () => {
     expect(activeKeyframes(direction, 1100).effects).toBeNull();
   });
 
-  it("retargets clips, lines and effects when the character changes", () => {
+  it("retargets lines and effects when the character changes", () => {
     const atlas = retargetDirection(createDirection("kira"), "atlas");
     expect(atlas.character).toBe("atlas");
     expect(directionWarnings(atlas)).toEqual([]);
     expect(actionsFor(atlas, "success")).toContainEqual({ type: "particles", effect: "grid" });
+  });
+
+  it("opens a scene saved with clip and camera settings and keeps them in the file", () => {
+    const saved = readFileSync("tests/fixtures/scene-with-clips-and-camera.json", "utf8");
+    const { document, valid } = importScene(saved, sceneCatalog);
+    expect(valid).toBe(true);
+    const direction = document?.direction as CharacterDirectionV1;
+    // Nothing is dropped, so saving the scene again does not lose the owner's data.
+    expect(document).toEqual(JSON.parse(saved));
+    expect(direction).toMatchObject({ camera: "close", clip: "kira.greeting.studies-then-nods" });
+    expect(hasRetiredSettings(direction)).toBe(true);
+    expect(hasRetiredSettings(createDirection("kira"))).toBe(false);
+    expect(directionWarnings(direction)).toEqual([]);
+    expect(activeKeyframes(direction, 500).dialogue?.id).toBe("kf-line");
+
+    const retargeted = retargetDirection(direction, "mochi");
+    expect(directionWarnings(retargeted)).toEqual([]);
+    expect(retargeted.clip).toMatch(/^mochi\./u);
+    const again = validateScene(
+      { ...(document as object), world: "mochi", direction: retargeted },
+      sceneCatalog,
+    );
+    expect(again.valid).toBe(true);
   });
 
   it("exports direction data with the scene source", () => {

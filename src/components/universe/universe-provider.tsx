@@ -248,9 +248,4 @@ export function useUniverse() {
   return value;
 }
 
-/** Map the performer's current clip onto a cue the 3D stage can play today. */
-export function performerCue(performer: PerformerSnapshot) {
-  return performer.clip?.runtimeClip ?? "idle";
-}
-
 export { statePriority };

@@ -2,14 +2,14 @@
 name: anuime-world
 type: registry:lib
 title: "AnUIme World"
-description: "Versioned character worlds, cinematic preferences, and asset contracts for AnUIme."
+description: "Versioned character worlds, experience preferences, and artwork contracts for AnUIme."
 files:
   - path: anuime-world.ts
     type: registry:lib
     target: "@lib/anuime-world.ts"
 ---
 
-World identity, light/dark palettes, typography, lighting, asset readiness, and experience preferences share one renderer-independent contract. This library adds no graphics dependencies and does not change recipe-v2 links.
+World identity, light/dark palettes, typography, artwork, and experience preferences share one contract. This library adds no dependencies and does not change recipe-v2 links.
 
 ```ts
 import {
@@ -24,9 +24,7 @@ const variables = worldCssVariables(world, "dark");
 const preferences = defaultExperiencePreferences();
 const experience = resolveExperience(preferences, {
   reducedMotion: true,
-  graphics: true,
   visible: true,
-  lowPerformance: false,
 });
 // experience.mode === "still"; preferences.mode remains "cinematic".
 ```
@@ -35,10 +33,14 @@ const experience = resolveExperience(preferences, {
 
 `worldCssVariables` reads the installed character theme where a matching token exists: `--world-surface` from `--anuime-surface`, `--world-structure` from `--anuime-border-strong`, `--world-accent` from `--anuime-accent`, `--world-secondary` from `--anuime-secondary-accent` and `--world-text` from `--foreground`. Each keeps the scene colour as its fallback, so it still works with no theme installed. Place the element inside the matching `data-character` scope so the tokens resolve to that character.
 
-Sky, horizon and lighting have no theme token and stay scene colours. `world.palettes` holds concrete values because a 3D renderer cannot read CSS variables. Pass `{ colors: "scene" }` when a stage keeps its own light or dark mode, separate from the page around it:
+Sky and horizon have no theme token and stay scene colours. `world.palettes` holds the concrete values. Pass `{ colors: "scene" }` when a stage keeps its own light or dark mode, separate from the page around it:
 
 ```ts
 const variables = worldCssVariables(world, "dark", { colors: "scene" });
 ```
 
-Asset URLs point to the AnUIme site's public asset tree. Consumers must supply assets on their own host or replace those URLs. Installing this contract does not download models or grant asset distribution rights. Current GLBs are unrigged source assets; reviewed desktop/mobile variants and animation clips are still pending. `getCharacterAsset` returns null until an approved variant is available, allowing renderers to use the illustrated fallback.
+Asset URLs point to the AnUIme site's public asset tree. Consumers must supply assets on their own host or replace those URLs. Installing this contract does not grant asset distribution rights. `world.assets.fallback` is the drawing to show when a page does not choose another one.
+
+## Changed on 2026-12-22
+
+Everything that only served the retired character models was removed: `world.assets.character`, `world.lighting`, `getCharacterAsset`, `characterCues`, the `quality` preference, the `balanced` mode and the `render3d`, `cameraTravel`, `quality` and `saveData` results of `resolveExperience`. Preferences saved with `balanced` or `quality` still load: `balanced` becomes `cinematic` and `quality` is ignored.

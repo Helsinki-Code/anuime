@@ -4,6 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 
 import type { CharacterId } from "@/lib/anuime/characters";
 import { conceptArt } from "@/lib/anuime/concept-art";
+import { bibleOutfit } from "@/lib/anuime/outfit-notes";
 import { characterCanon } from "@/lib/anuime/universe";
 import { characterBibles } from "@/lib/anuime/universe/bible";
 
@@ -16,12 +17,6 @@ export function weaponMoves(character: CharacterId) {
   const ultimate = moves.find((move) => move.ultimate);
   const everyday = moves.find((move) => !move.signature && !move.ultimate);
   return [signature, everyday, ultimate].filter((move) => move !== undefined);
-}
-
-function bibleOutfit(character: CharacterId, label: string, index: number) {
-  const outfits = characterBibles[character].look.outfits;
-  const key = label.toLowerCase().split(/[\s’']/u)[0] ?? "";
-  return outfits.find((outfit) => outfit.name.toLowerCase().includes(key)) ?? outfits[index];
 }
 
 /**

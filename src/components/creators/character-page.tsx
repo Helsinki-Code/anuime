@@ -54,7 +54,7 @@ export function CreatorCharacterPage({ character }: { character: PublicCreatorCh
                 </span>
               )}
               <span className="cr-badge">Component kit + theme</span>
-              <span className="cr-badge">Rigged 3D model</span>
+              <span className="cr-badge">Drawn poses and powers</span>
             </div>
             <p className="cr-price">${(character.priceCents / 100).toLocaleString("en-US")}</p>
             <div className="cr-actions">

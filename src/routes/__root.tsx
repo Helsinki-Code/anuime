@@ -26,9 +26,7 @@ import { siteConfig } from "../lib/site-config";
 
 import appCss from "../styles.css?url";
 
-// `blob:` lets GLTFLoader decode textures embedded in runtime character models; without it
-// every character renders untextured.
-const connectSources = ["'self'", "blob:", authEndpoint(import.meta.env.VITE_SUPABASE_URL)]
+const connectSources = ["'self'", authEndpoint(import.meta.env.VITE_SUPABASE_URL)]
   .filter(Boolean)
   .join(" ");
 

@@ -440,7 +440,7 @@
     }
   ],
   "releaseGates": {
-    "riggedCharacters": "pending",
+    "characterModels": "withdrawn 2026-12-22; characters are drawings",
     "humanArtReview": "pending",
     "browserMatrix": "pending",
     "consumerInstallMatrix": "verified for locked Vite React, Next.js, and TanStack Start fixtures",
@@ -451,8 +451,7 @@
     "worldContract": "registry/items/lib/anuime-world/anuime-world.ts",
     "worldBibles": "design-spec/CINEMATIC-WORLDS.md",
     "screenRequirements": "design-spec/SCREEN-PROTOTYPES.md",
-    "modelAudit": "design-spec/character-model-audit.json",
-    "runtime": "Lazy R3F environments now load the supplied GLB source model at high quality with auto-scaling, while balanced/low quality and all failures retain procedural or illustrated fallbacks; rigging, clips, and approved mobile variants remain pending.",
+    "runtime": "Ordinary HTML and CSS scenery with character drawings.",
     "productionAssetApproval": "pending",
     "visualReview": "Internal browser check: desktop world switching, Mochi sample completion, Atlas day palette at 390x844. Full review matrix and human approval pending."
   },
@@ -498,8 +497,7 @@
     "remaining": [
       "Full catalog editable data adapters",
       "Studio browser, keyboard, import/export and storage recovery walkthrough",
-      "Full scene flagship workflows",
-      "3D frame capture verification on graphics-capable browsers"
+      "Full scene flagship workflows"
     ],
     "sourceExport": {
       "status": "React/CSS/install downloads implemented; emitted TypeScript checked for 52 adapters and 3 starters",

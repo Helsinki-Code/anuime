@@ -28,6 +28,10 @@ export const retiredPaths = {
   "/characters/atlas-gridforge-sheet.avif": gridforge,
   "/characters/atlas-gridforge-sheet.png": gridforge,
   "/characters/atlas-gridforge-sheet.webp": gridforge,
+  // Home hero paintings that drew the wrong arm, a staff without its moon and a missing hand.
+  "/characters/concepts/kira-hero-scene.webp": "/characters/cast/kira2.webp",
+  "/characters/concepts/mochi-hero-scene.webp": "/characters/cast/mochi2.webp",
+  "/characters/concepts/atlas-hero-scene.webp": "/characters/cast/atlas2.webp",
 } as const satisfies Record<`/${string}`, `/${string}`>;
 
 /** The same list in the shape Nitro's `routeRules` expects. */
@@ -35,3 +39,8 @@ export const retiredPathRules: Record<string, { redirect: { to: string; status: 
   Object.fromEntries(
     Object.entries(retiredPaths).map(([from, to]) => [from, { redirect: { to, status: 308 } }]),
   );
+
+/** Pages that are away for now. The redirect is temporary (307), because they come back. */
+export const pausedPageRules: Record<string, { redirect: { to: string; status: 307 } }> = {
+  "/motion": { redirect: { to: "/characters", status: 307 } },
+};

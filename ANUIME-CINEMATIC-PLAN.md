@@ -1,3 +1,5 @@
+> **Note, 2026-12-22:** the 3D parts of this plan were withdrawn. The models, the renderer and their settings are gone, and characters are drawings. The text below is kept as it was written.
+
 PLEASE IMPLEMENT THIS PLAN:
 
 # AnUIme: cinematic anime design-system overhaul

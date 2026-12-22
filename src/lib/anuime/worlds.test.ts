@@ -1,11 +1,10 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
+import { conceptArt } from "./concept-art";
 import {
   defaultExperiencePreferences,
-  characterCues,
-  getCharacterAsset,
   parseExperiencePreferences,
   resolveExperience,
   worldCssVariables,
@@ -13,46 +12,23 @@ import {
   worlds,
 } from "./worlds";
 
-const capable = { reducedMotion: false, graphics: true, visible: true, lowPerformance: false };
+const capable = { reducedMotion: false, visible: true };
 
 describe("world contracts", () => {
-  it("ships original assets and two lightweight skinned models per character with every cue", () => {
+  it("points every world at artwork that ships with the site", () => {
     for (const id of worldIds) {
-      const world = worlds[id];
-      for (const path of [
-        world.assets.portrait,
-        world.assets.reference,
-        world.assets.character.source.src,
-      ]) {
+      const { portrait, reference, fallback } = worlds[id].assets;
+      for (const path of [portrait, reference, fallback.src, conceptArt[id].stage.src])
         expect(existsSync(`public${path}`)).toBe(true);
-      }
-      for (const quality of ["low", "high"] as const) {
-        const asset = getCharacterAsset(world, quality);
-        if (!asset) throw Error("Missing runtime model");
-        const bytes = readFileSync("public" + asset.src);
-        expect(bytes.byteLength).toBeLessThan(quality === "low" ? 1500000 : 4000000);
-        expect(bytes.readUInt32LE(8)).toBe(bytes.byteLength);
-        const glb = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString()) as {
-          skins: { joints: number[] }[];
-          animations: { name: string; channels: unknown[] }[];
-        };
-        expect(glb.skins[0].joints.length).toBeGreaterThanOrEqual(3);
-        for (const cue of characterCues)
-          expect(
-            glb.animations.find((a) => a.name === world.assets.character.clips[cue])?.channels
-              .length,
-          ).toBeGreaterThan(0);
-      }
     }
   });
 
-  it("authors separate lighting and palettes but consistent geometry for each theme", () => {
+  it("authors separate palettes but consistent geometry for each theme", () => {
     for (const world of Object.values(worlds)) {
       const day = worldCssVariables(world, "light");
       const night = worldCssVariables(world, "dark");
       expect(day["--world-sky"]).not.toBe(night["--world-sky"]);
       expect(day["--world-radius"]).toBe(night["--world-radius"]);
-      expect(world.lighting.light).not.toEqual(world.lighting.dark);
     }
   });
 
@@ -72,14 +48,6 @@ describe("world contracts", () => {
       }
     }
   });
-
-  it("does not silently load a large desktop model on mobile", () => {
-    const world = structuredClone(worlds.kira);
-    world.assets.character.mobile = null;
-    world.assets.character.desktop = { src: "/desktop.glb", version: "1", status: "approved" };
-    expect(getCharacterAsset(world, "high")?.src).toBe("/desktop.glb");
-    expect(getCharacterAsset(world, "low")).toBeNull();
-  });
 });
 
 describe("experience preferences", () => {
@@ -91,13 +59,24 @@ describe("experience preferences", () => {
     expect(parseExperiencePreferences({ version: 2, sound: true })).toEqual(
       defaultExperiencePreferences(),
     );
-    expect(
-      parseExperiencePreferences({ version: 1, mode: "fast", paused: "false", quality: 3 }),
-    ).toEqual(defaultExperiencePreferences());
+    expect(parseExperiencePreferences({ version: 1, mode: "fast", paused: "false" })).toEqual(
+      defaultExperiencePreferences(),
+    );
     expect(parseExperiencePreferences(null)).toEqual(defaultExperiencePreferences());
+  });
+
+  it("still loads preferences saved with the retired balanced mode and graphics quality", () => {
     expect(
-      parseExperiencePreferences({ version: 1, mode: "balanced", characterVisible: false }).mode,
-    ).toBe("balanced");
+      parseExperiencePreferences({
+        version: 1,
+        mode: "balanced",
+        quality: "low",
+        characterVisible: false,
+      }),
+    ).toEqual({ ...defaultExperiencePreferences(), characterVisible: false });
+    expect(parseExperiencePreferences({ version: 1, mode: "still", quality: "high" }).mode).toBe(
+      "still",
+    );
   });
 
   it("honors reduced motion without destroying the saved preference", () => {
@@ -105,34 +84,20 @@ describe("experience preferences", () => {
     expect(resolveExperience(preferences, { ...capable, reducedMotion: true })).toMatchObject({
       mode: "still",
       animate: false,
-      cameraTravel: false,
     });
     expect(preferences.mode).toBe("cinematic");
     expect(resolveExperience(preferences, capable).animate).toBe(true);
   });
 
-  it("stops hidden rendering and sound, and suppresses motion while paused", () => {
+  it("stops hidden motion and sound, and suppresses motion while paused", () => {
     const preferences = { ...defaultExperiencePreferences(), sound: true };
     expect(resolveExperience(preferences, { ...capable, visible: false })).toMatchObject({
-      render3d: false,
       animate: false,
       sound: false,
     });
     expect(resolveExperience({ ...preferences, paused: true }, capable)).toMatchObject({
       animate: false,
-      cameraTravel: false,
       sound: false,
     });
-  });
-
-  it("falls back without graphics and lowers quality under sustained performance pressure", () => {
-    const preferences = { ...defaultExperiencePreferences(), quality: "high" as const };
-    expect(resolveExperience(preferences, { ...capable, graphics: false })).toMatchObject({
-      render3d: false,
-      mode: "still",
-    });
-    expect(resolveExperience(preferences, { ...capable, lowPerformance: true }).quality).toBe(
-      "low",
-    );
   });
 });

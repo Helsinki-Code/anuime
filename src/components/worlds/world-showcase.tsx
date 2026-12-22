@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from "react";
 
 import { AnuimeButton as Button } from "@/components/ui/anuime-button";
 import { AudioControls, CharacterSubtitles } from "@/components/universe/audio-controls";
-import { performerCue, useUniverse } from "@/components/universe/universe-provider";
+import { useUniverse } from "@/components/universe/universe-provider";
 import { conceptArt } from "@/lib/anuime/concept-art";
 import { characterCanon } from "@/lib/anuime/universe";
-import { characterCues, type CharacterCue, worldIds, worlds } from "@/lib/anuime/worlds";
+import { worldIds, worlds } from "@/lib/anuime/worlds";
 import type { WorldTheme } from "@/lib/anuime/worlds";
 
 import { ExperienceControls, useExperience } from "./experience-provider";
@@ -14,26 +14,18 @@ import { WorldStage } from "./world-stage";
 
 /**
  * Scene 04, "Enter their world". The selected character is site-wide (see UniverseProvider);
- * every action here goes through the performer runtime, so animations and voice lines never
+ * every action here goes through the performer runtime, so reactions and voice lines never
  * compete with each other.
  */
 export function WorldShowcase() {
   const { character: worldId, selectCharacter, performer, request, say, sfx } = useUniverse();
   const [theme, setTheme] = useState<WorldTheme>("dark");
-  const [model, setModel] = useState(false);
-  const [manualCue, setManualCue] = useState<CharacterCue | null>(null);
   const [panel, setPanel] = useState<"weapon" | "story" | null>(null);
   const { resolved } = useExperience();
   const world = worlds[worldId];
   const canon = characterCanon[worldId];
-  const showModel = model && resolved.render3d && resolved.characterVisible;
 
-  // The performer drives the stage; the Motion picker is a manual override for exploring clips.
-  const performerDriven = performer.state !== "idle";
-  const performed = performerCue(performer);
-  const cue: CharacterCue = performerDriven
-    ? (characterCues.find((item) => item === performed) ?? "idle")
-    : (manualCue ?? "greeting");
+  // Replays the world's signature effect whenever the performer starts something new.
   const pulse = Math.round(performer.startedAt);
 
   const dialog = useRef<HTMLDialogElement>(null);
@@ -46,13 +38,10 @@ export function WorldShowcase() {
 
   return (
     <WorldStage
-      cue={cue}
-      pulse={pulse}
       className={"home-stage anuime-system-" + worldId + (theme === "dark" ? " dark" : "")}
-      model={showModel}
       worldId={worldId}
       theme={theme}
-      art={conceptArt[worldId].heroScene}
+      art={conceptArt[worldId].stage}
     >
       <div key={worldId + String(pulse)} aria-hidden="true" className="world-signature">
         {Array.from({ length: 8 }, (_, i) => (
@@ -78,8 +67,6 @@ export function WorldShowcase() {
                 aria-pressed={worldId === id}
                 onClick={() => {
                   selectCharacter(id);
-                  setModel(false);
-                  setManualCue(null);
                 }}
               >
                 <span>{worlds[id].character}</span>
@@ -145,31 +132,13 @@ export function WorldShowcase() {
         </div>
         <div className="world-showcase-cast">
           <div className="world-character-slot" data-character-slot aria-hidden="true">
-            {!showModel && (
-              <span key={worldId} className="world-hero-bubble">
-                {conceptArt[worldId].bubble}
-              </span>
-            )}
+            <span key={worldId} className="world-hero-bubble">
+              {conceptArt[worldId].bubble}
+            </span>
           </div>
           <CharacterSubtitles className="world-subtitles" />
           <div className="world-location">
             <div className="world-location-actions">
-              {showModel && (
-                <label className="cue-picker">
-                  Motion{" "}
-                  <select
-                    value={cue}
-                    onChange={(event) => {
-                      const next = characterCues.find((item) => item === event.target.value);
-                      if (next) setManualCue(next);
-                    }}
-                  >
-                    {characterCues.map((item) => (
-                      <option key={item}>{item}</option>
-                    ))}
-                  </select>
-                </label>
-              )}
               {resolved.characterVisible && (
                 <Button
                   character={worldId}
@@ -182,22 +151,6 @@ export function WorldShowcase() {
                   }}
                 >
                   Play {world.character}’s signature ↗
-                </Button>
-              )}
-              {resolved.render3d && resolved.characterVisible && (
-                <Button
-                  character={worldId}
-                  variant="secondary"
-                  aria-pressed={showModel}
-                  onClick={() => {
-                    if (!showModel) {
-                      request("greeting");
-                      say("greeting", 1);
-                    }
-                    setModel(!model);
-                  }}
-                >
-                  {showModel ? "Show illustration" : "View in 3D"}
                 </Button>
               )}
               <Button

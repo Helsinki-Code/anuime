@@ -99,7 +99,7 @@ In AnUIme, the three themes are finished design systems, and you can still edit 
 
 Two practical notes:
 
-1. AnUIme tokens include motion. Durations and easing curves are tokens, just like colors. That is why switching from Kira to Mochi changes how things move, not only how they look. See [Motion](/motion) for the full set.
+1. AnUIme tokens include motion. Durations and easing curves are tokens, just like colors. That is why switching from Kira to Mochi changes how things move, not only how they look. See [Themes](/themes) to compare them.
 2. Contrast is checked per character. Every text and accent pair in each palette is designed to meet [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA contrast. You can see current results on the [Quality](/quality) page.
 
 ## Motion and expressive components

@@ -14,11 +14,18 @@
       "processing": "Cut out and resized after generation; files marked correctedByHand were also corrected by hand"
     },
     "concepts": {
-      "generator": "to-be-confirmed-by-owner",
-      "generatedAt": "to-be-confirmed-by-owner",
+      "generator": "A Google AI image model, exact model not recorded. The owner reports the sheets were made through Claude.",
+      "generatedAt": "Not recorded. Repo notes call them the 2026-12-18 concept sheets.",
       "aiGenerated": true,
       "reference": "Cut from the owner's concept sheets",
       "contentCredentials": "The concept sheets carry Google's Made with Google AI tag"
+    },
+    "redraws": {
+      "generator": "Google Gemini image model Nano Banana 2.1 (gemini-nano-banana-2-1), through the owner's Neon AI Gateway",
+      "generatedAt": "2026-12-22",
+      "aiGenerated": true,
+      "reference": "The owner's concept sheet",
+      "processing": "Cut out after generation; eye colour corrected by hand"
     }
   },
   "assets": [
@@ -30,10 +37,25 @@
       "group": "cast"
     },
     {
+      "character": "atlas",
+      "file": "cast/atlas2.webp",
+      "purpose": "Action cutout for the home stage",
+      "sha256": "65b0b6af1607baccb8a6bedb6c08606eb3b3f2f4c052e8f0c77e68ea5c4c92bf",
+      "group": "cast"
+    },
+    {
       "character": "kira",
       "file": "cast/kira1.webp",
       "purpose": "Full-figure cutout",
       "sha256": "65f401fae15eadb70598955bc561a8c4df8ec2585ebd5c7d56575a4d7d8889af",
+      "group": "cast",
+      "correctedByHand": "Left hand returned to skin"
+    },
+    {
+      "character": "kira",
+      "file": "cast/kira2.webp",
+      "purpose": "Action cutout for the home stage",
+      "sha256": "945ba877dac4e1cc1832467730e30a6321178c31bf5d3d39bad2121ce503bbc8",
       "group": "cast",
       "correctedByHand": "Left hand returned to skin"
     },
@@ -45,46 +67,10 @@
       "group": "cast"
     },
     {
-      "character": "atlas",
-      "file": "scenes/atlas-day.webp",
-      "purpose": "Daytime scene",
-      "sha256": "ed421b50f854170e5653bcd215707f43dfd567893d1f77f710cc81345d1f520e",
-      "group": "cast"
-    },
-    {
-      "character": "atlas",
-      "file": "scenes/atlas-night.webp",
-      "purpose": "Night-time scene",
-      "sha256": "4be29a990957dca1fb8e47e9a3cecda83a8fb86f311e4b63bd73e3d806de283a",
-      "group": "cast"
-    },
-    {
-      "character": "kira",
-      "file": "scenes/kira-day.webp",
-      "purpose": "Daytime scene",
-      "sha256": "686fb4556ea6c18fd3265ee5acb555db384d94e07dc633fd3d8155e7acfecddf",
-      "group": "cast"
-    },
-    {
-      "character": "kira",
-      "file": "scenes/kira-night.webp",
-      "purpose": "Night-time scene",
-      "sha256": "7fff58ac2b042b4181ee38fff224d530a66064f81abcf03f350bd987b1ae24ad",
-      "group": "cast"
-    },
-    {
       "character": "mochi",
-      "file": "scenes/mochi-day.webp",
-      "purpose": "Daytime scene",
-      "sha256": "2b7de365c70b44206d4bab50fb3d93b460ea90d8d0d4c70e00f66d650a45c63b",
-      "group": "cast",
-      "correctedByHand": "Missing hand restored"
-    },
-    {
-      "character": "mochi",
-      "file": "scenes/mochi-night.webp",
-      "purpose": "Night-time scene",
-      "sha256": "4ff4d69c290fdc9689da8b8d8b0d6ca07b7dfb966db2036f474532de626e66b4",
+      "file": "cast/mochi2.webp",
+      "purpose": "Action cutout for the home stage",
+      "sha256": "6a4d82fa3e89b8c7b714b0424d27f45166e8766826b60b4416d3e8314917a83a",
       "group": "cast"
     },
     {
@@ -125,33 +111,31 @@
     },
     {
       "character": "atlas",
-      "file": "concepts/atlas-hero-scene.webp",
-      "sha256": "2fc2dbd302c87daf73b3d695e6508285bf0c8d7097d81e7273d2df7e3c543f0c",
-      "group": "concepts"
-    },
-    {
-      "character": "atlas",
       "file": "concepts/atlas-outfit-hangar-shift.webp",
-      "sha256": "337430e6292e93a06859f3c8148c5cda96e35fbd576cf01e1f3bc6c16dff382c",
-      "group": "concepts"
+      "sha256": "3517075c3c29023522f6ec46dae33575aac7145404aaef0e886b5a2dd93e4cef",
+      "group": "concepts",
+      "processing": "Cut again from the sheets on 2026-12-22"
     },
     {
       "character": "atlas",
       "file": "concepts/atlas-outfit-lattice-era.webp",
-      "sha256": "3f08a1c006f00cc95eb49103228111e29818e6669cf7a9fc6a9c03fb53aece42",
-      "group": "concepts"
+      "sha256": "71c2db0f93182e86afbd5d1e3fd4d10b4fa73073d08bbc6dea7525af05d4ba19",
+      "group": "concepts",
+      "processing": "Cut again from the sheets on 2026-12-22"
     },
     {
       "character": "atlas",
       "file": "concepts/atlas-outfit-rig.webp",
-      "sha256": "b83d4a71733f1af434ebbdc902127741ac273ece8d8948448eee6346f49ecc72",
-      "group": "concepts"
+      "sha256": "badf7627b063b73ed4f16794b7b7a96e3bdf7711623bd57fce5cc5736dcb14e5",
+      "group": "concepts",
+      "processing": "Cut again from the sheets on 2026-12-22"
     },
     {
       "character": "atlas",
       "file": "concepts/atlas-outfit-three-keys.webp",
-      "sha256": "c90ddad0e5ef0c6d0ecc0cc65b55e10c3ea4b01bb054167cfc20d6a048e209dd",
-      "group": "concepts"
+      "sha256": "ef28fe0bbc3753a92773c9b60bf1e9e30dff466943fd6c8e3d1b9e8a73c08453",
+      "group": "concepts",
+      "processing": "Cut again from the sheets on 2026-12-22"
     },
     {
       "character": "atlas",
@@ -197,33 +181,28 @@
     },
     {
       "character": "kira",
-      "file": "concepts/kira-hero-scene.webp",
-      "sha256": "c2b6cdc276be24d6e8359f9c96a331b88ba195154fa08a798259351a467ae977",
-      "group": "concepts"
-    },
-    {
-      "character": "kira",
       "file": "concepts/kira-outfit-formal.webp",
-      "sha256": "9696528a7ef491729341fbcc170536a6196a684af829e090848baf4b539783df",
-      "group": "concepts"
+      "sha256": "4685884a12f6167741456ead4e631cfce7ca2638d55e7cae72ba5e677cf02157",
+      "group": "redraws"
     },
     {
       "character": "kira",
       "file": "concepts/kira-outfit-off-duty.webp",
-      "sha256": "4a764ae738b2a913951e3974a621c27d3cdeaaa267410566b45182e1051bd47a",
-      "group": "concepts"
+      "sha256": "65b1b5ce0b0e9eec9f461bf4343a6c97f778cfaaf8142f096ea97cb5b1baadb8",
+      "group": "concepts",
+      "processing": "Cut again from the sheets on 2026-12-22"
     },
     {
       "character": "kira",
       "file": "concepts/kira-outfit-signal-guard.webp",
-      "sha256": "320198024d04a031dde34cb91e9c107530946594e626c6775e7acf7b9670c20c",
-      "group": "concepts"
+      "sha256": "3a3e8b60ef781712dbfa62534cde508324936c5807ddf1208cf44eb18e4166b5",
+      "group": "redraws"
     },
     {
       "character": "kira",
       "file": "concepts/kira-outfit-signal-stitch.webp",
-      "sha256": "3d76d574468e2e51dc4d204fb7d2bb4959313c41fca753f2d6e82d3c572e5ccf",
-      "group": "concepts"
+      "sha256": "ddfdb4b8388983b377bd9c769de4b2fddff181be12e9d0922971660d8385f744",
+      "group": "redraws"
     },
     {
       "character": "kira",
@@ -269,39 +248,80 @@
     },
     {
       "character": "mochi",
-      "file": "concepts/mochi-hero-scene.webp",
-      "sha256": "83421605dfff29e1f322e8700305d835f86db3f08243f629475ebc6d8d5bdb2d",
-      "group": "concepts"
-    },
-    {
-      "character": "mochi",
       "file": "concepts/mochi-outfit-everyones-dream.webp",
-      "sha256": "69a295813259f9930ff9e3ba693aceeb0f3efe07e35d6d13ff9deb0d2c05184f",
-      "group": "concepts"
+      "sha256": "010a41a0170092916e4c8298acd23c805517808466dc9b335c63cc17a06f9abd",
+      "group": "concepts",
+      "processing": "Cut again from the sheets on 2026-12-22"
     },
     {
       "character": "mochi",
       "file": "concepts/mochi-outfit-night-market.webp",
-      "sha256": "e66c6b182b28c18aadc0b5b843d208e48c416c8c60c1243b993569b907cd3c4f",
-      "group": "concepts"
+      "sha256": "7bb523f2887a098cc9073861983bd57ee7b8983f37d15f2c1c947dff18dafb70",
+      "group": "concepts",
+      "processing": "Cut again from the sheets on 2026-12-22"
     },
     {
       "character": "mochi",
       "file": "concepts/mochi-outfit-pyjamas.webp",
-      "sha256": "831390838bf8fa4fcec2c64f1a9c34cf4585a05de06cf608e88045824722a46e",
-      "group": "concepts"
+      "sha256": "ddea5ec509d437c3e12e1756cc0de8f683b121e45568ac5bd2fc90f762f5bb32",
+      "group": "concepts",
+      "processing": "Cut again from the sheets on 2026-12-22"
     },
     {
       "character": "mochi",
       "file": "concepts/mochi-outfit-weaver.webp",
-      "sha256": "c2124358d83fb619e660c50704a35245034375b31cd447194eb015fb80aa93b5",
-      "group": "concepts"
+      "sha256": "441e065df0ed05d692076e9775a0e354c1b22d23223e0fe36e6c5c24cd9bb617",
+      "group": "concepts",
+      "processing": "Cut again from the sheets on 2026-12-22"
     },
     {
       "character": "mochi",
       "file": "concepts/mochi-weapon-sheet.webp",
       "sha256": "8248f8702c2d40e42c4d20221357849fc5d579f95dd28e38e460a7a524571842",
       "group": "concepts"
+    },
+    {
+      "character": "atlas",
+      "file": "scenes/atlas-day.webp",
+      "purpose": "Daytime scene",
+      "sha256": "ed421b50f854170e5653bcd215707f43dfd567893d1f77f710cc81345d1f520e",
+      "group": "cast"
+    },
+    {
+      "character": "atlas",
+      "file": "scenes/atlas-night.webp",
+      "purpose": "Night-time scene",
+      "sha256": "4be29a990957dca1fb8e47e9a3cecda83a8fb86f311e4b63bd73e3d806de283a",
+      "group": "cast"
+    },
+    {
+      "character": "kira",
+      "file": "scenes/kira-day.webp",
+      "purpose": "Daytime scene",
+      "sha256": "686fb4556ea6c18fd3265ee5acb555db384d94e07dc633fd3d8155e7acfecddf",
+      "group": "cast"
+    },
+    {
+      "character": "kira",
+      "file": "scenes/kira-night.webp",
+      "purpose": "Night-time scene",
+      "sha256": "7fff58ac2b042b4181ee38fff224d530a66064f81abcf03f350bd987b1ae24ad",
+      "group": "cast"
+    },
+    {
+      "character": "mochi",
+      "file": "scenes/mochi-day.webp",
+      "purpose": "Daytime scene",
+      "sha256": "2b7de365c70b44206d4bab50fb3d93b460ea90d8d0d4c70e00f66d650a45c63b",
+      "group": "cast",
+      "correctedByHand": "Missing hand restored"
+    },
+    {
+      "character": "mochi",
+      "file": "scenes/mochi-night.webp",
+      "purpose": "Night-time scene",
+      "sha256": "4ff4d69c290fdc9689da8b8d8b0d6ca07b7dfb966db2036f474532de626e66b4",
+      "group": "cast"
     }
   ],
   "composites": {

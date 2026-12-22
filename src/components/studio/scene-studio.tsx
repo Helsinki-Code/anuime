@@ -453,6 +453,7 @@ export function SceneStudio({
                   key={id}
                   character={id}
                   className="starter-art"
+                  data-world={id}
                   onClick={() => openScene(createStarterScene(id, newId()))}
                 >
                   <img alt="" src={characterCutout(id)} />
@@ -814,9 +815,6 @@ export function SceneStudio({
                       <img alt={worlds[id].character} src={worlds[id].assets.fallback.src} />
                       <a download href={worlds[id].assets.fallback.src}>
                         Artwork ↓
-                      </a>{" "}
-                      <a download href={worlds[id].assets.character.source.src}>
-                        3D model ↓
                       </a>
                     </article>
                   ))}
@@ -1249,7 +1247,7 @@ export function SceneStudio({
               </div>
               <p className="text-xs">
                 JSON preserves the complete composition. React export includes component usage,
-                fonts, and styles. The optional 3D world runtime and assets are not included yet.
+                fonts, and styles. The world background and character artwork are not included yet.
               </p>
               <details>
                 <summary>Scene JSON</summary>

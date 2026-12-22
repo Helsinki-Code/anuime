@@ -17,7 +17,7 @@ export const Route = createFileRoute("/creators/$slug")({
       title: `${character.name} by ${character.creator} — AnUIme creator character`,
       description:
         character.page.tagline ||
-        `${character.name}, an original anime character by ${character.creator}, with a component kit and rigged 3D model.`,
+        `${character.name}, an original anime character by ${character.creator}, with a component kit and a set of powers.`,
       path: `/creators/${character.slug}`,
       ...(character.page.hero?.startsWith("/")
         ? { image: character.page.hero, imageAlt: character.name }
