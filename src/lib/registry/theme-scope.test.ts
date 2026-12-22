@@ -6,24 +6,24 @@ describe("getScopedThemeCss", () => {
   it("scopes a character theme to its data-character selector", () => {
     const css = getScopedThemeCss("anuime-theme-kira", {
       theme: {
-        "font-sans": "Space Grotesk",
+        "font-sans": "Inter",
         radius: "0.3125rem",
         "anuime-directional-axis": "114deg",
       },
-      light: { background: "#f7f5fa", "anuime-accent": "#0aa3c2" },
-      dark: { background: "#171226" },
+      light: { background: "#eaeef6", "anuime-accent": "#8b5cf6" },
+      dark: { background: "#0b0b14" },
     });
 
     expect(css).toEqual({
       '[data-character="kira"]': {
         "--radius": "0.3125rem",
         "--anuime-directional-axis": "114deg",
-        "--background": "#f7f5fa",
-        "--anuime-accent": "#0aa3c2",
-        "font-family": "Space Grotesk",
+        "--background": "#eaeef6",
+        "--anuime-accent": "#8b5cf6",
+        "font-family": "Inter",
       },
       '.dark [data-character="kira"], [data-character="kira"].dark': {
-        "--background": "#171226",
+        "--background": "#0b0b14",
       },
     });
   });

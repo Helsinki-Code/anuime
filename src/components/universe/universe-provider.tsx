@@ -40,6 +40,13 @@ import { AudioEngine } from "./audio-engine";
 
 export const characterStorageKey = "anuime.character.v1";
 
+/**
+ * Runs in the head, before anything is drawn. The server always renders Kira, so without this a
+ * returning Mochi or Atlas visitor would download Kira's font first. styles.css reads the
+ * attribute; UniverseProvider removes it once the stored character is on the page.
+ */
+export const bootCharacterScript = `try{var c=localStorage.getItem(${JSON.stringify(characterStorageKey)});if(c==="mochi"||c==="atlas")document.documentElement.dataset.bootCharacter=c}catch(e){}`;
+
 interface Caption {
   id: number;
   text: string;
@@ -96,6 +103,11 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
     }
     setReady(true);
   }, []);
+
+  // The page now wears the stored character, so the head script's stand-in can go.
+  useEffect(() => {
+    if (ready) delete document.documentElement.dataset.bootCharacter;
+  }, [ready]);
 
   useEffect(() => {
     if (!ready) return;

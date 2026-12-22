@@ -57,9 +57,9 @@ type MotionSpec = {
 };
 
 const characterFocus: Record<CharacterId, string> = {
-  kira: "Collar ring plus descending circuit stem; trace the perimeter in 240ms, then settle.",
-  mochi: "Rose veil localized at the interaction point; breathe gently, then settle.",
-  atlas: "Four panel brackets converge and dock around the selected control in 180ms.",
+  kira: "A 2px violet outline, or the collar ring plus circuit stem traced in 240ms, then settled.",
+  mochi: "Sakura veil localized at the interaction point; breathe gently, then settle.",
+  atlas: "A solid 2 to 3px outline, or four panel brackets that dock around the control in 180ms.",
 };
 
 const expressiveRegistrySuffix = {
@@ -132,7 +132,7 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
       ...characterLaws.constraints.map((constraint) => `${constraint.id}: ${constraint.rule}`),
     ],
     layoutPhysics: {
-      ...characterThemes.geometry,
+      ...pickLayoutPhysics(characterThemes.geometry),
       focusMechanism: characterFocus[character],
     },
     componentCli: {
@@ -156,6 +156,18 @@ export function getPersonaPack(character: CharacterId): PersonaPack {
   const estimatedTokens = Math.ceil(JSON.stringify(preliminary).length / 4);
 
   return PersonaPackSchema.parse({ ...preliminary, estimatedTokens });
+}
+
+/** The numbers a persona pack has room for. Curves and ranges are in its laws. */
+function pickLayoutPhysics(geometry: ThemeSpec["characters"][CharacterId]["geometry"]) {
+  return {
+    controlHeightPx: geometry.controlHeightPx,
+    compactControlHeightPx: geometry.compactControlHeightPx,
+    radiusLadderPx: geometry.radiusLadderPx,
+    ...(geometry.directionalAxisDeg ? { directionalAxisDeg: geometry.directionalAxisDeg } : {}),
+    transitionStyle: geometry.transitionStyle,
+    generalTransitionMs: geometry.generalTransitionMs,
+  };
 }
 
 // The roles a hand-written component needs. The full set is one call away:
@@ -192,9 +204,7 @@ function getTokenLadders(
     const dark = { ...light, ...cssVars.dark };
     const toLadder = (vars: Record<string, string>) =>
       Object.fromEntries(
-        ladderKeys
-          .filter((key) => vars[key] !== undefined)
-          .map((key) => [`--${key}`, vars[key] as string]),
+        ladderKeys.filter((key) => vars[key] !== undefined).map((key) => [`--${key}`, vars[key]]),
       );
     return { light: toLadder(light), dark: toLadder(dark) };
   }

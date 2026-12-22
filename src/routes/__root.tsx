@@ -16,7 +16,11 @@ import { SiteHeader } from "@/components/docs/site-header";
 import { ThemeProvider } from "@/components/docs/theme-provider";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { UniverseProvider, useUniverse } from "@/components/universe/universe-provider";
+import {
+  bootCharacterScript,
+  UniverseProvider,
+  useUniverse,
+} from "@/components/universe/universe-provider";
 import { ExperienceProvider } from "@/components/worlds/experience-provider";
 import { authEndpoint } from "@/shop/auth-settings";
 
@@ -227,6 +231,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: bootCharacterScript }} />
         <HeadContent />
       </head>
       <body className="font-sans [overflow-wrap:anywhere] tabular-nums antialiased">

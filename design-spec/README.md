@@ -1,5 +1,12 @@
 # AnUIme v2 — Phase 0 extraction
 
+> **Updated on 2026-12-22.** Colours, fonts, angles and speeds now follow the owner's approved
+> designs for Kira, Mochi and Atlas, not the first boards. `themes.json`, `laws.json` and
+> `motion.json` hold the new values, and `packages/mcp/tests/new-looks.test.ts` proves the review tool
+> accepts the new designs and still refuses bad ones. The text below records how the first
+> extraction was made. Old angles and speeds stay valid until phases 4 and 5 replace the components
+> that use them.
+
 Status: **approved on 2026-07-25**. Phase 1 is authorized through the first-three-component
 checkpoint only.
 
@@ -15,9 +22,9 @@ The six HTML boards in `Character Design Systems 3/` are the only source of desi
 
 | System | Declared palette | Workhorse geometry | Signature focus | Expressive power |
 | --- | --- | --- | --- | --- |
-| Kira | Violet paper/mass, cyan edge/state, red destructive | 5–8px hard-soft rectangles; no elongated pills; chevrons, kites, circuit nodes, strap buckles, collar rings, 114° fringe lines, shards | 240ms perimeter trace settling into collar ring + stem | Blade slash, circuit ignition, chevron crystallize, smoke + shard |
-| Mochi | Ivory/plum, rose state, champagne/candlelit gold | 8–14px soft rectangles plus intentional pearl/badge circles; clasps, pearls, crescents, stars, ribbon rules, drape curves, veil washes | Rose veil bloom rising from the interaction point and settling | Pearl orbit, word bloom, star blossom, waning crescent |
-| Atlas | Cool paper/ink navy, cobalt line/emission, red destructive | 4–9px structural rectangles; buckles, segmented straps, panel brackets, survey diamonds, lens bezels, 76° beams, core rings | 180ms four-corner dock around the control | HUD assembly, blueprint plot-in, dock-lock, dormant grid |
+| Kira | Silver paper/black lacquer, violet seam/state, red destructive | 5–8px hard-soft rectangles; one 17° cut; no elongated pills; chevrons, kites, circuit nodes, strap buckles, collar rings, 114° fringe lines, shards | 240ms perimeter trace settling into collar ring + stem | Blade slash, circuit ignition, chevron crystallize, smoke + shard |
+| Mochi | Cream/indigo, sakura state, lavender beside it | Full pills and puffed panels up to 30px, pearl/badge circles; clasps, pearls, crescents, stars, ribbon rules, drape curves, veil washes | Sakura veil bloom rising from the interaction point and settling | Pearl orbit, word bloom, star blossom, waning crescent |
+| Atlas | Steel plates day and night, blue controls, cyan live parts, blue line/emission, red destructive | 4–9px structural rectangles, 10px clipped corners, bolts and joints; buckles, segmented straps, panel brackets, survey diamonds, lens bezels, 76° beams, core rings | 180ms four-corner dock around the control | HUD assembly, blueprint plot-in, dock-lock, dormant grid |
 
 ## Global laws
 
@@ -41,6 +48,7 @@ The current registry contains 51 component items. Sixteen have explicit workhors
 The three interpretations above are approved. `themes.json` also contains the required computed
 contrast audit. Muted-foreground was first corrected against `--background` (Mochi Light
 `#826c72`, Atlas Light `#677282`). The 19 Dec 2026 audit showed those still fail on the darker
-subtle/secondary surfaces, so muted-foreground is now Kira Light `#6b657c`, Mochi Light `#79646a`
+subtle/secondary surfaces, so muted-foreground became Kira Light `#6b657c`, Mochi Light `#79646a`
 and Atlas Light `#606b79`, which clear 4.5:1 on every theme surface. Accent text uses
-`--anuime-accent-foreground` (Kira Light `#07718f`, Mochi Light `#98556c`), not `--anuime-accent`.
+`--anuime-accent-foreground`, not `--anuime-accent`. The 22 Dec 2026 palettes replaced all of these
+values; the current ones are in `themes.json`.

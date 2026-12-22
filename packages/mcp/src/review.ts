@@ -16,13 +16,70 @@ const tailwindPaletteColor =
 // Transition durations: Tailwind duration-300 / duration-[450ms], and CSS
 // transition / transition-duration declarations.
 const transitionDuration =
-  /(?<![\w-])duration-(?:(\d+)|\[(\d+(?:\.\d+)?)(ms|s)\])(?![\w-])|transition(?:-duration)?\s*:[^;\n}]*?(\d+(?:\.\d+)?)(ms|s)\b/giu;
+  /(?<![\w-])duration-(?:(\d+)|\[(\d*\.?\d+)(ms|s)\])(?![\w-])|(?<![\w-])transition(?:-duration)?\s*:([^;\n}]*?\d(?:ms|s)\b[^;\n}]*)/giu;
 
-function durationMs(match: RegExpExecArray): number {
-  if (match[1]) return Number(match[1]);
-  const value = Number(match[2] ?? match[4]);
-  const unit = (match[3] ?? match[5] ?? "ms").toLowerCase();
-  return unit === "s" ? value * 1000 : value;
+type Step = { ms: number; curve: string | undefined };
+
+const toMs = (value: string, unit: string): number =>
+  unit.toLowerCase() === "s" ? Number(value) * 1000 : Number(value);
+
+const bezier = /cubic-bezier\(\s*([^)]+)\)/iu;
+
+/** `cubic-bezier(.2, .8, .20, 1)` and `cubic-bezier(0.2,0.8,0.2,1)` are the same curve. */
+function curveKey(value: string): string | undefined {
+  const points = bezier.exec(value)?.[1];
+  return points
+    ?.split(/[,_]/u)
+    .filter((point) => point.trim())
+    .map(Number)
+    .join(",");
+}
+
+/** Follow `var(--name)` to a value the same code declares, so a curve may be named once. */
+function resolveLocalVariables(code: string, value: string): string {
+  return value.replace(
+    /var\(\s*(--[\w-]+)[^()]*(?:\([^()]*\)[^()]*)*\)/gu,
+    (whole, name: string) => {
+      const declared = new RegExp(
+        `${name}["'\`]?\\s*:\\s*["'\`]?(cubic-bezier\\([^)]*\\))`,
+        "iu",
+      ).exec(code);
+      return declared?.[1] ?? whole;
+    },
+  );
+}
+
+/** The class string or CSS block a match sits in. */
+function scopeAround(code: string, index: number): string {
+  const line = lineBefore(code, index);
+  const quote = /["'`](?=[^"'`]*$)/u.exec(line)?.[0];
+  if (quote) {
+    const start = code.lastIndexOf(quote, index - 1);
+    const end = code.indexOf(quote, index);
+    if (end > index) return code.slice(start + 1, end);
+  }
+  const start = Math.max(code.lastIndexOf("{", index), code.lastIndexOf("}", index)) + 1;
+  const end = code.indexOf("}", index);
+  return code.slice(start, end < 0 ? undefined : end);
+}
+
+/** Every time in a transition, each with the custom curve it runs on (if any). */
+function transitionSteps(code: string, match: RegExpExecArray): Step[] {
+  const [, named, arbitrary, unit, declaration] = match;
+  const scopeCurve = () => curveKey(resolveLocalVariables(code, scopeAround(code, match.index)));
+  if (named) return [{ ms: Number(named), curve: scopeCurve() }];
+  if (arbitrary) return [{ ms: toMs(arbitrary, unit ?? "ms"), curve: scopeCurve() }];
+  // `opacity 200ms ease-out, transform 400ms cubic-bezier(...)`: each part keeps its own curve.
+  const curveOf = (part: string) =>
+    curveKey(part) ??
+    (/(?<![\w-])(?:linear|ease(?:-in)?(?:-out)?|steps\()/iu.test(part) ? undefined : scopeCurve());
+  return resolveLocalVariables(code, declaration ?? "")
+    .split(/,(?![^(]*\))/u)
+    .flatMap((part) => {
+      const time = /(?<![\w.-])(\d*\.?\d+)(ms|s)\b/iu.exec(part);
+      if (!time) return [];
+      return [{ ms: toMs(time[1] ?? "0", time[2] ?? "ms"), curve: curveOf(part) }];
+    });
 }
 
 function lineBefore(code: string, index: number): string {
@@ -38,14 +95,22 @@ function scopedToOtherCharacter(code: string, index: number, character: Characte
   return others.some((id) => new RegExp(`\\b${id}\\b`, "iu").test(prefix));
 }
 
-// Top of each character's radius ladder (design-spec/themes.json radiusLadderPx.surface).
-const RADIUS_MAX_PX: Record<CharacterId, number> = { kira: 8, mochi: 14, atlas: 9 };
+// Top of each character's radius ladder (design-spec/themes.json radiusLadderPx).
+// Mochi's puffed panels reach 30px and her controls may be full pills.
+const RADIUS_MAX_PX: Record<CharacterId, number> = { kira: 8, mochi: 30, atlas: 9 };
 
 // Tailwind radius utilities scale with the character's --radius token
 // (kira 5px, mochi 10px, atlas 7px). rounded-2xl (x1.8) and above overshoot every
 // ladder; rounded-full is a pill unless the element is a true circle.
 const radiusValue =
   /(?<![\w-])rounded(?:-[trblsexy]{1,2})?-(?:(full|2xl|3xl|4xl)|\[(\d+(?:\.\d+)?)(px|rem)\])(?![\w-])|(?:border(?:-[a-z]+)*-radius|border(?:[A-Z][a-z]+)*Radius)\s*:\s*["'`]?(\d+(?:\.\d+)?)(px|rem|%)?/giu;
+
+/** `width:18px;height:18px` with a 50% radius is a circle, not a pill. */
+function hasEqualSides(scope: string): boolean {
+  const width = /(?<![\w-])width\s*:\s*([^;}]+)/iu.exec(scope)?.[1]?.trim();
+  const height = /(?<![\w-])height\s*:\s*([^;}]+)/iu.exec(scope)?.[1]?.trim();
+  return Boolean(width) && width === height;
+}
 
 function radiusLadderRule(character: CharacterId): Rule {
   const max = RADIUS_MAX_PX[character];
@@ -59,13 +124,18 @@ function radiusLadderRule(character: CharacterId): Rule {
       const isTrueCircle =
         /(?:aspect-square|\bsize-(?:\d|\[)|\bcircle\b|\bdot\b|\bnode\b|avatar|pearl|collar|circuit)/iu.test(
           nearby,
-        );
+        ) || hasEqualSides(scopeAround(code, match.index));
       const [, named, arbitrary, arbitraryUnit, css, cssUnit] = match;
-      if (named === "full" || (cssUnit === "%" && Number(css) >= 50) || Number(css) >= 999) {
-        // Kira already reports pills through kira.no-pills.
-        return character !== "kira" && !isTrueCircle;
+      if (
+        named === "full" ||
+        (cssUnit === "%" && Number(css) >= 50) ||
+        (cssUnit !== "%" && Number(css) >= 99)
+      ) {
+        // Kira already reports pills through kira.no-pills. Pills are Mochi's own shape.
+        return character === "atlas" && !isTrueCircle;
       }
-      if (named) return true;
+      // Tailwind's 2xl to 4xl are 18 to 26px on Mochi's 10px --radius: inside her ladder.
+      if (named) return character !== "mochi";
       const value = Number(arbitrary ?? css);
       const unit = arbitraryUnit ?? cssUnit ?? "px";
       if (unit === "%") return false;
@@ -74,12 +144,50 @@ function radiusLadderRule(character: CharacterId): Rule {
   };
 }
 
-// Kira: "fast, decisive, ease-out" at 120ms; the focus trace (240ms) is the slowest allowed.
+// Kira: small controls answer in 120 to 240ms. Buttons and panels that part along the cut take
+// 250 to 500ms, but only on her own curve: still, then instant, then settled.
 const KIRA_MAX_TRANSITION_MS = 240;
-// Atlas: "deliberate, linear, structural" at 180ms docking.
+const KIRA_CUT_MAX_MS = 500;
+const KIRA_CUT_CURVE = "0.2,0.8,0.2,1";
+const KIRA_CUT_ANGLE = 17;
+const KIRA_LACQUER_ANGLES = new Set([165, 170]);
+// Atlas: docks in 180ms (360ms at most). Parts that drop and lock take 280 to 500ms, on his curves.
 const ATLAS_MAX_TRANSITION_MS = 360;
-// Mochi: "gentle, settling, never brisk" at 250ms.
+const ATLAS_LOCK_MAX_MS = 500;
+const ATLAS_LOCK_CURVES = ["0.2,1.45,0.5,1", "0.6,0,0.9,0.5"];
+// The structural curve the first Atlas loaders and reveals were built on.
+const ATLAS_DOCK_CURVE = "0.6,0,0.2,1";
+// Mochi: never brisk. A spring that overshoots needs 320 to 600ms to go past and settle.
 const MOCHI_MIN_TRANSITION_MS = 250;
+const MOCHI_SPRING_MIN_MS = 320;
+const MOCHI_SPRING_MAX_MS = 600;
+
+function overshoots(curve: string | undefined): boolean {
+  const points = curve?.split(",").map(Number) ?? [];
+  return points.length === 4 && [points[1], points[3]].some((y) => y > 1 || y < 0);
+}
+
+const kiraStepIsWrong = ({ ms, curve }: Step): boolean =>
+  overshoots(curve) ||
+  (ms > KIRA_MAX_TRANSITION_MS && !(curve === KIRA_CUT_CURVE && ms <= KIRA_CUT_MAX_MS));
+
+const mochiStepIsWrong = ({ ms, curve }: Step): boolean =>
+  overshoots(curve)
+    ? ms < MOCHI_SPRING_MIN_MS || ms > MOCHI_SPRING_MAX_MS
+    : ms < MOCHI_MIN_TRANSITION_MS;
+
+const atlasStepIsWrong = ({ ms, curve }: Step): boolean => {
+  if (curve && ATLAS_LOCK_CURVES.includes(curve)) return ms > ATLAS_LOCK_MAX_MS;
+  if (curve && curve !== ATLAS_DOCK_CURVE) return true;
+  return ms > ATLAS_MAX_TRANSITION_MS;
+};
+
+/** A seam, rail or hairline: the accent drawn as a line, not as a surface. */
+function isThinLine(code: string, index: number): boolean {
+  return /(?<![\w-])(?:width|height)\s*:\s*(?:[1-6](?:\.\d+)?|0?\.\d+)px/iu.test(
+    scopeAround(code, index),
+  );
+}
 
 // CSS animations, Tailwind's built-in loops, and arbitrary animate-[...] utilities.
 const animatedOutput =
@@ -115,6 +223,16 @@ type Rule = {
   when?: (code: string, match: RegExpExecArray, context: ReviewContext) => boolean;
 };
 
+// Kira's cut, Mochi's two springs, and Atlas's snap and drop.
+const signatureCurves = new Set([
+  KIRA_CUT_CURVE,
+  "0.34,1.7,0.5,1",
+  "0.3,1.25,0.5,1",
+  ...ATLAS_LOCK_CURVES,
+]);
+
+const reducedMotionGuard = /prefers-reduced-motion\s*:\s*reduce|\bmotion-(?:reduce|safe):/iu;
+
 const globalRules: Rule[] = [
   {
     ruleId: "global.token-only-color",
@@ -140,7 +258,16 @@ const globalRules: Rule[] = [
     pattern: animatedOutput,
     message: "Animated output has no reduced-motion guard with a recognizable static state.",
     fix: "Add @media (prefers-reduced-motion: reduce), set animation: none !important, and keep the final geometry visible.",
-    when: (code) => !/prefers-reduced-motion\s*:\s*reduce|\bmotion-(?:reduce|safe):/iu.test(code),
+    when: (code) => !reducedMotionGuard.test(code),
+  },
+  {
+    ruleId: "global.reduced-motion",
+    // The three signature movements are large enough to need a still version, as animations do.
+    pattern: new RegExp(bezier.source, "giu"),
+    message: "A signature movement has no reduced-motion version.",
+    fix: "Add @media (prefers-reduced-motion: reduce) with transition: none, or motion-reduce:transition-none, so the end state appears at once.",
+    when: (code, match) =>
+      signatureCurves.has(curveKey(match[0]) ?? "") && !reducedMotionGuard.test(code),
   },
   {
     ruleId: "global.two-tier",
@@ -170,31 +297,42 @@ const characterRules: Record<CharacterId, Rule[]> = {
     {
       ruleId: "kira.directional-angle",
       pattern:
-        /(?:linear-gradient|rotate|skew(?:x|y)?)\(\s*(-?\d+(?:\.\d+)?)deg|(?:rotate|skew-[xy])-\[\s*(-?\d+(?:\.\d+)?)deg\]/giu,
+        /(linear-gradient|rotate|skew(?:x|y)?)\(\s*(-?\d+(?:\.\d+)?)deg|(?:(-)?(?:rotate|skew-[xy])-\[\s*(-?\d+(?:\.\d+)?)deg\])|(--[\w-]+)["'`]?\s*:\s*["'`]?(-?\d+(?:\.\d+)?)deg/giu,
       message:
-        "This directional angle is outside Kira's 114° axis and approved construction transforms.",
-      fix: "Use 114° for directional systems; only kite 45°, shard −18°, and blade −24° are construction exceptions.",
-      when: (_code, match) => {
-        const angle = Number(match[1] ?? match[2]);
-        return ![114, 45, -18, -24].includes(angle);
+        "This angle is not Kira's. She has one 17° cut, and light falls on her lacquer at 165° and 170°.",
+      fix: "Use 17° (skewX(-17deg)) for a cut and 165° or 170° for a lacquer or silver-edge gradient. Components from before the redesign may keep 114°, 45°, −18° and −24°.",
+      when: (code, match) => {
+        // A named angle (`--cut: -17deg`) counts by the way the code uses it.
+        const use = match[5]
+          ? new RegExp(
+              `(linear-gradient|rotate|skew[xy]?)\\([^)]*var\\(\\s*${match[5]}\\b`,
+              "iu",
+            ).exec(code)
+          : match;
+        if (!use) return false;
+        const value = Number(match[2] ?? match[4] ?? match[6]);
+        const angle = Math.abs(value);
+        const signed = match[3] ? -angle : value;
+        if (/gradient/iu.test(use[1] ?? "") && KIRA_LACQUER_ANGLES.has(signed)) return false;
+        return angle !== KIRA_CUT_ANGLE && ![114, 45, -18, -24].includes(signed);
       },
     },
     {
       ruleId: "kira.light-in-lines",
       pattern:
         /\bbg-(?:cyan|sky|accent)(?:-\d+)?\b|background(?:-color)?\s*:\s*var\(--(?:anuime-)?accent\)/giu,
-      message: "Kira's cyan/accent light is being used as a broad workhorse fill.",
-      fix: "Withdraw cyan to a hairline, focus trace, state edge, or small motif; use foreground/surface mass for the carrier.",
-      when: (_code, _match, context) => context !== "expressive",
+      message: "Kira's violet accent is being used as a broad fill.",
+      fix: "Keep --anuime-accent for a seam, hairline, focus edge or small motif. A filled button uses --primary, which is dark enough for white text.",
+      when: (code, match, context) => context !== "expressive" && !isThinLine(code, match.index),
     },
     {
       ruleId: "kira.decisive-motion",
       pattern: transitionDuration,
-      message: `This transition is too slow for Kira: her motion is fast and decisive (120ms, at most ${KIRA_MAX_TRANSITION_MS}ms for the focus trace).`,
-      fix: "Use duration-[120ms] (or 240ms only for the focus trace) with ease-out.",
+      message: `This speed or curve is not Kira's. Small controls answer within ${KIRA_MAX_TRANSITION_MS}ms; a cut takes 250 to ${KIRA_CUT_MAX_MS}ms on cubic-bezier(.2,.8,.2,1), and nothing of hers bounces.`,
+      fix: "Use duration-[120ms] ease-out on a small control, or 250 to 500ms with cubic-bezier(.2,.8,.2,1) when a button or panel parts along the cut.",
       when: (code, match, context) =>
         context !== "expressive" &&
-        durationMs(match) > KIRA_MAX_TRANSITION_MS &&
+        transitionSteps(code, match).some(kiraStepIsWrong) &&
         !scopedToOtherCharacter(code, match.index, "kira"),
     },
     {
@@ -203,7 +341,7 @@ const characterRules: Record<CharacterId, Rule[]> = {
         /(?<![\w-])ease-(?:in-out|in|linear)(?![\w-])|transition(?:-timing-function)?\s*:[^;\n}]*?\b(?:ease-in-out|ease-in|linear)\b/giu,
       message:
         "Kira's motion eases out: it starts fast and lands decisively. Ease-in, ease-in-out, and linear read as hesitant.",
-      fix: "Use ease-out (Tailwind ease-out) with duration-[120ms].",
+      fix: "Use ease-out with duration-[120ms], or cubic-bezier(.2,.8,.2,1) for a cut.",
       when: (code, match, context) =>
         context !== "expressive" &&
         !/animation/iu.test(lineBefore(code, match.index)) &&
@@ -214,14 +352,14 @@ const characterRules: Record<CharacterId, Rule[]> = {
     {
       ruleId: "mochi.dark-not-black",
       pattern: /\bbg-black\b|(?:background|background-color)\s*:\s*(?:black|#0{3,8})/giu,
-      message: "Mochi dark surfaces must come from warm plum/mauve, never black.",
+      message: "Mochi's night is an indigo sky, never black.",
       fix: "Use the Mochi background, surface, or elevated token from the dark ladder.",
     },
     {
       ruleId: "mochi.gracious-never-sweet",
       pattern: /\b(?:bg|text|border)-(?:pink|fuchsia)-(?:300|400|500|600)\b|hotpink|deeppink/giu,
       message: "Candy saturation makes Mochi saccharine instead of gracious.",
-      fix: "Use restrained rose for state, champagne gold for hairlines, and ivory/plum for mass.",
+      fix: "Use her tokens: sakura (--accent) with dark plum text, lavender (--anuime-secondary-accent) beside it, and cream or indigo for mass.",
     },
     {
       ruleId: "mochi.motion-never-brisk",
@@ -239,11 +377,11 @@ const characterRules: Record<CharacterId, Rule[]> = {
     {
       ruleId: "mochi.motion-never-brisk",
       pattern: transitionDuration,
-      message: `This transition is brisk for Mochi: her motion is gentle and settling (${MOCHI_MIN_TRANSITION_MS}ms or slower).`,
-      fix: `Use duration-[${MOCHI_MIN_TRANSITION_MS}ms] or longer with ease-in-out.`,
+      message: `This speed is not Mochi's. Nothing of hers is faster than ${MOCHI_MIN_TRANSITION_MS}ms, and a spring needs ${MOCHI_SPRING_MIN_MS} to ${MOCHI_SPRING_MAX_MS}ms to overshoot and settle.`,
+      fix: `Use ${MOCHI_SPRING_MIN_MS} to ${MOCHI_SPRING_MAX_MS}ms with cubic-bezier(.34,1.7,.5,1) or cubic-bezier(.3,1.25,.5,1), or duration-[${MOCHI_MIN_TRANSITION_MS}ms] or longer with ease-in-out.`,
       when: (code, match, context) =>
         context !== "expressive" &&
-        durationMs(match) < MOCHI_MIN_TRANSITION_MS &&
+        transitionSteps(code, match).some(mochiStepIsWrong) &&
         !scopedToOtherCharacter(code, match.index, "mochi"),
     },
     {
@@ -251,14 +389,26 @@ const characterRules: Record<CharacterId, Rule[]> = {
       pattern:
         /(?:background|box-shadow)\s*:[^;\n]*(?:radial-gradient|rose|gold)|\bbg-(?:rose|amber|yellow)-\d+\b/giu,
       message: "A full-surface bloom uses warmth as decoration instead of localized feedback.",
-      fix: "Localize the rose/gold veil at the interaction point, keep it restrained, and make it settle.",
-      when: (_code, _match, context) => context !== "expressive",
+      fix: "Keep the glow on a pearl, a moon or the point being touched, and make it settle.",
+      // A pearl or a moon is a small round thing that is allowed its own light.
+      when: (code, match, context) =>
+        context !== "expressive" &&
+        !/border-radius\s*:\s*50%|(?<![\w-])rounded-full\b/iu.test(scopeAround(code, match.index)),
+    },
+    {
+      ruleId: "mochi.soft-edges",
+      pattern:
+        /(?<![\w-])rounded(?:-[trblsexy]{1,2})?-(?:none|xs)(?![\w-])|border(?:-[a-z]+)*-radius\s*:\s*[0-3](?:\.\d+)?(?:px)?\s*(?=[;}"'\n])|(?<![\w-])skew(?:x|y)?\(|(?<![\w-])-?skew-[xy]-/giu,
+      message:
+        "Hard corners and slanted cuts are not Mochi's. Everything of hers is round and puffed.",
+      fix: "Round it: a full pill for a control, 14 to 30px for a panel, and no skew.",
+      when: (code, match) => !scopedToOtherCharacter(code, match.index, "mochi"),
     },
     {
       ruleId: "mochi.excess-ornament",
       pattern:
         /\b(?:sparkles?|stars?)\b[\s\S]*\b(?:sparkles?|stars?)\b[\s\S]*\b(?:sparkles?|stars?)\b/giu,
-      message: "Repeated sparkle ornament exceeds Mochi's restrained artifact vocabulary.",
+      message: "Repeated sparkles are decoration, not feedback.",
       fix: "Keep a single small star as a state marker or move bloom-magic into an Expressive Moment.",
     },
   ],
@@ -273,11 +423,11 @@ const characterRules: Record<CharacterId, Rule[]> = {
     {
       ruleId: "atlas.deliberate-motion",
       pattern: transitionDuration,
-      message: `This transition drags for Atlas: his motion is deliberate and structural (180ms, at most ${ATLAS_MAX_TRANSITION_MS}ms).`,
-      fix: "Use duration-[180ms]; save longer timing for loaders and transition-state Expressive Moments.",
+      message: `This speed or curve is not Atlas's. A part docks in 180ms (at most ${ATLAS_MAX_TRANSITION_MS}ms), or drops and locks in 280 to ${ATLAS_LOCK_MAX_MS}ms on his snap and drop curves.`,
+      fix: "Use 180ms linear to dock, or 280 to 500ms with cubic-bezier(.6,0,.9,.5) to drop and cubic-bezier(.2,1.45,.5,1) to lock.",
       when: (code, match, context) =>
         context !== "expressive" &&
-        durationMs(match) > ATLAS_MAX_TRANSITION_MS &&
+        transitionSteps(code, match).some(atlasStepIsWrong) &&
         !scopedToOtherCharacter(code, match.index, "atlas"),
     },
     {
@@ -285,8 +435,8 @@ const characterRules: Record<CharacterId, Rule[]> = {
       pattern:
         /(?<![\w-])ease-(?:in-out|in|out)(?![\w-])|transition(?:-timing-function)?\s*:[^;\n}]*?\b(?:ease-in-out|ease-in|ease-out|ease)\b/giu,
       message:
-        "Atlas's motion is linear and structural. Eased curves read as organic, which belongs to the other characters.",
-      fix: "Use linear (Tailwind ease-linear) with duration-[180ms].",
+        "Atlas's parts dock in a straight line or drop and lock. A soft ease reads as organic, which belongs to the other characters.",
+      fix: "Use linear with duration-[180ms], or his snap curve cubic-bezier(.2,1.45,.5,1) and drop curve cubic-bezier(.6,0,.9,.5).",
       when: (code, match, context) =>
         context !== "expressive" &&
         !/animation/iu.test(lineBefore(code, match.index)) &&
@@ -296,16 +446,16 @@ const characterRules: Record<CharacterId, Rule[]> = {
       ruleId: "atlas.selection-structural",
       pattern: /focus(?:-visible)?:ring(?:-\d+)?\b|box-shadow\s*:[^;\n]*(?:blue|cobalt|accent)/giu,
       message: "A generic halo is standing in for Atlas's structural docking focus.",
-      fix: "Add four panel brackets that converge and seat around the control in 180ms.",
+      fix: "Add panel brackets that seat around the control in 180ms, or a solid 2 to 3px outline in --ring.",
       when: (code) => !/(?:bracket|data-(?:anuime-)?dock|anuime-dock|before:|after:)/iu.test(code),
     },
     {
       ruleId: "atlas.dark-emitted-data",
       pattern:
         /\bbg-(?:blue|cobalt|accent)(?:-\d+)?\b|background(?:-color)?\s*:\s*var\(--(?:anuime-)?accent\)/giu,
-      message: "Cobalt is being used as a broad decorative surface.",
-      fix: "Use cobalt as linework, survey state, a focus bracket, or a small emission from a structural carrier.",
-      when: (_code, _match, context) => context !== "expressive",
+      message: "Atlas's signal colour is being used as a broad surface.",
+      fix: "Keep --anuime-accent for lines, state and small lights. A filled button uses --primary.",
+      when: (code, match, context) => context !== "expressive" && !isThinLine(code, match.index),
     },
     {
       ruleId: "atlas.load-bearing",
@@ -325,11 +475,11 @@ const characterRules: Record<CharacterId, Rule[]> = {
 };
 
 const positiveMotifPatterns: Record<CharacterId, RegExp> = {
-  kira: /\bkira(?:[.\s_:/-]+)(?:hairpin|earring|circuit|strap|collar|fringe|shard)\b|\b(?:hairpin-chevron|circuit-node|collar-ring|light-shard|fringe-diagonal)\b|(?<![\d.])114deg\b|skew(?:x|-x-\[)?\(?\s*-(?:18|24)deg/giu,
+  kira: /\bkira(?:[.\s_:/-]+)(?:hairpin|earring|circuit|strap|collar|fringe|shard|cut|seam|lacquer|crest)\b|\b(?:hairpin-chevron|circuit-node|collar-ring|light-shard|fringe-diagonal)\b|(?<![\d.])114deg\b|skew(?:x|-x-\[)?\(?\s*-(?:17|18|24)deg/giu,
   mochi:
-    /\bmochi(?:[.\s_:/-]+)(?:clasp|pearl|crescent|star|ribbon|drape|veil)\b|\b(?:gold-clasp|pearl-(?:thumb|bead|string)|crescent-moon|ribbon-rule|drape-curve|veil-scrim)\b/giu,
+    /\bmochi(?:[.\s_:/-]+)(?:clasp|pearl|crescent|star|ribbon|drape|veil|puff|moon|bow|petal)\b|\b(?:gold-clasp|pearl-(?:thumb|bead|string)|crescent-moon|ribbon-rule|drape-curve|veil-scrim)\b/giu,
   atlas:
-    /\batlas(?:[.\s_:/-]+)(?:buckle|strap|panel|grid|lens|beam|core)\b|\b(?:survey-diamond|panel-bracket|lens-bezel|strap-band|core-ring|light-beam)\b|linear-gradient\(\s*76deg\b/giu,
+    /\batlas(?:[.\s_:/-]+)(?:buckle|strap|panel|grid|lens|beam|core|bolt|joint|plate|truss|lock)\b|\b(?:survey-diamond|panel-bracket|lens-bezel|strap-band|core-ring|light-beam)\b|linear-gradient\(\s*76deg\b/giu,
 };
 
 // Tokens every project has, whatever the character: shadcn's sidebar and chart

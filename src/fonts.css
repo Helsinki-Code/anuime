@@ -1,0 +1,22 @@
+/*
+ * Typefaces. A browser downloads a face only when text on the page uses it, so a page dressed as
+ * one character loads that character's font and not the other two. Licences: design-spec/FONTS.md.
+ */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Kira */
+@import "@fontsource-variable/inter";
+
+/* Mochi. The full family holds thousands of Japanese letters; only the Latin files ship. */
+@import "@fontsource/zen-maru-gothic/latin-500.css";
+@import "@fontsource/zen-maru-gothic/latin-700.css";
+@import "@fontsource/zen-maru-gothic/latin-900.css";
+
+/* Atlas, with Barlow Condensed for headings */
+@import "@fontsource/barlow/latin-500.css";
+@import "@fontsource/barlow/latin-600.css";
+@import "@fontsource/barlow/latin-700.css";
+@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource/barlow-condensed/latin-700.css";

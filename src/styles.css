@@ -4,13 +4,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
-@import "@fontsource-variable/space-grotesk";
-@import "@fontsource-variable/karla";
-@import "@fontsource-variable/archivo";
-@import "@fontsource-variable/cormorant-garamond";
-@import "@fontsource-variable/jetbrains-mono";
+@import "./fonts.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -394,34 +388,54 @@ html.theme-switching [data-theme-control] {
       radial-gradient(circle at 58% 62%, oklch(0.78 0.18 345 / 0.28), transparent 32%);
     mask-image: linear-gradient(to bottom, black, transparent 92%);
   }
-  .anuime-character,
-  .anuime-stage {
-    --anuime-accent: #0e7490;
-    --anuime-glow: #8b5cf6;
-  }
-  .anuime-kira {
-    --anuime-accent: #0e7490;
-    --anuime-glow: #8b5cf6;
-  }
-  .anuime-mochi {
-    --anuime-accent: #be185d;
-    --anuime-glow: #fbbf24;
-  }
-  .anuime-atlas {
-    --anuime-accent: #1d4ed8;
-    --anuime-glow: #94a3b8;
-  }
-  .dark .anuime-character,
-  .dark .anuime-stage,
-  .dark .anuime-kira {
-    --anuime-accent: #67e8f9;
-  }
-  .dark .anuime-mochi {
-    --anuime-accent: #f9a8d4;
-  }
-  .dark .anuime-atlas {
-    --anuime-accent: #93c5fd;
-  }
+}
+/* Each character's typeface, inherited by everything in that character's scope. Site chrome stays in Geist. */
+[data-character="kira"],
+.anuime-system-kira {
+  --character-font: "Inter Variable", "Inter", sans-serif;
+  --character-display-font: "Inter Variable", "Inter", sans-serif;
+  --font-serif: "Inter Variable", "Inter", sans-serif;
+}
+[data-character="mochi"],
+.anuime-system-mochi {
+  --character-font: "Zen Maru Gothic", sans-serif;
+  --character-display-font: "Zen Maru Gothic", sans-serif;
+  --font-serif: "Zen Maru Gothic", sans-serif;
+}
+[data-character="atlas"],
+.anuime-system-atlas {
+  --character-font: "Barlow", sans-serif;
+  --character-display-font: "Barlow Condensed", "Barlow", sans-serif;
+  --font-serif: "Barlow Condensed", "Barlow", sans-serif;
+}
+/* A component preview shows the typeface the component installs with. */
+[data-character-preview-stage],
+[data-component-specimen],
+.anuime-preview-canvas,
+.trading-card-art,
+.director-stage,
+:is(
+    [data-character-preview-stage],
+    [data-component-specimen],
+    .anuime-preview-canvas,
+    .trading-card-art,
+    .director-stage
+  )
+  [data-character] {
+  font-family: var(--character-font);
+}
+/* A returning visitor's character, known before the page is live. See bootCharacterScript. */
+html[data-boot-character="mochi"] :is([data-theme-canvas], .home-stage) {
+  --character-font: "Zen Maru Gothic", sans-serif !important;
+  --character-display-font: "Zen Maru Gothic", sans-serif !important;
+  --world-font: "Zen Maru Gothic", sans-serif !important;
+  --world-display-font: "Zen Maru Gothic", sans-serif !important;
+}
+html[data-boot-character="atlas"] :is([data-theme-canvas], .home-stage) {
+  --character-font: "Barlow", sans-serif !important;
+  --character-display-font: "Barlow Condensed", "Barlow", sans-serif !important;
+  --world-font: "Barlow", sans-serif !important;
+  --world-display-font: "Barlow Condensed", "Barlow", sans-serif !important;
 }
 .anuime-system {
   --anuime-control-height: 2.25rem;
@@ -432,35 +446,35 @@ html.theme-switching [data-theme-control] {
 }
 .anuime-system-kira {
   --radius: 0.3125rem;
-  --background: #f7f5fa;
-  --foreground: #241d31;
-  --card: #fdfcff;
-  --card-foreground: #241d31;
-  --popover: #fdfcff;
-  --popover-foreground: #241d31;
-  --primary: #241d31;
-  --primary-foreground: #f7f5fa;
-  --secondary: #ece8f4;
-  --secondary-foreground: #241d31;
-  --muted: #ece8f4;
-  --muted-foreground: #6b657c;
-  --accent: #0aa3c2;
-  --accent-foreground: #241d31;
-  --destructive: #c13851;
-  --destructive-foreground: #fdf5f6;
-  --border: #e4dfee;
-  --input: #d5cfe3;
-  --ring: #0aa3c2;
-  --anuime-canvas: #efecf5;
-  --anuime-surface: #fdfcff;
-  --anuime-elevated: #fdfcff;
-  --anuime-subtle: #ece8f4;
-  --anuime-subtle-hover: #e1dbee;
-  --anuime-border-strong: #d5cfe3;
-  --anuime-accent: #0aa3c2;
-  --anuime-accent-foreground: #07718f;
-  --anuime-secondary-accent: #d5cfe3;
-  --anuime-secondary-accent-foreground: #241d31;
+  --background: #eaeef6;
+  --foreground: #100e24;
+  --card: #ffffff;
+  --card-foreground: #100e24;
+  --popover: #ffffff;
+  --popover-foreground: #100e24;
+  --primary: #6d3fe0;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f2f7;
+  --secondary-foreground: #100e24;
+  --muted: #f1f2f7;
+  --muted-foreground: #5b5a70;
+  --accent: #8b5cf6;
+  --accent-foreground: #0b0b14;
+  --destructive: #b02440;
+  --destructive-foreground: #ffffff;
+  --border: #c3c6d3;
+  --input: #777a8c;
+  --ring: #8b5cf6;
+  --anuime-canvas: #dfe2ec;
+  --anuime-surface: #ffffff;
+  --anuime-elevated: #ffffff;
+  --anuime-subtle: #f1f2f7;
+  --anuime-subtle-hover: #dfe2ec;
+  --anuime-border-strong: #777a8c;
+  --anuime-accent: #8b5cf6;
+  --anuime-accent-foreground: #6a35d9;
+  --anuime-secondary-accent: #8a8d9e;
+  --anuime-secondary-accent-foreground: #100e24;
   --anuime-control-radius: 0.3125rem;
   --anuime-surface-radius: 0.5rem;
   --anuime-panel-radius: 0.5rem;
@@ -469,35 +483,35 @@ html.theme-switching [data-theme-control] {
 }
 .anuime-system-mochi {
   --radius: 0.625rem;
-  --background: #faf6f1;
-  --foreground: #3d2e33;
+  --background: #fff4e9;
+  --foreground: #4a2a44;
   --card: #fffdfa;
-  --card-foreground: #3d2e33;
+  --card-foreground: #4a2a44;
   --popover: #fffdfa;
-  --popover-foreground: #3d2e33;
-  --primary: #3d2e33;
-  --primary-foreground: #faf6f1;
-  --secondary: #f3ebdf;
-  --secondary-foreground: #3d2e33;
-  --muted: #f3ebdf;
-  --muted-foreground: #79646a;
-  --accent: #c2708a;
-  --accent-foreground: #3d2e33;
-  --destructive: #a83e50;
-  --destructive-foreground: #fdf6f5;
-  --border: #e8dcc8;
-  --input: #ddd0bb;
-  --ring: #c2708a;
-  --anuime-canvas: #f2ece4;
+  --popover-foreground: #4a2a44;
+  --primary: #4a2a44;
+  --primary-foreground: #fff4e9;
+  --secondary: #e4dcf6;
+  --secondary-foreground: #4a2a44;
+  --muted: #ffeae8;
+  --muted-foreground: #76556f;
+  --accent: #f2afc5;
+  --accent-foreground: #4a2a44;
+  --destructive: #a82f50;
+  --destructive-foreground: #ffffff;
+  --border: #f1d9d3;
+  --input: #94748c;
+  --ring: #a23a68;
+  --anuime-canvas: #fbe8cd;
   --anuime-surface: #fffdfa;
   --anuime-elevated: #fffdfa;
-  --anuime-subtle: #f3ebdf;
-  --anuime-subtle-hover: #ece2d2;
-  --anuime-border-strong: #ddd0bb;
-  --anuime-accent: #c2708a;
-  --anuime-accent-foreground: #98556c;
-  --anuime-secondary-accent: #b08d57;
-  --anuime-secondary-accent-foreground: #826439;
+  --anuime-subtle: #ffeae8;
+  --anuime-subtle-hover: #fbdce6;
+  --anuime-border-strong: #94748c;
+  --anuime-accent: #c05c86;
+  --anuime-accent-foreground: #a23a68;
+  --anuime-secondary-accent: #c7b8ea;
+  --anuime-secondary-accent-foreground: #4a2a44;
   --anuime-control-radius: 0.625rem;
   --anuime-surface-radius: 0.875rem;
   --anuime-panel-radius: 0.875rem;
@@ -505,35 +519,35 @@ html.theme-switching [data-theme-control] {
 }
 .anuime-system-atlas {
   --radius: 0.4375rem;
-  --background: #f4f6f9;
-  --foreground: #2a3340;
-  --card: #fcfdfe;
-  --card-foreground: #2a3340;
-  --popover: #fcfdfe;
-  --popover-foreground: #2a3340;
-  --primary: #2a3340;
-  --primary-foreground: #f4f6f9;
-  --secondary: #e8edf4;
-  --secondary-foreground: #2a3340;
-  --muted: #e8edf4;
-  --muted-foreground: #606b79;
-  --accent: #2458c5;
-  --accent-foreground: #f4f6f9;
-  --destructive: #c03d47;
-  --destructive-foreground: #fdf5f5;
-  --border: #d9e0ea;
-  --input: #c8d2e0;
-  --ring: #2458c5;
-  --anuime-canvas: #e9edf3;
-  --anuime-surface: #fcfdfe;
-  --anuime-elevated: #fcfdfe;
-  --anuime-subtle: #e8edf4;
-  --anuime-subtle-hover: #dde5ef;
-  --anuime-border-strong: #c8d2e0;
-  --anuime-accent: #2458c5;
-  --anuime-accent-foreground: #2458c5;
-  --anuime-secondary-accent: #c8d2e0;
-  --anuime-secondary-accent-foreground: #2a3340;
+  --background: #aebfca;
+  --foreground: #17202b;
+  --card: #eaf0f3;
+  --card-foreground: #17202b;
+  --popover: #eaf0f3;
+  --popover-foreground: #17202b;
+  --primary: #215db5;
+  --primary-foreground: #ffffff;
+  --secondary: #d7e1e7;
+  --secondary-foreground: #17202b;
+  --muted: #d7e1e7;
+  --muted-foreground: #3c4d5b;
+  --accent: #215db5;
+  --accent-foreground: #ffffff;
+  --destructive: #8f211a;
+  --destructive-foreground: #ffffff;
+  --border: #92a7b5;
+  --input: #476478;
+  --ring: #0d6879;
+  --anuime-canvas: #b9c9d3;
+  --anuime-surface: #eaf0f3;
+  --anuime-elevated: #eaf0f3;
+  --anuime-subtle: #d7e1e7;
+  --anuime-subtle-hover: #c3d0d9;
+  --anuime-border-strong: #476478;
+  --anuime-accent: #215db5;
+  --anuime-accent-foreground: #1a4a92;
+  --anuime-secondary-accent: #5ad1e6;
+  --anuime-secondary-accent-foreground: #0a5362;
   --anuime-control-radius: 0.4375rem;
   --anuime-surface-radius: 0.5625rem;
   --anuime-panel-radius: 0.5625rem;
@@ -542,99 +556,99 @@ html.theme-switching [data-theme-control] {
 }
 .dark .anuime-system-kira:not([data-mode="light"]),
 .anuime-system-kira.dark {
-  --background: #171226;
-  --foreground: #ece8f4;
-  --card: #1f1830;
-  --card-foreground: #ece8f4;
-  --popover: #292040;
-  --popover-foreground: #ece8f4;
-  --primary: #4fd8f0;
-  --primary-foreground: #171226;
-  --secondary: #292040;
-  --secondary-foreground: #ece8f4;
-  --muted: #292040;
-  --muted-foreground: #9a92ab;
-  --accent: #4fd8f0;
-  --accent-foreground: #171226;
-  --destructive: #e14b66;
-  --destructive-foreground: #ece8f4;
-  --border: #3a2f57;
-  --input: #453b58;
-  --ring: #4fd8f0;
-  --anuime-canvas: #0d0b12;
-  --anuime-surface: #1f1830;
-  --anuime-elevated: #292040;
-  --anuime-subtle: #292040;
-  --anuime-subtle-hover: #332b44;
-  --anuime-border-strong: #453b58;
-  --anuime-accent: #4fd8f0;
-  --anuime-accent-foreground: #4fd8f0;
-  --anuime-secondary-accent: #453b58;
-  --anuime-secondary-accent-foreground: #ece8f4;
+  --background: #0b0b14;
+  --foreground: #ececf2;
+  --card: #101018;
+  --card-foreground: #ececf2;
+  --popover: #1c1c23;
+  --popover-foreground: #ececf2;
+  --primary: #7546ea;
+  --primary-foreground: #ffffff;
+  --secondary: #25252d;
+  --secondary-foreground: #ececf2;
+  --muted: #1c1c23;
+  --muted-foreground: #9695a6;
+  --accent: #8b5cf6;
+  --accent-foreground: #0b0b14;
+  --destructive: #ff6b81;
+  --destructive-foreground: #0b0b14;
+  --border: #3d3c47;
+  --input: #6d6f7c;
+  --ring: #8b5cf6;
+  --anuime-canvas: #08080f;
+  --anuime-surface: #101018;
+  --anuime-elevated: #1c1c23;
+  --anuime-subtle: #1c1c23;
+  --anuime-subtle-hover: #25252d;
+  --anuime-border-strong: #6d6f7c;
+  --anuime-accent: #8b5cf6;
+  --anuime-accent-foreground: #a78bfa;
+  --anuime-secondary-accent: #c9cbd6;
+  --anuime-secondary-accent-foreground: #ececf2;
 }
 .dark .anuime-system-mochi:not([data-mode="light"]),
 .anuime-system-mochi.dark {
-  --background: #241a22;
-  --foreground: #f3e9e6;
-  --card: #2e222c;
-  --card-foreground: #f3e9e6;
-  --popover: #332631;
-  --popover-foreground: #f3e9e6;
-  --primary: #f3e9e6;
-  --primary-foreground: #241a22;
-  --secondary: #332631;
-  --secondary-foreground: #f3e9e6;
-  --muted: #332631;
-  --muted-foreground: #a8929e;
-  --accent: #e0899f;
-  --accent-foreground: #241a22;
-  --destructive: #d96a7c;
-  --destructive-foreground: #fffaf7;
-  --border: #443340;
-  --input: #4f3c4a;
-  --ring: #e0899f;
-  --anuime-canvas: #1c141b;
-  --anuime-surface: #2e222c;
-  --anuime-elevated: #332631;
-  --anuime-subtle: #332631;
-  --anuime-subtle-hover: #41313e;
-  --anuime-border-strong: #4f3c4a;
-  --anuime-accent: #e0899f;
-  --anuime-accent-foreground: #e0899f;
-  --anuime-secondary-accent: #d4ad72;
-  --anuime-secondary-accent-foreground: #d4ad72;
+  --background: #1c1b3f;
+  --foreground: #fff4e9;
+  --card: #2d2a61;
+  --card-foreground: #fff4e9;
+  --popover: #39356f;
+  --popover-foreground: #fff4e9;
+  --primary: #fff4e9;
+  --primary-foreground: #1c1b3f;
+  --secondary: #3d2a55;
+  --secondary-foreground: #fff4e9;
+  --muted: #39356f;
+  --muted-foreground: #c5b9de;
+  --accent: #f2afc5;
+  --accent-foreground: #4a2a44;
+  --destructive: #ff9db4;
+  --destructive-foreground: #1c1b3f;
+  --border: #4a4686;
+  --input: #968fb2;
+  --ring: #f2afc5;
+  --anuime-canvas: #161536;
+  --anuime-surface: #2d2a61;
+  --anuime-elevated: #39356f;
+  --anuime-subtle: #39356f;
+  --anuime-subtle-hover: #413d7b;
+  --anuime-border-strong: #968fb2;
+  --anuime-accent: #f2afc5;
+  --anuime-accent-foreground: #f9b9cf;
+  --anuime-secondary-accent: #c7b8ea;
+  --anuime-secondary-accent-foreground: #c7b8ea;
 }
 .dark .anuime-system-atlas:not([data-mode="light"]),
 .anuime-system-atlas.dark {
-  --background: #0e1420;
-  --foreground: #e7edf6;
-  --card: #151d2d;
-  --card-foreground: #e7edf6;
-  --popover: #1c2536;
-  --popover-foreground: #e7edf6;
-  --primary: #e7edf6;
-  --primary-foreground: #0e1420;
-  --secondary: #1c2536;
-  --secondary-foreground: #e7edf6;
-  --muted: #1c2536;
-  --muted-foreground: #8fa0b8;
-  --accent: #5b8cff;
-  --accent-foreground: #0e1420;
-  --destructive: #e0596a;
-  --destructive-foreground: #e7edf6;
-  --border: #263349;
-  --input: #3a4b6b;
-  --ring: #5b8cff;
-  --anuime-canvas: #0a0f18;
-  --anuime-surface: #151d2d;
-  --anuime-elevated: #1c2536;
-  --anuime-subtle: #1c2536;
-  --anuime-subtle-hover: #26324a;
-  --anuime-border-strong: #3a4b6b;
-  --anuime-accent: #5b8cff;
-  --anuime-accent-foreground: #5b8cff;
-  --anuime-secondary-accent: #3a4b6b;
-  --anuime-secondary-accent-foreground: #e7edf6;
+  --background: #12181f;
+  --foreground: #e6eef3;
+  --card: #1f2733;
+  --card-foreground: #e6eef3;
+  --popover: #2a3543;
+  --popover-foreground: #e6eef3;
+  --primary: #215db5;
+  --primary-foreground: #ffffff;
+  --secondary: #2a3543;
+  --secondary-foreground: #e6eef3;
+  --muted: #2a3543;
+  --muted-foreground: #a3b5c3;
+  --accent: #215db5;
+  --accent-foreground: #ffffff;
+  --destructive: #ff8f84;
+  --destructive-foreground: #12181f;
+  --border: #435262;
+  --input: #7f93a3;
+  --ring: #5ad1e6;
+  --anuime-canvas: #0b1016;
+  --anuime-surface: #1f2733;
+  --anuime-elevated: #2a3543;
+  --anuime-subtle: #2a3543;
+  --anuime-subtle-hover: #36434f;
+  --anuime-border-strong: #7f93a3;
+  --anuime-accent: #7fb0f2;
+  --anuime-accent-foreground: #7fb0f2;
+  --anuime-secondary-accent: #5ad1e6;
+  --anuime-secondary-accent-foreground: #5ad1e6;
 }
 @layer components {
   .anuime-system-kira .anuime-signature-panel {

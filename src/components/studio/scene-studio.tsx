@@ -5,6 +5,7 @@ import type { ChangeEvent } from "react";
 
 import { CharacterThemeSurface, ExpressiveMomentRow } from "@/components/anuime-v2/system-preview";
 import { SiteLogo } from "@/components/docs/site-logo";
+import { LiveControls } from "@/components/live-controls";
 import { AnuimeButton as Button } from "@/components/ui/anuime-button";
 import { AnuimeInput as Input } from "@/components/ui/anuime-input";
 import { AnuimeSelect as Select } from "@/components/ui/anuime-select";
@@ -92,7 +93,7 @@ async function downloadSceneImage(element: HTMLElement, scene: SceneDocumentV1) 
   const dataUrl = await toPng(element, {
     cacheBust: true,
     pixelRatio: 2,
-    backgroundColor: scene.lighting === "dark" ? "#100e24" : "#f7f5ff",
+    backgroundColor: scene.lighting === "dark" ? "#0b0b14" : "#eaeef6",
   });
   const link = document.createElement("a");
   link.href = dataUrl;
@@ -415,36 +416,38 @@ export function SceneStudio({
             <small>THE WORKSPACE / 01</small>
             <h1>What will you build?</h1>
             <div className="start-actions">
-              <Button
-                onClick={() => {
-                  const blank = createStarterScene("kira", newId());
-                  openScene({ ...blank, name: "Untitled", sections: [createSection(newId())] });
-                }}
-              >
-                Start from scratch
-              </Button>
-              <Button variant="secondary" onClick={onOpenLab}>
-                Explore components
-              </Button>
-              <Button
-                variant="secondary"
-                aria-pressed={starter}
-                onClick={() => chooseStarter(!starter)}
-              >
-                Customize a template
-              </Button>
-              {Director && (
+              <LiveControls>
                 <Button
-                  variant="secondary"
                   onClick={() => {
-                    setAi(true);
-                    start(false);
-                    setPanel("inspect");
+                    const blank = createStarterScene("kira", newId());
+                    openScene({ ...blank, name: "Untitled", sections: [createSection(newId())] });
                   }}
                 >
-                  Generate with AI
+                  Start from scratch
                 </Button>
-              )}
+                <Button variant="secondary" onClick={onOpenLab}>
+                  Explore components
+                </Button>
+                <Button
+                  variant="secondary"
+                  aria-pressed={starter}
+                  onClick={() => chooseStarter(!starter)}
+                >
+                  Customize a template
+                </Button>
+                {Director && (
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      setAi(true);
+                      start(false);
+                      setPanel("inspect");
+                    }}
+                  >
+                    Generate with AI
+                  </Button>
+                )}
+              </LiveControls>
             </div>
             <h2>{starter ? "Choose a starting layout" : "Character starters"}</h2>
             <div className="starter-grid">

@@ -36,7 +36,15 @@ export interface WorldDefinition {
   description: string;
   location: string;
   flagship: { name: string; task: string; action: string; confirmation: string };
-  typography: { body: string; display: string; technical: string; packages: readonly string[] };
+  typography: {
+    body: string;
+    display: string;
+    technical: string;
+    /** npm packages that hold the fonts. */
+    packages: readonly string[];
+    /** Stylesheets to import from those packages: the Latin files of the weights in use. */
+    stylesheets: readonly string[];
+  };
   geometry: { radius: number; motif: string; panel: string };
   palettes: Record<WorldTheme, WorldPalette>;
   assets: {
@@ -76,30 +84,31 @@ export const worlds: Record<WorldId, WorldDefinition> = {
       confirmation: "Release deployed. All signals clear.",
     },
     typography: {
-      body: "Space Grotesk Variable",
-      display: "Space Grotesk Variable",
+      body: "Inter Variable",
+      display: "Inter Variable",
       technical: technicalFont,
-      packages: ["@fontsource-variable/space-grotesk", technicalPackage],
+      packages: ["@fontsource-variable/inter", technicalPackage],
+      stylesheets: ["@fontsource-variable/inter", technicalPackage],
     },
-    geometry: { radius: 4, motif: "signal-cut", panel: "Angular frames with cyan circuit focus" },
+    geometry: { radius: 4, motif: "signal-cut", panel: "Black lacquer frames with a violet edge" },
     palettes: {
       light: {
-        sky: "#c7c5e7",
-        horizon: "#eae7f4",
-        surface: "#f7f5ff",
-        structure: "#80779e",
-        accent: "#663bb7",
-        secondary: "#087e8b",
-        text: "#231b38",
+        sky: "#eaeef6",
+        horizon: "#dfe2ec",
+        surface: "#ffffff",
+        structure: "#777a8c",
+        accent: "#6a35d9",
+        secondary: "#5b5a70",
+        text: "#100e24",
       },
       dark: {
-        sky: "#100e24",
-        horizon: "#3c285e",
-        surface: "#1c1730",
-        structure: "#64517f",
-        accent: "#b99af7",
-        secondary: "#74e3ec",
-        text: "#f5f1ff",
+        sky: "#0b0b14",
+        horizon: "#25252d",
+        surface: "#101018",
+        structure: "#6d6f7c",
+        accent: "#a78bfa",
+        secondary: "#c9cbd6",
+        text: "#ececf2",
       },
     },
     assets: assets("kira"),
@@ -123,37 +132,39 @@ export const worlds: Record<WorldId, WorldDefinition> = {
       confirmation: "Your collection is ready to share.",
     },
     typography: {
-      body: "Karla Variable",
-      display: "Cormorant Garamond Variable",
+      body: "Zen Maru Gothic",
+      display: "Zen Maru Gothic",
       technical: technicalFont,
-      packages: [
-        "@fontsource-variable/karla",
-        "@fontsource-variable/cormorant-garamond",
+      packages: ["@fontsource/zen-maru-gothic", technicalPackage],
+      stylesheets: [
+        "@fontsource/zen-maru-gothic/latin-500.css",
+        "@fontsource/zen-maru-gothic/latin-700.css",
+        "@fontsource/zen-maru-gothic/latin-900.css",
         technicalPackage,
       ],
     },
     geometry: {
       radius: 14,
       motif: "dream-cache",
-      panel: "Folded ivory panels with pearl progress and rose feedback",
+      panel: "Soft cream panels with pearl progress and sakura feedback",
     },
     palettes: {
       light: {
-        sky: "#e7d5e3",
-        horizon: "#faf0de",
-        surface: "#fff9f0",
-        structure: "#b9a58c",
-        accent: "#934c6c",
-        secondary: "#857050",
-        text: "#422d42",
+        sky: "#fff4e9",
+        horizon: "#fbdce6",
+        surface: "#fffdfa",
+        structure: "#94748c",
+        accent: "#a23a68",
+        secondary: "#76556f",
+        text: "#4a2a44",
       },
       dark: {
-        sky: "#231a30",
-        horizon: "#63445e",
-        surface: "#332338",
-        structure: "#977988",
+        sky: "#1c1b3f",
+        horizon: "#3d2a55",
+        surface: "#2d2a61",
+        structure: "#968fb2",
         accent: "#f2afc5",
-        secondary: "#dcc59f",
+        secondary: "#c7b8ea",
         text: "#fff4e9",
       },
     },
@@ -178,34 +189,42 @@ export const worlds: Record<WorldId, WorldDefinition> = {
       confirmation: "Task resolved. Systems operating normally.",
     },
     typography: {
-      body: "Archivo Variable",
-      display: "Archivo Variable",
+      body: "Barlow",
+      display: "Barlow Condensed",
       technical: technicalFont,
-      packages: ["@fontsource-variable/archivo", technicalPackage],
+      packages: ["@fontsource/barlow", "@fontsource/barlow-condensed", technicalPackage],
+      stylesheets: [
+        "@fontsource/barlow/latin-500.css",
+        "@fontsource/barlow/latin-600.css",
+        "@fontsource/barlow/latin-700.css",
+        "@fontsource/barlow-condensed/latin-600.css",
+        "@fontsource/barlow-condensed/latin-700.css",
+        technicalPackage,
+      ],
     },
     geometry: {
       radius: 2,
       motif: "gridforge",
-      panel: "Docked panels, ruled grids, and cobalt instrumentation",
+      panel: "Docked plates, ruled grids, and cyan instruments",
     },
     palettes: {
       light: {
-        sky: "#c4d4e0",
-        horizon: "#e9eff1",
-        surface: "#f2f5f6",
-        structure: "#8194a9",
-        accent: "#215db5",
-        secondary: "#53738a",
-        text: "#192c42",
+        sky: "#aebfca",
+        horizon: "#d7e1e7",
+        surface: "#eaf0f3",
+        structure: "#476478",
+        accent: "#1a4a92",
+        secondary: "#3c4d5b",
+        text: "#17202b",
       },
       dark: {
-        sky: "#0c1929",
-        horizon: "#233f60",
-        surface: "#16263c",
-        structure: "#506b8d",
-        accent: "#83b5ff",
-        secondary: "#9ebacd",
-        text: "#edf4ff",
+        sky: "#12181f",
+        horizon: "#2a3543",
+        surface: "#1f2733",
+        structure: "#7f93a3",
+        accent: "#7fb0f2",
+        secondary: "#5ad1e6",
+        text: "#e6eef3",
       },
     },
     assets: assets("atlas"),
@@ -302,7 +321,7 @@ export function worldCssVariables(
     "--world-text": color("text"),
     "--world-radius": `${world.geometry.radius}px`,
     "--world-font": `"${world.typography.body}", sans-serif`,
-    "--world-display-font": `"${world.typography.display}", ${world.id === "mochi" ? "serif" : "sans-serif"}`,
+    "--world-display-font": `"${world.typography.display}", sans-serif`,
     "--world-mono-font": `"${world.typography.technical}", monospace`,
     "--world-feedback-duration": `${world.motion.feedbackMs}ms`,
   };

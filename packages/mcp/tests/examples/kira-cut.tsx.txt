@@ -1,0 +1,27 @@
+import type { ComponentProps, ReactNode } from "react";
+
+const styles = `
+.kira-cut{--cut-deg:-17deg;--cut-gap:0px;--cut-ease:cubic-bezier(.2,.8,.2,1);position:relative;border:0;padding:0;background:none;color:var(--foreground);transition:--cut-gap .34s var(--cut-ease)}
+.kira-cut__half{display:block;transform:translateX(var(--cut-gap));transition:transform .34s var(--cut-ease)}
+.kira-cut__face{display:grid;min-height:76px;place-items:center;border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(170deg,var(--anuime-elevated),var(--anuime-canvas) 62%)}
+.kira-cut__seam{position:absolute;inset-block:0;left:50%;width:2px;background:var(--anuime-accent);transform:skewX(var(--cut-deg));transition:width .25s var(--cut-ease)}
+.kira-cut:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+.kira-cut:disabled{opacity:.5}
+@media (prefers-reduced-motion: reduce){.kira-cut,.kira-cut__half,.kira-cut__seam{transition:none}}
+`;
+
+/** Kira's cut: the face is drawn twice and parts along one 17° seam. */
+export function KiraCut({ children, ...props }: ComponentProps<"button"> & { children: ReactNode }) {
+  return (
+    <button type="button" className="kira-cut" {...props}>
+      <style>{styles}</style>
+      <span className="kira-cut__half">
+        <span className="kira-cut__face">{children}</span>
+      </span>
+      <span className="kira-cut__half" aria-hidden="true">
+        <span className="kira-cut__face">{children}</span>
+      </span>
+      <span className="kira-cut__seam" aria-hidden="true" />
+    </button>
+  );
+}

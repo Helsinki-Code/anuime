@@ -40,14 +40,13 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
     id: "kira",
     name: "Kira",
     adjective: "Incisive",
-    themeName: "Nocturne / Blade in daylight",
+    themeName: "Black lacquer / White and silver",
     role: "Blade-light system",
     tagline: "Light lives in lines.",
-    description:
-      "Hard-soft rectangles, violet mass, cyan hairlines, and one authored 114° directional axis.",
+    description: "Black lacquer, silver edges, one violet light, and a single 17° cut.",
     bestFor: ["Decisive action", "Keyboard flows", "High-signal states"],
-    accent: "#0aa3c2",
-    glow: "#4fd8f0",
+    accent: "#8b5cf6",
+    glow: "#a78bfa",
     story:
       "Kira converts seven artifacts from the board into repeatable geometry. Workhorse controls stay abstract; blade-light appears only while the system waits, transitions, or confirms.",
     silhouette:
@@ -57,9 +56,9 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
       alt: "Kira, a swordswoman with black hair tied back, kneeling in a black coat with violet and silver edges, her sheathed katana Hikari at her side and her cybernetic right arm raised.",
     },
     tokens: {
-      surface: "Violet paper / nocturne violet",
+      surface: "White and silver / black lacquer",
       radius: "3–8px hard-soft ladder",
-      motion: "120ms decisive; 240ms focus trace",
+      motion: "250–500ms cut; 120ms on small controls",
     },
     motifLaws: [
       { artifact: "Hairpin", geometry: "Open chevron", carrier: "Checkbox check" },
@@ -71,7 +70,7 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
       { artifact: "Light shard", geometry: "−18° fragment", carrier: "Toast and error" },
     ],
     boardCaption:
-      "Cyan is withdrawn to hairlines and state. The same geometry is drawn in daylight and emitted after dark.",
+      "Violet is kept for lines, focus and state. The same geometry sits on white by day and on black lacquer at night.",
     specialty: {
       name: "Blade Trace",
       invocation: "A perimeter trace settles into the collar ring and stem.",
@@ -90,14 +89,14 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
     id: "mochi",
     name: "Mochi",
     adjective: "Gracious",
-    themeName: "Atelier daylight / Dusk salon",
+    themeName: "Cream and sakura / Indigo sky",
     role: "Bloom-orbit system",
     tagline: "Warmth is feedback.",
     description:
-      "Warm ivory or plum mass, restrained rose state, champagne hairlines, and fabric-settling motion.",
+      "Cream or indigo, sakura and lavender, round puffed shapes, and springs that settle.",
     bestFor: ["Guided flows", "Gentle recovery", "Considered feedback"],
-    accent: "#c2708a",
-    glow: "#b08d57",
+    accent: "#c05c86",
+    glow: "#c7b8ea",
     story:
       "Mochi translates atelier artifacts into a restrained system that is gracious, never sweet. Ornament always carries state, structure, or feedback.",
     silhouette: "Clasp, pearl, crescent, star, ribbon, drape, and veil.",
@@ -106,24 +105,24 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
       alt: "Mochi, a dream mage with pink-to-lavender hair in two buns, walking with her eyes closed in a sakura and cream robe, holding the crescent-moon staff Luminelle.",
     },
     tokens: {
-      surface: "Warm ivory / deep mauve",
+      surface: "Cream and sakura / indigo sky",
       radius: "5–14px measured curves",
-      motion: "250ms settling; 2.6s ambient bloom",
+      motion: "320–600ms spring; 2.6s ambient bloom",
     },
     motifLaws: [
       { artifact: "Clasp", geometry: "Gold bar frame", carrier: "Switch and toggle" },
       { artifact: "Pearl", geometry: "Strung bead", carrier: "Progress and status" },
       { artifact: "Crescent", geometry: "Subtractive moon", carrier: "Menu marker" },
       { artifact: "Star", geometry: "Four-point sparkle", carrier: "Toast and error" },
-      { artifact: "Ribbon", geometry: "Parallel gold rules", carrier: "Table and separator" },
+      { artifact: "Ribbon", geometry: "Parallel lavender rules", carrier: "Table and separator" },
       { artifact: "Drape", geometry: "Settling curve", carrier: "Surface radius" },
       { artifact: "Veil", geometry: "Localized radial wash", carrier: "Focus bloom" },
     ],
     boardCaption:
-      "Rose is held for state and gold for fine structure. Dark mode comes from warm mauve, never black.",
+      "Sakura carries dark plum text and lavender supports it. Night is an indigo sky, never black.",
     specialty: {
       name: "Pearl Clasp",
-      invocation: "A gold-rimmed pearl seats inside a soft rectangular clasp.",
+      invocation: "A lavender-rimmed pearl seats inside a soft rectangular clasp.",
       promise:
         "The switch carries two board artifacts with no mascot styling or decorative excess.",
       mechanics: [
@@ -139,14 +138,14 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
     id: "atlas",
     name: "Atlas",
     adjective: "Engineered",
-    themeName: "Engineering drawing / Blueprint luminescence",
+    themeName: "Pale steel / Graphite",
     role: "HUD-assembly system",
     tagline: "Selection is a structural event.",
     description:
-      "Cool paper or ink-navy volume, cobalt linework, load-bearing frames, and a deliberate 76° beam.",
+      "Graphite or pale steel plates, a blue fill, a cyan signal, and joints that drop and lock.",
     bestFor: ["Dense systems", "Structured data", "Inspectable hierarchy"],
-    accent: "#2458c5",
-    glow: "#5b8cff",
+    accent: "#215db5",
+    glow: "#5ad1e6",
     story:
       "Atlas turns the board’s mechanical artifacts into structural carriers. Every line must dock, measure, frame, segment, or survey.",
     silhouette:
@@ -156,9 +155,9 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
       alt: "Atlas, a broad-shouldered engineer with a short beard and a glowing mechanical arm, swinging the Gridforge hammer over his shoulder.",
     },
     tokens: {
-      surface: "Cool drawing paper / ink navy",
+      surface: "Pale steel / graphite",
       radius: "2–9px structural ladder",
-      motion: "180ms dock; 76° linear sweep",
+      motion: "280–500ms drop and lock; 180ms dock",
     },
     motifLaws: [
       { artifact: "Buckle", geometry: "Pronged frame", carrier: "Switch and toggle" },
@@ -170,7 +169,7 @@ export const characterSystems: Record<CharacterId, CharacterSystem> = {
       { artifact: "Core", geometry: "Ring + powered point", carrier: "Slider and badge" },
     ],
     boardCaption:
-      "Cobalt is drafted on paper and emitted from ink-navy structure. Ornament without a load-bearing job is forbidden.",
+      "Blue is drawn on pale steel, and cyan lights graphite plates at night. Ornament without a load-bearing job is forbidden.",
     specialty: {
       name: "Segmented Strap",
       invocation: "Ten measured segments expose progress as structure.",

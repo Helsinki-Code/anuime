@@ -81,7 +81,7 @@ const MOVES: Record<CharacterId, readonly Move[]> = {
       baseCss:
         "& { height: 1px; background-image: linear-gradient(114deg, transparent 40%, var(--anuime-accent) 50%, transparent 60%); background-size: 240% 100%; background-repeat: no-repeat; }",
       markup: '<div class="{class}" aria-hidden="true"></div>',
-      note: "A hairline of light crosses the surface; cyan stays a line, never a fill.",
+      note: "A hairline of light crosses the surface; violet stays a line, never a fill.",
     },
     {
       id: "static-glitch",

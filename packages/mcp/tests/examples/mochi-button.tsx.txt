@@ -1,0 +1,22 @@
+import type { ComponentProps } from "react";
+
+const styles = `
+.mochi-puff{--puff-boing:cubic-bezier(.34,1.7,.5,1);--puff-soft:cubic-bezier(.3,1.25,.5,1);display:inline-flex;min-height:50px;align-items:center;gap:10px;border:0;border-radius:99px;padding:0 24px;background:var(--accent);color:var(--accent-foreground);font-weight:700;transition:transform .32s var(--puff-boing)}
+.mochi-puff:hover{transform:translateY(-3px)}
+.mochi-puff:active{transform:scale(1.07,.86)}
+.mochi-puff__pearl{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 34% 28%,var(--anuime-surface),var(--anuime-secondary-accent));transition:transform .6s var(--puff-soft)}
+.mochi-puff:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+.mochi-puff:disabled{opacity:.42}
+@media (prefers-reduced-motion: reduce){.mochi-puff,.mochi-puff__pearl{transition:none}}
+`;
+
+/** Mochi's button: a round puff that squashes, springs past its size, and settles. */
+export function MochiPuffButton({ children, ...props }: ComponentProps<"button">) {
+  return (
+    <button type="button" className="mochi-puff" {...props}>
+      <style>{styles}</style>
+      <span className="mochi-puff__pearl" aria-hidden="true" />
+      {children}
+    </button>
+  );
+}
