@@ -6,18 +6,15 @@ type Character = (typeof characters)[number];
 
 async function open(page: Page, item: string, character: Character) {
   await page.goto(`/components/${item}`);
-  const option = page.locator(`[data-preview-character-option="${character}"]`);
-  // One character is already chosen when the page arrives, so choose another first. Only a page
-  // that is running can answer.
-  const other = page.locator(
-    `[data-preview-character-option="${character === "kira" ? "mochi" : "kira"}"]`,
-  );
-  await expect(async () => {
-    await other.click();
-    await expect(other).toHaveAttribute("aria-pressed", "true", { timeout: 500 });
-  }).toPass();
-  await option.click();
-  await expect(option).toHaveAttribute("aria-pressed", "true");
+  // Kira is already chosen when the page arrives, so for Kira choose Mochi first: only a page that
+  // is running can answer.
+  for (const name of character === "kira" ? ["mochi", "kira"] : [character]) {
+    const option = page.locator(`[data-preview-character-option="${name}"]`);
+    await expect(async () => {
+      await option.click();
+      await expect(option).toHaveAttribute("aria-pressed", "true", { timeout: 500 });
+    }).toPass();
+  }
   return page.locator("[data-character-preview-stage]");
 }
 
