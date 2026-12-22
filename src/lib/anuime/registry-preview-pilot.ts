@@ -59,7 +59,13 @@ export const registryPreviewExtendedItems = [
 ] as const;
 
 /** Components added in the 2026 rebuild. Their design notes come from the approved character designs. */
-export const registryPreviewAddedItems = ["anuime-icon-button"] as const;
+export const registryPreviewAddedItems = [
+  "anuime-icon-button",
+  "anuime-number-stepper",
+  "anuime-file-drop",
+  "anuime-tag-input",
+  "anuime-rating",
+] as const;
 
 export const registryPreviewItems = [
   ...registryPreviewPilotItems,

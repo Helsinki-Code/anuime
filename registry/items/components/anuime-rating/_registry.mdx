@@ -1,0 +1,17 @@
+---
+name: anuime-rating
+type: registry:ui
+title: "AnUIme Rating"
+description: "A score out of five, in cuts, blooms or girders."
+localRegistryDependencies:
+  - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
+---
+
+A score, five by default. It is a set of native radio buttons, so the arrow keys work. Pass `words` to
+say what each score means.
+
+```tsx
+import { AnuimeRating } from "@/components/ui/anuime-rating";
+```

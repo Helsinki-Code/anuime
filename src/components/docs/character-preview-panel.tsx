@@ -34,6 +34,7 @@ import { Preview as DrawerPreview } from "../../../registry/items/components/anu
 import { Preview as DropdownMenuPreview } from "../../../registry/items/components/anuime-dropdown-menu/_preview";
 import { Preview as EmptyStatePreview } from "../../../registry/items/components/anuime-empty-state/_preview";
 import { Preview as FieldPreview } from "../../../registry/items/components/anuime-field/_preview";
+import { Preview as FileDropPreview } from "../../../registry/items/components/anuime-file-drop/_preview";
 import { Preview as HoverCardPreview } from "../../../registry/items/components/anuime-hover-card/_preview";
 import { Preview as IconButtonPreview } from "../../../registry/items/components/anuime-icon-button/_preview";
 import { Preview as InputGroupPreview } from "../../../registry/items/components/anuime-input-group/_preview";
@@ -42,10 +43,12 @@ import { Preview as InputPreview } from "../../../registry/items/components/anui
 import { Preview as KbdPreview } from "../../../registry/items/components/anuime-kbd/_preview";
 import { Preview as MenubarPreview } from "../../../registry/items/components/anuime-menubar/_preview";
 import { Preview as NavigationMenuPreview } from "../../../registry/items/components/anuime-navigation-menu/_preview";
+import { Preview as NumberStepperPreview } from "../../../registry/items/components/anuime-number-stepper/_preview";
 import { Preview as PaginationPreview } from "../../../registry/items/components/anuime-pagination/_preview";
 import { Preview as PopoverPreview } from "../../../registry/items/components/anuime-popover/_preview";
 import { Preview as ProgressPreview } from "../../../registry/items/components/anuime-progress/_preview";
 import { Preview as RadioGroupPreview } from "../../../registry/items/components/anuime-radio-group/_preview";
+import { Preview as RatingPreview } from "../../../registry/items/components/anuime-rating/_preview";
 import { Preview as ScrollAreaPreview } from "../../../registry/items/components/anuime-scroll-area/_preview";
 import { Preview as SelectPreview } from "../../../registry/items/components/anuime-select/_preview";
 import { Preview as SeparatorPreview } from "../../../registry/items/components/anuime-separator/_preview";
@@ -57,6 +60,7 @@ import { Preview as SpinnerPreview } from "../../../registry/items/components/an
 import { Preview as SwitchPreview } from "../../../registry/items/components/anuime-switch/_preview";
 import { Preview as TablePreview } from "../../../registry/items/components/anuime-table/_preview";
 import { Preview as TabsPreview } from "../../../registry/items/components/anuime-tabs/_preview";
+import { Preview as TagInputPreview } from "../../../registry/items/components/anuime-tag-input/_preview";
 import { Preview as TextareaPreview } from "../../../registry/items/components/anuime-textarea/_preview";
 import { Preview as ToastPreview } from "../../../registry/items/components/anuime-toast/_preview";
 import { Preview as TogglePreview } from "../../../registry/items/components/anuime-toggle/_preview";
@@ -247,6 +251,10 @@ function CharacterSpecimen({
   if (itemName === "anuime-input-otp") {
     return <InputOtpPreview character={character} />;
   }
+  if (itemName === "anuime-number-stepper") return <NumberStepperPreview character={character} />;
+  if (itemName === "anuime-file-drop") return <FileDropPreview character={character} />;
+  if (itemName === "anuime-tag-input") return <TagInputPreview character={character} />;
+  if (itemName === "anuime-rating") return <RatingPreview character={character} />;
   if (itemName === "anuime-icon-button") return <IconButtonPreview character={character} />;
   if (itemName === "anuime-input") return <InputPreview character={character} />;
   if (itemName === "anuime-kbd") return <KbdPreview character={character} />;

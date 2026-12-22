@@ -2,10 +2,15 @@
 name: anuime-textarea
 type: registry:ui
 title: "AnUIme Textarea"
-description: "A character-driven multiline field with accessible hint and error states."
+description: "A field for several lines, with an optional count of what is left."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
+
+A field for several lines. Set `maxLength` and it shows how much room is left: Kira's line fills,
+Mochi's ten pearls light up, and Atlas's ruler counts along.
 
 ```tsx
 import { AnuimeTextarea } from "@/components/ui/anuime-textarea";

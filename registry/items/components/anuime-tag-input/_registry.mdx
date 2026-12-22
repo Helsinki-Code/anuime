@@ -1,0 +1,17 @@
+---
+name: anuime-tag-input
+type: registry:ui
+title: "AnUIme Tag Input"
+description: "Type words and keep them as tags."
+localRegistryDependencies:
+  - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
+---
+
+Type a word and press Enter or comma to keep it. Backspace on an empty field removes the last one.
+Pass `name` to send one value per tag with a form.
+
+```tsx
+import { AnuimeTagInput } from "@/components/ui/anuime-tag-input";
+```

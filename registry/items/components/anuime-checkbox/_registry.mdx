@@ -2,13 +2,19 @@
 name: anuime-checkbox
 type: registry:ui
 title: "AnUIme Checkbox"
-description: "A recipe-aware checkbox led by Kira’s 16px hairpin-chevron construction."
+description: "A native checkbox with a label, a description and a part-ticked state."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-Kira’s default treatment is a 16px structural square with a foreground fill and violet mitered
-hairpin check. Recipe structure changes preserve the same accessible native checkbox anatomy.
+A native checkbox. Pass `indeterminate` on a parent box when only some of the boxes under it are
+ticked.
+
+- Kira: one slash.
+- Mochi: a pearl that blooms.
+- Atlas: a bolt that turns until it seats.
 
 ```tsx
 import { AnuimeCheckbox } from "@/components/ui/anuime-checkbox";

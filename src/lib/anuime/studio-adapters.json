@@ -191,6 +191,22 @@
     "usesRecipe": false,
     "usesState": false
   },
+  "file-drop": {
+    "name": "anuime-file-drop",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <div className=\"mx-auto w-full max-w-lg\">\n      <AnuimeFileDrop character={character} label=\"Attachments\" maxFiles={3} maxSize={5_242_880} />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-file-drop",
+        "names": ["AnuimeFileDrop"]
+      }
+    ],
+    "registry": ["anuime-file-drop"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
   "icon-button": {
     "name": "anuime-icon-button",
     "category": "ui",
@@ -593,6 +609,54 @@
     "registry": ["anuime-mochi-wish-toast"],
     "packages": [],
     "usesRecipe": false,
+    "usesState": false
+  },
+  "number-stepper": {
+    "name": "anuime-number-stepper",
+    "category": "ui",
+    "fixed": "",
+    "body": "const character=recipe.structureSystem;\n\n  return (\n    <div className=\"flex flex-wrap items-end justify-center gap-8\">\n      <AnuimeNumberStepper character={character} label=\"Quantity\" defaultValue={3} max={6} />\n      <AnuimeNumberStepper\n        character={character}\n        label=\"Seats\"\n        defaultValue={24}\n        max={250}\n        unit=\"seats\"\n      />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-number-stepper",
+        "names": ["AnuimeNumberStepper"]
+      }
+    ],
+    "registry": ["anuime-number-stepper"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "rating": {
+    "name": "anuime-rating",
+    "category": "ui",
+    "fixed": "",
+    "body": "const scores = {\n  kira: {\n    label: \"Rate the coffee\",\n    words: [\"Waste.\", \"Warm water.\", \"Drinkable.\", \"Good.\", \"Clean.\"],\n  },\n  mochi: {\n    label: \"Rate the dream\",\n    words: [\"Oh.\", \"Had a nice hat?\", \"Good dream!\", \"Really good dream!\", \"Keep it FOREVER.\"],\n  },\n  atlas: {\n    label: \"How solid is it\",\n    words: [\n      \"Don't stand under it.\",\n      \"Won't take the weight.\",\n      \"It'll do for now.\",\n      \"Solid.\",\n      \"Load-bearing.\",\n    ],\n  },\n};\nconst character=recipe.structureSystem;\n\n  return <AnuimeRating character={character} defaultValue={4} {...scores[character]} />;",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-rating",
+        "names": ["AnuimeRating"]
+      }
+    ],
+    "registry": ["anuime-rating"],
+    "packages": [],
+    "usesRecipe": true,
+    "usesState": false
+  },
+  "tag-input": {
+    "name": "anuime-tag-input",
+    "category": "ui",
+    "fixed": "",
+    "body": "const tags = {\n  kira: { label: \"Coffee tags\", words: [\"black\", \"canned\", \"no sugar\"] },\n  mochi: { label: \"Describe your dream\", words: [\"fluffy\", \"a bit salty\", \"pink\"] },\n  atlas: { label: \"Label the part\", words: [\"load-bearing\", \"galvanised\", \"spare\"] },\n};\nconst character=recipe.structureSystem;\n\n  return (\n    <div className=\"mx-auto w-full max-w-xl\">\n      <AnuimeTagInput\n        key={character}\n        character={character}\n        label={tags[character].label}\n        hint=\"Press Enter or comma to keep a tag.\"\n        defaultValue={tags[character].words}\n      />\n    </div>\n  );",
+    "imports": [
+      {
+        "module": "@/components/ui/anuime-tag-input",
+        "names": ["AnuimeTagInput"]
+      }
+    ],
+    "registry": ["anuime-tag-input"],
+    "packages": [],
+    "usesRecipe": true,
     "usesState": false
   },
   "beam-background": {

@@ -111,7 +111,7 @@ describe("AnUIme registry v2 themes and signatures", () => {
     expect(markup).toContain('data-character="mochi"');
     expect(markup).toContain('data-character="atlas"');
     expect(markup.match(/h-\[5px\]/g)).toHaveLength(10);
-    expect(markup).toContain('stroke-linejoin="miter"');
+    expect(markup).toContain('class="anuime-checkbox__box" data-character="kira"');
     expect(markup).toContain("1.5px var(--anuime-secondary-accent");
   });
 });

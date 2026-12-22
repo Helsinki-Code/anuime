@@ -2,12 +2,19 @@
 name: anuime-input
 type: registry:ui
 title: "AnUIme Input"
-description: "A character-driven text input with accessible validation states."
+description: "A one-line text field with a label, a hint and an error."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-A character-driven text input with accessible validation states.
+A one-line text field. It takes every normal input attribute. Pass `hint` for help, and `error` to
+mark it wrong. The error replaces the hint and is read out.
+
+- Kira: a dark well with a drawn edge. An error cuts through the edge.
+- Mochi: a round dish that glows pink while you type.
+- Atlas: a flat slot on a steel line that lights up.
 
 ```tsx
 import { AnuimeInput } from "@/components/ui/anuime-input";

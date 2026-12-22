@@ -1,0 +1,22 @@
+---
+name: anuime-file-drop
+type: registry:ui
+title: "AnUIme File Drop"
+description: "An area to drop files on, or tap to choose them."
+localRegistryDependencies:
+  - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
+---
+
+Drop files, or tap to choose. It checks the type (`accept`), the size (`maxSize`, in bytes) and the
+number (`maxFiles`), says which file it refused and why, and lists what it holds. Nothing is uploaded:
+the files stay in the page until your form or your code sends them.
+
+- Kira: a dashed frame with a seam that opens.
+- Mochi: a hungry bag.
+- Atlas: a crane that lifts the crate.
+
+```tsx
+import { AnuimeFileDrop } from "@/components/ui/anuime-file-drop";
+```

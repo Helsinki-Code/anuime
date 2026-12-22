@@ -6,10 +6,14 @@ import { AnuimeTextarea } from "./anuime-textarea";
 
 export function Preview({ character = "kira" }: { character?: AnuimeCharacter }) {
   return (
-    <AnuimeTextarea
-      character={character}
-      label="Mission brief"
-      placeholder="Describe the intended experience…"
-    />
+    <div className="mx-auto w-full max-w-sm">
+      <AnuimeTextarea
+        character={character}
+        label="Mission brief"
+        placeholder="Describe the intended experience…"
+        defaultValue="Trace it back. Cut once."
+        maxLength={80}
+      />
+    </div>
   );
 }

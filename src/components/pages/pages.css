@@ -89,11 +89,19 @@
   background: transparent;
   color: var(--world-accent);
 }
-.home-stage .world-selector button[aria-pressed="true"]::after {
+/* These three are tabs: each character's own button plate, ears and bolts stay off them. */
+.home-stage .world-selector .anuime-button[data-character]::before,
+.home-stage .world-selector .anuime-button[data-character]::after {
+  content: none;
+}
+.home-stage .world-selector .anuime-button[data-character][aria-pressed="true"]::after {
   content: "";
   position: absolute;
   inset: auto 12px -1px;
+  z-index: 0;
   height: 2px;
+  border-radius: 0;
+  clip-path: none;
   background: var(--world-accent);
   box-shadow: 0 0 12px var(--world-accent);
 }

@@ -1,13 +1,16 @@
 ---
 name: anuime-input-otp
 type: registry:ui
-title: "AnUIme Input Otp"
-description: "An accessible one-time-code input."
+title: "AnUIme Code Input"
+description: "A one-time code, drawn as one cell per digit."
 localRegistryDependencies:
   - anuime-recipe
+  - anuime-parts
+  - anuime-form-parts
 ---
 
-An accessible one-time-code input.
+A one-time code. It is a single field drawn as cells, so pasting works, and phones can fill in a code
+from a message. `onComplete` runs when the last digit goes in.
 
 ```tsx
 import { AnuimeInputOtp } from "@/components/ui/anuime-input-otp";

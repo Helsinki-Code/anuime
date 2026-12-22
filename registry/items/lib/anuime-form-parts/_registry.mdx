@@ -1,0 +1,21 @@
+---
+name: anuime-form-parts
+type: registry:lib
+title: "AnUIme Form Parts"
+description: "The field frame, notes and drawn marks shared by the AnUIme form controls."
+localRegistryDependencies:
+  - anuime-recipe
+  - anuime-parts
+files:
+  - path: anuime-form-parts.tsx
+    type: registry:lib
+---
+
+The label, box and note that every AnUIme form control is built from, with the marks they draw:
+Kira's eye, Mochi's pearl, bloom and moon, and Atlas's bolt.
+
+You do not need to import it yourself. Installing a form control installs it too.
+
+```tsx
+import { AnuimeFormField } from "@/lib/anuime-form-parts";
+```

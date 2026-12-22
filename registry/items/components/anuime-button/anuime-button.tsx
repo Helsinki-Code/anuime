@@ -50,17 +50,20 @@ const css = `
 .anuime-button[data-character="mochi"][data-variant="outline"]{background:none;box-shadow:inset 0 0 0 2.5px var(--anuime-accent,var(--accent))}
 .anuime-button[data-character="mochi"][data-variant="ghost"]{background:none;box-shadow:none;color:var(--part-ink)}
 .anuime-button[data-character="mochi"][data-variant="danger"]{background:none;box-shadow:inset 0 0 0 2.5px currentColor;color:var(--destructive)}
-.anuime-button[data-character="atlas"]{--plate:var(--part-face);isolation:isolate;background:none;transition:transform var(--part-quick),filter var(--part-quick)}
-.anuime-button[data-character="atlas"]::before{--bolt:color-mix(in oklab,currentColor 42%,transparent);content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(circle at 10px 50%,var(--bolt) 2px,transparent 2.6px),radial-gradient(circle at calc(100% - 10px) 50%,var(--bolt) 2px,transparent 2.6px),var(--plate);clip-path:var(--part-clip)}
+.anuime-button[data-character="atlas"]{--plate:var(--part-face);--edge:transparent;isolation:isolate;border-inline:14px solid transparent;padding-inline:calc(var(--part-x) - 14px);background:none;transition:transform var(--part-quick),filter var(--part-quick)}
+.anuime-button[data-character="atlas"]::before{content:"";position:absolute;inset:0 -14px;z-index:-1;border-radius:inherit;background:var(--edge);clip-path:var(--part-clip)}
+.anuime-button[data-character="atlas"]::after{--part-notch:7px;--bolt:color-mix(in oklab,currentColor 42%,transparent);content:"";position:absolute;inset:1.5px -12.5px;z-index:-1;border-radius:inherit;background:radial-gradient(circle at 7px 50%,var(--bolt) 2px,transparent 2.6px),radial-gradient(circle at calc(100% - 7px) 50%,var(--bolt) 2px,transparent 2.6px),var(--plate);clip-path:var(--part-clip)}
+.anuime-button[data-character="atlas"]:is([data-variant="primary"],[data-variant="accent"],[data-variant="danger"]){--edge:var(--plate)}
+.anuime-button[data-character="atlas"][data-variant="secondary"]{--edge:var(--input)}
 .anuime-button[data-character="atlas"]:hover:not(:disabled){filter:brightness(1.1)}
 .anuime-button[data-character="atlas"][data-variant="secondary"]:hover:not(:disabled){--plate:var(--anuime-subtle-hover,var(--part-face));filter:none}
 .anuime-button[data-character="atlas"]:active:not(:disabled){transform:translateY(2px) scale(.985)}
 .anuime-button[data-character="atlas"][data-variant="primary"]{--plate:var(--primary);color:var(--primary-foreground)}
 .anuime-button[data-character="atlas"][data-variant="accent"]{--plate:var(--part-live);color:var(--part-on-live)}
 .anuime-button[data-character="atlas"][data-variant="danger"]{--plate:var(--destructive);color:var(--destructive-foreground)}
-.anuime-button[data-character="atlas"][data-variant="outline"]{--plate:transparent;box-shadow:inset 0 0 0 2px var(--anuime-border-strong,var(--border))}
-.anuime-button[data-character="atlas"][data-variant="ghost"]{padding-inline:6px;color:var(--part-ink);text-decoration:underline;text-decoration-color:color-mix(in oklab,currentColor 40%,transparent);text-decoration-thickness:2px;text-underline-offset:5px}
-.anuime-button[data-character="atlas"][data-variant="ghost"]::before{content:none}
+.anuime-button[data-character="atlas"][data-variant="outline"]{--plate:var(--background);--edge:var(--anuime-border-strong,var(--input))}
+.anuime-button[data-character="atlas"][data-variant="ghost"]{border-inline-width:0;padding-inline:6px;color:var(--part-ink);text-decoration:underline;text-decoration-color:color-mix(in oklab,currentColor 40%,transparent);text-decoration-thickness:2px;text-underline-offset:5px}
+.anuime-button[data-character="atlas"][data-variant="ghost"]::before,.anuime-button[data-character="atlas"][data-variant="ghost"]::after{content:none}
 .anuime-button[data-character="atlas"][data-variant="ghost"]:hover:not(:disabled){text-decoration-color:currentColor;filter:none}
 `;
 

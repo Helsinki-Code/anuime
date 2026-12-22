@@ -53,8 +53,9 @@ const css = `
 .anuime-menu[data-character="mochi"] .anuime-menu__trigger{box-shadow:var(--part-soft);transition:transform var(--part-time) var(--part-ease)}
 .anuime-menu[data-character="mochi"] .anuime-menu__trigger:hover:not(:disabled){transform:translateY(-3px)}
 .anuime-menu[data-character="atlas"] .anuime-menu__trigger{isolation:isolate;background:none}
-.anuime-menu[data-character="atlas"] .anuime-menu__trigger::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--part-face);clip-path:var(--part-clip)}
-.anuime-menu[data-character="atlas"] .anuime-menu__trigger:hover:not(:disabled)::before{background:var(--anuime-subtle-hover,var(--part-face))}
+.anuime-menu[data-character="atlas"] .anuime-menu__trigger::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--input);clip-path:var(--part-clip)}
+.anuime-menu[data-character="atlas"] .anuime-menu__trigger::after{--part-notch:7px;content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:inherit;background:var(--part-face);clip-path:var(--part-clip)}
+.anuime-menu[data-character="atlas"] .anuime-menu__trigger:hover:not(:disabled)::after{background:var(--anuime-subtle-hover,var(--part-face))}
 .anuime-menu__sheet{position:absolute;z-index:40;top:calc(100% + 8px);width:max-content;min-width:200px;max-width:min(320px,calc(100vw - 32px));padding:6px;border-radius:var(--part-r-sheet);background:var(--part-sheet);color:var(--foreground);box-shadow:var(--part-edge),var(--part-lift);transition:opacity var(--part-quick),transform var(--part-time) var(--part-settle)}
 .anuime-menu__sheet[data-align="start"]{left:0}
 .anuime-menu__sheet[data-align="end"]{right:0}
